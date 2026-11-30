@@ -3,10 +3,11 @@
 **Check your website's visibility to ChatGPT, Perplexity, Claude, Gemini, and Google AI Overviews.**  
 *Audit locally via Chrome Extension or Terminal CLI; Generate 1-Click Code Fix Packs on [geoscore.help](https://geoscore.help/).*
 
+[![GeoScore AI Readiness](https://geoscore.help/badge/geoscore.help.svg)](https://geoscore.help/?audit=https%3A%2F%2Fgeoscore.help%2F)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v1.9.0-blue?logo=google-chrome)](https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn)
 [![Built with Astro](https://img.shields.io/badge/Built%20with-Astro-ff5a03?logo=astro)](https://astro.build)
-[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-222?logo=githubpages)](https://pages.github.com)
+[![Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)](https://geoscore.help/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 <p align="center">
@@ -27,6 +28,18 @@
 > 💡 **Open-Core Model**:
 > - **Free & Open-Source (MIT)**: Core 11-dimension 85-signal audit engine, CLI scanner (`npx geoscore`), Chrome Side Panel extension, and MCP Server.
 > - **Commercial Services on [geoscore.help](https://geoscore.help/)**: 1-Click **$49 Automated Code Fix Pack** (`llms.txt`, `robots.txt`, JSON-LD schemas), weekly automated AI search citation monitoring, and bespoke enterprise consulting.
+
+## 🏷️ Live GEO Score Badge for Your README
+
+Embed a live 0–100 AI-readiness SVG badge for any public domain in your GitHub README or site footer (edge-cached for 6 hours with SSRF protection — see [v1.9 Live Badges guide](https://geoscore.help/blog/geoscore-v1-9-live-badges-stack-detection/)):
+
+```markdown
+[![GeoScore AI Readiness](https://geoscore.help/badge/yourdomain.com.svg)](https://geoscore.help/?audit=https%3A%2F%2Fyourdomain.com%2F)
+```
+
+```html
+<a href="https://geoscore.help/?audit=https%3A%2F%2Fyourdomain.com%2F" target="_blank" rel="noopener"><img src="https://geoscore.help/badge/yourdomain.com.svg" alt="GeoScore AI Readiness" height="20" /></a>
+```
 
 ## 📖 What is GeoScore?
 
@@ -138,7 +151,7 @@ GeoScore operates under an **Open-Core** philosophy: standard audit algorithms a
 | Charts | [Chart.js](https://www.chartjs.org) |
 | CORS Proxy | [Cloudflare Workers](https://workers.cloudflare.com) |
 | Storage | Browser localStorage |
-| Deployment | GitHub Pages + Cloudflare Workers |
+| Deployment | Cloudflare Pages + Cloudflare Workers |
 | Tests | [Vitest](https://vitest.dev) |
 
 ## 📦 Project Structure
