@@ -1,0 +1,56 @@
+{
+  "version": 3,
+  "summary": "GeoScore is an open-source, zero-LLM GEO (Generative Engine Optimization) auditor with 85+ deterministic checks across 11 dimensions. It ships a public npm CLI (`geoscore`) and a local stdio MCP server (`geoscore-mcp`) for AI coding agents — no API keys or credentials required.",
+  "surfaces": [
+    {
+      "slug": "geoscore-cli",
+      "name": "GeoScore CLI",
+      "type": "cli",
+      "docs": "https://github.com/qq136692547-cmyk/geo-score#readme",
+      "command": "geoscore",
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "geoscore",
+          "runtimeHint": "npx"
+        }
+      ],
+      "basis": {
+        "via": "declared",
+        "source": "https://geoscore.help/.well-known/integrations.json"
+      },
+      "auth": {
+        "status": "none",
+        "basis": {
+          "via": "declared",
+          "source": "https://geoscore.help/.well-known/integrations.json"
+        }
+      }
+    },
+    {
+      "slug": "geoscore-mcp",
+      "name": "GeoScore MCP Server (stdio)",
+      "type": "cli",
+      "docs": "https://github.com/qq136692547-cmyk/geo-score#readme",
+      "command": "geoscore-mcp",
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "geoscore",
+          "runtimeHint": "npx"
+        }
+      ],
+      "basis": {
+        "via": "declared",
+        "source": "https://geoscore.help/.well-known/integrations.json"
+      },
+      "auth": {
+        "status": "none",
+        "basis": {
+          "via": "declared",
+          "source": "https://geoscore.help/.well-known/integrations.json"
+        }
+      }
+    }
+  ]
+}

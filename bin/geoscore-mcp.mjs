@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * GeoScore MCP Server — Model Context Protocol server for GEO audit.
  *
@@ -26,7 +27,7 @@ import readline from 'readline';
 
 const SERVER_INFO = {
   name: 'geoscore',
-  version: '1.2.0',
+  version: '1.8.0',
 };
 
 const TOOLS = [

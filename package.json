@@ -3,6 +3,12 @@
   "version": "1.8.0",
   "description": "GEO Audit Tool - Check your website visibility to AI search engines",
   "type": "module",
+  "license": "MIT",
+  "homepage": "https://geoscore.help/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qq136692547-cmyk/geo-score.git"
+  },
   "bin": {
     "geoscore": "bin/geoscore.mjs",
     "geoscore-mcp": "bin/geoscore-mcp.mjs"
@@ -24,7 +30,8 @@
     "ext:cws-auth": "node --use-env-proxy extension/scripts/publish-cws.mjs --auth",
     "ext:status": "node --use-env-proxy extension/scripts/publish-cws.mjs --status",
     "ext:publish": "node extension/build.mjs && node extension/scripts/package-zip.mjs && node --use-env-proxy extension/scripts/publish-cws.mjs --publish",
-    "indexnow": "node --use-env-proxy scripts/indexnow-submit.mjs"
+    "indexnow": "node --use-env-proxy scripts/indexnow-submit.mjs",
+    "npm:build": "node scripts/build-npm-packages.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.0",

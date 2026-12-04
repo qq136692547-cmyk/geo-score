@@ -7,6 +7,8 @@ node_modules/
 dist/
 dist.bak-*/
 dist-verify/
+.npm-dist/
+.npm-dist-test/
 
 # Temp scripts
 _*.py
