@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 ---
 <Layout
   title="GeoScore v1.9: Live GEO Score SVG Badges & Stack Guides | GeoScore"
-  description="GeoScore v1.9 launches live SVG score badges for READMEs, automatic Shopify/WordPress/Next.js detection in Chrome MV3, 6 platform playbooks, and 3-mode web audits."
+  description="GeoScore v1.9 launches live SVG score badges for READMEs, automatic Shopify/WordPress/Next.js detection in Chrome MV3, and 6 platform playbooks."
   schema={[
     {
       '@type': 'Article',
@@ -13,7 +13,7 @@ import Layout from '../../layouts/Layout.astro';
       datePublished: '2026-11-25',
       dateModified: '2026-11-25',
       author: { '@type': 'Organization', name: 'GeoScore' },
-      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' }
+      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' }
     },
     {
       '@type': 'FAQPage',
@@ -57,170 +57,170 @@ import Layout from '../../layouts/Layout.astro';
   <section class="max-w-3xl mx-auto py-8">
     <article class="prose prose-invert max-w-none">
       <div class="text-center mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
           Release v1.9.0 · Extension, Badges &amp; Platform Playbooks
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3 text-white leading-tight">
+        <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mb-3 text-[#e2e2e6] leading-tight">
           GeoScore v1.9: Live GEO Score SVG Badges, Stack Auto-Detection &amp; Platform Playbooks
         </h1>
-        <p class="text-gray-400">Published November 25, 2026 · 6 min read</p>
+        <p class="font-mono text-xs text-[#a1a1aa]">Published November 25, 2026 · 6 min read</p>
       </div>
 
-      <div class="card p-6 sm:p-8 mb-6 border border-brand-500/30 bg-gradient-to-br from-brand-950/20 to-geo-950/30">
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
           <div>
-            <h2 class="text-xl font-bold text-white mb-1">Live Now on Web &amp; Chrome Web Store (v1.9.0)</h2>
-            <p class="text-sm text-gray-300">Dynamic SVG score badges, automatic Shopify/WordPress/Next.js detection, 6-endpoint background scoring, and unified 3-mode web audits.</p>
+            <h2 class="text-xl font-bold text-[#e2e2e6] mb-1">Live Now on Web &amp; Chrome Web Store (v1.9.0)</h2>
+            <p class="text-sm text-[#d4d4d8]">Dynamic SVG score badges, automatic Shopify/WordPress/Next.js detection, 6-endpoint background scoring, and unified 3-mode web audits.</p>
           </div>
           <a
             href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-geo-600/20 shrink-0 text-sm"
+            class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-[#003915] bg-[#22c55e] hover:bg-[#4be277] shrink-0 text-sm"
           >
             Install Extension v1.9.0 →
           </a>
         </div>
-        <p class="text-gray-300 text-base leading-relaxed">
+        <p class="text-[#d4d4d8] text-base leading-relaxed">
           Finding GEO issues is only half the workflow. Developers and site owners kept asking for two things: a lightweight way to showcase verified AI readiness in GitHub READMEs and site footers, and concrete deployment instructions tailored to their exact CMS or framework instead of generic server advice.
         </p>
-        <p class="text-gray-400 text-sm mt-3">
-          <strong class="text-white">GeoScore v1.9.0</strong> ships both across <a href="/" class="text-brand-400 hover:underline">geoscore.help</a> and the official <a href="/blog/geoscore-chrome-extension-launch/" class="text-brand-400 hover:underline">Chrome MV3 Extension</a>.
+        <p class="text-[#a1a1aa] text-sm mt-3">
+          <strong class="text-[#e2e2e6]">GeoScore v1.9.0</strong> ships both across <a href="/" class="text-[#4be277] hover:underline">geoscore.help</a> and the official <a href="/blog/geoscore-chrome-extension-launch/" class="text-[#4be277] hover:underline">Chrome MV3 Extension</a>.
         </p>
       </div>
 
       <div class="card p-6 sm:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4 text-white">1. Live Dynamic GEO Score SVG Badges (Embed in 10 Seconds)</h2>
-        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
-          Every public domain now has a live, cache-backed SVG badge at <code class="text-geo-400">https://geoscore.help/badge/&lt;domain&gt;</code>. Powered by a Cloudflare Pages edge function with SSRF/private-IP filtering, manual redirect verification, a 350 KB streaming read cap, and a 6-hour edge cache, the badge automatically reflects your latest 0–100 score and color tier (<strong class="text-emerald-400">86+ green</strong>, <strong class="text-brand-400">68+ blue</strong>, <strong class="text-yellow-400">36+ amber</strong>, <strong class="text-red-400">&lt;36 red</strong>).
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">1. Live Dynamic GEO Score SVG Badges (Embed in 10 Seconds)</h2>
+        <p class="text-[#d4d4d8] text-sm mb-4 leading-relaxed">
+          Every public domain now has a live, cache-backed SVG badge at <code class="text-[#4be277]">https://geoscore.help/badge/&lt;domain&gt;</code>. Powered by a Cloudflare Pages edge function with SSRF/private-IP filtering, manual redirect verification, a 350 KB streaming read cap, and a 6-hour edge cache, the badge automatically reflects your latest 0–100 score and color tier (<strong class="text-[#4be277]">86+ green</strong>, <strong class="text-[#96d59d]">68+ blue</strong>, <strong class="text-[#f59e0b]">36+ amber</strong>, <strong class="text-[#ef4444]">&lt;36 red</strong>).
         </p>
-        <div class="p-4 rounded-xl bg-gray-900/70 border border-gray-800 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div class="text-xs text-gray-400">Live example rendered directly from the edge endpoint:</div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730] mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="text-xs text-[#a1a1aa]">Live example rendered directly from the edge endpoint:</div>
           <a href="/?url=https://geoscore.help" class="shrink-0">
             <img src="/badge/geoscore.help" alt="GeoScore live GEO readiness badge" class="h-6" loading="lazy" />
           </a>
         </div>
-        <h3 class="text-base font-semibold text-brand-400 mb-2">Markdown Snippet (GitHub README / Docs)</h3>
-        <div class="bg-gray-900/80 rounded-xl p-4 font-mono text-xs text-gray-300 mb-4 overflow-x-auto border border-gray-800">
+        <h3 class="text-base font-semibold text-[#96d59d] mb-2">Markdown Snippet (GitHub README / Docs)</h3>
+        <div class="bg-[#0c0e11] rounded-[8px] p-4 font-mono text-xs text-[#e2e2e6] mb-4 overflow-x-auto border border-[#222730]">
 <pre>{`[![GEO Score](https://geoscore.help/badge/example.com)](https://geoscore.help/?url=https://example.com)`}</pre>
         </div>
-        <h3 class="text-base font-semibold text-brand-400 mb-2">HTML Snippet (Website Footer / Status Page)</h3>
-        <div class="bg-gray-900/80 rounded-xl p-4 font-mono text-xs text-gray-300 mb-4 overflow-x-auto border border-gray-800">
+        <h3 class="text-base font-semibold text-[#96d59d] mb-2">HTML Snippet (Website Footer / Status Page)</h3>
+        <div class="bg-[#0c0e11] rounded-[8px] p-4 font-mono text-xs text-[#e2e2e6] mb-4 overflow-x-auto border border-[#222730]">
 <pre>{`<a href="https://geoscore.help/?url=https://example.com" target="_blank" rel="noopener">
   <img src="https://geoscore.help/badge/example.com" alt="GEO Score" />
 </a>`}</pre>
         </div>
-        <p class="text-gray-400 text-sm">
-          In <strong class="text-white">Chrome Extension v1.9.0</strong>, the Side Panel renders a live badge preview automatically after every audit with one-click Markdown and HTML copy buttons—no manual domain typing needed.
+        <p class="text-[#a1a1aa] text-sm">
+          In <strong class="text-[#e2e2e6]">Chrome Extension v1.9.0</strong>, the Side Panel renders a live badge preview automatically after every audit with one-click Markdown and HTML copy buttons—no manual domain typing needed.
         </p>
       </div>
 
       <div class="card p-6 sm:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4 text-white">2. Automatic Stack Detection &amp; Dedicated Platform Playbooks</h2>
-        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
-          Deploying <code class="text-geo-400">/llms.txt</code>, <code class="text-geo-400">robots.txt</code> AI crawler rules, and JSON-LD schema looks completely different on Shopify vs WordPress vs Next.js App Router. GeoScore v1.9.0 introduces automatic stack detection inside the Chrome extension (<code class="text-geo-400">stackDetector.js</code>) and a 4-tab deployment guide (<strong class="text-white">Static HTML</strong>, <strong class="text-white">Next.js</strong>, <strong class="text-white">WordPress</strong>, <strong class="text-white">Shopify</strong>) right inside the web Fix Files panel.
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">2. Automatic Stack Detection &amp; Dedicated Platform Playbooks</h2>
+        <p class="text-[#d4d4d8] text-sm mb-4 leading-relaxed">
+          Deploying <code class="text-[#4be277]">/llms.txt</code>, <code class="text-[#4be277]">robots.txt</code> AI crawler rules, and JSON-LD schema looks completely different on Shopify vs WordPress vs Next.js App Router. GeoScore v1.9.0 introduces automatic stack detection inside the Chrome extension (<code class="text-[#4be277]">stackDetector.js</code>) and a 4-tab deployment guide (<strong class="text-[#e2e2e6]">Static HTML</strong>, <strong class="text-[#e2e2e6]">Next.js</strong>, <strong class="text-[#e2e2e6]">WordPress</strong>, <strong class="text-[#e2e2e6]">Shopify</strong>) right inside the web Fix Files panel.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <a href="/geo-for/shopify/" class="p-4 rounded-xl bg-gray-900/60 border border-gray-800 hover:border-geo-500/50 transition block">
-            <div class="text-xs font-mono text-geo-400 mb-1">/geo-for/shopify/</div>
-            <h3 class="font-bold text-white text-base mb-1">GEO for Shopify</h3>
-            <p class="text-xs text-gray-400 leading-relaxed">Upload <code class="text-gray-300">llms.txt</code> via Content &gt; Files + URL redirect, customize <code class="text-gray-300">robots.txt.liquid</code>, and complete Product JSON-LD.</p>
+          <a href="/geo-for/shopify/" class="surface-interactive p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] block">
+            <div class="text-xs font-mono text-[#4be277] mb-1">/geo-for/shopify/</div>
+            <h3 class="font-bold text-[#e2e2e6] text-base mb-1">GEO for Shopify</h3>
+            <p class="text-xs text-[#a1a1aa] leading-relaxed">Upload <code class="text-[#d4d4d8]">llms.txt</code> via Content &gt; Files + URL redirect, customize <code class="text-[#d4d4d8]">robots.txt.liquid</code>, and complete Product JSON-LD.</p>
           </a>
-          <a href="/geo-for/wordpress/" class="p-4 rounded-xl bg-gray-900/60 border border-gray-800 hover:border-geo-500/50 transition block">
-            <div class="text-xs font-mono text-geo-400 mb-1">/geo-for/wordpress/</div>
-            <h3 class="font-bold text-white text-base mb-1">GEO for WordPress</h3>
-            <p class="text-xs text-gray-400 leading-relaxed">Place root <code class="text-gray-300">llms.txt</code>, configure Yoast / Rank Math AI crawler rules, and inject schema cleanly via WPCode.</p>
+          <a href="/geo-for/wordpress/" class="surface-interactive p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] block">
+            <div class="text-xs font-mono text-[#4be277] mb-1">/geo-for/wordpress/</div>
+            <h3 class="font-bold text-[#e2e2e6] text-base mb-1">GEO for WordPress</h3>
+            <p class="text-xs text-[#a1a1aa] leading-relaxed">Place root <code class="text-[#d4d4d8]">llms.txt</code>, configure Yoast / Rank Math AI crawler rules, and inject schema cleanly via WPCode.</p>
           </a>
-          <a href="/geo-for/nextjs/" class="p-4 rounded-xl bg-gray-900/60 border border-gray-800 hover:border-geo-500/50 transition block">
-            <div class="text-xs font-mono text-geo-400 mb-1">/geo-for/nextjs/</div>
-            <h3 class="font-bold text-white text-base mb-1">GEO for Next.js</h3>
-            <p class="text-xs text-gray-400 leading-relaxed">Ship <code class="text-gray-300">public/llms.txt</code>, typed <code class="text-gray-300">app/robots.ts</code>, Server Component JSON-LD, and localhost SSR vs CSR checks.</p>
+          <a href="/geo-for/nextjs/" class="surface-interactive p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] block">
+            <div class="text-xs font-mono text-[#4be277] mb-1">/geo-for/nextjs/</div>
+            <h3 class="font-bold text-[#e2e2e6] text-base mb-1">GEO for Next.js</h3>
+            <p class="text-xs text-[#a1a1aa] leading-relaxed">Ship <code class="text-[#d4d4d8]">public/llms.txt</code>, typed <code class="text-[#d4d4d8]">app/robots.ts</code>, Server Component JSON-LD, and localhost SSR vs CSR checks.</p>
           </a>
         </div>
-        <p class="text-gray-400 text-sm">
-          Prefer hands-free implementation? When an audit scores below 60, GeoScore now surfaces the one-time <a href="/fixpack/" class="text-brand-400 hover:underline font-medium">$49 Fix Pack</a> (custom llms.txt, robots.txt, schema, and post-deploy re-audit within 48 hours). Reach us anytime at <a href="mailto:hello@geoscore.help" class="text-brand-400 hover:underline">hello@geoscore.help</a>.
+        <p class="text-[#a1a1aa] text-sm">
+          Prefer hands-free implementation? When an audit scores below 60, GeoScore now surfaces the one-time <a href="/fixpack/" class="text-[#4be277] hover:underline font-medium">$49 Fix Pack</a> (custom llms.txt, robots.txt, schema, and post-deploy re-audit within 48 hours). Reach us anytime at <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>.
         </p>
       </div>
 
       <div class="card p-6 sm:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4 text-white">3. Accurate 6-Endpoint Background Scoring &amp; 3-Mode Web Audits</h2>
-        <div class="space-y-4 text-sm text-gray-300">
-          <div class="p-4 rounded-xl bg-gray-900/60 border border-gray-800">
-            <h3 class="font-bold text-geo-400 mb-1">Full 6-Endpoint Silent Background Audit (Extension v1.9.0)</h3>
-            <p class="text-gray-400 leading-relaxed">
-              Previously, silent toolbar badge checks only sampled a subset of discovery files, which could under-report scores compared to opening the Side Panel. In v1.9.0, the MV3 service worker checks all six non-HTML discovery endpoints —<code class="text-gray-300">robots.txt</code>, <code class="text-gray-300">llms.txt</code>, <code class="text-gray-300">sitemap.xml</code>, <code class="text-gray-300">/ai/summary.json</code>, <code class="text-gray-300">/ai/faq.json</code>, and <code class="text-gray-300">/.well-known/ai-plugin.json</code>— so your toolbar badge score matches the full Side Panel report.
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">3. Accurate 6-Endpoint Background Scoring &amp; 3-Mode Web Audits</h2>
+        <div class="space-y-4 text-sm text-[#d4d4d8]">
+          <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+            <h3 class="font-bold text-[#4be277] mb-1">Full 6-Endpoint Silent Background Audit (Extension v1.9.0)</h3>
+            <p class="text-[#d4d4d8] leading-relaxed">
+              Previously, silent toolbar badge checks only sampled a subset of discovery files, which could under-report scores compared to opening the Side Panel. In v1.9.0, the MV3 service worker checks all six non-HTML discovery endpoints —<code class="text-[#d4d4d8]">robots.txt</code>, <code class="text-[#d4d4d8]">llms.txt</code>, <code class="text-[#d4d4d8]">sitemap.xml</code>, <code class="text-[#d4d4d8]">/ai/summary.json</code>, <code class="text-[#d4d4d8]">/ai/faq.json</code>, and <code class="text-[#d4d4d8]">/.well-known/ai-plugin.json</code>— so your toolbar badge score matches the full Side Panel report.
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-gray-900/60 border border-gray-800">
-            <h3 class="font-bold text-brand-400 mb-1">Unified 3-Tab Hero Switcher on geoscore.help</h3>
-            <p class="text-gray-400 leading-relaxed">
-              On the web app, you can now switch cleanly between <strong class="text-white">Single URL</strong>, <strong class="text-white">Batch Sitemap</strong>, and <strong class="text-white">Compare Sites</strong> directly inside the hero audit panel—making competitor benchmarking and multi-page audits much faster.
+          <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+            <h3 class="font-bold text-[#96d59d] mb-1">Unified 3-Tab Hero Switcher on geoscore.help</h3>
+            <p class="text-[#d4d4d8] leading-relaxed">
+              On the web app, you can now switch cleanly between <strong class="text-[#e2e2e6]">Single URL</strong>, <strong class="text-[#e2e2e6]">Batch Sitemap</strong>, and <strong class="text-[#e2e2e6]">Compare Sites</strong> directly inside the hero audit panel—making competitor benchmarking and multi-page audits much faster.
             </p>
           </div>
         </div>
       </div>
 
       <div class="card p-6 sm:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4 text-white">Why a public score badge is a trust signal</h2>
-        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
-          A badge only means something if the number behind it is honest. In our <a href="/blog/auditing-343-websites/" class="text-brand-400 hover:underline">audit of 324 real websites</a>, the median site scored <strong class="text-white">41/100</strong> (mean 43.4, max 80), and <strong class="text-white">107 of 324 sites (33.0%)</strong> landed in the Critical band (below 36). Most of the web scores Basic or Critical — which is exactly why a publicly verifiable score badge stands out.
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">Why a public score badge is a trust signal</h2>
+        <p class="text-[#d4d4d8] text-sm mb-4 leading-relaxed">
+          A badge only means something if the number behind it is honest. In our <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">audit of 324 real websites</a>, the median site scored <strong class="text-[#e2e2e6]">41/100</strong> (mean 43.4, max 80), and <strong class="text-[#e2e2e6]">107 of 324 sites (33.0%)</strong> landed in the Critical band (below 36). Most of the web scores Basic or Critical — which is exactly why a publicly verifiable score badge stands out.
         </p>
-        <div class="overflow-x-auto mb-4">
-          <table class="w-full text-sm text-gray-300">
-            <thead>
-              <tr class="border-b border-gray-700">
-                <th scope="col" class="text-left py-2 px-2">Measured figure (n=324 audit)</th>
-                <th scope="col" class="text-left py-2 px-2">Value</th>
+        <div class="overflow-x-auto mb-4 rounded-[8px] border border-[#222730]">
+          <table class="w-full text-sm text-[#d4d4d8]">
+            <thead class="bg-[#1a1c1f]">
+              <tr class="border-b border-[#222730]">
+                <th scope="col" class="text-left py-2.5 px-3 text-[#e2e2e6]">Measured figure (n=324 audit)</th>
+                <th scope="col" class="text-left py-2.5 px-3 text-[#e2e2e6]">Value</th>
               </tr>
             </thead>
-            <tbody>
-              <tr class="border-b border-gray-800"><td class="py-2 px-2">Median score</td><td class="py-2 px-2">41/100 (mean 43.4, max 80)</td></tr>
-              <tr class="border-b border-gray-800"><td class="py-2 px-2">Sites in the Critical band (&lt;36)</td><td class="py-2 px-2">107 of 324 (33.0%)</td></tr>
-              <tr class="border-b border-gray-800"><td class="py-2 px-2">Sites publishing an llms.txt</td><td class="py-2 px-2">78 of 324 (24.1%)</td></tr>
-              <tr class="border-b border-gray-800"><td class="py-2 px-2">Mean score with vs. without llms.txt</td><td class="py-2 px-2">60.3 vs. 38.0 — a 22.3 point gap*</td></tr>
-              <tr><td class="py-2 px-2">Sites blocking any AI crawler in robots.txt</td><td class="py-2 px-2">8 of 225 (3.6%)</td></tr>
+            <tbody class="divide-y divide-[#222730]">
+              <tr><td class="py-2.5 px-3">Median score</td><td class="py-2.5 px-3 font-mono tabular-nums">41/100 (mean 43.4, max 80)</td></tr>
+              <tr><td class="py-2.5 px-3">Sites in the Critical band (&lt;36)</td><td class="py-2.5 px-3 font-mono tabular-nums">107 of 324 (33.0%)</td></tr>
+              <tr><td class="py-2.5 px-3">Sites publishing an llms.txt</td><td class="py-2.5 px-3 font-mono tabular-nums">78 of 324 (24.1%)</td></tr>
+              <tr><td class="py-2.5 px-3">Mean score with vs. without llms.txt</td><td class="py-2.5 px-3 font-mono tabular-nums">60.3 vs. 38.0 — a 22.3 point gap*</td></tr>
+              <tr><td class="py-2.5 px-3">Sites blocking any AI crawler in robots.txt</td><td class="py-2.5 px-3 font-mono tabular-nums">8 of 225 (3.6%)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="text-gray-400 text-xs mb-4">
+        <p class="text-[#a1a1aa] text-xs mb-4">
           * This is a correlation observed in a convenience sample of audited sites, not evidence of causation — sites that publish an llms.txt may differ in many other ways. No citation gain or traffic gain is claimed here; a static audit cannot observe what an AI engine chooses to cite.
         </p>
-        <p class="text-gray-300 text-sm leading-relaxed">
+        <p class="text-[#d4d4d8] text-sm leading-relaxed">
           Because most sites score Basic or Critical, a badge that anyone can verify by re-running the audit is a genuine differentiator: it shows your site was measured, and it invites the scrutiny that makes the number trustworthy.
         </p>
       </div>
 
       <div class="card p-6 sm:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4 text-white">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">Frequently Asked Questions</h2>
         <div class="space-y-4 text-sm">
           <div>
-            <h3 class="font-semibold text-white mb-1">How do GeoScore live SVG badges work?</h3>
-            <p class="text-gray-400">Point any Markdown or HTML image tag at <code class="text-geo-400">https://geoscore.help/badge/yourdomain.com</code>. A Cloudflare Pages edge function audits your public site, caches the SVG badge for 6 hours, and color-codes your 0–100 score across four tiers (86+ emerald, 68+ blue, 36+ amber, under 36 red).</p>
+            <h3 class="font-semibold text-[#e2e2e6] mb-1">How do GeoScore live SVG badges work?</h3>
+            <p class="text-[#d4d4d8]">Point any Markdown or HTML image tag at <code class="text-[#4be277]">https://geoscore.help/badge/yourdomain.com</code>. A Cloudflare Pages edge function audits your public site, caches the SVG badge for 6 hours, and color-codes your 0–100 score across four tiers (86+ emerald, 68+ blue, 36+ amber, under 36 red).</p>
           </div>
           <div>
-            <h3 class="font-semibold text-white mb-1">Which tech stacks does GeoScore Chrome Extension v1.9.0 detect automatically?</h3>
-            <p class="text-gray-400">GeoScore Chrome Extension v1.9.0 automatically detects <a href="/geo-for/shopify/" class="text-brand-400 hover:underline">Shopify</a>, <a href="/geo-for/wordpress/" class="text-brand-400 hover:underline">WordPress</a>, and <a href="/geo-for/nextjs/" class="text-brand-400 hover:underline">Next.js</a> locally inside your browser and displays stack-specific deployment steps directly inside the Side Panel.</p>
+            <h3 class="font-semibold text-[#e2e2e6] mb-1">Which tech stacks does GeoScore Chrome Extension v1.9.0 detect automatically?</h3>
+            <p class="text-[#d4d4d8]">GeoScore Chrome Extension v1.9.0 automatically detects <a href="/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify</a>, <a href="/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress</a>, and <a href="/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js</a> locally inside your browser and displays stack-specific deployment steps directly inside the Side Panel.</p>
           </div>
           <div>
-            <h3 class="font-semibold text-white mb-1">Does the live badge endpoint expose private or internal IP addresses?</h3>
-            <p class="text-gray-400">No. The <code class="text-geo-400">/badge/[domain]</code> edge function enforces strict domain validation, SSRF and private-IP blocking, manual redirect checks, and a 350 KB streaming read cap so only public production domains are scored.</p>
+            <h3 class="font-semibold text-[#e2e2e6] mb-1">Does the live badge endpoint expose private or internal IP addresses?</h3>
+            <p class="text-[#d4d4d8]">No. The <code class="text-[#4be277]">/badge/[domain]</code> edge function enforces strict domain validation, SSRF and private-IP blocking, manual redirect checks, and a 350 KB streaming read cap so only public production domains are scored.</p>
           </div>
           <div>
-            <h3 class="font-semibold text-white mb-1">How accurate is the background tab score badge in Chrome Extension v1.9.0?</h3>
-            <p class="text-gray-400">Version 1.9.0 upgrades the background service worker to inspect all six non-HTML discovery endpoints (<code class="text-geo-400">robots.txt</code>, <code class="text-geo-400">llms.txt</code>, <code class="text-geo-400">sitemap.xml</code>, <code class="text-geo-400">/ai/summary.json</code>, <code class="text-geo-400">/ai/faq.json</code>, and <code class="text-geo-400">/.well-known/ai-plugin.json</code>) so toolbar scores match full Side Panel audits.</p>
+            <h3 class="font-semibold text-[#e2e2e6] mb-1">How accurate is the background tab score badge in Chrome Extension v1.9.0?</h3>
+            <p class="text-[#d4d4d8]">Version 1.9.0 upgrades the background service worker to inspect all six non-HTML discovery endpoints (<code class="text-[#4be277]">robots.txt</code>, <code class="text-[#4be277]">llms.txt</code>, <code class="text-[#4be277]">sitemap.xml</code>, <code class="text-[#4be277]">/ai/summary.json</code>, <code class="text-[#4be277]">/ai/faq.json</code>, and <code class="text-[#4be277]">/.well-known/ai-plugin.json</code>) so toolbar scores match full Side Panel audits.</p>
           </div>
         </div>
       </div>
 
-      <div class="card p-6 sm:p-8 mb-6 bg-gradient-to-r from-geo-500/10 to-brand-500/10 border border-brand-500/30">
-        <h2 class="text-xl font-bold mb-3 text-white">Try GeoScore v1.9.0 &amp; Embed Your Live Badge</h2>
-        <p class="text-gray-300 text-sm mb-5 leading-relaxed">
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
+        <h2 class="text-xl font-bold mb-3 text-[#e2e2e6]">Try GeoScore v1.9.0 &amp; Embed Your Live Badge</h2>
+        <p class="text-[#d4d4d8] text-sm mb-5 leading-relaxed">
           Audit your site across 11 GEO dimensions, copy your live SVG score badge, and deploy stack-ready fix files in minutes.
         </p>
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
           <a
             href="/"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-geo-600/20"
+            class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-[#003915] bg-[#22c55e] hover:bg-[#4be277]"
           >
             Run Free Web Audit →
           </a>
@@ -228,7 +228,7 @@ import Layout from '../../layouts/Layout.astro';
             href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-gray-200 bg-gray-800/80 hover:bg-gray-700/80 hover:text-white transition border border-gray-700"
+            class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-medium text-[#e2e2e6] bg-[#1a1c1f] hover:bg-[#282a2d] border border-[#222730] hover:border-[#3d4a3d]"
           >
             Chrome Extension v1.9.0
           </a>
@@ -236,18 +236,18 @@ import Layout from '../../layouts/Layout.astro';
       </div>
 
       <div class="card p-6 sm:p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4 text-white">Related reading</h2>
-        <ul class="space-y-2 text-sm text-gray-300">
-          <li><a href="/blog/what-is-geo/" class="text-brand-400 hover:underline">What is GEO? Generative Engine Optimization explained</a></li>
-          <li><a href="/blog/llms-txt-ultimate-guide/" class="text-brand-400 hover:underline">The llms.txt ultimate guide</a></li>
-          <li><a href="/blog/json-ld-structured-data-ai-search/" class="text-brand-400 hover:underline">JSON-LD structured data for AI search</a></li>
-          <li><a href="/blog/geo-metrics-2026/" class="text-brand-400 hover:underline">GEO metrics for 2026</a></li>
-          <li><a href="/blog/geo-maturity-model-2026/" class="text-brand-400 hover:underline">The GEO maturity model (2026)</a></li>
-          <li><a href="/blog/auditing-343-websites/" class="text-brand-400 hover:underline">Auditing 324 real websites for AI readiness</a></li>
-          <li><a href="/tools/ai-readiness-score/" class="text-brand-400 hover:underline">AI Readiness Score tool</a></li>
-          <li><a href="/geo-for/shopify/" class="text-brand-400 hover:underline">GEO for Shopify</a></li>
-          <li><a href="/geo-for/wordpress/" class="text-brand-400 hover:underline">GEO for WordPress</a></li>
-          <li><a href="/geo-for/nextjs/" class="text-brand-400 hover:underline">GEO for Next.js</a></li>
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">Related reading</h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8]">
+          <li><a href="/blog/what-is-geo/" class="text-[#4be277] hover:underline">What is GEO? Generative Engine Optimization explained</a></li>
+          <li><a href="/blog/llms-txt-ultimate-guide/" class="text-[#4be277] hover:underline">The llms.txt ultimate guide</a></li>
+          <li><a href="/blog/json-ld-structured-data-ai-search/" class="text-[#4be277] hover:underline">JSON-LD structured data for AI search</a></li>
+          <li><a href="/blog/geo-metrics-2026/" class="text-[#4be277] hover:underline">GEO metrics for 2026</a></li>
+          <li><a href="/blog/geo-maturity-model-2026/" class="text-[#4be277] hover:underline">The GEO maturity model (2026)</a></li>
+          <li><a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">Auditing 324 real websites for AI readiness</a></li>
+          <li><a href="/tools/ai-readiness-score/" class="text-[#4be277] hover:underline">AI Readiness Score tool</a></li>
+          <li><a href="/geo-for/shopify/" class="text-[#4be277] hover:underline">GEO for Shopify</a></li>
+          <li><a href="/geo-for/wordpress/" class="text-[#4be277] hover:underline">GEO for WordPress</a></li>
+          <li><a href="/geo-for/nextjs/" class="text-[#4be277] hover:underline">GEO for Next.js</a></li>
         </ul>
       </div>
     </article>

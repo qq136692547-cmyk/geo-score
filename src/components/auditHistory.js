@@ -6,18 +6,17 @@
  * - saveAuditToCloud(auth, result, btn): save the current audit to the cloud
  */
 import { showToast } from '../scripts/toast.js';
+import ICONS from '../lib/icons.js';
 
 var IS_ZH = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0;
 function t(en, zh) { return IS_ZH ? zh : en; }
 
-// Bands must match scoring.js (86/68/36). They used to be 80/60/40 here, so an
-// 82-point audit showed a blue "Good" badge in the report header and a green
-// "excellent"-coloured row in history — same number, two meanings.
+// Bands match scoring.js (86/68/36), keeping Excellent vs Good distinct.
 function scoreClass(score) {
-  if (score >= 86) return 'text-geo-500';
-  if (score >= 68) return 'text-brand-500';
-  if (score >= 36) return 'text-warn-500';
-  return 'text-danger-500';
+  if (score >= 86) return 'text-[#4be277]';
+  if (score >= 68) return 'text-[#96d59d]';
+  if (score >= 36) return 'text-[#f59e0b]';
+  return 'text-[#ef4444]';
 }
 
 function fmtDate(sec) {
@@ -35,44 +34,44 @@ export async function openSiteHistory(auth, siteId, host) {
   var root = document.getElementById('pro-audit-history');
   if (!root) return;
   root.classList.remove('hidden');
-  root.innerHTML = '<div class="card p-5 text-gray-500 text-sm">' + t('Loading history...', '正在加载历史...') + '</div>';
+  root.innerHTML = '<div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 text-[#a1a1aa] text-sm font-mono">' + t('Loading history...', '正在加载历史...') + '</div>';
   var res;
   try {
     res = await auth.api('/api/audits?site_id=' + encodeURIComponent(siteId) + '&limit=30');
   } catch (e) {
-    root.innerHTML = '<div class="card p-5 text-danger-500 text-sm">' + t('Failed to load history.', '历史记录加载失败。') + '</div>';
+    root.innerHTML = '<div class="bg-[#1e2023] border border-[#ef4444]/30 rounded-[8px] p-5 text-[#ef4444] text-sm">' + t('Failed to load history.', '历史记录加载失败。') + '</div>';
     return;
   }
   if (!res.ok) {
-    root.innerHTML = '<div class="card p-5 text-danger-500 text-sm">' + t('Failed to load history.', '历史记录加载失败。') + '</div>';
+    root.innerHTML = '<div class="bg-[#1e2023] border border-[#ef4444]/30 rounded-[8px] p-5 text-[#ef4444] text-sm">' + t('Failed to load history.', '历史记录加载失败。') + '</div>';
     return;
   }
   var audits = (res.data && res.data.audits) || [];
   var okAudits = audits.filter(function(a) { return a.status === 'ok'; });
 
   var parts = [];
-  parts.push('<div class="card p-5">');
+  parts.push('<div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5">');
   parts.push('<div class="flex items-center justify-between mb-1">');
-  parts.push('<h3 class="font-bold text-sm">' + t('Cloud history', '云端历史') + ' &mdash; ' + escapeHtml(host || '') + '</h3>');
-  parts.push('<button id="audit-history-close" class="text-gray-500 hover:text-white text-xl transition">&times;</button>');
+  parts.push('<h3 class="font-semibold text-sm text-[#e2e2e6]">' + t('Cloud history', '云端历史') + ' &mdash; <span class="font-mono text-[#96d59d]">' + escapeHtml(host || '') + '</span></h3>');
+  parts.push('<button id="audit-history-close" aria-label="' + t('Close', '关闭') + '" class="btn-tactile p-1 rounded-[4px] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] text-[#a1a1aa] hover:text-[#e2e2e6] transition cursor-pointer">' + ICONS.close + '</button>');
   parts.push('</div>');
-  parts.push('<p class="text-xs text-gray-500 mb-4">' + t('Weekly automated audits, kept for 30 days.', '每周自动审计，保留 30 天。') + '</p>');
+  parts.push('<p class="text-xs text-[#a1a1aa] mb-4">' + t('Weekly automated audits, kept for 30 days.', '每周自动审计，保留 30 天。') + '</p>');
   if (audits.length === 0) {
-    parts.push('<p class="text-sm text-gray-500 py-2">' + t('No audits yet. The first scheduled audit runs on Monday.', '暂无审计记录。首次定时审计将在周一运行。') + '</p>');
+    parts.push('<p class="text-sm text-[#a1a1aa] py-2">' + t('No audits yet. The first scheduled audit runs on Monday.', '暂无审计记录。首次定时审计将在周一运行。') + '</p>');
   } else {
     if (okAudits.length >= 2) {
-      parts.push('<div class="mb-4"><canvas id="cloud-trend-canvas"></canvas></div>');
+      parts.push('<div class="mb-4 p-3 rounded-[8px] bg-[#0c0e11] border border-[#222730]"><canvas id="cloud-trend-canvas"></canvas></div>');
     }
-    parts.push('<div class="space-y-2">' + audits.map(function(a) {
+    parts.push('<div class="space-y-1.5">' + audits.map(function(a) {
       var statusCell = a.status === 'ok'
-        ? '<span class="font-bold ' + scoreClass(a.score) + '">' + a.score + '</span>'
-        : '<span class="text-danger-500 text-xs">' + t('failed', '失败') + '</span>';
+        ? '<span class="font-mono font-bold tabular-nums text-sm ' + scoreClass(a.score) + '">' + a.score + '</span>'
+        : '<span class="px-1.5 py-0.5 rounded-[2px] bg-[#ef4444]/15 text-[#ef4444] font-mono text-[11px]">' + t('failed', '失败') + '</span>';
       var pdfBtn = a.status === 'ok'
-        ? '<button class="text-xs text-brand-400 hover:text-brand-300 transition" data-pdf="' + a.id + '">' + t('PDF', 'PDF') + '</button>'
+        ? '<button class="btn-tactile px-2 py-0.5 rounded-[4px] text-xs font-mono bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] text-[#96d59d] hover:text-[#4be277] transition cursor-pointer" data-pdf="' + a.id + '">' + t('PDF', 'PDF') + '</button>'
         : '';
-      return '<div class="flex items-center gap-3 py-2 px-3 card-hover rounded-lg">' +
-        '<span class="text-xs text-gray-500 w-24">' + fmtDate(a.created_at) + '</span>' +
-        '<span class="flex-1 text-gray-300 text-sm truncate">' + escapeHtml(a.host || a.url || '') + '</span>' +
+      return '<div class="surface-interactive flex items-center gap-3 py-2 px-3 bg-[#1a1c1f] border border-[#222730] hover:border-[#3d4a3d] rounded-[4px]">' +
+        '<span class="text-xs font-mono tabular-nums text-[#a1a1aa] w-24 shrink-0">' + fmtDate(a.created_at) + '</span>' +
+        '<span class="flex-1 text-[#d4d4d8] text-xs sm:text-sm font-mono truncate">' + escapeHtml(a.host || a.url || '') + '</span>' +
         statusCell + pdfBtn +
         '</div>';
     }).join('') + '</div>');
@@ -104,15 +103,15 @@ async function initCloudTrend(audits) {
       datasets: [{
         label: 'Score',
         data: reversed.map(function(a) { return a.score; }),
-        borderColor: '#3b82f6',
-        backgroundColor: 'rgba(59,130,246,0.1)',
+        borderColor: '#4be277',
+        backgroundColor: 'rgba(34, 197, 94, 0.12)',
         fill: true,
         tension: 0.3,
         pointBackgroundColor: reversed.map(function(a) {
-          return a.score >= 86 ? '#22c55e' : a.score >= 68 ? '#3b82f6' : a.score >= 36 ? '#eab308' : '#ef4444';
+          return a.score >= 86 ? '#4be277' : a.score >= 68 ? '#96d59d' : a.score >= 36 ? '#f59e0b' : '#ef4444';
         }),
         pointRadius: 4,
-        pointBorderColor: '#1e293b',
+        pointBorderColor: '#111317',
         pointBorderWidth: 1.5,
         borderWidth: 2,
       }]
@@ -121,16 +120,16 @@ async function initCloudTrend(audits) {
       responsive: true,
       maintainAspectRatio: true,
       scales: {
-        x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
-        y: { min: 0, max: 100, ticks: { color: '#64748b', font: { size: 10 }, stepSize: 20 }, grid: { color: 'rgba(148,163,184,0.08)' } }
+        x: { ticks: { color: '#a1a1aa', font: { size: 10, family: "'JetBrains Mono', ui-monospace, monospace" } }, grid: { color: '#222730' } },
+        y: { min: 0, max: 100, ticks: { color: '#a1a1aa', font: { size: 10, family: "'JetBrains Mono', ui-monospace, monospace" }, stepSize: 20 }, grid: { color: '#222730' } }
       },
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: 'rgba(15,23,42,0.95)',
-          titleColor: '#e2e8f0',
-          bodyColor: '#94a3b8',
-          borderColor: 'rgba(148,163,184,0.15)',
+          backgroundColor: '#0c0e11',
+          titleColor: '#e2e2e6',
+          bodyColor: '#e2e2e6',
+          borderColor: '#3d4a3d',
           borderWidth: 1,
           padding: 10,
           displayColors: false,
@@ -170,7 +169,7 @@ export async function saveAuditToCloud(auth, result, btn) {
   btn.textContent = t('Saving...', '保存中...');
   try {
     var res = await auth.api('/api/audits', { method: 'POST', body: { url: result.url, result: result } });
-    btn.textContent = res.ok ? t('Saved to cloud \u2713', '已保存到云端 \u2713') : ((res.data && res.data.error) || t('Save failed', '保存失败'));
+    btn.textContent = res.ok ? t('Saved to cloud', '已保存到云端') : ((res.data && res.data.error) || t('Save failed', '保存失败'));
   } catch (e) {
     btn.textContent = t('Network error', '网络错误');
   }

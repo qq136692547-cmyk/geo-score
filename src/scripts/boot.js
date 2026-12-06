@@ -23,6 +23,7 @@ import { initSitesPanel } from '../components/sitesPanel.js';
 import { showToast } from './toast.js';
 import { saveAuditToCloud } from '../components/auditHistory.js';
 import { renderUpgradeCta } from '../components/upgradeCta.js';
+import ICONS from '../lib/icons.js';
 
 var radarChartInstance = null;
 var trendChartInstance = null;
@@ -57,6 +58,46 @@ function geoErrorCode(error) {
   return 'unknown';
 }
 
+function updateSlidingPill(tablist, activeTab, indicatorEl, instant) {
+  if (!tablist || !activeTab) return;
+  var indicator = indicatorEl || tablist.querySelector('.pill-indicator');
+  if (!indicator) return;
+  var x = activeTab.offsetLeft;
+  var w = activeTab.offsetWidth;
+  if (!w) return;
+  var noAnim = instant || prefersReducedMotion();
+  if (noAnim) indicator.style.transition = 'none';
+  indicator.style.transform = 'translateX(' + x + 'px) scaleX(' + w + ')';
+  if (noAnim) {
+    void indicator.offsetWidth;
+    indicator.style.transition = '';
+  }
+}
+window.updateSlidingPill = updateSlidingPill;
+
+function syncAllSlidingPills(instant) {
+  document.querySelectorAll('.pill-tablist').forEach(function(tablist) {
+    var activeTab = tablist.querySelector('[aria-selected="true"]') || tablist.querySelector('[role="tab"]');
+    if (activeTab) updateSlidingPill(tablist, activeTab, null, instant);
+  });
+}
+
+function morphCopyIcon(btn) {
+  if (!btn) return;
+  var iconWrap = btn.querySelector('[data-copy-icon]');
+  if (!iconWrap) return;
+  if (!iconWrap.hasAttribute('data-orig-svg')) {
+    iconWrap.setAttribute('data-orig-svg', iconWrap.innerHTML);
+  }
+  iconWrap.innerHTML = '<span class="inline-flex icon-morph text-[#4be277]">' + ICONS.checkSm + '</span>';
+  if (btn._copyIconTimer) clearTimeout(btn._copyIconTimer);
+  btn._copyIconTimer = setTimeout(function() {
+    var origSvg = iconWrap.getAttribute('data-orig-svg');
+    if (origSvg !== null) iconWrap.innerHTML = origSvg;
+  }, 1500);
+}
+window.geoMorphCopyIcon = morphCopyIcon;
+
 function activateTabPanel(container, tabAttr, panelAttr, activeId, opts) {
   if (!container) return null;
   var activeTab = null;
@@ -64,6 +105,10 @@ function activateTabPanel(container, tabAttr, panelAttr, activeId, opts) {
     var isMatch = tab.getAttribute(tabAttr) === activeId;
     tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     tab.setAttribute('tabindex', isMatch ? '0' : '-1');
+    if (tab.closest('.pill-tablist')) {
+      tab.classList.toggle('text-[#e2e2e6]', isMatch);
+      tab.classList.toggle('text-[#a1a1aa]', !isMatch);
+    }
     if (isMatch) {
       tab.setAttribute('focusgroupstart', '');
       activeTab = tab;
@@ -74,7 +119,11 @@ function activateTabPanel(container, tabAttr, panelAttr, activeId, opts) {
   container.querySelectorAll('[' + panelAttr + ']').forEach(function(panel) {
     var isMatch = panel.getAttribute(panelAttr) === activeId;
     if (isMatch) {
+      var wasHidden = panel.hasAttribute('hidden');
       panel.removeAttribute('hidden');
+      if (wasHidden && (!opts || !opts.instant) && typeof window.geoAnimateSwap === 'function') {
+        window.geoAnimateSwap(panel, 'panel-swap-in');
+      }
       if (!panel.querySelector('a[href], button, input, select, textarea')) {
         panel.setAttribute('tabindex', '0');
       } else {
@@ -85,8 +134,14 @@ function activateTabPanel(container, tabAttr, panelAttr, activeId, opts) {
       panel.removeAttribute('tabindex');
     }
   });
-  if (activeTab && typeof activeTab.scrollIntoView === 'function') {
-    try { activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+  if (activeTab) {
+    var tablist = activeTab.closest('[role="tablist"]');
+    if (tablist && tablist.querySelector('.pill-indicator')) {
+      updateSlidingPill(tablist, activeTab, null, opts && opts.instant);
+    }
+    if (typeof activeTab.scrollIntoView === 'function') {
+      try { activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    }
   }
   if (opts && opts.focusTab && activeTab) activeTab.focus();
   return activeTab;
@@ -160,15 +215,15 @@ function populateCompareList() {
   if (!root) return;
   var history = getHistory();
   if (history.length < 2) {
-    root.innerHTML = '<p class="text-xs text-gray-400 py-2">' + t("Audit at least 2 sites first.", "请先审计至少 2 个站点。") + '</p>';
+    root.innerHTML = '<p class="text-xs text-[#a1a1aa] py-2">' + t("Audit at least 2 sites first.", "请先审计至少 2 个站点。") + '</p>';
     return;
   }
   root.innerHTML = history.slice(0, 10).map(function(e) {
-    var lc = e.level === "Excellent" ? "text-geo-500" : e.level === "Good" ? "text-brand-500" : e.level === "Basic" ? "text-warn-500" : "text-danger-500";
-    return '<label class="flex items-center gap-2 py-1 px-2 card-hover rounded cursor-pointer text-sm">' +
+    var lc = e.level === "Excellent" ? "text-[#4be277]" : e.level === "Good" ? "text-[#96d59d]" : e.level === "Basic" ? "text-[#f59e0b]" : "text-[#ef4444]";
+    return '<label class="surface-interactive flex items-center gap-2 py-1.5 px-2 bg-[#1a1c1f] border border-[#222730] hover:border-[#3d4a3d] rounded-[4px] cursor-pointer text-sm">' +
       '<input type="checkbox" class="compare-cb" value="' + e.id + '" />' +
-      '<span class="flex-1 text-gray-300 truncate">' + e.url + '</span>' +
-      '<span class="font-mono text-xs font-bold ' + lc + '">' + e.score + '</span></label>';
+      '<span class="flex-1 text-[#d4d4d8] font-mono text-xs truncate">' + e.url + '</span>' +
+      '<span class="font-mono text-xs font-bold tabular-nums ' + lc + '">' + e.score + '</span></label>';
   }).join("");
 }
 
@@ -218,20 +273,25 @@ window.startBatchAudit = async function() {
     if (urls.length === 0) { results.innerHTML = t("No URLs found in sitemap.", "sitemap 中未找到 URL。"); return; }
     if (urls.length > 20) { results.innerHTML = t("Found " + urls.length + " URLs. Auditing first 20.", "找到 " + urls.length + " 个 URL，将审计前 20 个。"); urls = urls.slice(0, 20); }
     results.innerHTML = "";
+    if (bar) {
+      bar.style.width = "100%";
+      bar.style.transformOrigin = "left center";
+      bar.style.transform = "scaleX(0)";
+    }
     var completed = 0;
     for (var i = 0; i < urls.length; i++) {
       status.textContent = t("Scanning ", "正在扫描 ") + (i + 1) + "/" + urls.length + ": " + urls[i];
-      bar.style.width = ((i / urls.length) * 100) + "%";
+      if (bar) bar.style.transform = "scaleX(" + (i / urls.length) + ")";
       try {
         var r = await auditUrl(urls[i]);
         completed++;
-        var lc = r.level === "Excellent" ? "text-geo-500" : r.level === "Good" ? "text-brand-500" : r.level === "Basic" ? "text-warn-500" : "text-danger-500";
-        results.innerHTML += '<div class="flex justify-between py-1 ' + ((i % 2 === 0) ? "bg-white/5" : "") + ' px-2 rounded"><span class="truncate mr-2 text-gray-300">' + urls[i] + '</span><span class="font-mono text-xs font-bold ' + lc + '">' + r.score + '</span></div>';
+        var lc = r.level === "Excellent" ? "text-[#4be277]" : r.level === "Good" ? "text-[#96d59d]" : r.level === "Basic" ? "text-[#f59e0b]" : "text-[#ef4444]";
+        results.innerHTML += '<div class="flex justify-between items-center py-1.5 ' + ((i % 2 === 0) ? "bg-[#1a1c1f]" : "bg-[#0c0e11]") + ' px-2.5 rounded-[4px]"><span class="truncate mr-2 font-mono text-[#d4d4d8]">' + urls[i] + '</span><span class="font-mono text-xs font-bold tabular-nums ' + lc + '">' + r.score + '</span></div>';
       } catch (e) {
-        results.innerHTML += '<div class="flex justify-between py-1 px-2 rounded text-danger-500"><span class="truncate mr-2">' + urls[i] + '</span><span class="text-xs">' + t("Error", "错误") + '</span></div>';
+        results.innerHTML += '<div class="flex justify-between items-center py-1.5 px-2.5 rounded-[4px] bg-[#0c0e11] text-[#ef4444]"><span class="truncate mr-2 font-mono">' + urls[i] + '</span><span class="text-xs font-mono">' + t("Error", "错误") + '</span></div>';
       }
     }
-    bar.style.width = "100%";
+    if (bar) bar.style.transform = "scaleX(1)";
     status.textContent = t("Completed: ", "已完成：") + completed + "/" + urls.length + t(" URLs", " 个 URL");
   } catch (e) {
     results.innerHTML = t("Error: ", "错误：") + e.message;
@@ -256,8 +316,8 @@ function geoShowUrlError(message) {
     box = document.createElement("p");
     box.id = "url-error";
     box.setAttribute("role", "alert");
-    box.className = "text-danger-500 text-sm mt-2";
-    var anchor = input.closest(".flex") || input.parentElement;
+    box.className = "text-[#ef4444] text-sm mt-2";
+    var anchor = input.closest(".sm\\:flex-row") || input.closest(".flex") || input.parentElement;
     if (anchor && anchor.parentElement) anchor.parentElement.insertBefore(box, anchor.nextSibling);
   }
   box.textContent = message;
@@ -304,7 +364,7 @@ window.startAudit = async function (entryPoint) {
   if (loadingHtml === null) loadingHtml = loadEl.innerHTML;
   else loadEl.innerHTML = loadingHtml;
   btn.disabled = true;
-  btn.textContent = t("Scanning\u2026", "扫描中\u2026");
+  (btn.querySelector('.audit-btn-label') || btn).textContent = t("Scanning\u2026", "扫描中\u2026");
   geoHide(document.getElementById("hero-section"));
   reportEl.classList.add("hidden");
   loadEl.classList.remove("hidden");
@@ -368,29 +428,29 @@ window.startAudit = async function (entryPoint) {
     // geoUrlDomain() silently returns '' — the one audit event whose domain we
     // most need (the failure) was the only one reporting none.
     if (typeof window.geoTrack === 'function') window.geoTrack('audit_failed', { url_domain: geoUrlDomain(targetUrl), error_code: geoErrorCode(err), source_type: getGeoSource() });
-    var extTipHtml = '<div class="mt-6 pt-5 border-t border-gray-700/60 text-left bg-brand-500/5 rounded-xl p-4 border border-brand-500/20">' +
+    var extTipHtml = '<div class="mt-6 pt-5 border-t border-[#222730] text-left bg-[#1a1c1f] rounded-[8px] p-4 border border-[#3d4a3d]">' +
       '<div class="flex items-start gap-3">' +
-        '<span class="text-xl">🛡️</span>' +
+        '<span class="flex-shrink-0 mt-0.5 text-[#4be277]" aria-hidden="true">' + ICONS.shield + '</span>' +
         '<div class="flex-1">' +
-          '<div class="font-semibold text-white text-sm mb-1">' +
+          '<div class="font-semibold text-[#e2e2e6] text-sm mb-1">' +
             t("Hit a WAF / CORS block or auditing Localhost?", "遇到 WAF / CORS 拦截或正在调试 Localhost？") +
           '</div>' +
-          '<p class="text-xs text-gray-300 leading-relaxed mb-3">' +
+          '<p class="text-xs text-[#d4d4d8] leading-relaxed mb-3">' +
             t("Install the official GeoScore Chrome Extension to audit directly inside your current tab. It bypasses Cloudflare/anti-bot blocks, inspects live rendered DOM, and works on localhost and password-protected pages.",
               "建议安装使用 GeoScore Chrome 官方插件，直接在当前标签页内完成审计。可绕过 Cloudflare 与 WAF 防火墙限制，支持本地 Localhost、登录态页面与真实渲染 DOM。") +
           '</p>' +
-          '<a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">' +
+          '<a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] transition">' +
             t("Get GeoScore Chrome Extension →", "安装 GeoScore 官方插件 →") +
           '</a>' +
         '</div>' +
       '</div>' +
     '</div>';
-    document.getElementById("loading-section").innerHTML = '<div class="card p-8 text-center" role="alert"><div class="text-danger-500 text-lg font-semibold mb-2">' + t("Audit Failed", "审计失败") + '</div><p class="text-gray-400 text-sm mb-4">' + err.message + '</p><button id="audit-retry" class="px-4 py-2 rounded-lg text-sm bg-white/10 hover:bg-white/20 transition">' + t("Try Again", "重试") + '</button>' + extTipHtml + '</div>';
+    document.getElementById("loading-section").innerHTML = '<div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-8 text-center" role="alert"><div class="text-[#ef4444] text-lg font-semibold mb-2">' + t("Audit Failed", "审计失败") + '</div><p class="text-[#a1a1aa] text-sm mb-4">' + err.message + '</p><button id="audit-retry" class="btn-tactile px-4 py-2 rounded-[4px] text-sm font-mono bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] text-[#e2e2e6] transition cursor-pointer">' + t("Try Again", "重试") + '</button>' + extTipHtml + '</div>';
     var retryBtn = document.getElementById("audit-retry");
     if (retryBtn) retryBtn.addEventListener("click", function() { window.startAudit(entryPoint); });
   }
   btn.disabled = false;
-  btn.textContent = t("Start Audit", "开始审计");
+  (btn.querySelector('.audit-btn-label') || btn).textContent = t("Start Audit", "开始审计");
 };
 
 // Smooth show/hide helpers (opacity-based, not display: none)
@@ -514,17 +574,17 @@ function renderSpaDomNotice(r) {
 
     var wordsDisplay = wordCount >= 0 ? wordCount : 0;
     var zh = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0;
-    return '<div class="card p-5 mb-8 border-brand-500/40 bg-brand-500/5 stagger-section">' +
+    return '<div class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-5 mb-8 stagger-section">' +
       '<div class="flex items-start gap-3 text-left">' +
-        '<span class="text-xl">💡</span>' +
+        '<span class="flex-shrink-0 mt-0.5 text-[#f59e0b]" aria-hidden="true">' + ICONS.lightbulb + '</span>' +
         '<div class="flex-1">' +
-          '<h3 class="text-sm font-semibold text-white mb-1">' +
+          '<h3 class="text-sm font-semibold text-[#e2e2e6] mb-1">' +
             (zh ? '疑似客户端 JS 渲染单页应用（SPA）— 字数极低（仅 ' + wordsDisplay + ' 词）' : 'Possible Client-Rendered App (SPA) — Low Word Count (' + wordsDisplay + ' words)') +
           '</h3>' +
-          '<p class="text-xs text-gray-300 leading-relaxed mb-3">' +
-            (zh ? '服务端返回的原始静态 HTML 中有效正文过少。大多数 AI 搜索引擎爬虫（如 GPTBot、ClaudeBot）仅抓取初始 HTML，不执行客户端复杂脚本。建议使用 <strong class="text-brand-400">GeoScore Chrome 官方插件</strong> 对比 SSR 初始 HTML 与浏览器渲染后真实 DOM，排查可见性盲区。' : 'The raw server HTML contains very little readable text. Major AI crawlers (GPTBot, ClaudeBot, PerplexityBot) often index raw HTML without executing JavaScript. Use the <strong class="text-brand-400">GeoScore Chrome Extension</strong> to compare raw SSR HTML with the live browser-rendered DOM.') +
+          '<p class="text-xs text-[#d4d4d8] leading-relaxed mb-3">' +
+            (zh ? '服务端返回的原始静态 HTML 中有效正文过少。大多数 AI 搜索引擎爬虫（如 GPTBot、ClaudeBot）仅抓取初始 HTML，不执行客户端复杂脚本。建议使用 <strong class="text-[#96d59d]">GeoScore Chrome 官方插件</strong> 对比 SSR 初始 HTML 与浏览器渲染后真实 DOM，排查可见性盲区。' : 'The raw server HTML contains very little readable text. Major AI crawlers (GPTBot, ClaudeBot, PerplexityBot) often index raw HTML without executing JavaScript. Use the <strong class="text-[#96d59d]">GeoScore Chrome Extension</strong> to compare raw SSR HTML with the live browser-rendered DOM.') +
           '</p>' +
-          '<a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs text-geo-400 hover:text-geo-300 font-semibold underline underline-offset-2">' +
+          '<a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-mono text-[#4be277] hover:underline underline-offset-2 font-semibold">' +
             (zh ? '使用 Chrome 官方插件对比 DOM →' : 'Compare DOM with Chrome Extension →') +
           '</a>' +
         '</div>' +
@@ -559,6 +619,41 @@ function renderReport(r) {
     '<div id="save-cloud-root"></div>'
   ];
   root.innerHTML = "<div>" + parts.join("") + "</div>";
+
+  // Radial score ring draw (700ms ease-out-expo) + tabular count-up (650ms)
+  var ring = root.querySelector('.score-ring[data-target-offset]');
+  var counter = root.querySelector('[data-score-counter]');
+  var targetScore = Math.max(0, Math.min(100, Number(r.score) || 0));
+  if (prefersReducedMotion()) {
+    if (ring) ring.style.strokeDashoffset = ring.getAttribute('data-target-offset');
+    if (counter) counter.textContent = String(targetScore);
+  } else {
+    if (ring) {
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          ring.style.strokeDashoffset = ring.getAttribute('data-target-offset');
+        });
+      });
+    }
+    if (counter) {
+      counter.textContent = '0';
+      var countStart = null;
+      var countDuration = 650;
+      function tickScore(ts) {
+        if (countStart === null) countStart = ts;
+        var p = Math.min(1, (ts - countStart) / countDuration);
+        var eased = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        counter.textContent = String(Math.round(targetScore * eased));
+        if (p < 1) requestAnimationFrame(tickScore);
+        else counter.textContent = String(targetScore);
+      }
+      requestAnimationFrame(tickScore);
+    }
+  }
+
+  // Position sliding pill indicators (synchronously + after reportEl unhides)
+  syncAllSlidingPills(true);
+  requestAnimationFrame(function() { syncAllSlidingPills(true); });
 
   // Funnel step that was missing (2026-10-23 rebuild): the upgrade CTA is part
   // of this render, so its impression is recorded here — clicks alone could
@@ -723,8 +818,13 @@ window.previewFixFile = function(fileKey) {
 window.copyShareLink = function(auditUrl) {
   var link = 'https://geoscore.help/?audit=' + encodeURIComponent(auditUrl);
   navigator.clipboard.writeText(link).then(function() {
+    var btn = document.querySelector('[data-share="copy"]');
+    morphCopyIcon(btn);
     var label = document.getElementById('copy-label');
-    if (label) { label.textContent = t('Copied!', '已复制！'); setTimeout(function() { label.textContent = t('Copy Link', '复制链接'); }, 2000); }
+    if (label) {
+      label.textContent = t('Copied!', '已复制！');
+      setTimeout(function() { label.textContent = t('Copy Link', '复制链接'); }, 1500);
+    }
   }).catch(function() {});
 };
 
@@ -755,7 +855,7 @@ function handleReportCtaClick(e) {
 function setLeadStatus(el, msg, isError) {
   if (!el) return;
   el.textContent = msg;
-  el.className = 'text-xs mt-3 ' + (isError ? 'text-danger-500' : 'text-geo-500');
+  el.className = 'text-xs font-mono mt-3 ' + (isError ? 'text-[#ef4444]' : 'text-[#4be277]');
 }
 
 async function submitLead(ctaId, r) {
@@ -812,10 +912,10 @@ function showAuditOrigin(slug) {
   if (!Object.prototype.hasOwnProperty.call(TOOL_PAGE_NAMES, slug)) return;
   var name = TOOL_PAGE_NAMES[slug];
   var box = document.createElement('div');
-  box.className = 'card p-3 text-sm text-gray-400 text-center';
+  box.className = 'bg-[#1e2023] border border-[#222730] rounded-[8px] p-3 text-sm text-[#a1a1aa] text-center';
   box.appendChild(document.createTextNode(t('Audit started from ', '本次审计发起自 ')));
   var strong = document.createElement('strong');
-  strong.className = 'text-white';
+  strong.className = 'text-[#e2e2e6]';
   strong.textContent = name;
   box.appendChild(strong);
   // 清空再挂：这个函数是往容器里 append 的，重复调用会叠出第二条标识。
@@ -864,6 +964,23 @@ document.addEventListener("DOMContentLoaded", function() {
   var reportCtaRoot = document.getElementById("report-section");
   if (reportCtaRoot) {
     reportCtaRoot.addEventListener("click", function(e) {
+      var previewCopyBtn = e.target.closest('#fix-preview-copy');
+      if (previewCopyBtn) {
+        var previewContent = document.getElementById('preview-content');
+        if (previewContent && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(previewContent.textContent || '').then(function() {
+            morphCopyIcon(previewCopyBtn);
+            var lbl = previewCopyBtn.querySelector('[data-copy-label]');
+            if (lbl) {
+              var orig = lbl.getAttribute('data-orig-label') || lbl.textContent;
+              lbl.setAttribute('data-orig-label', orig);
+              lbl.textContent = t('Copied!', '已复制！');
+              setTimeout(function() { lbl.textContent = orig; }, 1500);
+            }
+          }).catch(function() {});
+        }
+        return;
+      }
       var badgeBtn = e.target.closest('[data-badge-copy]');
       if (badgeBtn) {
         var format = badgeBtn.getAttribute('data-badge-copy');
@@ -871,10 +988,12 @@ document.addEventListener("DOMContentLoaded", function() {
           var codeEl = reportCtaRoot.querySelector('[data-badge-snippet="' + format + '"]');
           if (codeEl && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
             navigator.clipboard.writeText(codeEl.textContent || '').then(function() {
-              var orig = badgeBtn.getAttribute('data-orig-label') || badgeBtn.textContent;
-              badgeBtn.setAttribute('data-orig-label', orig);
-              badgeBtn.textContent = t('Copied!', '已复制！');
-              setTimeout(function() { badgeBtn.textContent = orig; }, 2000);
+              morphCopyIcon(badgeBtn);
+              var lbl = badgeBtn.querySelector('[data-copy-label]') || badgeBtn;
+              var orig = lbl.getAttribute('data-orig-label') || lbl.textContent;
+              lbl.setAttribute('data-orig-label', orig);
+              lbl.textContent = t('Copied!', '已复制！');
+              setTimeout(function() { lbl.textContent = orig; }, 1500);
             }).catch(function() {});
           }
           if (typeof window.geoTrack === 'function') {
@@ -900,6 +1019,10 @@ document.addEventListener("DOMContentLoaded", function() {
       if (panel) selectStackTab(panel.getAttribute('data-stack-panel'), { focusTab: false });
     });
   }
+
+  // --- Sliding pill indicators ---
+  syncAllSlidingPills(true);
+  window.addEventListener('resize', function() { syncAllSlidingPills(true); });
 
   // --- Pro monitoring panel ---
   initProMonitor();
@@ -977,7 +1100,7 @@ document.addEventListener("DOMContentLoaded", function() {
           if (batchSec && !document.getElementById('batch-fullscan-hint')) {
             var hintDiv = document.createElement('div');
             hintDiv.id = 'batch-fullscan-hint';
-            hintDiv.className = 'mb-3 p-3 rounded-lg bg-brand-500/10 border border-brand-500/30 text-xs text-brand-300 font-medium flex items-center justify-between gap-2';
+            hintDiv.className = 'mb-3 p-3 rounded-[4px] bg-[#1a1c1f] border border-[#3d4a3d] text-xs text-[#96d59d] font-medium flex items-center justify-between gap-2';
             hintDiv.textContent = tipMsg;
             var batchBtn = document.getElementById('batch-btn');
             var batchRow = batchBtn ? batchBtn.parentNode : null;
@@ -1062,10 +1185,10 @@ function maybeShowSaveCloud(result) {
   var user = auth.getCurrentUser();
   if (!user || user.plan !== 'pro') return;
   var zh = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0;
-  root.innerHTML = '<div class="card p-4 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">' +
-    '<div><div class="text-sm font-semibold mb-1">' + (zh ? '保存到云端' : 'Save to cloud') + '</div>' +
-    '<p class="text-xs text-gray-500">' + (zh ? '将此审计保存到你的 30 天云端历史，并可用于 PDF 导出。' : 'Store this audit in your 30-day cloud history and export it as PDF.') + '</p></div>' +
-    '<button id="save-cloud-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition whitespace-nowrap">' + (zh ? '保存' : 'Save') + '</button></div>';
+  root.innerHTML = '<div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-4 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">' +
+    '<div><div class="text-sm font-semibold text-[#e2e2e6] mb-1">' + (zh ? '保存到云端' : 'Save to cloud') + '</div>' +
+    '<p class="text-xs text-[#a1a1aa]">' + (zh ? '将此审计保存到你的 30 天云端历史，并可用于 PDF 导出。' : 'Store this audit in your 30-day cloud history and export it as PDF.') + '</p></div>' +
+    '<button id="save-cloud-btn" class="btn-tactile px-4 py-2 rounded-[4px] text-sm font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] transition whitespace-nowrap cursor-pointer">' + (zh ? '保存' : 'Save') + '</button></div>';
   document.getElementById('save-cloud-btn').addEventListener('click', function() {
     saveAuditToCloud(auth, result, this);
   });

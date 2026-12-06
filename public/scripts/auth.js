@@ -112,47 +112,51 @@ const API_BASE = 'https://api.geoscore.help';
     // Create modal element
     const modal = document.createElement('div');
     modal.id = 'auth-modal';
-    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm';
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-[#0c0e11]/85';
     modal.innerHTML = `
-      <div class="card p-8 max-w-sm w-full mx-4 relative">
-        <button id="auth-close" class="absolute top-4 right-4 text-gray-500 hover:text-white text-xl">&times;</button>
-        <h2 class="text-2xl font-bold text-center mb-2">${t('Sign in to GeoScore', '登录 GeoScore')}</h2>
-        <p class="text-sm text-gray-400 text-center mb-6">${t('Access your dashboard and subscription', '访问你的控制台和订阅')}</p>
+      <div class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6 sm:p-8 max-w-sm w-full mx-4 relative">
+        <button id="auth-close" type="button" aria-label="${t('Close', '关闭')}" class="absolute top-4 right-4 text-[#a1a1aa] hover:text-[#e2e2e6] p-1 rounded-[4px] border border-transparent hover:border-[#222730] transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+          </svg>
+        </button>
+        <h2 class="text-[20px] font-semibold text-[#e2e2e6] text-center mb-1.5">${t('Sign in to GeoScore', '登录 GeoScore')}</h2>
+        <p class="text-[13px] text-[#a1a1aa] text-center mb-6">${t('Access your dashboard and subscription', '访问你的控制台和订阅')}</p>
 
         <!-- Google Login -->
         <div id="g-btn-container" class="mb-4">
-          <button id="google-login-btn" class="w-full flex items-center justify-center gap-3 py-2.5 rounded-lg border border-gray-600 hover:border-gray-400 transition text-sm font-medium">
+          <button id="google-login-btn" type="button" class="btn-tactile w-full flex items-center justify-center gap-3 py-2.5 px-3 rounded-[4px] bg-[#1a1c1f] border border-[#222730] hover:border-[#3d4a3d] hover:bg-[#282a2d] text-[#e2e2e6] text-[13px] font-medium cursor-pointer">
             <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
             ${t('Continue with Google', '使用 Google 继续')}
           </button>
         </div>
 
         <div class="flex items-center gap-3 my-4">
-          <div class="flex-1 h-px bg-gray-700"></div>
-          <span class="text-xs text-gray-500">${t('or', '或')}</span>
-          <div class="flex-1 h-px bg-gray-700"></div>
+          <div class="flex-1 h-px bg-[#222730]"></div>
+          <span class="font-mono text-[11px] text-[#869585]">${t('or', '或')}</span>
+          <div class="flex-1 h-px bg-[#222730]"></div>
         </div>
 
         <!-- Email Login -->
         <form id="email-login-form" class="space-y-3">
           <input type="email" id="auth-email" placeholder="${t('Email address', '邮箱地址')}" required
-            class="w-full px-3 py-2.5 rounded-lg bg-gray-800/50 border border-gray-700 text-sm text-white placeholder-gray-500 focus:border-brand-500 focus:outline-none" />
+            class="w-full px-3 py-2.5 rounded-[4px] bg-[#0c0e11] border border-[#222730] text-[13px] text-[#e2e2e6] placeholder-[#869585] focus:border-[#22c55e] focus:outline-none" />
           <div id="code-row" class="hidden">
             <input type="text" id="auth-code" placeholder="${t('6-digit code', '6 位验证码')}" maxlength="6"
-              class="w-full px-3 py-2.5 rounded-lg bg-gray-800/50 border border-gray-700 text-sm text-white placeholder-gray-500 focus:border-brand-500 focus:outline-none tracking-widest text-center" />
+              class="w-full px-3 py-2.5 rounded-[4px] bg-[#0c0e11] border border-[#222730] font-mono text-[13px] text-[#e2e2e6] placeholder-[#869585] focus:border-[#22c55e] focus:outline-none tracking-widest text-center tabular-nums" />
           </div>
-          <button type="button" id="send-code-btn" class="w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
+          <button type="button" id="send-code-btn" class="btn-tactile w-full py-2.5 rounded-[4px] text-[13px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] cursor-pointer">
             ${t('Send Verification Code', '发送验证码')}
           </button>
-          <button type="submit" id="verify-btn" class="hidden w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-green-600 hover:bg-green-500 transition">
+          <button type="submit" id="verify-btn" class="btn-tactile hidden w-full py-2.5 rounded-[4px] text-[13px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] cursor-pointer">
             ${t('Verify & Sign In', '验证并登录')}
           </button>
         </form>
 
-        <p id="auth-error" class="text-sm text-red-400 text-center mt-3 hidden"></p>
-        <p id="auth-info" class="text-sm text-gray-400 text-center mt-3 hidden"></p>
+        <p id="auth-error" class="text-[13px] text-[#ffb4ab] text-center mt-3 hidden"></p>
+        <p id="auth-info" class="text-[13px] text-[#bccbb9] text-center mt-3 hidden"></p>
 
-        <p class="text-xs text-gray-500 text-center mt-4">${t('By signing in, you agree to our ', '登录即表示你同意我们的 ')}<a href="${t('/terms/', '/zh/terms/')}" class="underline hover:text-gray-300">${t('Terms', '服务条款')}</a> ${t('and', '和')} <a href="${t('/privacy/', '/zh/privacy/')}" class="underline hover:text-gray-300">${t('Privacy Policy', '隐私政策')}</a>.</p>
+        <p class="text-[12px] text-[#869585] text-center mt-4">${t('By signing in, you agree to our ', '登录即表示你同意我们的 ')}<a href="${t('/terms/', '/zh/terms/')}" class="text-[#a1a1aa] underline hover:text-[#e2e2e6]">${t('Terms', '服务条款')}</a> ${t('and', '和')} <a href="${t('/privacy/', '/zh/privacy/')}" class="text-[#a1a1aa] underline hover:text-[#e2e2e6]">${t('Privacy Policy', '隐私政策')}</a>.</p>
       </div>
     `;
     document.body.appendChild(modal);
@@ -370,7 +374,7 @@ const API_BASE = 'https://api.geoscore.help';
       const initial = (currentUser.name || currentUser.email)[0].toUpperCase();
       const isPro = !!currentUser.plan && currentUser.plan !== 'free';
       const planLabel = currentUser.plan !== 'free' 
-        ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-brand-500/20 text-brand-400">${currentUser.plan.toUpperCase()}</span>` 
+        ? `<span class="px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-semibold bg-[#175428] border border-[#3d4a3d] text-[#4be277]">${currentUser.plan.toUpperCase()}</span>` 
         : '';
       // Escape user data to prevent XSS
       const safeName = escapeHtml(currentUser.name || currentUser.email.split('@')[0]);
@@ -378,22 +382,22 @@ const API_BASE = 'https://api.geoscore.help';
       const safeAvatar = currentUser.avatar ? escapeHtml(currentUser.avatar) : '';
       navAuth.innerHTML = `
         <div class="relative" id="user-menu-wrapper">
-          <button id="user-menu-btn" class="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition">
+          <button id="user-menu-btn" type="button" class="flex items-center gap-2 text-[13px] text-[#a1a1aa] hover:text-[#e2e2e6] transition-colors cursor-pointer">
             ${safeAvatar
-              ? `<img src="${safeAvatar}" class="w-7 h-7 rounded-full" alt="avatar" />`
-              : `<div class="w-7 h-7 rounded-full bg-gradient-to-r from-geo-600 to-brand-600 flex items-center justify-center text-xs font-bold">${escapeHtml(initial)}</div>`
+              ? `<img src="${safeAvatar}" class="w-7 h-7 rounded-full border border-[#222730]" alt="avatar" />`
+              : `<div class="w-7 h-7 rounded-full bg-[#175428] border border-[#3d4a3d] text-[#4be277] flex items-center justify-center font-mono text-xs font-bold">${escapeHtml(initial)}</div>`
             }
             <span class="hidden sm:inline">${safeName}</span>
             ${planLabel}
           </button>
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-48 card p-2 z-50">
-            <div class="px-3 py-2 border-b border-gray-700 text-xs text-gray-400">
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-1.5 z-50">
+            <div class="px-3 py-2 border-b border-[#222730] font-mono text-[11px] text-[#a1a1aa] truncate">
               ${safeEmail}
             </div>
             ${isPro
-              ? `<a href="${t('/#pro-monitor-root', '/zh/#pro-monitor-root')}" class="block px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800/50 rounded transition">${t('Pro dashboard', 'Pro 控制台')}</a>`
-              : `<a href="${t('/pricing/', '/zh/pricing/')}" class="block px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800/50 rounded transition">${t('Upgrade Plan', '升级方案')}</a>`}
-            <button id="logout-btn" class="w-full text-left px-3 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-gray-800/50 rounded transition">${t('Sign Out', '退出登录')}</button>
+              ? `<a href="${t('/#pro-monitor-root', '/zh/#pro-monitor-root')}" class="block px-3 py-2 text-[13px] text-[#e2e2e6] hover:bg-[#282a2d] rounded-[4px] transition-colors">${t('Pro dashboard', 'Pro 控制台')}</a>`
+              : `<a href="${t('/pricing/', '/zh/pricing/')}" class="block px-3 py-2 text-[13px] text-[#e2e2e6] hover:bg-[#282a2d] rounded-[4px] transition-colors">${t('Upgrade Plan', '升级方案')}</a>`}
+            <button id="logout-btn" type="button" class="w-full text-left px-3 py-2 text-[13px] text-[#ffb4ab] hover:bg-[#282a2d] rounded-[4px] transition-colors cursor-pointer">${t('Sign Out', '退出登录')}</button>
           </div>
         </div>
       `;
@@ -408,7 +412,7 @@ const API_BASE = 'https://api.geoscore.help';
       document.addEventListener('click', () => dropdown.classList.add('hidden'));
       document.getElementById('logout-btn').addEventListener('click', logout);
     } else {
-      navAuth.innerHTML = `<button id="login-btn" class="text-sm text-gray-300 hover:text-white transition px-3 py-1.5 rounded-lg border border-gray-600 hover:border-brand-500">${t('Sign In', '登录')}</button>`;
+      navAuth.innerHTML = `<button id="login-btn" type="button" class="btn-tactile text-[13px] font-medium text-[#e2e2e6] px-3 py-1.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] hover:border-[#3d4a3d] hover:bg-[#282a2d] cursor-pointer">${t('Sign In', '登录')}</button>`;
       document.getElementById('login-btn').addEventListener('click', openAuthModal);
     }
   }

@@ -2,169 +2,629 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Brand: GEO Green */
-  --color-geo-50: #f0fdf4;
-  --color-geo-100: #dcfce7;
-  --color-geo-200: #bbf7d0;
-  --color-geo-300: #86efac;
-  --color-geo-400: #4ade80;
+  /* Obsidian Telemetry Surfaces */
+  --color-bg-well: #0c0e11;
+  --color-bg-canvas: #111317;
+  --color-surface: #111317;
+  --color-surface-low: #1a1c1f;
+  --color-surface-card: #1e2023;
+  --color-surface-hover: #282a2d;
+  --color-surface-top: #333538;
+  --color-surface-bright: #37393d;
+
+  /* Structural Hairlines */
+  --color-border-grid: #222730;
+  --color-border-active: #3d4a3d;
+  --color-outline: #869585;
+
+  /* Typography Ink */
+  --color-ink-primary: #e2e2e6;
+  --color-ink-reading: #d4d4d8;
+  --color-ink-variant: #bccbb9;
+  --color-ink-muted: #a1a1aa;
+
+  /* Signal & Telemetry Accents */
+  --color-accent-signal: #4be277;
+  --color-accent-fill: #22c55e;
+  --color-on-primary: #003915;
+  --color-on-primary-container: #004b1e;
+  --color-secondary: #96d59d;
+  --color-secondary-container: #175428;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+  --color-error-soft: #ffb4ab;
+  --color-error-container: #93000a;
+
+  /* Legacy alias remapping (keeps analyzer/component class names aligned with Obsidian Telemetry) */
+  --color-surface-base: #111317;
+  --color-surface-elevated: #1e2023;
+  --color-border-subtle: #222730;
+  --color-border-medium: #3d4a3d;
+  --color-text-primary: #e2e2e6;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #869585;
+
+  --color-geo-400: #4be277;
   --color-geo-500: #22c55e;
-  --color-geo-600: #16a34a;
-  --color-geo-700: #15803d;
-  --color-geo-800: #166534;
-  --color-geo-900: #14532d;
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
-  --color-score-excellent: #22c55e;
-  --color-score-good: #3b82f6;
-  --color-score-basic: #eab308;
+  --color-geo-600: #22c55e;
+  --color-brand-300: #bccbb9;
+  --color-brand-400: #96d59d;
+  --color-brand-500: #96d59d;
+  --color-brand-600: #22c55e;
+  --color-score-excellent: #4be277;
+  --color-score-good: #96d59d;
+  --color-score-basic: #f59e0b;
   --color-score-critical: #ef4444;
-  --color-warn-400: #facc15;
-  --color-warn-500: #eab308;
-  --color-danger-400: #f87171;
+  --color-warn-400: #f59e0b;
+  --color-warn-500: #f59e0b;
+  --color-danger-400: #ffb4ab;
   --color-danger-500: #ef4444;
-  --color-danger-600: #dc2626;
-  /* M4-a / E-004b — override the Tailwind default oklch(55.1% .027 264.364).
-     Same chroma + hue, lightness raised 55.1% -> 64.5% so that `text-gray-500`
-     clears WCAG AA (>= 4.5:1) on every surface it is used on:
-     #858e9f => 4.84 on the card (#182234), 4.69 on card hover (#1a2537),
-     5.41 on the page base (#0f172a). Still darker than gray-400 (#99a1af),
-     so the gray hierarchy is preserved. */
-  --color-gray-500: oklch(64.5% 0.027 264.364);
-  --color-surface-base: #0f172a;
-  --color-surface-elevated: #1e293b;
-  --color-surface-card: rgba(30, 41, 59, 0.6);
-  --color-surface-hover: rgba(255, 255, 255, 0.05);
-  --color-border-subtle: rgba(148, 163, 184, 0.1);
-  --color-border-medium: rgba(148, 163, 184, 0.2);
-  --color-text-primary: #e2e8f0;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --duration-slow: 500ms;
+  --color-danger-600: #ef4444;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Geist", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "Geist", "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-ui: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-subtle: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :root {
-  --gradient-start: #0f172a;
-  --gradient-end: #1e293b;
-  --gradient-brand: linear-gradient(135deg, #22c55e, #3b82f6);
-  --gradient-brand-shimmer: linear-gradient(135deg, #22c55e, #3b82f6, #22c55e, #60a5fa);
-  --pattern-grid: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233b82f6' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --pattern-radar: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.08) 0%, transparent 60%);
+  --bg-well: #0c0e11;
+  --bg-canvas: #111317;
+  --surface-low: #1a1c1f;
+  --surface-card: #1e2023;
+  --surface-hover: #282a2d;
+  --surface-top: #333538;
+  --border-grid: #222730;
+  --border-active: #3d4a3d;
+  --outline: #869585;
+  --ink-primary: #e2e2e6;
+  --ink-reading: #d4d4d8;
+  --ink-secondary: #bccbb9;
+  --ink-muted: #a1a1aa;
+  --accent-fill: #22c55e;
+  --accent-signal: #4be277;
+  --on-primary: #003915;
+  --secondary: #96d59d;
+  --secondary-container: #175428;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --error-soft: #ffb4ab;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-ui: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-subtle: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ===== M5 / D1 — one inline <code> look site-wide =====
-   The project's own inline-code style was never a CSS rule. It is the utility
-   set applied inline on 114 <code> elements:
-     class="text-brand-400 bg-white/5 px-1.5 py-0.5 rounded"
-   i.e. a faint background + 2px/6px padding + 4px radius and no backticks.
-   @tailwindcss/typography renders .prose code as bare monospace wrapped in
-   literal "`" pseudo-elements instead, so inside `prose` the same word looked
-   completely different. Re-apply those same utilities to .prose code rather
-   than inventing a new palette, which is what the non-prose posts already
-   render correctly.
+/* ===== Prose & Code Wells ===== */
+.prose {
+  color: var(--ink-reading);
+}
 
-   These rules are deliberately unlayered: every Tailwind rule — including the
-   typography plugin's .prose :where(code) — sits inside @layer utilities, and
-   unlayered declarations win over all layered ones. That is why no
-   !important is needed. `.prose code` is (0,1,1) and comes later in the file,
-   and `.prose pre code` is (0,1,2) so the fenced-block reset below wins over
-   the pill above without a single !important. */
 .prose code {
-  @apply bg-white/5 px-1.5 py-0.5 rounded;
+  background-color: var(--bg-well);
+  border: 1px solid var(--border-grid);
+  color: var(--accent-signal);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
 }
 
-/* The plugin injects the backticks through ::before/::after content. */
 .prose code::before,
 .prose code::after {
   content: none;
 }
 
-/* A code block's own <code> must stay bare: the plugin already resets it to a
-   transparent, unpadded box, and since the rules above are unlayered they
-   would otherwise re-add the inline pill inside every fenced block. */
-.prose pre code {
-  @apply bg-transparent p-0 rounded-none;
+.prose pre {
+  background-color: var(--bg-well);
+  border: 1px solid var(--border-grid);
+  border-radius: 8px;
+  color: var(--ink-primary);
 }
 
-/* ===== M5 / D2+D3 root cause — every <pre> scrolls horizontally =====
-   17 <pre> site-wide carry no overflow utility, and 8 of them sit in the three
-   posts that had no `prose` class, so at 375px their content was clipped with
-   no way to reach it (measured: scrollWidth 361 vs clientWidth 277). Scoping
-   this to pre rather than patching individual posts keeps it true for
-   JavaScript-injected blocks as well, and pre is a block box so `max-width:
-   100%` resolves against the containing article. The inline <code> inside a
-   pre stays inline, so it never becomes a second scroll container. */
+.prose pre code {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
 pre {
   max-width: 100%;
   overflow-x: auto;
 }
 
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
 body {
+  position: relative;
   font-family: var(--font-sans);
-  background: var(--color-surface-base);
-  color: var(--color-text-primary);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
   min-height: 100vh;
 }
 
-/* Hero grid */
-.hero-grid-bg {
-  background-image: var(--pattern-grid), var(--pattern-radar);
-  background-size: 60px 60px, 100% 100%;
-  background-position: 0 0, 0 0;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(34, 197, 94, 0.08), transparent 68%),
+    linear-gradient(to right, rgba(34, 39, 48, 0.34) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 39, 48, 0.34) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.12) 100%);
 }
 
-/* Glass components */
-.glass { background: var(--color-surface-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--color-border-subtle); }
-.glass-light { background: var(--color-surface-hover); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); }
-.glass-hover:hover { background: rgba(30, 41, 59, 0.75); transition: background var(--duration-normal) var(--ease-out-expo); }
-
-/* Card variants */
-.card { background: var(--color-surface-card); border: 1px solid var(--color-border-subtle); border-radius: 16px; }
-.card-hover:hover { border-color: var(--color-border-medium); background: rgba(30, 41, 59, 0.75); transition: all var(--duration-normal) var(--ease-out-expo); }
-
-/* ===== Gradient Text with Shimmer Animation ===== */
-@keyframes shimmer {
-  0% { background-position: 200% center; }
-  100% { background-position: -200% center; }
-}
-.gradient-text {
-  background: var(--gradient-brand-shimmer);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 4s ease-in-out infinite;
+html[lang^="zh"] body {
+  font-family: 'Geist', 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-/* Score gauge ring */
-.score-ring { transition: stroke-dashoffset 1s var(--ease-out-expo); }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
 
-/* ===== Animations ===== */
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes pulse-dot { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
-@keyframes scan-progress { from { width: 0%; } to { width: 100%; } }
+/* Flat Obsidian Telemetry Cards */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-grid);
+  border-radius: 8px;
+}
 
-.fade-in { animation: fadeIn 0.5s var(--ease-out-expo) forwards; }
-.scale-in { animation: scaleIn 0.4s var(--ease-out-expo) forwards; }
-.slide-up { animation: slideUp 0.5s var(--ease-out-expo) forwards; }
-/* stagger-section opacity is controlled by JS (WAAPI), no CSS opacity rule needed */
+.card-hover:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-active);
+  transition: background-color 140ms var(--ease-subtle), border-color 140ms var(--ease-subtle);
+}
+
+/* ===== Precision Instrument Micro-Motion ===== */
+.btn-tactile {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 140ms var(--ease-out-ui),
+    background-color 140ms var(--ease-subtle),
+    border-color 140ms var(--ease-subtle),
+    color 140ms var(--ease-subtle);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.surface-interactive,
+.card-spotlight {
+  position: relative;
+  transition:
+    transform 200ms var(--ease-out-ui),
+    background-color 160ms var(--ease-subtle),
+    border-color 160ms var(--ease-subtle);
+}
+
+.surface-interactive::after,
+.card-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(75, 226, 119, 0.11),
+    transparent 65%
+  );
+  transition: opacity 220ms var(--ease-subtle);
+}
+
+.surface-interactive:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-interactive:hover,
+  .card-spotlight:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-active);
+  }
+
+  .surface-interactive:hover::after,
+  .card-spotlight:hover::after {
+    opacity: 1;
+  }
+
+  .btn-tactile.bg-\[\#22c55e\]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+    transform: translateX(-110%);
+    transition: transform 420ms var(--ease-out-ui);
+  }
+
+  .btn-tactile.bg-\[\#22c55e\]:hover::after {
+    transform: translateX(110%);
+  }
+}
+
+/* Header navigation hover hairline & radar sweep */
+.nav-link-fx {
+  position: relative;
+}
+
+.nav-link-fx::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--accent-signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms var(--ease-out-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link-fx:hover::after,
+  .nav-link-fx.nav-active::after {
+    transform: scaleX(1);
+  }
+
+  .group:hover .brand-radar-svg {
+    transform: rotate(90deg);
+  }
+}
+
+.brand-radar-svg {
+  transition: transform 360ms var(--ease-out-ui);
+}
+
+/* Command bar focus glow */
+.cmd-input-shell {
+  transition: border-color 160ms var(--ease-subtle), box-shadow 180ms var(--ease-out-ui);
+}
+
+.cmd-input-shell:focus-within {
+  border-color: var(--accent-fill);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+}
+
+/* Score ring draw (900ms strong ease-out) */
+.score-ring,
+.hero-ring-boot {
+  transition: stroke-dashoffset 900ms var(--ease-out-ui);
+}
+
+/* Non-uniform shrinking wave for dimension bars & bot status rows (stagger delays capped <= 284ms) */
+@keyframes barReveal {
+  from { transform: scaleX(0); opacity: 0.45; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.bar-animate {
+  transform-origin: left center;
+  animation: barReveal 520ms var(--ease-out-ui) both;
+}
+
+@keyframes botRowIn {
+  from { opacity: 0.25; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.bot-row-reveal {
+  animation: botRowIn 340ms var(--ease-out-ui) both;
+}
+
+.bar-animate[style*="--stagger-i: 0"], .bar-animate[style*="--stagger-i:0"],
+.bot-row-reveal[style*="--stagger-i: 0"], .bot-row-reveal[style*="--stagger-i:0"] { animation-delay: 0ms; }
+.bar-animate[style*="--stagger-i: 1"], .bar-animate[style*="--stagger-i:1"],
+.bot-row-reveal[style*="--stagger-i: 1"], .bot-row-reveal[style*="--stagger-i:1"] { animation-delay: 55ms; }
+.bar-animate[style*="--stagger-i: 2"], .bar-animate[style*="--stagger-i:2"],
+.bot-row-reveal[style*="--stagger-i: 2"], .bot-row-reveal[style*="--stagger-i:2"] { animation-delay: 100ms; }
+.bar-animate[style*="--stagger-i: 3"], .bar-animate[style*="--stagger-i:3"],
+.bot-row-reveal[style*="--stagger-i: 3"], .bot-row-reveal[style*="--stagger-i:3"] { animation-delay: 138ms; }
+.bar-animate[style*="--stagger-i: 4"], .bar-animate[style*="--stagger-i:4"] { animation-delay: 170ms; }
+.bar-animate[style*="--stagger-i: 5"], .bar-animate[style*="--stagger-i:5"] { animation-delay: 198ms; }
+.bar-animate[style*="--stagger-i: 6"], .bar-animate[style*="--stagger-i:6"] { animation-delay: 222ms; }
+.bar-animate[style*="--stagger-i: 7"], .bar-animate[style*="--stagger-i:7"] { animation-delay: 242ms; }
+.bar-animate[style*="--stagger-i: 8"], .bar-animate[style*="--stagger-i:8"] { animation-delay: 258ms; }
+.bar-animate[style*="--stagger-i: 9"], .bar-animate[style*="--stagger-i:9"] { animation-delay: 272ms; }
+.bar-animate[style*="--stagger-i: 10"], .bar-animate[style*="--stagger-i:10"] { animation-delay: 284ms; }
+
+/* One-shot oscilloscope scan beam (WCAG 2.2.2 compliant: finite 1.1s playback) */
+@keyframes scanBeamSweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(380px); opacity: 0; }
+}
+
+.telemetry-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(75, 226, 119, 0.72), transparent);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+
+.telemetry-scan-beam.is-sweeping {
+  animation: scanBeamSweep 1.1s var(--ease-in-out-ui) 1 both;
+}
+
+/* 2-cycle status lock ping (< 3.2s total) */
+@keyframes statusPing {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.telemetry-ping {
+  position: relative;
+}
+
+.telemetry-ping.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #4be277;
+  animation: statusPing 1.5s var(--ease-out-ui) 2;
+}
+
+/* Replay button icon spin */
+@keyframes replaySpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.replay-spin-icon.is-spinning {
+  animation: replaySpin 460ms var(--ease-out-ui) 1;
+}
+
+/* Tab & code snippet smooth swap + price roll */
+@keyframes panelSwapIn {
+  from { opacity: 0.35; transform: translateY(6px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.panel-swap-in {
+  animation: panelSwapIn 220ms var(--ease-out-ui) backwards;
+}
+
+@keyframes priceRollIn {
+  from { opacity: 0.25; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.price-roll-in {
+  animation: priceRollIn 220ms var(--ease-out-ui) backwards;
+}
+
+@keyframes chipReveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chip-stagger {
+  animation: chipReveal 280ms var(--ease-out-expo) both;
+  animation-delay: calc(min(var(--stagger-i, 0), 10) * 38ms);
+}
+
+/* Cross-document View Transitions & CSS Scroll-Driven Animations (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  header[data-site-header] {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-old(root) {
+    animation: vtFadeOut 180ms var(--ease-out-ui) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vtFadeIn 240ms var(--ease-out-ui) both;
+  }
+
+  @keyframes vtFadeOut {
+    to { opacity: 0; transform: translateY(-4px); }
+  }
+
+  @keyframes vtFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+
+  @keyframes scrollProgressGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .scroll-progress-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #22c55e, #4be277);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress-bar {
+      animation: scrollProgressGrow auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scrollSectionIn {
+      from {
+        opacity: 0.35;
+        translate: 0 18px;
+        scale: 0.985;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    .scroll-reveal {
+      animation: scrollSectionIn auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* Sliding pill selector track */
+.pill-tablist {
+  position: relative;
+  display: inline-flex;
+  background: var(--bg-well);
+  border: 1px solid var(--border-grid);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.pill-indicator {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 1px;
+  box-sizing: content-box;
+  transform-origin: left center;
+  background: var(--surface-card);
+  border-top: 1px solid var(--border-active);
+  border-bottom: 1px solid var(--border-active);
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  pointer-events: none;
+  transition: transform 180ms var(--ease-snappy);
+  will-change: transform;
+}
+
+/* Copy -> Check icon morph */
+@keyframes iconPop {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.icon-morph {
+  animation: iconPop 160ms var(--ease-snappy) both;
+}
+
+/* Zero-CLS Carbon Skeleton Sheen (1.4s linear) */
+@keyframes skeletonSheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.carbon-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-low);
+  border: 1px solid var(--border-grid);
+  border-radius: 8px;
+}
+
+.carbon-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(40, 42, 45, 0.75), transparent);
+  animation: skeletonSheen 1.4s linear infinite;
+}
+
+/* Loading pulse dots, Toast slide-up & Scan-step states */
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loading-dot {
+  animation: pulseDot 1.4s var(--ease-subtle) infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.25s; }
+.loading-dot:nth-child(3) { animation-delay: 0.5s; }
+
+.slide-up {
+  animation: slideUp 240ms var(--ease-out-expo) both;
+}
+
+.scan-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  opacity: 0.55;
+  color: var(--ink-muted);
+  transition: opacity 200ms var(--ease-subtle), transform 200ms var(--ease-snappy), color 200ms var(--ease-subtle);
+}
+
+.scan-step.active {
+  opacity: 1;
+  color: var(--ink-primary);
+  transform: translateX(4px);
+}
+
+.scan-step.done {
+  opacity: 0.65;
+  color: var(--ink-reading);
+}
+
+.scan-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--border-active);
+  flex-shrink: 0;
+}
+
+.scan-step.active .scan-step-dot {
+  background: var(--accent-signal);
+  animation: pulseDot 1s var(--ease-subtle) infinite;
+}
+
+.scan-step.done .scan-step-dot {
+  background: var(--accent-fill);
+}
+
+/* stagger-section opacity is controlled by JS (WAAPI) */
 .fade-in-delay-1 { }
 .fade-in-delay-2 { }
 .fade-in-delay-3 { }
@@ -174,88 +634,59 @@ body {
 .fade-in-delay-7 { }
 .fade-in-delay-8 { }
 
-/* Loading pulse dots */
-.loading-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
-.loading-dot:nth-child(2) { animation-delay: 0.3s; }
-.loading-dot:nth-child(3) { animation-delay: 0.6s; }
-
-/* Scan progress bar */
-.scan-bar {
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-geo-500), var(--color-brand-500));
-  animation: scan-progress 2.5s ease-in-out forwards;
-}
-
-/* Scan steps */
-.scan-step {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
-  opacity: 0.6;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.scan-step.active { opacity: 1; transform: translateX(4px); }
-.scan-step.done { opacity: 0.4; }
-.scan-step-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--color-brand-500);
-  flex-shrink: 0;
-}
-.scan-step.active .scan-step-dot { animation: pulse-dot 1s ease-in-out infinite; }
-.scan-step.done .scan-step-dot { background: var(--color-geo-500); }
-
-/* Badge glow */
-@keyframes badge-glow {
-  0%, 100% { box-shadow: 0 0 8px rgba(59, 130, 246, 0.2); }
-  50% { box-shadow: 0 0 16px rgba(34, 197, 94, 0.3); }
-}
-
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #64748b; }
+::-webkit-scrollbar-thumb { background: var(--surface-top); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-active); }
 
 /* Focus ring */
-*:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 4px; }
-
-/* Card lift */
-.card-lift { transition: transform var(--duration-normal) var(--ease-out-expo), box-shadow var(--duration-normal) var(--ease-out-expo); }
-.card-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+*:focus-visible {
+  outline: 2px solid var(--accent-fill);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 
 /* Navigation active */
-.nav-active { color: var(--color-brand-500) !important; }
-/* .hidden is provided by Tailwind v4 utilities; no custom override needed */
+.nav-active {
+  color: #4be277 !important;
+}
 
-/* ===== Consent panel (M4-b) =====
-   The panel is server-rendered and shown only while <html data-consent="pending">.
-   The inline <head> script sets that attribute before first paint (so the panel
-   never flashes in) and flips it to "decided" once a stored choice exists. With
-   JS disabled the attribute is never set: no panel, and no third-party script
-   either, since the loaders only exist inside scripts/consent.js. */
+/* ===== Consent panel ===== */
 .consent-banner { display: none; }
 html[data-consent="pending"] .consent-banner { display: block; }
 
-/* ===== Reduced motion =====
-   Honour prefers-reduced-motion: kill the looping decorative animations, the
-   scroll smoothing and all transitions, and drop non-essential hover motion.
-   The JS entrance animation (WAAPI, in scripts/boot.js) is skipped separately
-   because CSS media queries do not reach Web Animations API calls. */
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  .gradient-text { animation: none; }
+  .scroll-progress-bar,
+  .scroll-reveal,
+  .telemetry-scan-beam,
+  .telemetry-ping::after,
+  .bot-row-reveal,
+  .panel-swap-in,
+  .price-roll-in,
+  .replay-spin-icon,
+  .bar-animate,
+  .chip-stagger,
+  .icon-morph,
+  .carbon-skeleton::after,
   .loading-dot,
-  .scan-bar,
-  .scan-step.active .scan-step-dot { animation: none; }
-  .fade-in,
-  .scale-in,
-  .slide-up { animation: none; }
+  .slide-up,
+  .scan-step.active .scan-step-dot {
+    animation: none !important;
+  }
 
-  .card-lift:hover { transform: none; }
-  .scan-step.active { transform: none; }
+  .scroll-progress-bar {
+    display: none;
+  }
+
+  .surface-interactive:hover,
+  .card-spotlight:hover,
+  .scan-step.active {
+    transform: none;
+  }
 
   *,
   *::before,
@@ -274,7 +705,7 @@ html[data-consent="pending"] .consent-banner { display: block; }
   overflow-x: auto;
   scrollbar-width: none;
   gap: 0.25rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  border-bottom: 1px solid var(--border-grid);
 }
 
 .geo-tablist::-webkit-scrollbar {
@@ -289,20 +720,20 @@ html[data-consent="pending"] .consent-banner { display: block; }
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
-  color: var(--color-text-secondary);
+  color: var(--ink-muted);
   background: transparent;
   border: 0;
   margin: 0;
   cursor: pointer;
-  transition: color var(--duration-fast) ease;
+  transition: color 140ms var(--ease-subtle);
 }
 
 .geo-tab:hover {
-  color: var(--color-text-primary);
+  color: var(--ink-primary);
 }
 
 .geo-tab[aria-selected="true"] {
-  color: var(--color-brand-400);
+  color: #4be277;
 }
 
 .geo-tab[aria-selected="true"]::after {

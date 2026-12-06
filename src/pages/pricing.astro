@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="GeoScore Pricing - Free & Pro Plans" description="GeoScore pricing: free single browser audits, CLI, and MCP server, plus Pro, Studio, and Agency plans starting at $9/month with automated monitoring and PDF reports." schema={{
+<Layout title="GeoScore Pricing - Free & Pro Plans" description="GeoScore pricing: free single browser audits, CLI, and MCP server, plus Pro ($9/mo), Studio ($29/mo), and Agency ($59/mo) monitoring and PDF exports." schema={{
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   // Keep mainEntity strictly aligned with visible "Pricing FAQ" cards below
@@ -44,216 +44,300 @@ import Layout from '../layouts/Layout.astro';
     }
   ]
 }}>
-  <section class="max-w-5xl mx-auto py-12">
-    <div class="text-center mb-12">
-      <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-        Simple, <span class="gradient-text">transparent</span> pricing
+  <div class="space-y-12 py-4">
+    <!-- Compact Centered Header & Billing Toggle -->
+    <section class="flex flex-col items-center text-center space-y-5">
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        Simple, transparent pricing
       </h1>
-      <p class="text-lg text-gray-400 max-w-2xl mx-auto">
-        Free forever for single audits. Upgrade when you need monitoring, history, or team features.
-      </p>
-    </div>
-
-    <!-- Global Billing Cycle Toggle -->
-    <div class="flex justify-center mb-10">
-      <div class="inline-flex items-center p-1 rounded-xl bg-gray-800/90 border border-gray-700/80 text-sm shadow-inner" role="group" aria-label="Billing cycle">
-        <button type="button" id="billing-cycle-monthly" class="py-1.5 px-5 rounded-lg font-medium transition cursor-pointer bg-brand-500 text-white shadow-sm flex items-center gap-1.5">
-          Monthly
-        </button>
-        <button type="button" id="billing-cycle-annual" class="py-1.5 px-5 rounded-lg font-medium transition cursor-pointer text-gray-400 hover:text-white flex items-center gap-2">
-          Annual
-          <span class="px-2 py-0.5 text-xs font-semibold bg-brand-500/20 text-brand-300 border border-brand-500/30 rounded-full">Save 25% on Pro</span>
-        </button>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div id="billing-tablist" class="pill-tablist" role="tablist" aria-label="Billing cycle">
+          <span id="billing-pill-indicator" class="pill-indicator" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" id="billing-cycle-monthly" class="relative z-10 px-4 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#e2e2e6] cursor-pointer transition-colors">
+            Monthly
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="billing-cycle-annual" class="relative z-10 px-4 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#a1a1aa] hover:text-[#e2e2e6] cursor-pointer transition-colors">
+            Annual
+          </button>
+        </div>
+        <span class="px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/40 font-mono text-[11px] font-medium text-[#4be277]">
+          Save 25% on Pro
+        </span>
       </div>
-    </div>
+    </section>
 
     <!-- 3-Column Core Pricing Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-10">
-      <!-- Card 1: Free -->
-      <div class="card p-5 lg:p-6 flex flex-col justify-between h-full relative">
-        <!-- Area 1: Title and badge -->
-        <div class="flex items-center justify-between mb-3 h-[28px]">
-          <div class="text-base font-bold text-gray-200">Free</div>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-800 text-gray-400 border border-gray-700">Hobby</span>
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+      <!-- Column 1: Free -->
+      <div class="card-spotlight bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Free</h2>
+            <span class="px-2 py-0.5 rounded-[2px] bg-[#1e2023] border border-[#222730] font-mono text-[11px] font-medium text-[#a1a1aa]">Hobby</span>
+          </div>
+          <div class="py-5 border-b border-[#222730]">
+            <div class="flex items-baseline gap-1.5 tabular-nums">
+              <span class="font-[family-name:var(--font-display)] text-[40px] leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">$0</span>
+              <span class="font-mono text-[12px] text-[#a1a1aa]">/ forever</span>
+            </div>
+            <p class="mt-1.5 font-mono text-[11px] text-[#a1a1aa]">Free forever · Instant audit</p>
+          </div>
+          <ul class="py-5 space-y-3">
+            {[
+              'Single URL instant audit',
+              '11 dimensions, 85 checks',
+              'Fix file generator',
+              'CLI & MCP Server tools',
+              '100% open-source (MIT)',
+              'Free forever, no card',
+            ].map((item) => (
+              <li class="flex items-center gap-2.5 text-[14px] leading-[20px] text-[#e2e2e6]">
+                <svg class="w-4 h-4 text-[#4be277] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <!-- Area 2: Main price -->
-        <div class="h-[44px] flex items-baseline mb-1">
-          <span class="text-3xl font-extrabold text-white tracking-tight">$0</span>
-          <span class="text-sm font-normal text-gray-400 ml-1.5">/ forever</span>
-        </div>
-        <!-- Area 3: Billing info -->
-        <div class="h-[20px] mb-5 flex items-center text-xs text-gray-500 whitespace-nowrap">Free forever · Instant audit</div>
-        <!-- Area 4: Features list (Standard 6 items, single-line alignment) -->
-        <ul class="border-t border-gray-700/50 pt-5 mb-6 space-y-3 flex-1 text-xs md:text-[13px] text-gray-300">
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Single URL instant audit</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>11 dimensions, 85 checks</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Fix file generator</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>CLI & MCP Server tools</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>100% open-source (MIT)</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Free forever, no card</span></li>
-        </ul>
-        <!-- Area 5: Action CTA button -->
-        <div class="mt-auto">
-          <a href="/#url-input" class="block w-full text-center py-2.5 rounded-lg font-semibold text-sm border border-gray-700 bg-gray-800/40 text-gray-300 hover:border-gray-500 hover:text-white transition">Start Free</a>
-        </div>
-      </div>
-
-      <!-- Card 2: Pro (Featured / Popular) -->
-      <div class="card p-5 lg:p-6 flex flex-col justify-between h-full relative ring-2 ring-brand-500 bg-gradient-to-b from-brand-950/20 to-transparent shadow-lg shadow-brand-500/10">
-        <!-- Area 1: Title and badge -->
-        <div class="flex items-center justify-between mb-3 h-[28px]">
-          <div class="text-base font-bold text-brand-400">Pro</div>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/40">Popular</span>
-        </div>
-        <!-- Area 2: Main price -->
-        <div class="h-[44px] flex items-baseline mb-1">
-          <span class="text-3xl font-extrabold text-white tracking-tight" id="pro-price-val">$9</span>
-          <span class="text-sm font-normal text-gray-400 ml-1.5" id="pro-period-unit">/ mo</span>
-        </div>
-        <!-- Area 3: Billing info -->
-        <div class="h-[20px] mb-5 flex items-center text-xs text-brand-400/90 font-medium whitespace-nowrap" id="pro-billing-note">7-day trial · Cancel anytime</div>
-        <!-- Area 4: Features list (Standard 6 items, single-line alignment) -->
-        <ul class="border-t border-brand-500/30 pt-5 mb-6 space-y-3 flex-1 text-xs md:text-[13px] text-gray-300">
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-brand-500 font-bold shrink-0">✓</span><span>Everything in Free</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-brand-500 font-bold shrink-0">✓</span><span>5 domains weekly audit</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-brand-500 font-bold shrink-0">✓</span><span>30-day history & alerts</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-brand-500 font-bold shrink-0">✓</span><span>Professional PDF export</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-brand-500 font-bold shrink-0">✓</span><span>AI Citation Simulator (30 runs/mo)</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-brand-500 font-bold shrink-0">✓</span><span>Priority email support</span></li>
-        </ul>
-        <!-- Area 5: Action CTA button -->
-        <div class="mt-auto">
-          <button id="upgrade-pro" type="button" data-plan="pro" data-billing="monthly" data-checkout="https://www.creem.io/payment/prod_3hLh24EkJOL0jS0Jrf9zq5" class="block w-full text-center py-2.5 rounded-lg font-semibold text-sm text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 shadow-md shadow-brand-500/25 hover:shadow-brand-500/40 transition cursor-pointer">Start 7-Day Trial</button>
+        <div class="pt-4 border-t border-[#222730]">
+          <a href="/#url-input" class="btn-tactile w-full inline-flex justify-center items-center px-4 py-2.5 rounded-[4px] border border-[#222730] hover:border-[#3d4a3d] bg-[#1e2023] hover:bg-[#282a2d] font-mono text-[13px] font-medium text-[#e2e2e6]">
+            Start Free
+          </a>
         </div>
       </div>
 
-      <!-- Card 3: AI Visibility Fix Pack (Done For You) -->
-      <div class="card p-5 lg:p-6 flex flex-col justify-between h-full relative border-geo-500/30 bg-gradient-to-b from-geo-950/20 to-transparent shadow-lg shadow-geo-500/10">
-        <!-- Area 1: Title and badge -->
-        <div class="flex items-center justify-between mb-3 h-[28px]">
-          <div class="text-base font-bold text-geo-400">Fix Pack</div>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-geo-500/20 text-geo-400 border border-geo-500/40">Done For You</span>
+      <!-- Column 2: Pro (Highlighted Active Emerald Border) -->
+      <div class="card-spotlight bg-[#1a1c1f] border border-[#22c55e] rounded-[8px] p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Pro</h2>
+            <span class="px-2 py-0.5 rounded-[2px] bg-[#175428]/50 border border-[#3d4a3d] font-mono text-[11px] font-medium text-[#4be277]">Popular</span>
+          </div>
+          <div class="py-5 border-b border-[#222730]">
+            <div class="flex items-baseline gap-1.5 tabular-nums">
+              <span id="pro-price-val" class="font-[family-name:var(--font-display)] text-[40px] leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">$9</span>
+              <span id="pro-period-unit" class="font-mono text-[12px] text-[#a1a1aa]">/ mo</span>
+            </div>
+            <p id="pro-billing-note" class="mt-1.5 font-mono text-[11px] text-[#96d59d]">7-day free trial · Cancel anytime</p>
+          </div>
+          <ul class="py-5 space-y-3">
+            {[
+              'Everything in Free',
+              '5 domains weekly audit',
+              '30-day history & alerts',
+              'Professional PDF export',
+              'AI Citation Simulator (30 runs/mo)',
+              'Priority email support',
+            ].map((item) => (
+              <li class="flex items-center gap-2.5 text-[14px] leading-[20px] text-[#e2e2e6]">
+                <svg class="w-4 h-4 text-[#4be277] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <!-- Area 2: Main price -->
-        <div class="h-[44px] flex items-baseline mb-1">
-          <span class="text-3xl font-extrabold text-white tracking-tight">$49</span>
-          <span class="text-sm font-normal text-gray-400 ml-1.5">/ one-time</span>
-        </div>
-        <!-- Area 3: Billing info -->
-        <div class="h-[20px] mb-5 flex items-center text-xs text-gray-400 whitespace-nowrap">One-time payment · No subscription</div>
-        <!-- Area 4: Features list (Standard 6 items, single-line alignment) -->
-        <ul class="border-t border-geo-500/30 pt-5 mb-6 space-y-3 flex-1 text-xs md:text-[13px] text-gray-300">
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Custom llms.txt for your catalog</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Explicit AI crawler robots.txt</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Product JSON-LD schema fix</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>1-page tailored GEO audit</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Post-deploy re-audit check</span></li>
-          <li class="flex items-center gap-2 h-[22px] whitespace-nowrap"><span class="text-geo-500 font-bold shrink-0">✓</span><span>Human-made · 48h delivery</span></li>
-        </ul>
-        <!-- Area 5: Action CTA button -->
-        <div class="mt-auto">
-          <a id="fixpack-cta" href="/fixpack/" class="block w-full text-center py-2.5 rounded-lg font-semibold text-sm border border-geo-500/50 bg-geo-500/10 text-geo-300 hover:bg-geo-500 hover:text-white transition">Get Fix Pack ($49) →</a>
+        <div class="pt-4 border-t border-[#222730]">
+          <button
+            id="upgrade-pro"
+            type="button"
+            data-plan="pro"
+            data-billing="monthly"
+            data-checkout="https://www.creem.io/payment/prod_3hLh24EkJOL0jS0Jrf9zq5"
+            class="btn-tactile w-full inline-flex justify-center items-center px-4 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[13px] font-semibold text-[#003915] cursor-pointer"
+          >
+            Start 7-Day Trial
+          </button>
         </div>
       </div>
-    </div>
 
-    <!-- Studio & Agency Callout Bar -->
-    <div class="card p-5 md:p-6 mb-12 border-gray-700/60 bg-gradient-to-r from-gray-900/90 via-gray-800/50 to-gray-900/90 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex-1">
-        <div class="flex items-center gap-2 mb-1.5">
-          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Enterprise & Teams</span>
-          <h3 class="text-base font-semibold text-white">Studio & Agency Plans</h3>
+      <!-- Column 3: Fix Pack -->
+      <div class="card-spotlight bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Fix Pack</h2>
+            <span class="px-2 py-0.5 rounded-[2px] bg-[#1e2023] border border-[#222730] font-mono text-[11px] font-medium text-[#bccbb9]">Done For You</span>
+          </div>
+          <div class="py-5 border-b border-[#222730]">
+            <div class="flex items-baseline gap-1.5 tabular-nums">
+              <span class="font-[family-name:var(--font-display)] text-[40px] leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">$49</span>
+              <span class="font-mono text-[12px] text-[#a1a1aa]">/ one-time</span>
+            </div>
+            <p class="mt-1.5 font-mono text-[11px] text-[#a1a1aa]">One-time payment · No subscription</p>
+          </div>
+          <ul class="py-5 space-y-3">
+            {[
+              'Custom llms.txt for your catalog',
+              'Explicit AI crawler robots.txt',
+              'Product JSON-LD schema fix',
+              '1-page tailored GEO audit',
+              'Post-deploy re-audit check',
+              'Human-made · 48h delivery',
+            ].map((item) => (
+              <li class="flex items-center gap-2.5 text-[14px] leading-[20px] text-[#e2e2e6]">
+                <svg class="w-4 h-4 text-[#4be277] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p class="text-sm text-gray-400 leading-relaxed">
-          Need higher frequency, 15+ domains, or white-label reports? Studio ($29/mo) and Agency ($59/mo) plans include daily/hourly audits, team workspaces, and dedicated API access.
+        <div class="pt-4 border-t border-[#222730]">
+          <a id="fixpack-cta" href="/fixpack/" class="btn-tactile w-full inline-flex justify-center items-center px-4 py-2.5 rounded-[4px] border border-[#3d4a3d] bg-[#175428]/30 hover:bg-[#175428]/60 font-mono text-[13px] font-medium text-[#4be277]">
+            Get Fix Pack ($49) →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Enterprise & Teams Horizontal Telemetry Bar -->
+    <section class="scroll-reveal card-spotlight bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#1e2023] border border-[#222730] font-mono text-[11px] font-medium text-[#4be277]">Enterprise &amp; Teams</span>
+          <h3 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Studio &amp; Agency Plans</h3>
+        </div>
+        <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
+          Studio ($29/mo, 15 domains, daily audits, API access) and Agency ($59/mo, 50 domains, hourly audits, team workspace, white-label reports).
         </p>
       </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="#feature-comparison" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 hover:border-gray-500 hover:text-white transition text-center">Compare Plans</a>
-        <button id="upgrade-studio" type="button" data-plan="studio" data-billing="monthly" data-checkout="https://www.creem.io/payment/prod_yvmQsDZnoKHNXtDpJt51x" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm transition cursor-pointer text-center whitespace-nowrap">Start Studio Trial</button>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="#feature-comparison" class="btn-tactile px-4 py-2 rounded-[4px] border border-[#222730] hover:border-[#3d4a3d] bg-[#1e2023] hover:bg-[#282a2d] font-mono text-[12px] font-medium text-[#e2e2e6]">
+          Compare Plans
+        </a>
+        <button
+          id="upgrade-studio"
+          type="button"
+          data-plan="studio"
+          data-billing="monthly"
+          data-checkout="https://www.creem.io/payment/prod_yvmQsDZnoKHNXtDpJt51x"
+          class="btn-tactile px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[12px] font-semibold text-[#003915] cursor-pointer whitespace-nowrap"
+        >
+          Start Studio Trial
+        </button>
       </div>
-    </div>
+    </section>
 
-    <!-- Comparison table -->
-    <div id="feature-comparison" class="card p-6 md:p-8 mb-12 scroll-mt-6">
-      <h2 class="text-xl font-bold mb-6 text-center">Feature Comparison</h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b border-gray-700">
-              <th scope="col" class="text-left py-3 text-gray-400 font-medium">Feature</th>
-              <th scope="col" class="text-center py-3 text-gray-400 font-medium">Free</th>
-              <th scope="col" class="text-center py-3 text-brand-400 font-medium">Pro</th>
-              <th scope="col" class="text-center py-3 text-geo-400 font-medium">Studio</th>
-              <th scope="col" class="text-center py-3 text-gray-300 font-medium">Agency</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-700/50">
-            <tr><td class="py-2.5 text-gray-300">Single URL audit</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">11 dimensions, 85 checks</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">Fix file generator</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">CLI & MCP Server</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">Automated audits</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-300">Weekly</td><td class="text-center text-gray-300">Daily</td><td class="text-center text-gray-300">Hourly</td></tr>
-            <tr><td class="py-2.5 text-gray-300">Audit history</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-300">30 days</td><td class="text-center text-gray-300">12 months</td><td class="text-center text-gray-300">Unlimited</td></tr>
-            <tr><td class="py-2.5 text-gray-300">Regression alerts</td><td class="text-center text-gray-400">—</td><td class="text-center">✓</td><td class="text-center text-gray-300">✓</td><td class="text-center text-gray-300">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">PDF export</td><td class="text-center text-gray-400">—</td><td class="text-center">✓</td><td class="text-center text-gray-300">✓</td><td class="text-center text-gray-300">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">Competitor comparison</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-300">✓</td><td class="text-center text-gray-300">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">API access</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-300">✓</td><td class="text-center text-gray-300">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">Team workspace</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-300">✓</td></tr>
-            <tr><td class="py-2.5 text-gray-300">White-label reports</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-400">—</td><td class="text-center text-gray-300">✓</td></tr>
-            <tr class="font-semibold"><td class="py-2.5 text-white">Domains</td><td class="text-center text-gray-300">1</td><td class="text-center text-brand-400">5</td><td class="text-center text-geo-400">15</td><td class="text-center text-gray-300">50</td></tr>
-            <tr class="font-semibold"><td class="py-2.5 text-white">Price</td><td class="text-center text-gray-300">$0</td><td class="text-center text-brand-400">$9/mo</td><td class="text-center text-geo-400">$29/mo</td><td class="text-center text-gray-300">$59/mo</td></tr>
-          </tbody>
-        </table>
+    <!-- Dense Telemetry Feature Comparison Table -->
+    <section id="feature-comparison" class="scroll-reveal space-y-4 scroll-mt-16">
+      <div class="flex items-center justify-between">
+        <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">Feature Comparison</h2>
+        <span class="font-mono text-[11px] tracking-[0.04em] text-[#869585]">TELEMETRY MATRIX</span>
       </div>
-      <div class="mt-6 pt-4 border-t border-gray-700/50 flex flex-wrap justify-between items-center gap-3 text-xs text-gray-400">
-        <div>All paid plans include a 7-day free trial · Cancel anytime</div>
-        <button id="upgrade-agency" type="button" data-plan="agency" data-billing="monthly" data-checkout="https://www.creem.io/payment/prod_7Itt3xoxDKLaItFqjfhv7x" class="px-4 py-2 rounded-lg border border-gray-700 bg-gray-800/80 hover:border-indigo-500 hover:text-white text-gray-300 transition cursor-pointer font-medium">Start Agency Trial ($59/mo) →</button>
+      <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#222730] bg-[#0c0e11]">
+                <th scope="col" class="py-3 px-4 font-mono text-[12px] font-medium text-[#a1a1aa]">Feature</th>
+                <th scope="col" class="py-3 px-4 font-mono text-[12px] font-medium text-[#e2e2e6]">Free</th>
+                <th scope="col" class="py-3 px-4 font-mono text-[12px] font-medium text-[#4be277]">Pro</th>
+                <th scope="col" class="py-3 px-4 font-mono text-[12px] font-medium text-[#e2e2e6]">Studio</th>
+                <th scope="col" class="py-3 px-4 font-mono text-[12px] font-medium text-[#e2e2e6]">Agency</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#222730] tabular-nums text-[14px]">
+              {[
+                ['Single URL audit', true, true, true, true],
+                ['11 dimensions, 85 checks', true, true, true, true],
+                ['Fix file generator', true, true, true, true],
+                ['CLI & MCP Server', true, true, true, true],
+                ['Automated audits', '—', 'Weekly', 'Daily', 'Hourly'],
+                ['Audit history', '—', '30 days', '12 months', 'Unlimited'],
+                ['Regression alerts', '—', true, true, true],
+                ['PDF export', '—', true, true, true],
+                ['Competitor comparison', '—', '—', true, true],
+                ['API access', '—', '—', true, true],
+                ['Team workspace', '—', '—', '—', true],
+                ['White-label reports', '—', '—', '—', true],
+              ].map((row) => (
+                <tr class="hover:bg-[#282a2d]/50 transition-colors">
+                  <td class="py-3 px-4 text-[#e2e2e6]">{row[0]}</td>
+                  {row.slice(1).map((cell) => (
+                    <td class="py-3 px-4">
+                      {cell === true ? (
+                        <svg class="w-4 h-4 text-[#4be277]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Included"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                      ) : cell === '—' ? (
+                        <span class="font-mono text-[12px] text-[#869585]">—</span>
+                      ) : (
+                        <span class="font-mono text-[12px] text-[#e2e2e6]">{cell}</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              <tr class="hover:bg-[#282a2d]/50 transition-colors">
+                <td class="py-3 px-4 font-medium text-[#e2e2e6]">Domains</td>
+                <td class="py-3 px-4 font-mono text-[12px] text-[#e2e2e6]">1</td>
+                <td class="py-3 px-4 font-mono text-[12px] text-[#4be277]">5</td>
+                <td class="py-3 px-4 font-mono text-[12px] text-[#96d59d]">15</td>
+                <td class="py-3 px-4 font-mono text-[12px] text-[#e2e2e6]">50</td>
+              </tr>
+              <tr class="bg-[#0c0e11]/70">
+                <td class="py-3 px-4 font-mono text-[12px] font-medium text-[#e2e2e6]">Price</td>
+                <td class="py-3 px-4 font-mono text-[12px] text-[#e2e2e6]">$0</td>
+                <td class="py-3 px-4 font-mono text-[12px] font-semibold text-[#4be277]">$9/mo</td>
+                <td class="py-3 px-4 font-mono text-[12px] text-[#e2e2e6]">$29/mo</td>
+                <td class="py-3 px-4 font-mono text-[12px] text-[#e2e2e6]">$59/mo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3.5 bg-[#0c0e11] border-t border-[#222730] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <span class="font-mono text-[11px] text-[#a1a1aa]">All monthly paid plans include a 7-day free trial · Cancel anytime</span>
+          <button
+            id="upgrade-agency"
+            type="button"
+            data-plan="agency"
+            data-billing="monthly"
+            data-checkout="https://www.creem.io/payment/prod_7Itt3xoxDKLaItFqjfhv7x"
+            class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[12px] font-semibold text-[#003915] cursor-pointer"
+          >
+            Start Agency Trial ($59/mo) →
+          </button>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- FAQ -->
-    <div class="max-w-2xl mx-auto">
-      <h2 class="text-2xl font-bold text-center mb-6">Pricing FAQ</h2>
-      <div class="space-y-4">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Is GeoScore really free?</h3>
-          <p class="text-sm text-gray-400">Single browser audits, the CLI, and the MCP Server are free. Sign-in is optional; Pro monitoring and history are paid. The source code is MIT-licensed on GitHub.</p>
+    <!-- Compact 2-Column Pricing FAQ Grid -->
+    <section class="scroll-reveal space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">Pricing FAQ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Is GeoScore really free?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Single browser audits, the CLI, and the MCP Server are free. Sign-in is optional; Pro monitoring and history are paid. The source code is MIT-licensed on GitHub.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Do I need a credit card to start?</h3>
-          <p class="text-sm text-gray-400">No credit card required for the Free plan. Pro monthly includes a 7-day free trial — your card is only charged after the trial ends. Pro annual is paid upfront for $79 and does not include a trial.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Do I need a credit card to start?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">No credit card required for the Free plan. Pro monthly includes a 7-day free trial — your card is only charged after the trial ends. Pro annual is paid upfront for $79 and does not include a trial.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Can I cancel anytime?</h3>
-          <p class="text-sm text-gray-400">Yes. Cancel anytime from the customer portal. You keep access until the end of your billing period.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Can I cancel anytime?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. Cancel anytime from the customer portal. You keep access until the end of your billing period.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">How is GeoScore different from closed-source GEO monitoring tools?</h3>
-          <p class="text-sm text-gray-400">GeoScore is open-source (MIT): a CLI and MCP Server you can point at any LLM endpoint, plus prompt injection detection in the free browser audit. Closed-source monitoring suites are billed as monthly per-domain subscriptions and keep their scoring logic closed. They report what AI engines say about you; GeoScore audits what your site gives those engines to work with — 11 dimensions, with fix files you can apply yourself.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How is GeoScore different from closed-source GEO monitoring tools?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">GeoScore is open-source (MIT): a CLI and MCP Server you can point at any LLM endpoint, plus prompt injection detection in the free browser audit. Closed-source monitoring suites are billed as monthly per-domain subscriptions and keep their scoring logic closed. They report what AI engines say about you; GeoScore audits what your site gives those engines to work with — 11 dimensions, with fix files you can apply yourself.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Do you handle VAT and taxes?</h3>
-          <p class="text-sm text-gray-400">Yes. As a Merchant of Record, our payment partner Creem handles VAT, GST, and sales tax compliance in 190+ countries. You don't need to worry about tax forms.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Do you handle VAT and taxes?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. As a Merchant of Record, our payment partner Creem handles VAT, GST, and sales tax compliance in 190+ countries. You don't need to worry about tax forms.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Can you just do the fixes for me?</h3>
-          <p class="text-sm text-gray-400">Yes. The <a href="/fixpack/" class="text-brand-400 hover:underline">AI Visibility Fix Pack</a> is a one-time $49 done-for-you service: a custom llms.txt built from your catalog, explicit AI-crawler rules for robots.txt, Product schema for one best-seller, a 1-page audit, and a re-audit after you deploy. Communicate directly via email (<a href="mailto:hello@geoscore.help" class="text-brand-400 hover:underline">hello@geoscore.help</a>) with a free diagnosis first, delivered in 48 hours.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Can you just do the fixes for me?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. The <a href="/fixpack/" class="text-[#4be277] hover:underline">AI Visibility Fix Pack</a> is a one-time $49 done-for-you service: a custom llms.txt built from your catalog, explicit AI-crawler rules for robots.txt, Product schema for one best-seller, a 1-page audit, and a re-audit after you deploy. Communicate directly via email (<a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>) with a free diagnosis first, delivered in 48 hours.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Are Studio and Agency plans available?</h3>
-          <p class="text-sm text-gray-400">Yes. Studio ($29/mo) and Agency ($59/mo) plans are available with 7-day free trials. They include higher audit frequencies, more domains, and team features.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2 md:col-span-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Are Studio and Agency plans available?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. Studio ($29/mo) and Agency ($59/mo) plans are available with 7-day free trials. They include higher audit frequencies, more domains, and team features.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'GeoScore Pro',
     serviceType: 'GEO (Generative Engine Optimization) Audit & Monitoring SaaS',
-    provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' },
+    provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
     description: 'GEO audit tool with automated monitoring, regression alerts, and PDF export',
     offers: [
       { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free', availability: 'https://schema.org/InStock' },
@@ -268,9 +352,26 @@ import Layout from '../layouts/Layout.astro';
 
 <script>
   import { showToast } from '../scripts/toast.js';
+
+  function prefersReducedMotion() {
+    return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function updateSlidingPill(tablist, activeTab, indicatorEl, instant) {
+    if (!tablist || !activeTab || !indicatorEl) return;
+    const x = activeTab.offsetLeft;
+    const w = activeTab.offsetWidth;
+    if (instant || prefersReducedMotion()) {
+      indicatorEl.style.transition = 'none';
+      indicatorEl.style.transform = `translateX(${x}px) scaleX(${w})`;
+      void indicatorEl.offsetWidth;
+      indicatorEl.style.transition = '';
+    } else {
+      indicatorEl.style.transform = `translateX(${x}px) scaleX(${w})`;
+    }
+  }
+
   // Pro / Studio / Agency checkout: each plan/period starts its Creem checkout.
-  // The trial_started beacon fires right before navigation (API path and static fallback alike) so
-  // the CTA -> checkout step is not lost when the browser leaves the page.
   async function startCheckout(btn) {
     const period = btn.getAttribute('data-billing') || 'monthly';
     const plan = btn.getAttribute('data-plan') || 'pro';
@@ -281,11 +382,9 @@ import Layout from '../layouts/Layout.astro';
     }
     const token = localStorage.getItem('geoscore_token');
     if (!token) {
-      // 2026-10-23: remember which plan they picked. The login flow reloads the
-      // page, so without this the user had to find and click the price again.
       try {
         localStorage.setItem('geoscore_pending_checkout', JSON.stringify({ plan: plan, period: period, ts: Date.now() }));
-      } catch (e) { /* storage blocked: the old double-click flow still works */ }
+      } catch (e) { /* storage blocked: fallback double-click flow works */ }
       if (window.geoscoreAuth) {
         window.geoscoreAuth.openAuthModal();
       } else {
@@ -296,18 +395,14 @@ import Layout from '../layouts/Layout.astro';
     const successUrl = location.origin + '/pricing/?checkout=success';
     const leave = function (url) {
       if (window.geoTrack) {
-        // transport_type beacon: the page unloads right after this, so the event
-        // must survive on sendBeacon instead of a normal gtag round trip.
-        // checkout_started marks the funnel step between CTA click and Creem:
-        // without it, "clicked but never reached checkout" was invisible.
         window.geoTrack('checkout_started', { cta_id: ctaId, plan: plan, billing_period: period, source_type: sourceType, transport_type: 'beacon' });
-        window.geoTrack('trial_started', { cta_id: ctaId, plan: plan, billing_period: period, source_type: sourceType, transport_type: 'beacon' });
+        if (period !== 'annual') {
+          window.geoTrack('trial_started', { cta_id: ctaId, plan: plan, billing_period: period, source_type: sourceType, transport_type: 'beacon' });
+        }
       }
       window.location.href = url;
     };
     const fallbackUrl = btn.getAttribute('data-checkout');
-    // Create a Creem checkout session bound to this account via the Worker;
-    // fall back to the static checkout link if the API is unavailable.
     if (window.geoscoreAuth && window.geoscoreAuth.api) {
       const original = btn.innerHTML;
       btn.disabled = true;
@@ -326,32 +421,34 @@ import Layout from '../layouts/Layout.astro';
     }
     if (fallbackUrl) leave(fallbackUrl);
   }
+
   const planButtons = document.querySelectorAll('[data-billing]');
   for (let i = 0; i < planButtons.length; i++) {
     planButtons[i].addEventListener('click', function () { startCheckout(this); });
   }
 
   // Global Billing Cycle Toggle (Monthly / Annual)
+  const billingTablist = document.getElementById('billing-tablist');
+  const billingIndicator = document.getElementById('billing-pill-indicator');
   const btnMonthly = document.getElementById('billing-cycle-monthly');
   const btnAnnual = document.getElementById('billing-cycle-annual');
   const proPriceVal = document.getElementById('pro-price-val');
   const proPeriodUnit = document.getElementById('pro-period-unit');
   const proBillingNote = document.getElementById('pro-billing-note');
   const proBtn = document.getElementById('upgrade-pro');
+  let activeCycle = 'monthly';
 
-  function setBillingCycle(cycle) {
+  function setBillingCycle(cycle, instant) {
     if (!proPriceVal || !proBtn) return;
-    if (cycle === 'annual') {
+    activeCycle = cycle === 'annual' ? 'annual' : 'monthly';
+    const isAnnual = activeCycle === 'annual';
+    if (isAnnual) {
       proPriceVal.textContent = '$79';
       if (proPeriodUnit) proPeriodUnit.textContent = '/ yr';
       if (proBillingNote) proBillingNote.textContent = 'Annual $79 · Save $29';
       proBtn.setAttribute('data-billing', 'annual');
       proBtn.setAttribute('data-checkout', 'https://www.creem.io/payment/prod_2OZLydXjeAKD3HyVY20eEN');
       proBtn.textContent = 'Subscribe Now';
-      if (btnMonthly && btnAnnual) {
-        btnAnnual.className = 'py-1.5 px-5 rounded-lg font-medium transition cursor-pointer bg-brand-500 text-white shadow-sm flex items-center gap-2';
-        btnMonthly.className = 'py-1.5 px-5 rounded-lg font-medium transition cursor-pointer text-gray-400 hover:text-white flex items-center gap-1.5';
-      }
     } else {
       proPriceVal.textContent = '$9';
       if (proPeriodUnit) proPeriodUnit.textContent = '/ mo';
@@ -359,57 +456,71 @@ import Layout from '../layouts/Layout.astro';
       proBtn.setAttribute('data-billing', 'monthly');
       proBtn.setAttribute('data-checkout', 'https://www.creem.io/payment/prod_3hLh24EkJOL0jS0Jrf9zq5');
       proBtn.textContent = 'Start 7-Day Trial';
-      if (btnMonthly && btnAnnual) {
-        btnMonthly.className = 'py-1.5 px-5 rounded-lg font-medium transition cursor-pointer bg-brand-500 text-white shadow-sm flex items-center gap-1.5';
-        btnAnnual.className = 'py-1.5 px-5 rounded-lg font-medium transition cursor-pointer text-gray-400 hover:text-white flex items-center gap-2';
-      }
+    }
+    if (!instant && typeof window.geoAnimateSwap === 'function') {
+      window.geoAnimateSwap(proPriceVal, 'price-roll-in');
+    }
+    if (btnMonthly && btnAnnual) {
+      btnMonthly.setAttribute('aria-selected', isAnnual ? 'false' : 'true');
+      btnAnnual.setAttribute('aria-selected', isAnnual ? 'true' : 'false');
+      btnMonthly.classList.toggle('text-[#e2e2e6]', !isAnnual);
+      btnMonthly.classList.toggle('text-[#a1a1aa]', isAnnual);
+      btnMonthly.classList.toggle('hover:text-[#e2e2e6]', isAnnual);
+      btnAnnual.classList.toggle('text-[#e2e2e6]', isAnnual);
+      btnAnnual.classList.toggle('text-[#a1a1aa]', !isAnnual);
+      btnAnnual.classList.toggle('hover:text-[#e2e2e6]', !isAnnual);
+      updateSlidingPill(billingTablist, isAnnual ? btnAnnual : btnMonthly, billingIndicator, instant);
     }
   }
 
   if (btnMonthly) {
-    btnMonthly.addEventListener('click', function () { setBillingCycle('monthly'); });
+    btnMonthly.addEventListener('click', function () { setBillingCycle('monthly', false); });
   }
   if (btnAnnual) {
-    btnAnnual.addEventListener('click', function () { setBillingCycle('annual'); });
+    btnAnnual.addEventListener('click', function () { setBillingCycle('annual', false); });
   }
 
-  // Creem sends the buyer back here with ?checkout=success. Report it once per
-  // session: a refresh must not re-report the same conversion.
+  function syncPill(instant) {
+    if (billingTablist && billingIndicator && btnMonthly && btnAnnual) {
+      updateSlidingPill(billingTablist, activeCycle === 'annual' ? btnAnnual : btnMonthly, billingIndicator, instant);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { syncPill(true); });
+  } else {
+    syncPill(true);
+  }
+  window.addEventListener('resize', function () { syncPill(true); });
+
   if (new URLSearchParams(location.search).get('checkout') === 'success') {
     let alreadyReported = false;
     try {
       alreadyReported = sessionStorage.getItem('geoscore_checkout_returned') === '1';
       if (!alreadyReported) sessionStorage.setItem('geoscore_checkout_returned', '1');
-    } catch (e) { /* storage unavailable: report anyway rather than lose the event */ }
+    } catch (e) { /* storage unavailable */ }
     if (!alreadyReported && window.geoTrack) {
       window.geoTrack('checkout_returned', {
         source_type: window.geoSource ? window.geoSource() : 'other',
         transport_type: 'beacon',
       });
     }
-    // 2026-10-23: this used to fire an event and change nothing visible. A buyer
-    // landed back on the same four plan cards with no confirmation that the
-    // payment worked — the highest-intent moment in the funnel was a blank.
     renderCheckoutSuccess();
   }
 
   function renderCheckoutSuccess() {
-    const host = document.querySelector('section');
+    const host = document.querySelector('main > div') || document.querySelector('section');
     if (!host || document.getElementById('checkout-success')) return;
     const box = document.createElement('div');
     box.id = 'checkout-success';
     box.setAttribute('role', 'status');
-    box.className = 'card p-6 mb-8 border-geo-500/40 bg-geo-500/10';
+    box.className = 'bg-[#1a1c1f] border border-[#3d4a3d] rounded-[8px] p-6 mb-8';
     box.innerHTML =
-      '<h2 class="text-lg font-bold text-white mb-2">Payment received — your subscription is active</h2>' +
-      '<p class="text-sm text-gray-300 mb-4">Your account is upgraded. The monitoring panel lives on the home page — run one audit and monitoring, history and AI visibility open up.</p>' +
-      '<a href="/#pro-monitor-root" class="inline-block px-4 py-2 rounded-lg bg-geo-500 hover:bg-geo-600 text-white text-sm font-semibold transition">Open the monitoring panel →</a>';
+      '<h2 class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6] mb-2">Payment received — your subscription is active</h2>' +
+      '<p class="text-[14px] text-[#a1a1aa] mb-4">Your account is upgraded. The monitoring panel lives on the home page — run one audit and monitoring, history and AI visibility open up.</p>' +
+      '<a href="/#pro-monitor-root" class="btn-tactile inline-flex items-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[12px] font-semibold text-[#003915]">Open the monitoring panel →</a>';
     host.insertBefore(box, host.firstChild);
   }
 
-  // Resume a checkout that was interrupted by the sign-in flow. Both auth paths
-  // in public/scripts/auth.js end with location.reload(), so the only reliable
-  // place to continue is page load.
   (function resumePendingCheckout() {
     let pending = null;
     try {
@@ -420,7 +531,7 @@ import Layout from '../layouts/Layout.astro';
     if (!localStorage.getItem('geoscore_token')) return;
     if (Date.now() - pending.ts > 10 * 60 * 1000) return;
     if (pending.plan === 'pro' && pending.period === 'annual') {
-      setBillingCycle('annual');
+      setBillingCycle('annual', true);
     }
     const selector = pending.plan
       ? '[data-plan="' + pending.plan + '"][data-billing="' + pending.period + '"]'
@@ -429,8 +540,6 @@ import Layout from '../layouts/Layout.astro';
     if (btn) startCheckout(btn);
   })();
 
-  // Funnel instrumentation (2026-10-23 rebuild): the pricing page itself had no
-  // view event, so the top of the paid funnel could not be measured at all.
   if (window.geoTrack) {
     window.geoTrack('pricing_viewed', { source_type: window.geoSource ? window.geoSource() : 'other' });
   }

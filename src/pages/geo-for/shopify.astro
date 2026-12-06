@@ -4,7 +4,7 @@ import demo from '../../../data/demo-report.json';
 ---
 <Layout
   title="GEO for Shopify — Optimize Your Store for ChatGPT & AI Search | GeoScore"
-  description="Audit and optimize your Shopify store for ChatGPT, Perplexity, and AI shopping agents. Configure llms.txt via Content > Files and URL redirects, templates/robots.txt.liquid, and Product JSON-LD."
+  description="Audit and optimize your Shopify store for ChatGPT and AI shopping agents. Configure llms.txt redirects, templates/robots.txt.liquid, and Product JSON-LD."
   schema={[
     {
       '@context': 'https://schema.org',
@@ -45,59 +45,139 @@ import demo from '../../../data/demo-report.json';
     }
   ]}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
-        Platform Guide · Shopify
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">GEO for Shopify</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">
-        Make your Shopify catalog readable to ChatGPT Shopping, Perplexity, and Claude. Audit your store in seconds and deploy clean <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code>, <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">robots.txt.liquid</code>, and <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">Product</code> schema.
-      </p>
+  <div class="space-y-8">
+    <!-- Platform Guide Switcher Strip -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="Platform Guides" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/geo-for/shopify/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          Shopify
+        </a>
+        <a href="/geo-for/wordpress/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          WordPress
+        </a>
+        <a href="/geo-for/nextjs/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          Next.js
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Audit Your Shopify Store Now</h2>
-      <p class="text-gray-400 mb-6">Enter your Shopify store domain to run the 11-dimension GEO audit (crawler access, llms.txt, schema, and E-E-A-T):</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="e.g. yourstore.com" aria-label="Enter Shopify store URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- Compact Hero Command Bar -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          Platform Guide · Shopify
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        GEO for Shopify
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="e.g. yourstore.com" aria-label="Enter Shopify store URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">Audit Store</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">Audit Store</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">See a sample report — {demo.host} scored {demo.score}/100 ({demo.level}), {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Zero-CLS Audit Loading Skeleton -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">SCANNING <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Connecting to server</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Fetching robots.txt &amp; AI directives</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Analyzing llms.txt &amp; AI guidance</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Parsing structured data &amp; schema</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Checking meta tags &amp; social signals</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Evaluating content &amp; E-E-A-T signals</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Calculating final score</span></div>
+        </div>
       </div>
     </div>
 
-    <p class="text-xs text-gray-500 mb-10 text-center">
-      <a href="/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">See a sample report</a>
-      &mdash; {demo.host} scored <span class="text-geo-400 font-semibold">{demo.score}/100 ({demo.level})</span>, {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%.
-    </p>
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">1. Publish <code class="text-geo-400">llms.txt</code> via Content &gt; Files + URL Redirect</h2>
-      <p class="text-gray-400 mb-4">
-        Shopify does not let you drop arbitrary static text files directly into the root directory. The cleanest, platform-native workflow is to upload your file to Shopify's CDN and map <code class="bg-white/5 px-1.5 py-0.5 rounded">/llms.txt</code> to it:
+    <!-- Step 1 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          1. Publish <code class="font-mono text-[#4be277]">llms.txt</code> via Content &gt; Files + URL Redirect
+        </h2>
+        <button type="button" data-copy-target="shopify-llms" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        Shopify does not let you drop arbitrary static text files directly into the root directory. The cleanest, platform-native workflow is to upload your file to Shopify's CDN and map <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">/llms.txt</code> to it:
       </p>
-      <ol class="space-y-3 text-sm text-gray-300 list-decimal list-inside mb-4">
-        <li>Create a concise <code class="bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> describing your store, best-selling collections, shipping/return policies, and key product links.</li>
-        <li>In Shopify Admin, open <strong class="text-white">Content &gt; Files</strong>, upload <code class="bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code>, and copy its generated CDN URL.</li>
-        <li>Create a redirect from <code class="bg-white/5 px-1.5 py-0.5 rounded">/llms.txt</code> to that CDN URL in <strong class="text-white">Online Store &gt; Navigation &gt; View URL redirects</strong> (or <strong class="text-white">Content &gt; Menus &gt; URL Redirects</strong>).</li>
+      <ol class="space-y-2.5 text-[14px] text-[#d4d4d8] list-decimal list-inside">
+        <li>Create a concise <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> describing your store, best-selling collections, shipping/return policies, and key product links.</li>
+        <li>In Shopify Admin, open <strong class="text-[#e2e2e6]">Content &gt; Files</strong>, upload <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code>, and copy its generated CDN URL.</li>
+        <li>Create a redirect from <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">/llms.txt</code> to that CDN URL in <strong class="text-[#e2e2e6]">Online Store &gt; Navigation &gt; View URL redirects</strong> (or <strong class="text-[#e2e2e6]">Content &gt; Menus &gt; URL Redirects</strong>).</li>
       </ol>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code># Your Store Name
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="shopify-llms"># Your Store Name
 
-> Concise summary of what your Shopify store sells, shipping regions, and warranty.
+&gt; Concise summary of what your Shopify store sells, shipping regions, and warranty.
 
 ## Key Collections
 - [Best Sellers](https://yourstore.com/collections/best-sellers): Top products
 - [Shipping &amp; Returns](https://yourstore.com/pages/shipping): Delivery and return policy</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">2. Configure AI Crawlers in <code class="text-geo-400">templates/robots.txt.liquid</code></h2>
-      <p class="text-gray-400 mb-4">
-        Shopify supports customizing <code class="bg-white/5 px-1.5 py-0.5 rounded">/robots.txt</code> through <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">templates/robots.txt.liquid</code>. Always preserve <code class="bg-white/5 px-1.5 py-0.5 rounded">{"{{ robots.default_groups }}"}</code> so checkout and cart protections stay intact, then add explicit AI search crawler directives:
+    <!-- Step 2 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          2. Configure AI Crawlers in <code class="font-mono text-[#4be277]">templates/robots.txt.liquid</code>
+        </h2>
+        <button type="button" data-copy-target="shopify-robots" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        Shopify supports customizing <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">/robots.txt</code> through <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">templates/robots.txt.liquid</code>. Always preserve <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">{"{{ robots.default_groups }}"}</code> so checkout and cart protections stay intact, then add explicit AI search crawler directives:
       </p>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code>{`{% for group in robots.default_groups %}
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="shopify-robots">{`{% for group in robots.default_groups %}
   {{- group.user_agent -}}
   {% for rule in group.rules %}
     {{- rule -}}
@@ -121,14 +201,24 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /`}</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">3. Validate <code class="text-geo-400">Product</code> JSON-LD on Product Templates</h2>
-      <p class="text-gray-400 mb-4">
-        Keep <code class="bg-white/5 px-1.5 py-0.5 rounded">Product</code> structured data strictly inside product templates using <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">{"{% if template contains 'product' %}"}</code> (or inside your <code class="bg-white/5 px-1.5 py-0.5 rounded">sections/main-product.liquid</code>). Ensure every variant includes price, currency, availability, and identifiers (<code class="bg-white/5 px-1.5 py-0.5 rounded">sku</code>, <code class="bg-white/5 px-1.5 py-0.5 rounded">gtin</code>, or <code class="bg-white/5 px-1.5 py-0.5 rounded">mpn</code>).
+    <!-- Step 3 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          3. Validate <code class="font-mono text-[#4be277]">Product</code> JSON-LD on Product Templates
+        </h2>
+        <button type="button" data-copy-target="shopify-schema" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        Keep <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Product</code> structured data strictly inside product templates using <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">{"{% if template contains 'product' %}"}</code> (or inside your <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">sections/main-product.liquid</code>). Ensure every variant includes price, currency, availability, and identifiers (<code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">sku</code>, <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">gtin</code>, or <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">mpn</code>).
       </p>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code>{`{% if template contains 'product' %}
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="shopify-schema">{`{% if template contains 'product' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -147,45 +237,56 @@ Allow: /`}</code></pre>
 }
 </script>
 {% endif %}`}</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8 border-brand-500/40 bg-brand-500/5 text-center">
-      <h2 class="text-2xl font-bold mb-3">Want Us to Fix Your Shopify Store for You?</h2>
-      <p class="text-gray-300 max-w-2xl mx-auto mb-6">
-        Get the <strong class="text-white">$49 AI Visibility Fix Pack</strong> — completed &amp; validated Product JSON-LD for your best-seller, a line-by-line <code class="bg-white/10 px-1.5 py-0.5 rounded">robots.txt</code> diagnosis, a curated <code class="bg-white/10 px-1.5 py-0.5 rounded">llms.txt</code> ready for <code class="bg-white/10 px-1.5 py-0.5 rounded">Content &gt; Files</code>, and a post-deploy re-audit in 48 hours.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-3">
-        <a href="/fixpack/" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
-          Get $49 AI Visibility Fix Pack →
-        </a>
-        <a href="mailto:hello@geoscore.help?subject=Shopify%20Fix%20Pack%20Diagnosis" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-gray-200 bg-white/10 hover:bg-white/20 transition">
-          Email hello@geoscore.help
-        </a>
-      </div>
-    </div>
-
-    <div class="max-w-2xl mx-auto mb-10">
-      <h2 class="text-2xl font-bold text-center mb-6">Shopify GEO FAQ</h2>
-      <div class="space-y-4">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">How do I add llms.txt to a Shopify store?</h3>
-          <p class="text-sm text-gray-400">Upload your llms.txt file under Content &gt; Files in Shopify Admin to get its CDN URL, then create a URL Redirect from /llms.txt to that CDN file URL under Online Store &gt; Navigation &gt; View URL redirects (or Content &gt; Menus &gt; URL Redirects). Because Shopify serves static assets from its CDN, redirecting /llms.txt to the uploaded file makes it reachable at your root domain.</p>
+    <!-- Fix Pack CTA -->
+    <section class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6 sm:p-8 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-[family-name:var(--font-display)] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+            Want Us to Fix Your Shopify Store for You?
+          </h2>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            Get the <strong class="text-[#e2e2e6]">$49 AI Visibility Fix Pack</strong> — completed &amp; validated Product JSON-LD for your best-seller, a line-by-line <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">robots.txt</code> diagnosis, a curated <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> ready for <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Content &gt; Files</code>, and a post-deploy re-audit in 48 hours.
+          </p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">How do I allow GPTBot and ClaudeBot in Shopify robots.txt?</h3>
-          <p class="text-sm text-gray-400">In Shopify Admin, go to Online Store &gt; Themes &gt; Edit code &gt; Templates &gt; Add a new template and select robots.txt to create templates/robots.txt.liquid. Keep {"{{ robots.default_groups }}"} intact and append explicit Allow rules for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended.</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Where should Product JSON-LD live in a Shopify theme?</h3>
-          <p class="text-sm text-gray-400">Place Product JSON-LD inside your product template or main-product section guarded by template contains 'product', rather than on the homepage. Include every variant offer with price, priceCurrency, availability, and product identifiers such as sku, gtin, or mpn so AI shopping surfaces can match your items accurately.</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Why does Shopify need a manual GEO check if it generates default SEO tags?</h3>
-          <p class="text-sm text-gray-400">Shopify default themes often omit variant-level identifiers (sku, gtin, mpn), serve generic llms.txt endpoints without store catalog facts, or lose structured data when third-party apps inject conflicting blocks. A live audit verifies what AI crawlers actually parse on your store.</p>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="/fixpack/" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap">
+            Get $49 AI Visibility Fix Pack →
+          </a>
+          <a href="mailto:hello@geoscore.help?subject=Shopify%20Fix%20Pack%20Diagnosis" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px] whitespace-nowrap">
+            Email hello@geoscore.help
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">Shopify GEO FAQ</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">FAQ · 4 ITEMS</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How do I add llms.txt to a Shopify store?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">Upload your llms.txt file under Content &gt; Files in Shopify Admin to get its CDN URL, then create a URL Redirect from /llms.txt to that CDN file URL under Online Store &gt; Navigation &gt; View URL redirects (or Content &gt; Menus &gt; URL Redirects). Because Shopify serves static assets from its CDN, redirecting /llms.txt to the uploaded file makes it reachable at your root domain.</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How do I allow GPTBot and ClaudeBot in Shopify robots.txt?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">In Shopify Admin, go to Online Store &gt; Themes &gt; Edit code &gt; Templates &gt; Add a new template and select robots.txt to create templates/robots.txt.liquid. Keep {"{{ robots.default_groups }}"} intact and append explicit Allow rules for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended.</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Where should Product JSON-LD live in a Shopify theme?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">Place Product JSON-LD inside your product template or main-product section guarded by template contains 'product', rather than on the homepage. Include every variant offer with price, priceCurrency, availability, and product identifiers such as sku, gtin, or mpn so AI shopping surfaces can match your items accurately.</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Why does Shopify need a manual GEO check if it generates default SEO tags?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">Shopify default themes often omit variant-level identifiers (sku, gtin, mpn), serve generic llms.txt endpoints without store catalog facts, or lose structured data when third-party apps inject conflicting blocks. A live audit verifies what AI crawlers actually parse on your store.</p>
+        </div>
+      </div>
+    </section>
+  </div>
 </Layout>
 
 <script is:inline>
@@ -195,6 +296,35 @@ Allow: /`}</code></pre>
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var text = targetId ? (document.getElementById(targetId)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = 'Copied';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = 'Copy';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../scripts/boot.js"></script>

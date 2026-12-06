@@ -1,46 +1,60 @@
 ﻿---
 import LayoutZh from '../../layouts/LayoutZh.astro';
 ---
-<LayoutZh title="评分方法论 — GeoScore" description="GeoScore 评分方法论：详解如何从 AI 可爬性、llms.txt、结构化数据、E-E-A-T 等 11 个加权维度计算 0-100 GEO 分数，含权重表、分段标准与扣分规则。">
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
+<LayoutZh title="评分方法论 — GeoScore" description="GeoScore 评分方法论：详解如何从 AI 可爬性、llms.txt 引导、结构化数据、内容质量、E-E-A-T 与引用就绪度等 11 个加权维度及 85 项检查计算 0-100 分 GEO 得分，涵盖四级分段标准、负面信号扣分机制、提示词注入安全检测、CLI 使用与开源项目致谢。">
+  <section class="max-w-4xl mx-auto py-4 space-y-8">
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] border border-[#222730] bg-[#1a1c1f] font-mono text-[11px] font-medium text-[#4be277]">
         方法论与社区
       </div>
-      <h1 class="text-4xl font-extrabold mb-3">评分方法论</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">一个开源的 GEO 审计工具，综合了社区领先项目的框架。</p>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        评分方法论
+      </h1>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">分数是怎么算出来的</h2>
-      <p class="text-gray-400 mb-6">
-        GeoScore 从 <strong class="text-white">11 个维度</strong>评估网站的生成式引擎优化（GEO）就绪度，
-        生成 <strong class="text-white">0-100 分</strong>。评分系统综合了 5 个领先开源项目的框架。
-      </p>
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+      <div class="px-6 py-5 border-b border-[#222730] space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">分数是怎么算出来的</h2>
+          <span class="font-mono text-[11px] text-[#869585]">11 DIMENSIONS · 85 CHECKS</span>
+        </div>
+        <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+          GeoScore 从 <strong class="text-[#e2e2e6] font-medium">11 个维度</strong>评估网站的生成式引擎优化（GEO）就绪度，
+          生成 <strong class="text-[#e2e2e6] font-medium">0-100 分</strong>。评分系统综合了 5 个领先开源项目的框架。
+        </p>
+      </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-sm">
-          <thead><tr class="text-left border-b border-gray-700">
-            <th scope="col" class="pb-3 font-semibold text-gray-300 pr-4">维度</th><th scope="col" class="pb-3 font-semibold text-gray-300 pr-4">权重</th><th scope="col" class="pb-3 font-semibold text-gray-300 pr-4">来源</th><th scope="col" class="pb-3 font-semibold text-gray-300">检查项数</th>
-          </tr></thead>
-          <tbody class="text-gray-400">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11]">
+              <th scope="col" class="py-3 px-6 font-mono text-[12px] font-medium text-[#a1a1aa]">维度</th>
+              <th scope="col" class="py-3 px-4 font-mono text-[12px] font-medium text-[#a1a1aa]">权重</th>
+              <th scope="col" class="py-3 px-4 font-mono text-[12px] font-medium text-[#a1a1aa]">来源</th>
+              <th scope="col" class="py-3 px-6 font-mono text-[12px] font-medium text-[#a1a1aa] text-right">检查项数</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[14px] tabular-nums">
             {[
-              ['AI 可爬性 (Robots.txt)', '12%', 'geo-optimization-handbook, Auriti-Labs', '20'],
-              ['AI 引导 (llms.txt)', '12%', 'geo-optimization-handbook, best-aeo-skill', '5'],
-              ['结构化数据 (Schema)', '14%', 'handbook, evolv3ai, Auriti-Labs', '5'],
-              ['Meta 和社交标签', '10%', 'geo-optimization-handbook, piiiico', '5'],
-              ['内容质量', '12%', 'handbook, Auriti-Labs, geo-optimizer (Go)', '6'],
-              ['E-E-A-T 信号', '8%', 'evolv3ai, best-aeo-skill', '5'],
-              ['品牌和实体', '8%', 'geo-optimization-handbook, best-aeo-skill', '4'],
-              ['引用就绪度', '8%', 'best-aeo-skill, geo-seo-claude', '25'],
-              ['发现端点', '6%', 'geo-optimization-handbook', '3'],
-              ['Agent 友好性', '4%', 'ax-score, agentscore', '4'],
-              ['新鲜度和维护', '4%', 'evolv3ai', '3'],
-              ['负面信号', '&minus; (扣分)', 'handbook, UC Berkeley EMNLP 2024', '8'],
-              ['提示注入安全', '&minus; (扣分)', 'OWASP LLM Top 10, NIST AI RMF', '6'],
-            ].map(row => (
-              <tr class="border-b border-gray-700/50 card-hover">
-                <td class="py-3 pr-4 text-gray-200">{row[0]}</td><td class="py-3 pr-4 font-mono text-gray-300">{row[1]}</td><td class="py-3 pr-4 text-xs text-gray-500 max-w-xs">{row[2]}</td><td class="py-3 font-mono text-gray-300">{row[3]}</td>
+              ['AI 可爬性 (Robots.txt)', '12%', 'geo-optimization-handbook, Auriti-Labs', '20', false],
+              ['AI 引导 (llms.txt)', '12%', 'geo-optimization-handbook, best-aeo-skill', '5', false],
+              ['结构化数据 (Schema)', '14%', 'handbook, evolv3ai, Auriti-Labs', '5', false],
+              ['Meta 和社交标签', '10%', 'geo-optimization-handbook, piiiico', '5', false],
+              ['内容质量', '12%', 'handbook, Auriti-Labs, geo-optimizer (Go)', '6', false],
+              ['E-E-A-T 信号', '8%', 'evolv3ai, best-aeo-skill', '5', false],
+              ['品牌和实体', '8%', 'geo-optimization-handbook, best-aeo-skill', '4', false],
+              ['引用就绪度', '8%', 'best-aeo-skill, geo-seo-claude', '25', false],
+              ['发现端点', '6%', 'geo-optimization-handbook', '3', false],
+              ['Agent 友好性', '4%', 'ax-score, agentscore', '4', false],
+              ['新鲜度和维护', '4%', 'evolv3ai', '3', false],
+              ['负面信号', '− (扣分)', 'handbook, UC Berkeley EMNLP 2024', '8', true],
+              ['提示注入安全', '− (扣分)', 'OWASP LLM Top 10, NIST AI RMF', '6', true],
+            ].map((row) => (
+              <tr class="hover:bg-[#282a2d]/50 transition-colors">
+                <td class="py-3 px-6 text-[#e2e2e6]">{row[0]}</td>
+                <td class={"py-3 px-4 font-mono text-[12px] " + (row[4] ? 'text-[#ffb4ab]' : 'text-[#4be277]')}>{row[1]}</td>
+                <td class="py-3 px-4 text-[12px] text-[#a1a1aa] max-w-xs">{row[2]}</td>
+                <td class="py-3 px-6 font-mono text-[12px] text-[#e2e2e6] text-right">{row[3]}</td>
               </tr>
             ))}
           </tbody>
@@ -48,29 +62,31 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
       </div>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">评分分段</h2>
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">评分分段</h2>
       <div class="space-y-3">
         {[
-          ['86-100', '优秀', 'text-geo-500', 'bg-geo-500', '完全 GEO 优化。在 AI 引用中位置有利。'],
-          ['68-85', '良好', 'text-brand-500', 'bg-brand-500', '存在少量差距。针对性修复可提升 AI 可见性。'],
-          ['36-67', '一般', 'text-warn-500', 'bg-warn-500', '基础存在但需要大量改进。'],
-          ['0-35', '差', 'text-danger-500', 'bg-danger-500', '需要全面整改——从 robots.txt、llms.txt、schema 开始。'],
-        ].map(row => (
-          <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5">
-            <div class={row[2] + ' font-mono font-bold text-lg whitespace-nowrap'}>{row[0]}</div>
-            <div class={'px-2.5 py-0.5 rounded text-xs font-bold text-white ' + row[3]}>{row[1]}</div>
-            <div class="text-gray-400 text-sm">{row[4]}</div>
+          ['86-100', '优秀', 'text-[#4be277]', 'bg-[#22c55e] text-[#003915] border-[#22c55e]', '完全 GEO 优化。在 AI 引用中位置有利。'],
+          ['68-85', '良好', 'text-[#96d59d]', 'bg-[#175428]/50 text-[#96d59d] border-[#3d4a3d]', '存在少量差距。针对性修复可提升 AI 可见性。'],
+          ['36-67', '一般', 'text-[#f59e0b]', 'bg-[#f59e0b]/20 text-[#f59e0b] border-[#f59e0b]/40', '基础存在但需要大量改进。'],
+          ['0-35', '差', 'text-[#ef4444]', 'bg-[#93000a]/60 text-[#ffb4ab] border-[#ef4444]/40', '需要全面整改——从 robots.txt、llms.txt、schema 开始。'],
+        ].map((row) => (
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-[4px] bg-[#0c0e11] border border-[#222730] tabular-nums">
+            <div class={row[2] + ' font-mono font-semibold text-[16px] whitespace-nowrap w-20'}>{row[0]}</div>
+            <div class={'inline-flex items-center px-2 py-0.5 rounded-[2px] border font-mono text-[11px] font-semibold w-fit ' + row[3]}>{row[1]}</div>
+            <div class="text-[#d4d4d8] text-[14px] leading-[20px]">{row[4]}</div>
           </div>
         ))}
       </div>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">开源致谢</h2>
-      <p class="text-gray-400 mb-6">GeoScore 站在这些开源项目的肩膀上。感谢整个 GEO/AEO 社区。</p>
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="space-y-1">
+        <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">开源致谢</h2>
+        <p class="text-[14px] leading-[20px] text-[#a1a1aa]">GeoScore 站在这些开源项目的肩膀上。感谢整个 GEO/AEO 社区。</p>
+      </div>
 
-      <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="grid md:grid-cols-2 gap-3 text-[14px]">
         {[
           ['GEO 优化手册 (docs/handbook)', '综合 GEO 参考手册 (MIT)', 'https://github.com/qq136692547-cmyk/geo-score/tree/main/docs/handbook'],
           ['Auriti-Labs/geo-optimizer-skill', '8 维度评分，47 种策略', 'https://github.com/Auriti-Labs/geo-optimizer-skill'],
@@ -85,69 +101,69 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
           ['geo-team-red/geo-optimizer', 'Go 语言可插拔 GEO 框架', 'https://github.com/geo-team-red/geo-optimizer'],
           ['cxcscmu/AutoGEO', 'ICLR 2026 自动化 GEO 框架', 'https://github.com/cxcscmu/AutoGEO'],
           ['ai-search-guru/getcito', 'AI 搜索优化 SaaS（开源）', 'https://github.com/ai-search-guru/getcito-worlds-first-open-source-aio-aeo-or-geo-tool'],
-          ['mykpono/ultimate-seo-geo', '审计→计划→执行 GEO 工作流', 'https://github.com/mykpono/ultimate-seo-geo'],
+          ['mykpono/ultimate-seo-geo', '审计 -> 计划 -> 执行 GEO 工作流', 'https://github.com/mykpono/ultimate-seo-geo'],
           ['waqasbangash121/seo-geo-analyzer', '24 因子 SEO/GEO 交互式仪表板', 'https://github.com/waqasbangash121/seo-geo-analyzer'],
           ['piiiico/aeo-audit', 'Schema.org 和 meta 标签深度分析', 'https://github.com/piiiico/aeo-audit'],
-        ].map(p => (
-          <a href={p[2]} target="_blank" rel="noopener" class="card-hover rounded-xl p-4">
-            <div class="font-medium text-white mb-1">{p[0]}</div>
-            <div class="text-gray-500 text-xs">{p[1]}</div>
+        ].map((p) => (
+          <a href={p[2]} target="_blank" rel="noopener" class="surface-interactive rounded-[4px] bg-[#0c0e11] border border-[#222730] p-4 block">
+            <div class="font-mono text-[13px] font-medium text-[#e2e2e6] mb-1">{p[0]}</div>
+            <div class="text-[#a1a1aa] text-[12px] leading-[18px]">{p[1]}</div>
           </a>
         ))}
       </div>
     </div>
 
-    <div class="card p-8 mb-12">
-      <h2 class="text-xl font-bold mb-4">技术说明</h2>
-      <div class="space-y-4 text-sm text-gray-400">
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">技术说明</h2>
+      <div class="space-y-3 text-[14px] leading-[22px] text-[#d4d4d8]">
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">数据来源：</strong>单次浏览器审计分析公开可访问的资源（robots.txt、llms.txt、HTML、JSON-LD）。Pro 监控使用 Cloudflare Worker 和 D1 存储监控主机与定期审计历史。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">数据来源：</strong>单次浏览器审计分析公开可访问的资源（robots.txt、llms.txt、HTML、JSON-LD）。Pro 监控使用 Cloudflare Worker 和 D1 存储监控主机与定期审计历史。</span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">CORS 处理：</strong>当浏览器直接访问被阻止时，部分资源通过 Cloudflare Worker 代理获取。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">CORS 处理：</strong>当浏览器直接访问被阻止时，部分资源通过 Cloudflare Worker 代理获取。</span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">隐私：</strong>审计结果仅存储在浏览器的 localStorage 中。不会向第三方传输数据。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">隐私：</strong>审计结果仅存储在浏览器的 localStorage 中。不会向第三方传输数据。</span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">局限性：</strong>JavaScript 渲染的内容可能无法完全捕获。对于 SPA，建议使用静态渲染或预渲染以获得最佳效果。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">局限性：</strong>JavaScript 渲染的内容可能无法完全捕获。对于 SPA，建议使用静态渲染或预渲染以获得最佳效果。</span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">CLI 与 MCP：</strong>GeoScore 提供零依赖命令行工具（<code class="text-gray-300 bg-white/5 px-1.5 py-0.5 rounded">npx geoscore &lt;url&gt;</code>）和 MCP 服务器（<code class="text-gray-300 bg-white/5 px-1.5 py-0.5 rounded">geoscore-mcp</code>），支持 AI Agent 集成。两者均支持 <code class="text-gray-300 bg-white/5 px-1.5 py-0.5 rounded">--json</code>、<code class="text-gray-300 bg-white/5 px-1.5 py-0.5 rounded">--html</code> 和 <code class="text-gray-300 bg-white/5 px-1.5 py-0.5 rounded">--fix</code> 输出模式。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">CLI 与 MCP：</strong>GeoScore 提供零依赖命令行工具（<code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">npx geoscore &lt;url&gt;</code>）和 MCP 服务器（<code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">geoscore-mcp</code>），支持 AI Agent 集成。两者均支持 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">--json</code>、<code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">--html</code> 和 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">--fix</code> 输出模式。</span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">许可证：</strong>MIT — 免费使用、修改和分发。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">许可证：</strong>MIT — 免费使用、修改和分发。</span>
         </div>
       </div>
     </div>
 
-    <div class="card p-8 mb-12" id="about">
-      <h2 class="text-xl font-bold mb-4">关于与联系</h2>
-      <div class="space-y-4 text-sm text-gray-400">
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-4" id="about">
+      <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">关于与联系</h2>
+      <div class="space-y-3 text-[14px] leading-[22px] text-[#d4d4d8]">
         <p>
-          GeoScore 由 GEO 研究员 <strong class="text-gray-300">anan</strong> 独立开发与维护。项目以 MIT 协议开源，欢迎社区参与贡献。
+          GeoScore 由 GEO 研究员 <strong class="text-[#e2e2e6] font-medium">anan</strong> 独立开发与维护。项目以 MIT 协议开源，欢迎社区参与贡献。
         </p>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">作者：</strong>anan —— GEO 研究员，GeoScore 维护者。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">作者：</strong>anan —— GEO 研究员，GeoScore 维护者。</span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">联系：</strong><a href="mailto:hello@geoscore.help" class="text-brand-400 hover:underline">hello@geoscore.help</a></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">联系：</strong><a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a></span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">源码与问题反馈：</strong><a href="https://github.com/qq136692547-cmyk/geo-score" target="_blank" rel="noopener" class="text-brand-400 hover:underline">GitHub 源码 (MIT)</a></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">源码与问题反馈：</strong><a href="https://github.com/qq136692547-cmyk/geo-score" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">GitHub 源码 (MIT)</a></span>
         </div>
         <div class="flex gap-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span>
-          <span><strong class="text-gray-300">如何贡献：</strong>在 GitHub 上提交 issue 或 pull request。欢迎报告问题、提出新的检测项，以及参与非英文文档的翻译。</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
+          <span><strong class="text-[#e2e2e6] font-medium">如何贡献：</strong>在 GitHub 上提交 issue 或 pull request。欢迎报告问题、提出新的检测项，以及参与非英文文档的翻译。</span>
         </div>
       </div>
     </div>

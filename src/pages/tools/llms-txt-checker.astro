@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import demo from '../../../data/demo-report.json';
 ---
 <Layout title="llms.txt Checker — Free AI Guidance File Audit | GeoScore"
-  description="Free online llms.txt checker to validate your site's AI guidance file, verify markdown structure, and help ChatGPT, Claude, and Perplexity understand your key pages."
+  description="Free online llms.txt checker to validate your AI guidance file, verify markdown structure, and help ChatGPT, Claude, and Perplexity parse your site."
   schema={{
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -16,77 +16,196 @@ import demo from '../../../data/demo-report.json';
     isPartOf: { '@type': 'WebApplication', name: 'GeoScore', url: 'https://geoscore.help' }
   }}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
-        Free Tool
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">llms.txt Checker</h1>
+  <div class="space-y-8">
+    <!-- Tool Switcher Navigation Strip -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="GEO Tools" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/tools/ai-readiness-score/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          AI Readiness Score
+        </a>
+        <a href="/tools/llms-txt-checker/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          llms.txt Checker
+        </a>
+        <a href="/tools/robots-txt-ai-checker/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          robots.txt AI Checker
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">How to Check Your llms.txt</h2>
-      <p class="text-gray-400 mb-6">Enter your website URL below to run a full GEO audit, including llms.txt analysis:</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="e.g. example.com" aria-label="Enter website URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- Compact Hero Command Bar -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          Free Tool
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        llms.txt Checker
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="e.g. example.com" aria-label="Enter website URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">Check Now</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">Check Now</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">See a sample report — {demo.host} scored {demo.score}/100 ({demo.level}), {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Zero-CLS Audit Loading Skeleton -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">SCANNING <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Connecting to server</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Fetching robots.txt &amp; AI directives</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Analyzing llms.txt &amp; AI guidance</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Parsing structured data &amp; schema</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Checking meta tags &amp; social signals</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Evaluating content &amp; E-E-A-T signals</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Calculating final score</span></div>
+        </div>
       </div>
     </div>
 
-      <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-center">Check if your website has an <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> file that guides AI models like ChatGPT, Claude, and Perplexity to understand your content.</p>
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
 
-      <p class="text-xs text-gray-500 mb-10 text-center">
-        <a href="/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">See a sample report</a>
-        &mdash; {demo.host} scored <span class="text-geo-400 font-semibold">{demo.score}/100 ({demo.level})</span>, {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%. Try your own URL.
-      </p>
+    <!-- 2-Column Diagnostic Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left Column (7 cols): Verification Criteria & Best Practices -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+              What this checker actually verifies
+            </h2>
+            <span class="font-mono text-[11px] text-[#4be277] tabular-nums">5 CHECKS</span>
+          </div>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa] mb-4">
+            The audit scores <strong class="text-[#e2e2e6]">five</strong> things about your <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">llms.txt</code>, not a longer wish list. Being explicit about the boundary matters: a checklist you cannot verify is a checklist you cannot act on.
+          </p>
+          <ul class="divide-y divide-[#222730] text-[14px] text-[#d4d4d8]">
+            <li class="flex items-start gap-3 py-3">
+              <span class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-2 py-0.5 rounded-[2px] tabular-nums shrink-0">01</span>
+              <span><strong class="text-[#e2e2e6]">It exists.</strong> Any 200 text response at <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">/llms.txt</code> counts — including a soft-404 HTML error page, which is a known limitation of every HTTP-based checker.</span>
+            </li>
+            <li class="flex items-start gap-3 py-3">
+              <span class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-2 py-0.5 rounded-[2px] tabular-nums shrink-0">02</span>
+              <span><strong class="text-[#e2e2e6]">Structure.</strong> The file must open with an <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]"># H1</code> and contain a <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">&gt; summary</code> line. Both are one check.</span>
+            </li>
+            <li class="flex items-start gap-3 py-3">
+              <span class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-2 py-0.5 rounded-[2px] tabular-nums shrink-0">03</span>
+              <span><strong class="text-[#e2e2e6]">At least 2 area sections</strong> — <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">## Heading</code> lines. <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">###</code> does not count.</span>
+            </li>
+            <li class="flex items-start gap-3 py-3">
+              <span class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-2 py-0.5 rounded-[2px] tabular-nums shrink-0">04</span>
+              <span><strong class="text-[#e2e2e6]">Descriptive links</strong> — at least one absolute <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">https://</code> URL in markdown link form. A file whose links are all relative fails this one.</span>
+            </li>
+            <li class="flex items-start gap-3 pt-3">
+              <span class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-2 py-0.5 rounded-[2px] tabular-nums shrink-0">05</span>
+              <span><strong class="text-[#e2e2e6]">Under 200 lines</strong> — and this point only counts once the structure check passes, so an empty file earns nothing for being short.</span>
+            </li>
+          </ul>
+          <p class="text-[12px] text-[#a1a1aa] mt-4 pt-3 border-t border-[#222730]">
+            The best practices below are guidance, not all scored criteria. Publishing an <code class="font-mono text-[12px] text-[#e2e2e6]">llms.txt</code> is a low-cost option, not a proven ranking factor — see <a href="/methodology/" class="text-[#4be277] hover:underline">how the score is computed</a>.
+          </p>
+        </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">What is llms.txt?</h2>
-      <p class="text-gray-400 mb-4">
-        <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> is a proposed standard (similar to robots.txt) that provides AI language models with structured information about your website. It helps AI search engines understand what your site is about, what content to prioritize, and how to cite your pages.
-      </p>
-      <p class="text-gray-400 mb-4">
-        As AI search engines like <strong class="text-white">ChatGPT</strong>, <strong class="text-white">Perplexity</strong>, <strong class="text-white">Claude</strong>, and <strong class="text-white">Google AI Overviews</strong> become mainstream, having a proper llms.txt file is critical for AI visibility.
-      </p>
-    </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">llms.txt Best Practices</h2>
+            <span class="font-mono text-[11px] text-[#a1a1aa]">SPECIFICATION</span>
+          </div>
+          <ul class="space-y-3 text-[14px] text-[#d4d4d8]">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Place <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> at the root of your domain (e.g., <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">https://example.com/llms.txt</code>)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Include a brief description of your site or project</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>List key URLs that AI models should prioritize</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Use Markdown-style formatting for readability</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Keep it concise — under 2KB is ideal</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Update it when you add major new content sections</span>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">llms.txt Best Practices</h2>
-      <ul class="space-y-3 text-gray-400">
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>Place <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> at the root of your domain (e.g., <code class="bg-white/5 px-1.5 py-0.5 rounded">https://example.com/llms.txt</code>)</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>Include a brief description of your site or project</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>List key URLs that AI models should prioritize</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>Use Markdown-style formatting for readability</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>Keep it concise — under 2KB is ideal</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>Update it when you add major new content sections</span></li>
-      </ul>
-    </div>
+      <!-- Right Column (5 cols): What is llms.txt + Example File + Full Audit CTA -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-3">
+          <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">What is llms.txt?</h2>
+            <span class="font-mono text-[11px] text-[#a1a1aa]">OVERVIEW</span>
+          </div>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> is a proposed standard (similar to robots.txt) that provides AI language models with structured information about your website. It helps AI search engines understand what your site is about, what content to prioritize, and how to cite your pages.
+          </p>
+          <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+            As AI search engines like <strong class="text-[#e2e2e6]">ChatGPT</strong>, <strong class="text-[#e2e2e6]">Perplexity</strong>, <strong class="text-[#e2e2e6]">Claude</strong>, and <strong class="text-[#e2e2e6]">Google AI Overviews</strong> become mainstream, having a proper llms.txt file helps keep your key documentation discoverable.
+          </p>
+        </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">What this checker actually verifies</h2>
-      <p class="text-gray-400 mb-4">
-        The audit scores <strong class="text-white">five</strong> things about your <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code>, not a longer wish list. Being explicit about the boundary matters: a checklist you cannot verify is a checklist you cannot act on.
-      </p>
-      <ul class="space-y-3 text-gray-400">
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">1</span><span><strong class="text-white">It exists.</strong> Any 200 text response at <code class="bg-white/5 px-1.5 py-0.5 rounded">/llms.txt</code> counts — including a soft-404 HTML error page, which is a known limitation of every HTTP-based checker.</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">2</span><span><strong class="text-white">Structure.</strong> The file must open with an <code class="bg-white/5 px-1.5 py-0.5 rounded"># H1</code> and contain a <code class="bg-white/5 px-1.5 py-0.5 rounded">&gt; summary</code> line. Both are one check.</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">3</span><span><strong class="text-white">At least 2 area sections</strong> — <code class="bg-white/5 px-1.5 py-0.5 rounded">## Heading</code> lines. <code class="bg-white/5 px-1.5 py-0.5 rounded">###</code> does not count.</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">4</span><span><strong class="text-white">Descriptive links</strong> — at least one absolute <code class="bg-white/5 px-1.5 py-0.5 rounded">https://</code> URL in markdown link form. A file whose links are all relative fails this one.</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">5</span><span><strong class="text-white">Under 200 lines</strong> — and this point only counts once the structure check passes, so an empty file earns nothing for being short.</span></li>
-      </ul>
-      <p class="text-gray-500 text-sm mt-4 mb-0">
-        The best practices above are guidance, not all scored criteria. Publishing an <code class="bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> is a low-cost option, not a proven ranking factor — see <a href="/methodology/" class="text-geo-400 hover:underline">how the score is computed</a>.
-      </p>
-    </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Example llms.txt File</h2>
+            <button type="button" data-copy-target="example-llms" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px]">
+              <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="example-llms"># Example Site
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Example llms.txt File</h2>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code># Example Site
-
-> A brief description of what this website is about.
+&gt; A brief description of what this website is about.
 
 ## Key Pages
 - [About Us](https://example.com/about): Company background
@@ -97,14 +216,17 @@ import demo from '../../../data/demo-report.json';
 ## Optional
 - [Privacy Policy](https://example.com/privacy)
 - [Terms](https://example.com/terms)</code></pre>
-    </div>
+        </div>
 
-    <div class="text-center mb-8">
-      <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
-        Run Full GEO Audit →
-      </a>
-    </div>
-  </section>
+        <div class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-5 flex items-center justify-between gap-4">
+          <div class="text-[13px] text-[#bccbb9]">Need all 11 dimensions + fix files?</div>
+          <a href="/" class="btn-tactile px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap">
+            Run Full GEO Audit →
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
 </Layout>
 
 <script is:inline>
@@ -114,6 +236,35 @@ import demo from '../../../data/demo-report.json';
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var text = targetId ? (document.getElementById(targetId)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = 'Copied';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = 'Copy';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../scripts/boot.js"></script>

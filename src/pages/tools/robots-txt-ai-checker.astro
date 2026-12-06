@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import demo from '../../../data/demo-report.json';
 ---
 <Layout title="Robots.txt AI Crawler Checker — Is Your Site Blocked by AI Bots? | GeoScore"
-  description="Free robots.txt AI crawler checker to test whether GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, and 15 other AI bots are allowed or blocked."
+  description="Free robots.txt AI crawler checker to test whether GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and 16 other AI bots are allowed or blocked."
   schema={{
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -16,82 +16,161 @@ import demo from '../../../data/demo-report.json';
     isPartOf: { '@type': 'WebApplication', name: 'GeoScore', url: 'https://geoscore.help' }
   }}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
-        Free Tool
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">Robots.txt AI Crawler Checker</h1>
+  <div class="space-y-8">
+    <!-- Tool Switcher Navigation Strip -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="GEO Tools" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/tools/ai-readiness-score/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          AI Readiness Score
+        </a>
+        <a href="/tools/llms-txt-checker/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          llms.txt Checker
+        </a>
+        <a href="/tools/robots-txt-ai-checker/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          robots.txt AI Checker
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Check Your Robots.txt</h2>
-      <p class="text-gray-400 mb-6">Enter your URL to run a full audit including robots.txt AI crawler analysis:</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="e.g. example.com" aria-label="Enter website URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- Compact Hero Command Bar -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          Free Tool
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        Robots.txt AI Crawler Checker
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="e.g. example.com" aria-label="Enter website URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">Check Now</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">Check Now</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">See a sample report — {demo.host} scored {demo.score}/100 ({demo.level}), {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Zero-CLS Audit Loading Skeleton -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">SCANNING <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Connecting to server</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Fetching robots.txt &amp; AI directives</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Analyzing llms.txt &amp; AI guidance</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Parsing structured data &amp; schema</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Checking meta tags &amp; social signals</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Evaluating content &amp; E-E-A-T signals</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Calculating final score</span></div>
+        </div>
       </div>
     </div>
 
-      <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-center">Check if your robots.txt is blocking AI crawlers from 20 bots across 3 tiers — ChatGPT, Claude, Perplexity, Gemini, Meta AI, Apple Intelligence, xAI, and more.</p>
-      <p class="text-xs text-gray-500 mb-10 text-center">
-        <a href="/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">See a sample report</a>
-        &mdash; {demo.host} scored <span class="text-geo-400 font-semibold">{demo.score}/100 ({demo.level})</span>, {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%. Try your own URL.
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
+
+    <!-- Why AI Crawler Access Matters -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Why AI Crawler Access Matters</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">DIRECTIVES</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        AI search engines use specialized crawlers to discover and index web content. If your <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">robots.txt</code> blocks these crawlers, your site will <strong class="text-[#e2e2e6]">not appear</strong> in AI-generated answers from ChatGPT, ChatGPT Search, Perplexity, Claude, Google AI Overviews, Meta AI, Apple Intelligence, or Amazon Rufus.
       </p>
-
-
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Why AI Crawler Access Matters</h2>
-      <p class="text-gray-400 mb-4">
-        AI search engines use specialized crawlers to discover and index web content. If your <code class="text-brand-400">robots.txt</code> blocks these crawlers, your site will <strong class="text-white">not appear</strong> in AI-generated answers from ChatGPT, ChatGPT Search, Perplexity, Claude, Google AI Overviews, Meta AI, Apple Intelligence, or Amazon Rufus.
+      <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+        Many site owners accidentally block AI crawlers by using generic <code class="font-mono text-[12px] text-[#ffb4ab] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Disallow: /</code> rules or aggressive bot-blocking plugins. This tool checks your robots.txt for 20 AI crawler blocking patterns.
       </p>
-      <p class="text-gray-400">
-        Many site owners accidentally block AI crawlers by using generic <code class="text-brand-400">Disallow: /</code> rules or aggressive bot-blocking plugins. This tool checks your robots.txt for 20 AI crawler blocking patterns.
-      </p>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">AI Crawlers We Check (20 bots, 3 tiers)</h2>
+    <!-- 2-Column Diagnostic Workspace: 20 Bots (7 cols) + Ideal robots.txt (5 cols) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left Panel: AI Crawlers We Check -->
+      <div class="lg:col-span-7 bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+        <div class="flex items-center justify-between pb-3 mb-5 border-b border-[#222730]">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">AI Crawlers We Check (20 bots, 3 tiers)</h2>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">3 TIERS</span>
+        </div>
 
-      <h3 class="text-sm font-semibold text-geo-400 mb-3">Tier 1 — Critical (6 bots)</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-geo-400 text-sm">GPTBot</code><p class="text-gray-500 text-xs mt-1">OpenAI / ChatGPT</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-geo-400 text-sm">OAI-SearchBot</code><p class="text-gray-500 text-xs mt-1">OpenAI Search / ChatGPT Search</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-geo-400 text-sm">ClaudeBot</code><p class="text-gray-500 text-xs mt-1">Anthropic / Claude</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-geo-400 text-sm">anthropic-ai</code><p class="text-gray-500 text-xs mt-1">Anthropic (alt crawler)</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-geo-400 text-sm">PerplexityBot</code><p class="text-gray-500 text-xs mt-1">Perplexity AI</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-geo-400 text-sm">Google-Extended</code><p class="text-gray-500 text-xs mt-1">Google AI Overviews / Gemini</p></div>
+        <h3 class="font-mono text-[12px] font-semibold text-[#4be277] mb-3">Tier 1 — Critical (6 bots)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#4be277]">GPTBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#bccbb9]">T1</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">OpenAI / ChatGPT</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#4be277]">OAI-SearchBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#bccbb9]">T1</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">OpenAI Search / ChatGPT Search</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#4be277]">ClaudeBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#bccbb9]">T1</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Anthropic / Claude</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#4be277]">anthropic-ai</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#bccbb9]">T1</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Anthropic (alt crawler)</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#4be277]">PerplexityBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#bccbb9]">T1</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Perplexity AI</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#4be277]">Google-Extended</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#bccbb9]">T1</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Google AI Overviews / Gemini</p></div>
+        </div>
+
+        <h3 class="font-mono text-[12px] font-semibold text-[#96d59d] mb-3">Tier 2 — Important (7 bots)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#96d59d]">CCBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa]">T2</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Common Crawl (used by many AI models)</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#96d59d]">Bytespider</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa]">T2</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">ByteDance / TikTok AI</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#96d59d]">meta-externalagent</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa]">T2</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Meta AI / Meta Search</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#96d59d]">Amazonbot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa]">T2</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Amazon AI / Rufus</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#96d59d]">Applebot-Extended</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa]">T2</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Apple Intelligence / Apple AI</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#96d59d]">ChatGPT-User</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa]">T2</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">OpenAI (user-initiated)</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#96d59d]">Claude-SearchBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa]">T2</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Anthropic Search</p></div>
+        </div>
+
+        <h3 class="font-mono text-[12px] font-semibold text-[#bccbb9] mb-3">Tier 3 — Emerging (7 bots)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#e2e2e6]">cohere-ai</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#869585]">T3</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Cohere</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#e2e2e6]">DuckAssistBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#869585]">T3</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">DuckDuckGo AI</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#e2e2e6]">AI2Bot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#869585]">T3</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Allen Institute (AI2)</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#e2e2e6]">xAI-Bot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#869585]">T3</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Grok / xAI</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#e2e2e6]">Perplexity-User</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#869585]">T3</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Perplexity (user-initiated)</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#e2e2e6]">YouBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#869585]">T3</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">You.com AI</p></div>
+          <div class="p-3 rounded-[4px] bg-[#0c0e11] border border-[#222730]"><div class="flex items-center justify-between"><code class="font-mono text-[13px] text-[#e2e2e6]">PetalBot</code><span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#869585]">T3</span></div><p class="text-[#a1a1aa] text-[12px] mt-1">Huawei AI</p></div>
+        </div>
       </div>
 
-      <h3 class="text-sm font-semibold text-brand-400 mb-3">Tier 2 — Important (7 bots)</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-brand-400 text-sm">CCBot</code><p class="text-gray-500 text-xs mt-1">Common Crawl (used by many AI models)</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-brand-400 text-sm">Bytespider</code><p class="text-gray-500 text-xs mt-1">ByteDance / TikTok AI</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-brand-400 text-sm">meta-externalagent</code><p class="text-gray-500 text-xs mt-1">Meta AI / Meta Search</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-brand-400 text-sm">Amazonbot</code><p class="text-gray-500 text-xs mt-1">Amazon AI / Rufus</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-brand-400 text-sm">Applebot-Extended</code><p class="text-gray-500 text-xs mt-1">Apple Intelligence / Apple AI</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-brand-400 text-sm">ChatGPT-User</code><p class="text-gray-500 text-xs mt-1">OpenAI (user-initiated)</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-brand-400 text-sm">Claude-SearchBot</code><p class="text-gray-500 text-xs mt-1">Anthropic Search</p></div>
-      </div>
-
-      <h3 class="text-sm font-semibold text-gray-400 mb-3">Tier 3 — Emerging (7 bots)</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-gray-300 text-sm">cohere-ai</code><p class="text-gray-500 text-xs mt-1">Cohere</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-gray-300 text-sm">DuckAssistBot</code><p class="text-gray-500 text-xs mt-1">DuckDuckGo AI</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-gray-300 text-sm">AI2Bot</code><p class="text-gray-500 text-xs mt-1">Allen Institute (AI2)</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-gray-300 text-sm">xAI-Bot</code><p class="text-gray-500 text-xs mt-1">Grok / xAI</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-gray-300 text-sm">Perplexity-User</code><p class="text-gray-500 text-xs mt-1">Perplexity (user-initiated)</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-gray-300 text-sm">YouBot</code><p class="text-gray-500 text-xs mt-1">You.com AI</p></div>
-        <div class="p-3 rounded-lg bg-white/5"><code class="text-gray-300 text-sm">PetalBot</code><p class="text-gray-500 text-xs mt-1">Huawei AI</p></div>
-      </div>
-    </div>
-
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Ideal robots.txt for AI Visibility</h2>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code># Allow AI crawlers — Tier 1: Critical
+      <!-- Right Panel: Ideal robots.txt -->
+      <div class="lg:col-span-5 bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Ideal robots.txt for AI Visibility</h2>
+          <button type="button" data-copy-target="ideal-robots" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px]">
+            <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="ideal-robots"># Allow AI crawlers — Tier 1: Critical
 User-agent: GPTBot
 Allow: /
 
@@ -133,9 +212,12 @@ Allow: /
 User-agent: *
 Disallow: /admin/
 Disallow: /private/</code></pre>
-      <p class="text-gray-500 text-sm mt-3">Tip: Only block paths that truly need protection. Don't block AI crawlers from your public content.</p>
-    </div>
-  </section>
+        <p class="text-[12px] text-[#a1a1aa] mt-3">
+          Tip: Only block paths that truly need protection. Do not block AI crawlers from your public content. See <a href="/blog/ai-crawler-robots-txt-templates/" class="text-[#4be277] hover:underline">robots.txt templates</a>.
+        </p>
+      </div>
+    </section>
+  </div>
 </Layout>
 
 <script is:inline>
@@ -145,6 +227,35 @@ Disallow: /private/</code></pre>
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var text = targetId ? (document.getElementById(targetId)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = 'Copied';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = 'Copy';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../scripts/boot.js"></script>

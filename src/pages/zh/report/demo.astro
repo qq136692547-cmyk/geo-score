@@ -2,9 +2,18 @@
 import LayoutZh from '../../../layouts/LayoutZh.astro';
 import demo from '../../../../data/demo-report.json';
 
-// 进度条颜色由真实百分比决定。这些必须是字面量字符串，Tailwind 扫描源码时
-// 才能找到——不要用字符串拼接生成类名。
-const barColor = (pct) => (pct >= 80 ? 'bg-geo-500' : pct >= 50 ? 'bg-warn-500' : 'bg-danger-500');
+// 进度条颜色由真实百分比决定：>=80% 绿，50-79% 琥珀黄，<50% 红。
+const barColor = (pct) => (pct >= 80 ? 'bg-[#4be277]' : pct >= 50 ? 'bg-[#f59e0b]' : 'bg-[#ef4444]');
+const pctTextColor = (pct) => (pct >= 80 ? 'text-[#4be277]' : pct >= 50 ? 'text-[#f59e0b]' : 'text-[#ef4444]');
+
+const scoreRingColor = demo.score >= 86 ? 'text-[#4be277]' : demo.score >= 68 ? 'text-[#96d59d]' : demo.score >= 36 ? 'text-[#f59e0b]' : 'text-[#ef4444]';
+const levelPillClass = demo.score >= 86
+  ? 'border-[#3d4a3d] bg-[#175428]/30 text-[#4be277]'
+  : demo.score >= 68
+    ? 'border-[#3d4a3d] bg-[#1a1c1f] text-[#96d59d]'
+    : demo.score >= 36
+      ? 'border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#f59e0b]'
+      : 'border-[#93000a] bg-[#93000a]/30 text-[#ffb4ab]';
 
 const levelLabel = { Excellent: '优秀', Good: '良好', Basic: '基础', Critical: '严重' };
 const auditDate = new Date(demo.generatedAt).toISOString().slice(0, 10);
@@ -16,142 +25,321 @@ const piNote = demo.promptInjectionFlags > 0
 const botsNote = botsBlocked.length > 0
   ? ` 已阻止：${botsBlocked.map((b) => b.bot).join('、')}。`
   : ' 无任何爬虫被阻止。';
+const dashOffset = (263.89 * (1 - demo.score / 100)).toFixed(2);
+const demoJson = JSON.stringify(demo, null, 2);
+const demoMd = [
+  `# GeoScore 审计报告 — ${demo.host}`,
+  ``,
+  `- **URL**: ${demo.url}`,
+  `- **总分**: ${demo.score}/100 (${levelLabel[demo.level] || demo.level})`,
+  `- **审计日期**: ${auditDate}`,
+  `- **AI 爬虫放行**: ${botsAllowed}/${demo.aiBots.length}`,
+  ``,
+  `## 维度明细`,
+  ...demo.dimensions.map((d) => `- ${d.labelZh}: ${d.score}/${d.maxScore} (${d.pct}%, 权重 ×${d.weight})`),
+  ``,
+  `## 优先建议`,
+  ...demo.recommendations.map((r) => `- [${r.priority}] ${r.text} (${r.impact})`),
+].join('\n');
 ---
-<LayoutZh title="示例审计报告 — GeoScore | GeoScore"
-  description="查看 GeoScore 示例审计报告：完整展示真实网站的 11 维度 GEO 评分、20 个 AI 爬虫放行状态、85 项细分检查与优先修复建议。"
+<LayoutZh title="示例审计报告（n8n.io）— GeoScore"
+  description="查看 GeoScore 示例审计报告：完整展示真实网站 n8n.io 的 11 维度 GEO 评分明细、20 个主流 AI 爬虫放行状态、85 项细分检测信号、P0 优先修复建议，以及自动生成的 llms.txt、robots.txt 与 JSON-LD 修复文件方案和诊断详情。"
   schema={{
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'GeoScore 示例审计报告 — 网站分析样本',
     description: '了解 GeoScore 如何审计真实网站。此示例报告展示了全部 11 个维度、20 个 AI 爬虫检测和修复建议。',
     url: 'https://geoscore.help/zh/report/demo/',
-    author: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' },
-    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' },
+    author: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
+    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
     datePublished: '2026-08-11',
-    dateModified: '2026-08-11'
+    dateModified: auditDate
   }}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
-        示例报告
+  <div class="space-y-6">
+    <!-- 报告指令头部条 -->
+    <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-[#222730]">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="font-[family-name:var(--font-display)] text-[24px] sm:text-[28px] leading-[34px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+          示例审计报告
+        </h1>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/25 font-mono text-[11px] text-[#4be277] tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4be277]"></span>
+          示例快照 · {auditDate}
+        </span>
       </div>
-      <h1 class="text-4xl font-extrabold mb-3">示例审计报告</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">了解完整 GeoScore 审计的样子 — 11 个维度、20 个 AI 爬虫检测、修复文件和建议。</p>
-    </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="demo-export-json" type="button" class="btn-tactile cursor-pointer px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] font-mono text-[12px] text-[#e2e2e6]">
+          导出 JSON
+        </button>
+        <button id="demo-export-md" type="button" class="btn-tactile cursor-pointer px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] font-mono text-[12px] text-[#e2e2e6]">
+          导出 Markdown
+        </button>
+        <a href="/zh/pricing/" class="btn-tactile px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] font-mono text-[12px] text-[#a1a1aa] hover:text-[#e2e2e6]">
+          导出 PDF（Pro）
+        </a>
+        <a href="/zh/#url-input" class="btn-tactile px-3.5 py-1.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold">
+          审计你的网站 →
+        </a>
+      </div>
+    </section>
 
-    <!-- 报告头部 -->
-    <div class="card p-6 mb-6">
-      <div class="flex items-center justify-between flex-wrap gap-4">
-        <div>
-          <p class="text-sm text-gray-500">审计 URL</p>
-          <p class="text-lg font-mono text-white">{demo.host}</p>
-        </div>
-        <div class="text-center">
-          <div class="text-5xl font-extrabold text-geo-500">{demo.score}</div>
-          <div class="text-xs font-semibold text-geo-400 mt-1">{levelLabel[demo.level] || demo.level}</div>
-        </div>
-        <div class="text-right">
-          <p class="text-sm text-gray-500">审计日期</p>
-          <p class="text-sm text-gray-300">{auditDate}</p>
-        </div>
-      </div>
-      <div class="mt-4 p-3 rounded-lg bg-white/5 text-sm text-gray-400">
-        得分 {demo.score}/100（{levelLabel[demo.level] || demo.level}）。{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%。检测到 {demo.negativeSignals} 个负面信号，{demo.promptInjectionFlags} 个提示注入标记。
-      </div>
-      <p class="mt-3 text-xs text-gray-500">
-        以下为真实结果：GeoScore 于 {auditDate} 扫描了 {demo.host}。可用 <code class="font-mono text-gray-400">node tools/refresh-demo-report.mjs</code> 重新生成。
-      </p>
-    </div>
-
-    <!-- 维度明细 -->
-    <div class="card p-6 mb-6">
-      <h2 class="text-xl font-bold mb-4">维度明细</h2>
-      <div class="space-y-3">
-        {demo.dimensions.map(d => (
-          <div>
-            <div class="flex items-center justify-between text-sm mb-1">
-              <span class="text-gray-300">{d.labelZh}</span>
-              <span class="text-gray-500 font-mono">{d.score}/{d.maxScore} &middot; {d.pct}% <span class="text-gray-400">(权重 &times;{d.weight})</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-gray-700/50 overflow-hidden">
-              <div class={`h-full rounded-full ${barColor(d.pct)}`} style={`width:${d.pct}%`}></div>
+    <!-- 总分摘要面板 -->
+    <section data-telemetry-card class="card-spotlight relative bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-5 overflow-hidden">
+      <div class="telemetry-scan-beam" aria-hidden="true"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 flex items-center gap-6 lg:border-r lg:border-[#222730] lg:pr-6">
+          <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+            <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="text-[#282a2d]" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="7"></circle>
+              <circle class={`hero-ring-boot ${scoreRingColor}`} cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset={dashOffset} data-target-offset={dashOffset} data-circumference="263.89" stroke-linecap="butt" stroke-width="7"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span data-count-target={demo.score} class="font-[family-name:var(--font-display)] text-[24px] font-semibold text-[#e2e2e6] tabular-nums leading-none">{demo.score}</span>
+              <span class="font-mono text-[11px] text-[#a1a1aa] tabular-nums mt-1">/ 100</span>
             </div>
           </div>
-        ))}
-        <div class="pt-2 border-t border-gray-700/50">
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-gray-300">负面信号</span>
-            <span class="text-danger-400 font-mono">-{demo.negativeSignalPoints} 分</span>
+          <div class="space-y-2 min-w-0">
+            <div class="font-mono text-[11px] text-[#a1a1aa] uppercase tracking-[0.04em]">审计目标</div>
+            <div class="font-mono text-[14px] text-[#e2e2e6] bg-[#0c0e11] border border-[#222730] px-3 py-1 rounded-[4px] inline-block truncate max-w-full">
+              {demo.host}
+            </div>
+            <div>
+              <span class={`inline-flex items-center px-2 py-0.5 rounded-[2px] border font-mono text-[11px] ${levelPillClass}`}>
+                {levelLabel[demo.level] || demo.level}
+              </span>
+            </div>
           </div>
-          <p class="text-xs text-gray-500 mt-1">
-            检测到 {demo.negativeSignals} 项扣分。{piNote}
-          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4">
+            <div class="font-mono text-[11px] text-[#a1a1aa] mb-2">维度 ≥60%</div>
+            <div class="font-mono text-[18px] font-semibold text-[#e2e2e6] tabular-nums">{demo.dimensionsAboveSixty} / {demo.dimensionCount}</div>
+          </div>
+          <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4">
+            <div class="font-mono text-[11px] text-[#a1a1aa] mb-2">AI 爬虫放行</div>
+            <div class="font-mono text-[18px] font-semibold text-[#4be277] tabular-nums">{botsAllowed} / {demo.aiBots.length}</div>
+          </div>
+          <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4">
+            <div class="font-mono text-[11px] text-[#a1a1aa] mb-2">负面信号</div>
+            <div class="font-mono text-[18px] font-semibold text-[#e2e2e6] tabular-nums">{demo.negativeSignals}</div>
+          </div>
+          <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4">
+            <div class="font-mono text-[11px] text-[#a1a1aa] mb-2">提示注入标记</div>
+            <div class="font-mono text-[18px] font-semibold text-[#ffb4ab] tabular-nums">{demo.promptInjectionFlags} (-{demo.promptInjectionPoints} 分)</div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- AI 爬虫检测详情 -->
-    <div class="card p-6 mb-6">
-      <h2 class="text-xl font-bold mb-4">AI 爬虫检测（20 个）</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-        {demo.aiBots.map(c => (
-          <div class={`flex items-center gap-2 p-2 rounded-lg text-sm ${c.allowed ? 'bg-geo-500/5' : 'bg-danger-500/5'}`}>
-            <span class={`w-2 h-2 rounded-full ${c.allowed ? 'bg-geo-500' : 'bg-danger-500'}`}></span>
-            <span class="font-mono text-gray-300">{c.bot}</span>
-            <span class="text-gray-400 text-xs ml-auto">{c.tier}</span>
-            <span class={`text-xs font-semibold ${c.allowed ? 'text-geo-400' : 'text-danger-400'}`}>{c.allowed ? '已允许' : '已阻止'}</span>
+      <div class="pt-4 border-t border-[#222730] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-[#a1a1aa]">
+        <span>
+          得分 {demo.score}/100（{levelLabel[demo.level] || demo.level}）。{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%。检测到 {demo.negativeSignals} 个负面信号，{demo.promptInjectionFlags} 个提示注入标记。
+        </span>
+        <span class="font-mono text-[11px] text-[#869585] shrink-0">
+          重新生成：<code class="text-[#bccbb9] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">node tools/refresh-demo-report.mjs</code>
+        </span>
+      </div>
+    </section>
+
+    <!-- 双栏诊断工作区 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- 左侧：11 维度明细 -->
+      <div class="lg:col-span-7 bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+        <div class="flex items-center justify-between pb-4 mb-2 border-b border-[#222730]">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">11 维度遥测明细</h2>
+          <span class="font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em]">WEIGHTED MATRIX</span>
+        </div>
+        <div class="divide-y divide-[#222730]">
+          {demo.dimensions.map((d, idx) => (
+            <div class="py-3">
+              <div class="flex items-center justify-between mb-1.5 gap-2">
+                <span class="text-[14px] text-[#e2e2e6]">{d.labelZh}</span>
+                <span class={`font-mono text-[12px] tabular-nums ${pctTextColor(d.pct)}`}>{d.score}/{d.maxScore} · {d.pct}% <span class="text-[#869585]">(权重 ×{d.weight})</span></span>
+              </div>
+              <div class="w-full h-1.5 bg-[#0c0e11] rounded-[2px] overflow-hidden">
+                <div class={`bar-animate h-full rounded-[2px] ${barColor(d.pct)}`} style={`width:${d.pct}%; --stagger-i:${idx};`}></div>
+              </div>
+            </div>
+          ))}
+          <div class="pt-3">
+            <div class="flex items-center justify-between text-[14px]">
+              <span class="text-[#e2e2e6]">负面信号</span>
+              <span class="font-mono text-[12px] text-[#ffb4ab] tabular-nums">-{demo.negativeSignalPoints} 分</span>
+            </div>
+            <p class="text-[12px] text-[#a1a1aa] mt-1">
+              检测到 {demo.negativeSignals} 项扣分。{piNote}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：优先修复建议 -->
+      <div class="lg:col-span-5 bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 flex flex-col">
+        <div class="flex items-center justify-between pb-4 mb-2 border-b border-[#222730]">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">优先修复建议</h2>
+          <span class="font-mono text-[11px] text-[#ffb4ab] tabular-nums">{demo.recommendations.length} / {demo.recommendationCount} 项</span>
+        </div>
+        <div class="divide-y divide-[#222730] flex-1">
+          {demo.recommendations.map((r) => (
+            <div class="py-3.5 flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class={`px-1.5 py-0.5 rounded-[2px] font-mono text-[11px] font-medium shrink-0 ${r.priority === 'P0' ? 'bg-[#93000a]/50 border border-[#ef4444]/40 text-[#ffb4ab]' : r.priority === 'P1' ? 'bg-[#f59e0b]/15 border border-[#f59e0b]/40 text-[#f59e0b]' : 'bg-[#1a1c1f] border border-[#222730] text-[#a1a1aa]'}`}>{r.priority}</span>
+                <span class="text-[14px] leading-[20px] text-[#e2e2e6]">{r.text}</span>
+              </div>
+              <span class="font-mono text-[11px] text-[#a1a1aa] text-right shrink-0">{r.impact}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-[12px] text-[#869585] mt-4 pt-3 border-t border-[#222730]">
+          共 {demo.recommendationCount} 条建议，此处展示优先级最高的 {demo.recommendations.length} 条。右侧为提出该建议的维度。
+        </p>
+      </div>
+    </section>
+
+    <!-- AI 爬虫检测矩阵 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6] tabular-nums">
+          AI 爬虫检测（{botsAllowed} / {demo.aiBots.length} 已允许）
+        </h2>
+        <span class="font-mono text-[11px] text-[#4be277]">ROBOTS.TXT VERIFIED</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {demo.aiBots.map((c) => (
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-[4px] bg-[#0c0e11] border border-[#222730]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 rounded-[2px] bg-[#1a1c1f] text-[#a1a1aa] font-mono text-[11px] shrink-0">{c.tier}</span>
+              <span class="font-mono text-[12px] text-[#e2e2e6] truncate">{c.bot}</span>
+            </div>
+            <span class={`inline-flex items-center gap-1.5 font-mono text-[11px] shrink-0 ${c.allowed ? 'text-[#4be277]' : 'text-[#ef4444]'}`}>
+              <span class={`w-1.5 h-1.5 rounded-full ${c.allowed ? 'bg-[#4be277]' : 'bg-[#ef4444]'}`}></span>
+              {c.allowed ? '已允许' : '已阻止'}
+            </span>
           </div>
         ))}
       </div>
-      <p class="text-sm text-gray-500 mt-3">
+      <p class="text-[12px] text-[#a1a1aa] mt-4">
         {demo.aiBots.length} 个 AI 爬虫中 {botsAllowed} 个已允许。{botsNote}
       </p>
-    </div>
-
-    <!-- 优先建议 -->
-    <div class="card p-6 mb-6">
-      <h2 class="text-xl font-bold mb-4">优先修复建议</h2>
-      <div class="space-y-3">
-        {demo.recommendations.map(r => (
-          <div class="flex items-start gap-3 p-3 rounded-lg bg-white/5">
-            <span class={`px-2 py-0.5 rounded text-xs font-bold ${r.priority === 'P0' ? 'bg-danger-500/20 text-danger-400' : r.priority === 'P1' ? 'bg-warn-500/20 text-warn-400' : 'bg-gray-500/20 text-gray-400'}`}>{r.priority}</span>
-            <span class="text-sm text-gray-300 flex-1">{r.text}</span>
-            <span class="text-xs text-geo-400 font-mono whitespace-nowrap">{r.impact}</span>
-          </div>
-        ))}
-        <p class="text-xs text-gray-500 mt-3">共 {demo.recommendationCount} 条建议，此处展示优先级最高的 {demo.recommendations.length} 条。右侧为提出该建议的维度。</p>
-      </div>
-    </div>
+    </section>
 
     <!-- 自动生成的修复文件 -->
-    <div class="card p-6 mb-6">
-      <h2 class="text-xl font-bold mb-4">自动生成的修复文件</h2>
-      <p class="text-gray-400 text-sm mb-4">GeoScore 根据审计结果生成三个可直接部署的文件：</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div class="p-4 rounded-lg bg-white/5 text-center">
-          <div class="text-2xl mb-2">📄</div>
-          <h3 class="text-sm font-semibold text-white">llms.txt</h3>
-          <p class="text-xs text-gray-500 mt-1">AI 引导文件，包含网站摘要和关键链接</p>
+    <section class="scroll-reveal bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">自动生成的修复文件</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">3 ARTIFACTS</span>
+      </div>
+      <p class="text-[14px] text-[#a1a1aa] mb-4">GeoScore 根据审计结果生成三个可直接部署的文件：</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-[4px] bg-[#0c0e11] border border-[#222730] flex items-start gap-3">
+          <div class="w-8 h-8 rounded-[4px] bg-[#1e2023] border border-[#222730] flex items-center justify-center text-[#4be277] shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-mono text-[13px] font-semibold text-[#e2e2e6]">llms.txt</h3>
+            <p class="text-[12px] text-[#a1a1aa] mt-1">AI 引导文件，包含网站摘要和关键链接</p>
+          </div>
         </div>
-        <div class="p-4 rounded-lg bg-white/5 text-center">
-          <div class="text-2xl mb-2">🤖</div>
-          <h3 class="text-sm font-semibold text-white">robots.txt</h3>
-          <p class="text-xs text-gray-500 mt-1">AI 爬虫友好的 robots.txt，允许 20 个爬虫</p>
+        <div class="p-4 rounded-[4px] bg-[#0c0e11] border border-[#222730] flex items-start gap-3">
+          <div class="w-8 h-8 rounded-[4px] bg-[#1e2023] border border-[#222730] flex items-center justify-center text-[#4be277] shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+              <line x1="8" y1="16" x2="8" y2="16"></line>
+              <line x1="16" y1="16" x2="16" y2="16"></line>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-mono text-[13px] font-semibold text-[#e2e2e6]">robots.txt</h3>
+            <p class="text-[12px] text-[#a1a1aa] mt-1">AI 爬虫友好的 robots.txt，允许 20 个爬虫</p>
+          </div>
         </div>
-        <div class="p-4 rounded-lg bg-white/5 text-center">
-          <div class="text-2xl mb-2">🔧</div>
-          <h3 class="text-sm font-semibold text-white">JSON-LD</h3>
-          <p class="text-xs text-gray-500 mt-1">用于你 &lt;head&gt; 部分的结构化数据代码</p>
+        <div class="p-4 rounded-[4px] bg-[#0c0e11] border border-[#222730] flex items-start gap-3">
+          <div class="w-8 h-8 rounded-[4px] bg-[#1e2023] border border-[#222730] flex items-center justify-center text-[#4be277] shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-mono text-[13px] font-semibold text-[#e2e2e6]">JSON-LD</h3>
+            <p class="text-[12px] text-[#a1a1aa] mt-1">用于你 &lt;head&gt; 部分的结构化数据代码</p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- CTA -->
-    <div class="text-center py-8">
-      <h2 class="text-2xl font-bold mb-3">运行你自己的审计</h2>
-      <p class="text-gray-400 mb-6">查看你的网站在 11 个维度和 20 个 AI 爬虫上的表现。免费，无需注册。</p>
-      <a href="/zh/" class="inline-block px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20">开始免费审计</a>
-    </div>
-  </section>
+    <!-- 底部操作条 -->
+    <section id="audit-bar" class="scroll-reveal card-spotlight bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <form id="demo-audit-form" class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="cmd-input-shell relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] rounded-[4px]">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="demo-url-input" type="text" placeholder="输入你的网站 URL（例如 example.com）" aria-label="输入你的网站 URL" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
+        </div>
+        <button type="submit" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap">
+          开始免费审计
+        </button>
+      </form>
+      <a href="/zh/fixpack/" class="font-mono text-[12px] text-[#4be277] hover:underline shrink-0 text-center md:text-right">
+        48 小时代做修复？$49 Fix Pack →
+      </a>
+    </section>
+  </div>
 </LayoutZh>
+
+<script is:inline define:vars={{ demoJson, demoMd }}>
+  (function () {
+    function downloadBlob(content, filename, mime) {
+      var blob = new Blob([content], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    var jsonBtn = document.getElementById('demo-export-json');
+    if (jsonBtn) {
+      jsonBtn.addEventListener('click', function () {
+        downloadBlob(demoJson, 'geoscore-demo-report.json', 'application/json');
+        var orig = jsonBtn.textContent;
+        jsonBtn.textContent = '已导出 JSON';
+        setTimeout(function () { jsonBtn.textContent = orig; }, 1400);
+      });
+    }
+
+    var mdBtn = document.getElementById('demo-export-md');
+    if (mdBtn) {
+      mdBtn.addEventListener('click', function () {
+        downloadBlob(demoMd, 'geoscore-demo-report.md', 'text/markdown');
+        var orig = mdBtn.textContent;
+        mdBtn.textContent = '已导出 Markdown';
+        setTimeout(function () { mdBtn.textContent = orig; }, 1400);
+      });
+    }
+
+    var form = document.getElementById('demo-audit-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('demo-url-input');
+        var val = (input && input.value ? input.value : '').trim();
+        if (!val) {
+          if (input) input.focus();
+          return;
+        }
+        window.location.href = '/zh/?audit=' + encodeURIComponent(val);
+      });
+    }
+  })();
+</script>

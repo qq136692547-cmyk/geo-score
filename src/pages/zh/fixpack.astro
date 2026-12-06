@@ -2,7 +2,7 @@
 import LayoutZh from '../../layouts/LayoutZh.astro';
 ---
 <LayoutZh title="AI 可见度 Fix Pack — GEO 修复代做，$49 一次性 | GeoScore"
-  description="GeoScore AI 可见度 Fix Pack（$49 一次性代做）：由开发者手工补全畅销商品 Product JSON-LD、诊断 robots.txt AI 爬虫拦截、定制 llms.txt 并在部署后复检。"
+  description="GeoScore AI 可见度 Fix Pack（$49 一次性，48 小时交付）：人工补全畅销商品 Product JSON-LD、精准诊断 robots.txt 中被屏蔽的 AI 爬虫并给出删除行号、手写定制 llms.txt（支持 Shopify 模板），部署后提供 11 维复检报告。"
   schema={{
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -35,150 +35,415 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
       {
         '@type': 'Question',
         name: '需要我提供什么？',
-        acceptedAnswer: { '@type': 'Answer', text: '只需要店铺网址和哪款商品最畅销。不需要后台权限，不需要密码。Shopify 上的 llms.txt 不是上传文件——平台会生成 /agents.md 并把 /llms.txt 指向它，唯一受支持的覆盖方式是主题模板。我们会写好 templates/llms.txt.liquid，你的开发者一步就能加上。两个坑我们替你处理：自定义模板是整体替换平台输出、不与它合并，所以必须把 UCP 与 MCP 发现链接抄过去，否则会弄坏代理下单；另外模板运行在受限 Liquid 上下文里，shop、collections、pages 都是空的，所以内容是人工整理、静态的，商品线变化时需要更新。普通 HTML 与 WordPress 站点则拿到可直接放入的文件。' }
+        acceptedAnswer: { '@type': 'Answer', text: "只需要店铺网址和哪款商品最畅销。不需要后台权限，不需要密码。Shopify 上的 llms.txt 不是上传文件——平台会生成 /agents.md 并把 /llms.txt 指向它，唯一受支持的覆盖方式是主题模板。我们会写好 templates/llms.txt.liquid，你的开发者一步就能加上。两个坑我们替你处理：自定义模板是整体替换平台输出、不与它合并，所以必须把 UCP 与 MCP 发现链接抄过去，否则会弄坏代理下单；另外模板运行在受限 Liquid 上下文里，shop、collections、pages 都是空的，所以内容是人工整理、静态的，商品线变化时需要更新。普通 HTML 与 WordPress 站点则拿到可直接放入的文件。" }
       }
     ]
   }}>
-  <section class="max-w-4xl mx-auto py-12">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
-        代做服务 · 一次性付款
+  <div class="space-y-12 py-4">
+    <!-- 非对称 2 列 Hero（左 7 列 / 右 5 列） -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-7 flex flex-col justify-between space-y-6 pt-1">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] border border-[#222730] bg-[#1a1c1f]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
+            <span class="font-mono text-[11px] font-medium text-[#a1a1aa]">人工代做 · 一次性付款</span>
+          </div>
+          <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+            AI 可见度 Fix Pack
+          </h1>
+        </div>
+        <div class="space-y-5">
+          <div class="flex items-baseline gap-3 tabular-nums">
+            <span class="font-mono text-[24px] leading-[32px] font-semibold text-[#4be277]">$49</span>
+            <span class="font-mono text-[13px] font-medium text-[#a1a1aa]">一次性 · 48 小时交付</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              id="fixpack-email-cta"
+              data-fixpack-cta="hero"
+              href="mailto:hello@geoscore.help?subject=Fix%20Pack%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E8%AF%8A%E6%96%AD%20%E2%80%94%20%E6%88%91%E7%9A%84%E5%BA%97%E9%93%BA%E7%BD%91%E5%9D%80"
+              class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold"
+            >
+              <span>发送邮件至 hello@geoscore.help 获取免费诊断 →</span>
+            </a>
+          </div>
+          <p class="font-mono text-[11px] text-[#a1a1aa] tabular-nums">
+            无需后台权限 · 10 款商品扩展包 $129 · <a href="/zh/" class="text-[#4be277] hover:underline">先运行免费 GeoScore 审计</a> · <a href="/zh/pricing/" class="text-[#4be277] hover:underline">对比监控方案</a>
+          </p>
+        </div>
       </div>
-      <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-        AI 可见度 <span class="gradient-text">Fix Pack</span>
-      </h1>
-      <p class="text-lg text-gray-400 max-w-2xl mx-auto">
-        把商品数据做成机器真能读懂的样子。我们查购物代理实际能解析到什么、把缺的补上，部署后再复检一次。
-        <span class="text-white font-semibold">$49 一次性 · 48 小时交付。</span>
-      </p>
-    </div>
 
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">为什么大多数店铺对 AI 搜索是隐形的</h2>
-      <div class="text-sm text-gray-400 space-y-3">
-        <p>
-          2026-11-01 我们解析了 25 家知名 DTC 独立站商品页的 <span class="font-mono text-gray-300">Product</span> 结构化数据：
-          16 家能读到商品节点，其中 <strong class="text-gray-200">13 家购物端需要的属性全都齐了</strong>——名称、图片，以及带价格、币种、库存状态的报价；
-          另外 3 家各缺一项。这个分布才是真实情况，也决定了你到底需不需要这个包：
-          Shopify 上平台已经把大部分都生成了，要做的是把变体报价、标识符和空的报价块找出来修掉；
-          而 WooCommerce、Webflow 或自建站，通常是一个都没有。
-        </p>
-        <p>
-          顾客向 ChatGPT、Perplexity 提问时，引擎只能用爬虫能读到的内容作答。我们在 2026-11-01 实查了 25 家知名 DTC 独立站的 <span class="font-mono text-gray-300">llms.txt</span> 与 <span class="font-mono text-gray-300">robots.txt</span>：
-          <strong class="text-gray-200">其中 20 家都有 <span class="font-mono text-gray-300">llms.txt</span>，但没有一份说明这家店在卖什么。</strong>
-          17 份是平台自动生成的代理接入说明——它讲的是 AI 该怎么建购物车、MCP 端点在哪儿，对商品目录只字未提；
-          3 份是没有商品事实的骨架；2 份返回 404；其余被限流或已损坏。
-        </p>
-        <p>
-          访问权限不是问题：这些站里有 23 份 <span class="font-mono text-gray-300">robots.txt</span> 可读，4 份提到了 GPTBot 或 ClaudeBot，
-          真正拦掉爬虫的只有 1 家。问题在于 AI 来了之后读到的那份文件，一个字都没说这门生意是什么。
-          在普通网站上缺口又是另一种形状：我们另一份 324 站的审计里，中位数 <strong class="text-gray-200">41/100</strong>，
-          <strong class="text-gray-200">75.9%</strong> 根本没有 <span class="font-mono text-gray-300">llms.txt</span>，因为没有平台替它们生成。
-        </p>
-        <p>
-          先给你的店铺跑一次 <a href="/zh/" class="text-brand-400 hover:underline">免费 GeoScore 审计</a>。
-          若结构化数据、爬虫可达或 AI 指引维度偏弱，这个包修的正是这几个文件。
-        </p>
+      <!-- 右侧 5 列：交付前后差异遥测面板 -->
+      <div class="card-spotlight lg:col-span-5 bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+        <div class="px-5 py-3 border-b border-[#222730] bg-[#0c0e11] flex items-center justify-between">
+          <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">交付前后差异对比</span>
+          <span class="font-mono text-[11px] font-medium text-[#4be277] border border-[#3d4a3d] bg-[#175428]/40 px-2 py-0.5 rounded-[2px]">4 FILES</span>
+        </div>
+        <div class="divide-y divide-[#222730]">
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">Product JSON-LD</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">PASS</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">缺失 sku/库存 -&gt; 补全校验报价与 gtin/sku</p>
+          </div>
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">robots.txt</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">PASS</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">定位被拦截爬虫 -&gt; 给出精确待删除行号</p>
+          </div>
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">llms.txt.liquid</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">PASS</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">平台空模板 /agents.md -&gt; 手写目录 + 保留 UCP/MCP</p>
+          </div>
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">部署后复检</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">11-DIM</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">11 维度前后得分对比报告</p>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">交付内容</h2>
-      <ul class="text-sm text-gray-300 space-y-3">
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">1 款畅销商品的 Product JSON-LD，补全并通过校验</strong>——每个变体的报价都带价格、币种与库存状态，加上 sku、gtin 或 mpn 这类标识符（购物端靠它把你的商品和别处的同一件商品对上）。交付前跑过校验，并告诉你我们接手时缺了哪几项。</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">robots.txt 诊断</strong>——指出你当前的规则在该页屏蔽了哪些 AI 爬虫，以及该删哪几行才能放它们进来。<strong class="text-white">我不改写你的文件</strong>：追加一条 <code class="text-gray-200">Allow:</code> 永远压不过更长的 <code class="text-gray-200">Disallow:</code>，所以"合并式补丁"会静默失效；而要不要重新放行你主动屏蔽的爬虫，是你自己的决定，不是我替你决定。</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">一份人工整理的 llms.txt</strong>——按你站点公开可见的内容手写：类目、畅销款、值得读的页面。Shopify 上以主题模板形式交付，保留你原有的 UCP 与 MCP 发现链接。附送它是因为它免费且无害，不是因为我们能保证它会被读——见下面的常见问题。</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">一页纸审计摘要</strong>——11 维分数与这几个文件对应的缺口，用人话写清。</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">部署后复检</strong>——模板或文件上线后重跑审计，发送前后分数对比。若覆盖没生效，在这里就能看出来，不用等几个月。</span></li>
-      </ul>
-      <p class="text-xs text-gray-500 mt-4">
-        需要更多商品或全站 schema？扩展包（$129）覆盖最多 10 款商品——在邮件中说明需求即可。
-      </p>
-    </div>
-
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">关于 llms.txt 的诚实说明</h2>
-      <div class="text-sm text-gray-400 space-y-3">
-        <p>
-          目前最大规模的日志研究——Ahrefs，2026 年 6 月，137,210 个域名的服务器日志——发现：
-          <strong class="text-gray-200">已发布的 llms.txt 中，97% 在 2026 年 5 月的请求量为零</strong>；
-          也没有任何一家主流 AI 厂商公开表示会读取这个文件。Google 的 AI 搜索指南明确说该文件不是必需的，
-          Google 搜索会忽略它。所以我们不把 llms.txt 当作“被引用杠杆”来卖——谁这样卖，你都该多问一句为什么。
-        </p>
-        <p>
-          它为什么还在交付清单里？因为它成本为零、无害，而且确有部分 AI 代理与开发工具会抓取它；
-          真有东西来读时，一份按你真实目录写的文件，总比 Shopify 的空模板强。这个包里效果可被机器验证的部分，
-          是 robots.txt 诊断与 Product schema——部署后复检会把具体变化摆给你看。
-        </p>
+    <!-- 交互式交付规格预览面板 -->
+    <section class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#222730] bg-[#0c0e11] px-4 py-2.5">
+        <div id="fixpack-spec-tablist" class="pill-tablist" role="tablist" aria-label="交付物规格预览">
+          <span id="fixpack-pill-indicator" class="pill-indicator" aria-hidden="true"></span>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-tab="jsonld"
+            class="spec-tab relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#e2e2e6] whitespace-nowrap cursor-pointer transition-colors"
+          >
+            Product JSON-LD
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="robots"
+            class="spec-tab relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#a1a1aa] hover:text-[#e2e2e6] whitespace-nowrap cursor-pointer transition-colors"
+          >
+            robots.txt 诊断
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="llms"
+            class="spec-tab relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#a1a1aa] hover:text-[#e2e2e6] whitespace-nowrap cursor-pointer transition-colors"
+          >
+            Shopify llms.txt.liquid
+          </button>
+        </div>
+        <span class="font-mono text-[11px] text-[#869585]">DELIVERABLE PREVIEW</span>
       </div>
-    </div>
 
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">流程</h2>
-      <ol class="text-sm text-gray-300 space-y-3 list-none">
-        <li class="flex gap-3"><span class="font-bold text-brand-400">1.</span><span><strong class="text-white">先免费诊断。</strong>把店铺网址发送邮件至 <a href="mailto:hello@geoscore.help?subject=Fix%20Pack%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E8%AF%8A%E6%96%AD%20%E2%80%94%20%E6%88%91%E7%9A%84%E5%BA%97%E9%93%BA%E7%BD%91%E5%9D%80" class="text-brand-400 hover:underline">hello@geoscore.help</a>，你会收到一段诊断：AI 爬虫在你的站上到底看到了什么。免费、无任何附加义务。</span></li>
-        <li class="flex gap-3"><span class="font-bold text-brand-400">2.</span><span><strong class="text-white">确认方案与 $49 交付。</strong>若诊断确认确有缺口且你决定开展，邮件确认后直接制作。全程不索取后台权限或密码。</span></li>
-        <li class="flex gap-3"><span class="font-bold text-brand-400">3.</span><span><strong class="text-white">48 小时内交付。</strong>一份 Shopify 主题模板（<span class="font-mono text-gray-300">llms.txt.liquid</span>，保留你原有的 UCP/MCP 发现链接），或普通 HTML 站点的可直接放入文件——两种都附安装说明。</span></li>
-        <li class="flex gap-3"><span class="font-bold text-brand-400">4.</span><span><strong class="text-white">你部署，我们复检。</strong>把模板加上或把文件放上去（也可交给你的开发者），告诉我们已生效，即可收到前后对比复检报告。</span></li>
-      </ol>
-      <div class="mt-6">
-        <a id="fixpack-email-cta" href="mailto:hello@geoscore.help?subject=Fix%20Pack%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E8%AF%8A%E6%96%AD%20%E2%80%94%20%E6%88%91%E7%9A%84%E5%BA%97%E9%93%BA%E7%BD%91%E5%9D%80" class="block w-full text-center px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 shadow-md shadow-brand-500/20 hover:shadow-brand-500/30 transition text-base">
-          发送邮件获取免费诊断 (hello@geoscore.help) →
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#222730]">
+        <div class="lg:col-span-7 bg-[#0c0e11] p-6 overflow-x-auto">
+          <pre id="code-jsonld" role="tabpanel" class="spec-code font-mono text-[12px] leading-[1.6] text-[#e2e2e6]"><code>{`{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Merino Base Layer Crew",
+  "sku": "MBL-CRW-BLK-M",
+  "gtin13": "0890123456789",
+  "brand": {
+    "@type": "Brand",
+    "name": "Northline"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://northline.example/products/merino-crew",
+    "priceCurrency": "USD",
+    "price": "88.00",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}`}</code></pre>
+          <pre id="code-robots" role="tabpanel" class="spec-code hidden font-mono text-[12px] leading-[1.6] text-[#e2e2e6]"><code>{`# 诊断结果：/products/ 路径下有 2 个 AI 爬虫被拦截
+# 建议操作：删除以下第 14-18 行。绝不擅自重写原有规则。
+
+- User-agent: GPTBot
+- Disallow: /products/
+-
+- User-agent: ClaudeBot
+- Disallow: /products/
+
+# 保留规则：
+User-agent: *
+Allow: /
+Sitemap: https://northline.example/sitemap.xml`}</code></pre>
+          <pre id="code-llms" role="tabpanel" class="spec-code hidden font-mono text-[12px] leading-[1.6] text-[#e2e2e6]"><code>{`# Northline — 技术户外服饰
+> 供 AI 代理读取的精选商品目录。已保留原 UCP/MCP 发现端点。
+
+## 核心商品
+- [Merino Base Layer Crew](/products/merino-crew): 18.5 微米美利奴羊毛，$88 USD，SKU MBL-CRW-BLK-M
+- [Alpine Shell Jacket](/products/alpine-shell): 三层防水冲锋衣，$290 USD，SKU ASJ-OLV-L
+
+## 政策与规格
+- [退换货与物流政策](/policies/shipping-policy)
+- [尺码矩阵表](/pages/sizing)`}</code></pre>
+        </div>
+
+        <div class="lg:col-span-5 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h2 class="font-[family-name:var(--font-display)] text-[16px] leading-[24px] font-semibold text-[#e2e2e6]">交付内容清单</h2>
+            <ul class="space-y-3">
+              {[
+                { title: '1 款畅销商品 Product JSON-LD 补全校验', desc: '补全变体报价的价格、币种、库存状态以及 sku/gtin/mpn 标识符。' },
+                { title: 'robots.txt 诊断（精确删除行，绝不硬写）', desc: '追加 Allow: 压不过更长 Disallow:，只指出需删除的具体行号。' },
+                { title: '手写定制目录级 llms.txt', desc: 'Shopify 以主题模板 llms.txt.liquid 交付，保留原有 UCP/MCP 链接。' },
+                { title: '1 页纸 11 维审计摘要', desc: '清晰标明当前各维度得分与文件对应修复的缺口。' },
+                { title: '部署后前后对比复检', desc: '文件上线后立即复查，确认覆盖规则已真实生效。' },
+              ].map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6.5" />
+                    <path d="M5.5 8.2l1.7 1.7 3.3-3.6" />
+                  </svg>
+                  <div class="space-y-0.5">
+                    <div class="text-[14px] leading-[20px] font-medium text-[#e2e2e6]">{item.title}</div>
+                    <div class="text-[12px] leading-[18px] text-[#a1a1aa]">{item.desc}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-[#222730] flex items-center justify-between">
+            <span class="font-mono text-[11px] text-[#a1a1aa]">SCHEMA.ORG + RFC 9309</span>
+            <span class="font-mono text-[11px] font-medium text-[#4be277]">READY FOR DROP-IN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实证数据与诚实说明 -->
+    <section class="scroll-reveal grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card-spotlight bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-[#222730] pb-3">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">2026-11-01 实证基准审计</h2>
+          <span class="font-mono text-[11px] text-[#869585]">EMPIRICAL DATA</span>
+        </div>
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="font-mono text-[12px] text-[#a1a1aa]">25 家知名 DTC 独立站实测</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-nums">
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">16/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">含商品节点</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">13/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">完整报价属性</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">20/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">返回 llms.txt</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#ffb4ab]">0/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">描述在卖什么</div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[12px] text-[#a1a1aa]">324 家常规网站样本</div>
+            <div class="grid grid-cols-2 gap-2 tabular-nums">
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">41/100</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">中位数得分</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">75.9%</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">缺失 llms.txt</div>
+              </div>
+            </div>
+          </div>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">
+            25 家中有 17 家只返回平台默认代理说明（<code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">/agents.md</code>），对商品目录只字未提。先运行 <a href="/zh/" class="text-[#4be277] hover:underline">免费 GeoScore 审计</a> 查看你的店铺现状。
+          </p>
+        </div>
+      </div>
+
+      <div class="card-spotlight bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#222730] pb-3">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">关于 llms.txt 的诚实说明</h2>
+            <span class="font-mono text-[11px] text-[#869585]">AHREFS JUNE 2026</span>
+          </div>
+          <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+            Ahrefs 2026 年 6 月对 137,210 个域名的服务器日志研究显示，<strong class="text-[#e2e2e6] font-medium">已发布的 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">llms.txt</code> 中有 97% 在 2026 年 5 月请求量为零</strong>，Google 也明确表示会忽略它。
+          </p>
+          <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4">
+            <p class="text-[14px] leading-[22px] text-[#e2e2e6]">
+              我们不把 llms.txt 当作“被引用杠杆”来卖，也绝不承诺 AI 引用结果。本服务可机器验证的范围：Product JSON-LD + robots.txt 爬虫放行 + 部署后复检。
+            </p>
+          </div>
+        </div>
+        <div class="font-mono text-[11px] text-[#869585]">
+          NO CITATION GUARANTEES · VERIFIABLE STRUCTURAL FIXES ONLY
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 步水平交付流程 -->
+    <section class="scroll-reveal bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#222730]">
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 01</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">免费诊断</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">邮件发送店铺网址至 hello@geoscore.help，免费获取 1 段现状诊断。</p>
+        </div>
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 02</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">确认与 $49 付款</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">确认存在真实缺口再付款，全程不索取店铺后台权限或密码。</p>
+        </div>
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 03</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">48 小时交付</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">交付 Shopify <code class="font-mono text-[12px] text-[#e2e2e6]">llms.txt.liquid</code> 或标准 HTML 即用文件。</p>
+        </div>
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 04</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">部署复检</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">上线后进行 11 维度前后对比复检，确认修改真正生效。</p>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-[#0c0e11] border-t border-[#222730] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="font-mono text-[11px] text-[#869585]">
+          由 GeoScore 开发者 Deng Li 本人制作交付——同一引擎给本站的自审分数是 94/100。
+        </p>
+        <a
+          data-fixpack-cta="process"
+          href="mailto:hello@geoscore.help?subject=Fix%20Pack%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E8%AF%8A%E6%96%AD%20%E2%80%94%20%E6%88%91%E7%9A%84%E5%BA%97%E9%93%BA%E7%BD%91%E5%9D%80"
+          class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap"
+        >
+          联系 hello@geoscore.help →
         </a>
       </div>
-      <p class="text-xs text-gray-500 mt-3 text-center">由 GeoScore 开发者 Deng Li 本人制作交付——同一引擎给本站的自审分数是 94/100。</p>
-    </div>
+    </section>
 
-    <div class="max-w-2xl mx-auto">
-      <h2 class="text-2xl font-bold text-center mb-6">Fix Pack 常见问题</h2>
-      <div class="space-y-4">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Fix Pack 包含什么？</h3>
-          <p class="text-sm text-gray-400">一款畅销商品的 Product JSON-LD，补全并通过校验：每个变体的报价都带价格、币种与库存状态，加上购物端用来匹配同一件商品的 sku、gtin 或 mpn 标识符。另含一份 robots.txt 诊断：指出你当前的规则屏蔽了哪些 AI 爬虫、该删哪几行——我不改写你的文件。另含一份人工整理的 llms.txt（按你站点公开内容手写，不是平台模板）、一页纸审计摘要，以及部署后的复检报告（含前后分数对比）。</p>
+    <!-- Fix Pack 常见问题（与 FAQPage JSON-LD 逐字同步） -->
+    <section class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">Fix Pack 常见问题</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Fix Pack 包含什么？</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">一款畅销商品的 Product JSON-LD，补全并通过校验：每个变体的报价都带价格、币种与库存状态，加上购物端用来匹配同一件商品的 sku、gtin 或 mpn 标识符。另含一份 robots.txt 诊断：指出你当前的规则屏蔽了哪些 AI 爬虫、该删哪几行——我不改写你的文件。另含一份人工整理的 llms.txt（按你站点公开内容手写，不是平台模板）、一页纸审计摘要，以及部署后的复检报告（含前后分数对比）。</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">和免费的修复文件生成器有什么区别？</h3>
-          <p class="text-sm text-gray-400">免费生成器只按首页标题和描述产出通用骨架。Fix Pack 由人工按你的真实目录和页面制作，对照你线上的 robots.txt 与 schema 逐项核对，并在部署后用复检验证。你付费买的是目录梳理、核对与验证，而不是三份任何聊天机器人都能起草的文件。</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">和免费的修复文件生成器有什么区别？</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">免费生成器只按首页标题和描述产出通用骨架。Fix Pack 由人工按你的真实目录和页面制作，对照你线上的 robots.txt 与 schema 逐项核对，并在部署后用复检验证。你付费买的是目录梳理、核对与验证，而不是三份任何聊天机器人都能起草的文件。</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">llms.txt 真的会被 AI 引擎读取吗？</h3>
-          <p class="text-sm text-gray-400">按目前证据：很少。Ahrefs 2026 年 6 月对 137,210 个域名的研究显示，97% 已发布的 llms.txt 在 2026 年 5 月零请求，Google 也明确表示会忽略它。我们仍会人工整理一份，因为它免费、无害，且确有部分代理与工具会读——但这个包里可度量的部分是 robots.txt 诊断与 Product schema。我们永远不会向你承诺“被引用”。</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">llms.txt 真的会被 AI 引擎读取吗？</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">按目前证据：很少。Ahrefs 2026 年 6 月对 137,210 个域名的研究显示，97% 已发布的 llms.txt 在 2026 年 5 月零请求，Google 也明确表示会忽略它。我们仍会人工整理一份，因为它免费、无害，且确有部分代理与工具会读——但这个包里可度量的部分是 robots.txt 诊断与 Product schema。我们永远不会向你承诺“被引用”。</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">保证排名或被 AI 引用吗？</h3>
-          <p class="text-sm text-gray-400">不保证——诚实的服务商都不会保证。AI 的回答取决于引擎、你的内容和市场。我们保证的是交付物本身：正确、按你的目录定制、可直接部署的文件，外加一份标明 11 维分数具体变化的复检报告。</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">保证排名或被 AI 引用吗？</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">不保证——诚实的服务商都不会保证。AI 的回答取决于引擎、你的内容和市场。我们保证的是交付物本身：正确、按你的目录定制、可直接部署的文件，外加一份标明 11 维分数具体变化的复检报告。</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">如何下单和付款？</h3>
-          <p class="text-sm text-gray-400">把店铺网址邮件发送至 hello@geoscore.help，先免费获取一段诊断结论。若诊断确认确有缺口且你认可方案，我们将在 48 小时内完成文件制作与交付，部署后复检。</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">如何下单和付款？</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">把店铺网址邮件发送至 <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>，先免费获取一段诊断结论。若诊断确认确有缺口且你认可方案，我们将在 48 小时内完成文件制作与交付，部署后复检。</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">需要我提供什么？</h3>
-          <p class="text-sm text-gray-400">只需要店铺网址和哪款商品最畅销。不需要后台权限，不需要密码。Shopify 上的 llms.txt 不是上传文件——平台生成 <span class="font-mono text-gray-300">/agents.md</span> 并把 <span class="font-mono text-gray-300">/llms.txt</span> 指向它，唯一受支持的覆盖方式是主题模板。我们写好 <span class="font-mono text-gray-300">templates/llms.txt.liquid</span>，你的开发者一步加上。两个坑我们替你处理：自定义模板是<em>整体替换</em>平台输出、不与它合并，所以必须把 UCP 与 MCP 发现链接抄过去；模板又运行在受限 Liquid 上下文里，shop、collections、pages 都是空的，所以内容是人工整理、静态的，商品线变化时需要更新。</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">需要我提供什么？</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">只需要店铺网址和哪款商品最畅销。不需要后台权限，不需要密码。Shopify 上的 llms.txt 不是上传文件——平台会生成 <code class="font-mono text-[12px] text-[#e2e2e6]">/agents.md</code> 并把 <code class="font-mono text-[12px] text-[#e2e2e6]">/llms.txt</code> 指向它，唯一受支持的覆盖方式是主题模板。我们会写好 <code class="font-mono text-[12px] text-[#e2e2e6]">templates/llms.txt.liquid</code>，你的开发者一步就能加上。两个坑我们替你处理：自定义模板是整体替换平台输出、不与它合并，所以必须把 UCP 与 MCP 发现链接抄过去，否则会弄坏代理下单；另外模板运行在受限 Liquid 上下文里，shop、collections、pages 都是空的，所以内容是人工整理、静态的，商品线变化时需要更新。普通 HTML 与 WordPress 站点则拿到可直接放入的文件。</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'AI 可见度 Fix Pack',
     serviceType: 'GEO（生成式引擎优化）修复代做',
-    provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' },
+    provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
     description: 'GEO 修复代做包：畅销商品的 Product JSON-LD 补全与校验、robots.txt 诊断、人工整理的 llms.txt、一页纸审计与部署后复检。',
     offers: { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI 可见度 Fix Pack（一次性）', availability: 'https://schema.org/InStock', url: 'https://geoscore.help/zh/fixpack/' }
   })} />
 </LayoutZh>
 
 <script>
+  function prefersReducedMotion() {
+    return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function updateSlidingPill(tablist, activeTab, indicatorEl, instant) {
+    if (!tablist || !activeTab || !indicatorEl) return;
+    const x = activeTab.offsetLeft;
+    const w = activeTab.offsetWidth;
+    if (instant || prefersReducedMotion()) {
+      indicatorEl.style.transition = 'none';
+      indicatorEl.style.transform = `translateX(${x}px) scaleX(${w})`;
+      void indicatorEl.offsetWidth;
+      indicatorEl.style.transition = '';
+    } else {
+      indicatorEl.style.transform = `translateX(${x}px) scaleX(${w})`;
+    }
+  }
+
+  const specTablist = document.getElementById('fixpack-spec-tablist');
+  const specIndicator = document.getElementById('fixpack-pill-indicator');
+  const tabs = document.querySelectorAll('.spec-tab');
+  const panels = document.querySelectorAll('.spec-code');
+  let activeSpecTab = tabs[0] || null;
+
+  function activateSpecTab(tab, instant) {
+    if (!tab) return;
+    activeSpecTab = tab;
+    const target = tab.getAttribute('data-tab');
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.classList.toggle('text-[#e2e2e6]', selected);
+      t.classList.toggle('text-[#a1a1aa]', !selected);
+      t.classList.toggle('hover:text-[#e2e2e6]', !selected);
+    });
+    panels.forEach((p) => {
+      const isMatch = p.id === 'code-' + target;
+      p.classList.toggle('hidden', !isMatch);
+      if (isMatch && !instant && typeof window.geoAnimateSwap === 'function') {
+        window.geoAnimateSwap(p, 'panel-swap-in');
+      }
+    });
+    updateSlidingPill(specTablist, tab, specIndicator, instant);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', function () {
+      activateSpecTab(tab, false);
+    });
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { activateSpecTab(activeSpecTab, true); });
+  } else {
+    activateSpecTab(activeSpecTab, true);
+  }
+  window.addEventListener('resize', function () {
+    updateSlidingPill(specTablist, activeSpecTab, specIndicator, true);
+  });
+
   if (window.geoTrack) {
     window.geoTrack('fixpack_viewed', { source_type: window.geoSource ? window.geoSource() : 'other' });
   }
-  var cta = document.getElementById('fixpack-email-cta');
-  if (cta) {
+  const ctaLinks = document.querySelectorAll('#fixpack-email-cta, [data-fixpack-cta]');
+  ctaLinks.forEach((cta) => {
     cta.addEventListener('click', function () {
       if (window.geoTrack) window.geoTrack('fixpack_cta_clicked', { placement: 'fixpack_page', transport_type: 'beacon' });
     });
-  }
+  });
 </script>

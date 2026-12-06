@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import demo from '../../../data/demo-report.json';
 ---
 <Layout title="Website AI Readiness Score — Is Your Site AI-Ready? | GeoScore"
-  description="Get a free 0-100 AI Readiness Score across 11 GEO dimensions to see how well ChatGPT, Perplexity, Claude, and Google AI Overviews can crawl, parse, and cite your site."
+  description="Get a free 0-100 AI Readiness Score across 11 GEO dimensions to see how well ChatGPT, Perplexity, and Claude can crawl, parse, and cite your site."
   schema={[
     {
       '@context': 'https://schema.org',
@@ -54,107 +54,315 @@ import demo from '../../../data/demo-report.json';
     }
   ]}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
-        Free Tool
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">Website AI Readiness Score</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">This scores a <strong class="text-gray-200">website</strong> for AI search — whether ChatGPT, Perplexity and Google AI Overviews can crawl, parse and cite it. It is not an enterprise AI maturity assessment of your data, teams or internal processes.</p>
+  <div class="space-y-8">
+    <!-- Tool Switcher Navigation Strip -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="GEO Tools" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/tools/ai-readiness-score/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          AI Readiness Score
+        </a>
+        <a href="/tools/llms-txt-checker/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          llms.txt Checker
+        </a>
+        <a href="/tools/robots-txt-ai-checker/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          robots.txt AI Checker
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Check Your AI Readiness</h2>
-      <p class="text-gray-400 mb-6">Enter your URL to get a full 11-dimension audit with actionable recommendations:</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="e.g. example.com" aria-label="Enter website URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- Compact Hero Command Bar -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          Free Tool
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        Website AI Readiness Score
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="e.g. example.com" aria-label="Enter website URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">Score My Site</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">Score My Site</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">See a sample report — {demo.host} scored {demo.score}/100 ({demo.level}), {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Zero-CLS Audit Loading Skeleton -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">SCANNING <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Connecting to server</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Fetching robots.txt &amp; AI directives</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Analyzing llms.txt &amp; AI guidance</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Parsing structured data &amp; schema</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Checking meta tags &amp; social signals</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Evaluating content &amp; E-E-A-T signals</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Calculating final score</span></div>
+        </div>
       </div>
     </div>
 
-      <p class="text-xs text-gray-500 mb-10 text-center">
-        <a href="/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">See a sample report</a>
-        &mdash; {demo.host} scored <span class="text-geo-400 font-semibold">{demo.score}/100 ({demo.level})</span>, {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%. Try your own URL.
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
+
+    <!-- 2-Column Diagnostic Architecture Grid (7 cols left / 5 cols right) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left Panel: 11 Scoring Dimensions · 85 Deterministic Checks -->
+      <div class="lg:col-span-7 bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+        <div class="flex items-center justify-between pb-4 border-b border-[#222730]">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+            11 Scoring Dimensions · 85 Deterministic Checks
+          </h2>
+          <span class="font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">WEIGHTS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+          <div class="divide-y divide-[#222730]">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Structured Data (Schema)</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">14%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">AI Crawlability (Robots.txt)</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">12%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">AI Guidance (llms.txt)</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">12%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Content Quality</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">12%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Meta &amp; Social Tags</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">10%</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-[#222730] sm:border-b-0">
+              <span class="text-[14px] text-[#e2e2e6]">E-E-A-T Signals</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">8%</span>
+            </div>
+          </div>
+          <div class="divide-y divide-[#222730]">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Brand &amp; Entity</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">8%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Citation Readiness</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">8%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Discovery Endpoints</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">6%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Agent-Friendliness</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">4%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Freshness &amp; Maintenance</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">4%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Negative Signals</span>
+              <span class="font-mono text-[12px] text-[#ffb4ab] tabular-nums">-2%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Stacked 2 Compact Cards -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Card A: Score Bands -->
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Score Bands</h2>
+            <span class="font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em]">CALIBRATION</span>
+          </div>
+          <div class="divide-y divide-[#222730]">
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#22c55e]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">86–100</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px]">Excellent</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#96d59d]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">68–85</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#222730] bg-[#1a1c1f] text-[#96d59d] font-mono text-[11px]">Good</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">36–67</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#f59e0b] font-mono text-[11px]">Basic</span>
+            </div>
+            <div class="flex items-center justify-between pt-3 pb-1">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">0–35</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#93000a] bg-[#93000a]/30 text-[#ffb4ab] font-mono text-[11px]">Critical</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card B: Run Anywhere -->
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Run Anywhere</h2>
+            <span class="font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em]">CLI / MCP</span>
+          </div>
+          <div class="space-y-3 pt-4">
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-[11px] text-[#869585] select-none">CLI</span>
+                <code class="font-mono text-[12px] text-[#e2e2e6] truncate">npx geoscore example.com</code>
+              </div>
+              <button type="button" data-copy="npx geoscore example.com" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+                <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-[11px] text-[#869585] select-none">MCP</span>
+                <code class="font-mono text-[12px] text-[#e2e2e6] truncate">npx -y geoscore-mcp</code>
+              </div>
+              <button type="button" data-copy="npx -y geoscore-mcp" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+                <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <a href="/#chrome-extension" class="surface-interactive flex items-center justify-between px-3 py-2.5 rounded-[4px] bg-[#0c0e11] border border-[#222730] text-[#a1a1aa] hover:text-[#4be277] font-mono text-[12px]">
+              <span>Chrome Extension (Side Panel behind WAF / localhost)</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is AI Readiness -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">What is AI Readiness?</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">DEFINITION</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        This scores a <strong class="text-[#e2e2e6] font-medium">website</strong> for AI search — whether ChatGPT, Perplexity and Google AI Overviews can crawl, parse and cite it, rather than an enterprise AI maturity assessment of internal data or teams. Unlike traditional SEO, AI readiness evaluates your site across <strong class="text-[#e2e2e6]">11 dimensions</strong> including AI crawlability, structured data, citation readiness, and agent-friendliness.
       </p>
-
-
-      <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-center">Get a 0-100 score showing how well AI search engines like ChatGPT, Perplexity, and Google AI Overviews can discover, understand, and cite your website.</p>
-
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">What is AI Readiness?</h2>
-      <p class="text-gray-400 mb-4">
-        AI Readiness measures how effectively your website can be discovered, understood, and cited by generative AI search engines. Unlike traditional SEO, AI readiness evaluates your site across <strong class="text-white">11 dimensions</strong> including AI crawlability, structured data, citation readiness, and agent-friendliness.
+      <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+        A high AI Readiness score means your site is more likely to appear in AI-generated answers, be cited by ChatGPT and Perplexity, and show up in Google AI Overviews. See <a href="/methodology/" class="text-[#4be277] hover:underline">how the score is computed</a>.
       </p>
-      <p class="text-gray-400">
-        A high AI Readiness score means your site is more likely to appear in AI-generated answers, be cited by ChatGPT and Perplexity, and show up in Google AI Overviews.
-      </p>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">11 Scoring Dimensions</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">12%</span><span class="text-gray-300 text-sm">AI Crawlability (Robots.txt)</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">12%</span><span class="text-gray-300 text-sm">AI Guidance (llms.txt)</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">14%</span><span class="text-gray-300 text-sm">Structured Data (Schema)</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">10%</span><span class="text-gray-300 text-sm">Meta & Social Tags</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">12%</span><span class="text-gray-300 text-sm">Content Quality</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">8%</span><span class="text-gray-300 text-sm">E-E-A-T Signals</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">8%</span><span class="text-gray-300 text-sm">Brand & Entity</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">8%</span><span class="text-gray-300 text-sm">Citation Readiness</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">6%</span><span class="text-gray-300 text-sm">Discovery Endpoints</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">4%</span><span class="text-gray-300 text-sm">Agent-Friendliness</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">4%</span><span class="text-gray-300 text-sm">Freshness & Maintenance</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">2%</span><span class="text-gray-300 text-sm">Negative Signals</span></div>
+    <!-- Compact 2-Column Tool FAQ Grid (6 items synchronized with FAQPage JSON-LD) -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">Frequently Asked Questions</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">FAQ · 6 ITEMS</span>
       </div>
-    </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">
+            How do I make my website AI ready?
+          </h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
+            Start with three things a crawler can see without running JavaScript: allow <code class="font-mono text-[12px] text-[#e2e2e6]">GPTBot</code>, <code class="font-mono text-[12px] text-[#e2e2e6]">ClaudeBot</code>, <code class="font-mono text-[12px] text-[#e2e2e6]">PerplexityBot</code> and <code class="font-mono text-[12px] text-[#e2e2e6]">Google-Extended</code> in <code class="font-mono text-[12px] text-[#e2e2e6]">robots.txt</code>; publish an <code class="font-mono text-[12px] text-[#e2e2e6]">llms.txt</code> file at your domain root; and add Organization plus WebSite JSON-LD so AI engines can resolve who you are. Then make sure each key page states its answer in the first sentence under a clear heading — AI engines extract passages, not whole pages.
+          </p>
+        </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Score Levels</h2>
-      <div class="space-y-3">
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-geo-500/10 border border-geo-500/20">
-          <span class="text-2xl font-extrabold text-geo-500">86-100</span>
-          <div><strong class="text-white">Excellent</strong> <span class="text-gray-400 text-sm">— Your site is highly visible to AI search engines.</span></div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">
+            How do I check if my website is crawlable by AI bots?
+          </h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
+            Fetch <code class="font-mono text-[12px] text-[#e2e2e6]">yourdomain.com/robots.txt</code> and look for Disallow rules matching GPTBot, ClaudeBot, PerplexityBot, Google-Extended or CCBot. A broad <code class="font-mono text-[12px] text-[#4be277]">Disallow: /</code> aimed at training crawlers also blocks the search and answer crawlers that decide whether you appear in AI answers. GeoScore checks 20 AI crawlers across three priority tiers and reports exactly which ones your robots.txt blocks — try the <a href="/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">robots.txt AI crawler checker</a>.
+          </p>
         </div>
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-brand-500/10 border border-brand-500/20">
-          <span class="text-2xl font-extrabold text-brand-500">68-85</span>
-          <div><strong class="text-white">Good</strong> <span class="text-gray-400 text-sm">— Solid foundation with room for improvement.</span></div>
+
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">
+            How can I tell if my website is visible in AI search?
+          </h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
+            Traditional analytics will not show it, because AI answers often produce no click. Measure it three ways: watch server logs for GPTBot and PerplexityBot hits, ask ChatGPT or Perplexity about your category and see whether your brand appears, and track impressions in Google Search Console for AI Overviews related queries. A GEO audit covers the technical half — whether AI engines can reach, parse and attribute your content at all.
+          </p>
         </div>
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-warn-500/10 border border-warn-500/20">
-          <span class="text-2xl font-extrabold text-warn-500">36-67</span>
-          <div><strong class="text-white">Basic</strong> <span class="text-gray-400 text-sm">— AI engines may struggle to understand your site.</span></div>
+
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">
+            Why is my website not showing up in ChatGPT answers?
+          </h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
+            The usual causes, in order of frequency: a robots.txt rule blocking the AI crawler, content that only renders after JavaScript runs, no structured data telling the model what the page is about, and no third-party sources mentioning your brand. Language models cite pages they can fetch, parse and corroborate. Crawlability and schema are the part you control directly.
+          </p>
         </div>
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-danger-500/10 border border-danger-500/20">
-          <span class="text-2xl font-extrabold text-danger-500">0-35</span>
-          <div><strong class="text-white">Critical</strong> <span class="text-gray-400 text-sm">— Your site is nearly invisible to AI search.</span></div>
+
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">
+            How do I get my website cited by AI search engines?
+          </h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
+            Being fetchable is necessary but not sufficient. AI engines tend to cite sources that answer a question directly in the first sentence, carry clear authorship and dates, are corroborated elsewhere on the web, and use schema that makes claims machine-readable. Original data, named examples and specific numbers get quoted far more often than general advice.
+          </p>
+        </div>
+
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">
+            What is a good AI readiness score for a website?
+          </h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
+            GeoScore rates 0 to 100 across 11 dimensions. 86 and above means AI engines can reach, parse and attribute your content with few blockers. 68 to 85 is a solid foundation with specific gaps. 36 to 67 means AI engines will struggle to understand the site. Below 36 the site is close to invisible to AI search. The score is diagnostic — it measures readiness, not guaranteed placement.
+          </p>
         </div>
       </div>
-    </div>
-
-    <div class="card p-8 mt-8">
-      <h2 class="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">How do I make my website AI ready?</h3>
-      <p class="text-gray-400">Start with three things a crawler can see without running JavaScript: allow GPTBot, ClaudeBot, PerplexityBot and Google-Extended in robots.txt; publish an llms.txt file at your domain root; and add Organization plus WebSite JSON-LD so AI engines can resolve who you are. Then make sure each key page states its answer in the first sentence under a clear heading — AI engines extract passages, not whole pages.</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">How do I check if my website is crawlable by AI bots?</h3>
-      <p class="text-gray-400">Fetch yourdomain.com/robots.txt and look for Disallow rules matching GPTBot, ClaudeBot, PerplexityBot, Google-Extended or CCBot. A broad <code class="text-geo-400">Disallow: /</code> aimed at training crawlers also blocks the search and answer crawlers that decide whether you appear in AI answers. GeoScore checks 20 AI crawlers across three priority tiers and reports exactly which ones your robots.txt blocks — try the <a href="/tools/robots-txt-ai-checker/" class="text-geo-400 hover:underline">robots.txt AI crawler checker</a>.</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">How can I tell if my website is visible in AI search?</h3>
-      <p class="text-gray-400">Traditional analytics will not show it, because AI answers often produce no click. Measure it three ways: watch server logs for GPTBot and PerplexityBot hits, ask ChatGPT or Perplexity about your category and see whether your brand appears, and track impressions in Google Search Console for AI Overviews related queries. A GEO audit covers the technical half — whether AI engines can reach, parse and attribute your content at all.</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">Why is my website not showing up in ChatGPT answers?</h3>
-      <p class="text-gray-400">The usual causes, in order of frequency: a robots.txt rule blocking the AI crawler, content that only renders after JavaScript runs, no structured data telling the model what the page is about, and no third-party sources mentioning your brand. Language models cite pages they can fetch, parse and corroborate. Crawlability and schema are the part you control directly.</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">How do I get my website cited by AI search engines?</h3>
-      <p class="text-gray-400">Being fetchable is necessary but not sufficient. AI engines tend to cite sources that answer a question directly in the first sentence, carry clear authorship and dates, are corroborated elsewhere on the web, and use schema that makes claims machine-readable. Original data, named examples and specific numbers get quoted far more often than general advice.</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">What is a good AI readiness score for a website?</h3>
-      <p class="text-gray-400">GeoScore rates 0 to 100 across 11 dimensions. 86 and above means AI engines can reach, parse and attribute your content with few blockers. 68 to 85 is a solid foundation with specific gaps. 36 to 67 means AI engines will struggle to understand the site. Below 36 the site is close to invisible to AI search. The score is diagnostic — it measures readiness, not guaranteed placement.</p>
-    </div>
-  </section>
+    </section>
+  </div>
 </Layout>
 
 <script is:inline>
@@ -164,6 +372,34 @@ import demo from '../../../data/demo-report.json';
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = 'Copied';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = 'Copy';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../scripts/boot.js"></script>

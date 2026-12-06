@@ -1,35 +1,37 @@
 ---
 import LayoutZh from '../../layouts/LayoutZh.astro';
 ---
-<LayoutZh title="使用条款 — GeoScore" description="GeoScore 使用条款：说明基于 MIT 协议的开源 GEO 审计工具使用规范、公开 URL 检测边界、Pro 订阅服务条款与免责声明。">
-  <section class="max-w-3xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
+<LayoutZh title="使用条款 — GeoScore" description="GeoScore 使用条款：详细说明基于 MIT 开源协议的 GEO 审计工具使用规范、公开 URL 扫描速率限制与合理使用边界、基于公开可观察信号的启发式评分结果免责声明、Pro 订阅服务限制与责任范围、开源代码与内容版权归属，以及所依赖的第三方托管、统计与 CORS 代理服务条款说明。">
+  <section class="max-w-3xl mx-auto py-4 space-y-8">
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] border border-[#222730] bg-[#1a1c1f] font-mono text-[11px] font-medium text-[#4be277]">
         法律
       </div>
-      <h1 class="text-4xl font-extrabold mb-3">使用条款</h1>
-      <p class="text-gray-400">最后更新：2026-07-21</p>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        使用条款
+      </h1>
+      <p class="font-mono text-[12px] text-[#869585]">最后更新：2026-07-21</p>
     </div>
 
-    <div class="card p-8 space-y-6 text-gray-300 leading-relaxed">
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">1. 接受条款</h2>
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 sm:p-8 space-y-6 text-[14px] leading-[22px] text-[#d4d4d8]">
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">1. 接受条款</h2>
         <p>
           使用 GeoScore 即表示你同意这些条款。如果你不同意，请不要使用本工具。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">2. 服务描述</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">2. 服务描述</h2>
         <p>
           GeoScore 从 11 个维度对网站的 AI 搜索可见性（生成式引擎优化）进行 0-100 评分。单次浏览器审计免费；可选 Pro 监控通过 Cloudflare Worker 和 D1 提供。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">3. 可接受的使用</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">3. 可接受的使用</h2>
         <p>你同意不会：</p>
-        <ul class="list-disc list-inside space-y-1 mt-2">
+        <ul class="list-disc list-inside space-y-1.5">
           <li>使用 GeoScore 高频审计你不拥有或未获得明确许可的网站（速率限制：每个 IP 每 5 秒 1 次审计）</li>
           <li>尝试反编译、反逆向工程或以其他方式提取源代码用于商业转售（源代码已采用 MIT 许可证并在 GitHub 上公开）</li>
           <li>使用自动化脚本抓取审计结果用于商业目的而未获许可</li>
@@ -37,61 +39,61 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
         </ul>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">4. 审计结果免责声明</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">4. 审计结果免责声明</h2>
         <p>
-          GeoScore 提供基于公开可观察信号的<strong>尽力而为的启发式评分</strong>。该评分仅供教育和方向性参考；不保证在任何 AI 搜索引擎中的排名或引用。AI 搜索算法频繁变化，工具可能不反映最新信号。
+          GeoScore 提供基于公开可观察信号的<strong class="text-[#e2e2e6] font-medium">尽力而为的启发式评分</strong>。该评分仅供教育和方向性参考；不保证在任何 AI 搜索引擎中的排名或引用。AI 搜索算法频繁变化，工具可能不反映最新信号。
         </p>
-        <p class="mt-2">
+        <p>
           不保证任何具体结果（爬取、索引、排名、引用）。将工具的建议作为起点，而非确定真理。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">5. 免责声明</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">5. 免责声明</h2>
         <p>
           本服务按"原样"和"按可用状态"提供，不附带任何明示或暗示的保证，包括但不限于适销性、特定用途适用性和不侵权的保证。我们不保证服务将不间断、安全或无错误。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">6. 责任限制</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">6. 责任限制</h2>
         <p>
           在法律允许的最大范围内，GeoScore 及其贡献者不对任何间接、附带、特殊、后果性或惩罚性损害，或任何利润或收入损失（无论是直接还是间接产生），或任何数据、使用或商誉损失承担责任。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">7. 知识产权</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">7. 知识产权</h2>
         <p>
-          源代码：MIT 许可证（见 <a href="https://github.com/qq136692547-cmyk/geo-score/blob/main/LICENSE" target="_blank" rel="noopener" class="text-brand-400 hover:underline">LICENSE</a>）。博客内容和教育材料：CC BY-SA 4.0。你可以在署名的情况下复制、修改和再分发。
+          源代码：MIT 许可证（见 <a href="https://github.com/qq136692547-cmyk/geo-score/blob/main/LICENSE" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">LICENSE</a>）。博客内容和教育材料：CC BY-SA 4.0。你可以在署名的情况下复制、修改和再分发。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">8. 第三方服务</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">8. 第三方服务</h2>
         <p>使用 GeoScore 还受我们依赖的第三方服务条款约束：</p>
-        <ul class="list-disc list-inside space-y-1 mt-2">
+        <ul class="list-disc list-inside space-y-1.5">
           <li>GitHub Pages 服务条款</li>
           <li>Cloudflare 服务条款</li>
           <li>Google Analytics 服务条款</li>
         </ul>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">9. 变更</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">9. 变更</h2>
         <p>
           我们可能不定期更新这些条款。变更后继续使用即表示接受。重大变更将在 GitHub 仓库更新日志中注明。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">10. 联系我们</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">10. 联系我们</h2>
         <p>
-          如有疑问或顾虑：<a href="https://github.com/qq136692547-cmyk/geo-score/issues" target="_blank" rel="noopener" class="text-brand-400 hover:underline">GitHub Issues</a>
+          如有疑问或顾虑：<a href="https://github.com/qq136692547-cmyk/geo-score/issues" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">GitHub Issues</a>
         </p>
         <p>
-          您也可以通过电子邮件联系我们：<a href="mailto:hello@geoscore.help" class="text-brand-400 hover:underline">hello@geoscore.help</a>。
+          您也可以通过电子邮件联系我们：<a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>。
         </p>
       </section>
     </div>

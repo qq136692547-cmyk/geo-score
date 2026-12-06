@@ -4,7 +4,7 @@ import demo from '../../../../data/demo-report.json';
 ---
 <LayoutZh
   title="Shopify GEO 优化指南 — 让店铺被 ChatGPT 与 AI 搜索引用 | GeoScore"
-  description="针对 Shopify 独立站的 GEO 优化与免费审计：通过 Content > Files 上传 llms.txt 并配置 /llms.txt URL 重定向、配置 templates/robots.txt.liquid 与商品页 Product JSON-LD。"
+  description="针对 Shopify 独立站的 GEO 优化指南与免费审计：通过 Content > Files 上传 llms.txt 并配置 /llms.txt URL 重定向、定制 templates/robots.txt.liquid 放行 AI 爬虫，以及在商品模板部署 Product JSON-LD。"
   schema={[
     {
       '@context': 'https://schema.org',
@@ -45,59 +45,139 @@ import demo from '../../../../data/demo-report.json';
     }
   ]}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
-        平台优化指南 · Shopify
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">Shopify GEO 优化</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">
-        让你的 Shopify 独立站商品目录被 ChatGPT Shopping、Perplexity 与 Claude 准确读取。几秒内完成 11 维 GEO 审计，并部署规范的 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code>、<code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">robots.txt.liquid</code> 与 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">Product</code> Schema。
-      </p>
+  <div class="space-y-8">
+    <!-- 平台指南切换导航条 -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="平台指南切换" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/zh/geo-for/shopify/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          Shopify
+        </a>
+        <a href="/zh/geo-for/wordpress/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          WordPress
+        </a>
+        <a href="/zh/geo-for/nextjs/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          Next.js
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">立即审计你的 Shopify 店铺</h2>
-      <p class="text-gray-400 mb-6">输入 Shopify 店铺域名，运行完整的 11 维度 GEO 审计（爬虫权限、llms.txt、结构化数据与 E-E-A-T 信号）：</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="输入店铺网址，如 yourstore.com" aria-label="请输入 Shopify 店铺网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- 紧凑型输入命令行 -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          平台优化指南 · Shopify
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        Shopify GEO 优化
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="输入店铺网址，如 yourstore.com" aria-label="请输入 Shopify 店铺网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">检测店铺</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">检测店铺</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/zh/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">查看样例报告 — {demo.host} 得分 {demo.score}/100（{demo.level}），{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 零布局偏移加载骨架 -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">正在扫描 <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">连接目标服务器</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">抓取 robots.txt 与 AI 爬虫指令</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">解析 llms.txt 与 AI 引导文件</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">检查 JSON-LD 结构化数据</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">校验 Meta 与社交标签信号</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">评估正文质量与 E-E-A-T 信号</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">计算综合 GEO 得分</span></div>
+        </div>
       </div>
     </div>
 
-    <p class="text-xs text-gray-500 mb-10 text-center">
-      <a href="/zh/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">查看样例报告</a>
-      &mdash; {demo.host} 得分 <span class="text-geo-400 font-semibold">{demo.score}/100（{demo.level}）</span>，{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%。
-    </p>
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">1. 通过 Content &gt; Files + URL 重定向发布 <code class="text-geo-400">llms.txt</code></h2>
-      <p class="text-gray-400 mb-4">
-        Shopify 不支持直接向网站根目录上传静态文本文件。最稳妥的原生做法是将文件上传至 Shopify CDN，再将 <code class="bg-white/5 px-1.5 py-0.5 rounded">/llms.txt</code> 重定向过去：
+    <!-- Step 1 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          1. 通过 Content &gt; Files + URL 重定向发布 <code class="font-mono text-[#4be277]">llms.txt</code>
+        </h2>
+        <button type="button" data-copy-target="shopify-llms-zh" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">复制</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        Shopify 不支持直接向网站根目录上传静态文本文件。最稳妥的原生做法是将文件上传至 Shopify CDN，再将 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">/llms.txt</code> 重定向过去：
       </p>
-      <ol class="space-y-3 text-sm text-gray-300 list-decimal list-inside mb-4">
-        <li>编写简洁的 <code class="bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code>，概括店铺主营品类、畅销系列、物流退换货政策与核心页面链接。</li>
-        <li>在 Shopify 后台打开 <strong class="text-white">Content &gt; Files</strong>，上传 <code class="bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> 并复制生成的 CDN 文件 URL。</li>
-        <li>前往 <strong class="text-white">Online Store &gt; Navigation &gt; View URL redirects</strong>（或 <strong class="text-white">Content &gt; Menus &gt; URL Redirects</strong>），新建一条从 <code class="bg-white/5 px-1.5 py-0.5 rounded">/llms.txt</code> 到该 CDN 地址的重定向。</li>
+      <ol class="space-y-2.5 text-[14px] text-[#d4d4d8] list-decimal list-inside">
+        <li>编写简洁的 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code>，概括店铺主营品类、畅销系列、物流退换货政策与核心页面链接。</li>
+        <li>在 Shopify 后台打开 <strong class="text-[#e2e2e6]">Content &gt; Files</strong>，上传 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> 并复制生成的 CDN 文件 URL。</li>
+        <li>前往 <strong class="text-[#e2e2e6]">Online Store &gt; Navigation &gt; View URL redirects</strong>（或 <strong class="text-[#e2e2e6]">Content &gt; Menus &gt; URL Redirects</strong>），新建一条从 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">/llms.txt</code> 到该 CDN 地址的重定向。</li>
       </ol>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code># Your Store Name
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="shopify-llms-zh"># Your Store Name
 
-> 店铺主营商品、配送范围与质保政策简介。
+&gt; 店铺主营商品、配送范围与质保政策简介。
 
 ## Key Collections
 - [Best Sellers](https://yourstore.com/collections/best-sellers): 畅销商品合集
 - [Shipping &amp; Returns](https://yourstore.com/pages/shipping): 配送与退换政策</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">2. 在 <code class="text-geo-400">templates/robots.txt.liquid</code> 中配置 AI 爬虫</h2>
-      <p class="text-gray-400 mb-4">
-        Shopify 支持通过 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">templates/robots.txt.liquid</code> 自定义爬虫规则。请务必保留 <code class="bg-white/5 px-1.5 py-0.5 rounded">{"{{ robots.default_groups }}"}</code> 以维持结账与后台路径保护，随后显式放行主流 AI 搜索爬虫：
+    <!-- Step 2 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          2. 在 <code class="font-mono text-[#4be277]">templates/robots.txt.liquid</code> 中配置 AI 爬虫
+        </h2>
+        <button type="button" data-copy-target="shopify-robots-zh" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">复制</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        Shopify 支持通过 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">templates/robots.txt.liquid</code> 自定义爬虫规则。请务必保留 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">{"{{ robots.default_groups }}"}</code> 以维持结账与后台路径保护，随后显式放行主流 AI 搜索爬虫：
       </p>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code>{`{% for group in robots.default_groups %}
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="shopify-robots-zh">{`{% for group in robots.default_groups %}
   {{- group.user_agent -}}
   {% for rule in group.rules %}
     {{- rule -}}
@@ -121,14 +201,24 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /`}</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">3. 在商品模板中校验 <code class="text-geo-400">Product</code> JSON-LD</h2>
-      <p class="text-gray-400 mb-4">
-        确保 <code class="bg-white/5 px-1.5 py-0.5 rounded">Product</code> 结构化数据仅在商品页输出（使用 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">{"{% if template contains 'product' %}"}</code> 或置于 <code class="bg-white/5 px-1.5 py-0.5 rounded">sections/main-product.liquid</code>），并完整提供价格、币种、库存状态及 <code class="bg-white/5 px-1.5 py-0.5 rounded">sku</code>/<code class="bg-white/5 px-1.5 py-0.5 rounded">gtin</code>/<code class="bg-white/5 px-1.5 py-0.5 rounded">mpn</code> 标识符：
+    <!-- Step 3 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          3. 在商品模板中校验 <code class="font-mono text-[#4be277]">Product</code> JSON-LD
+        </h2>
+        <button type="button" data-copy-target="shopify-schema-zh" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">复制</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        确保 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Product</code> 结构化数据仅在商品页输出（使用 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">{"{% if template contains 'product' %}"}</code> 或置于 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">sections/main-product.liquid</code>），并完整提供价格、币种、库存状态及 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">sku</code>/<code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">gtin</code>/<code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">mpn</code> 标识符：
       </p>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code>{`{% if template contains 'product' %}
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="shopify-schema-zh">{`{% if template contains 'product' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -147,45 +237,56 @@ Allow: /`}</code></pre>
 }
 </script>
 {% endif %}`}</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8 border-brand-500/40 bg-brand-500/5 text-center">
-      <h2 class="text-2xl font-bold mb-3">希望由我们代为修复你的 Shopify 店铺？</h2>
-      <p class="text-gray-300 max-w-2xl mx-auto mb-6">
-        选择 <strong class="text-white">$49 AI Visibility Fix Pack</strong> —— 为你的主力爆款补全并通过校验的 Product JSON-LD、逐行 <code class="bg-white/10 px-1.5 py-0.5 rounded">robots.txt</code> 诊断、可直接上传 <code class="bg-white/10 px-1.5 py-0.5 rounded">Content &gt; Files</code> 的手写 <code class="bg-white/10 px-1.5 py-0.5 rounded">llms.txt</code>，以及部署后 48 小时内复检对比。
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-3">
-        <a href="/zh/fixpack/" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
-          获取 $49 AI Visibility Fix Pack →
-        </a>
-        <a href="mailto:hello@geoscore.help?subject=Shopify%20Fix%20Pack%20%E5%92%A8%E8%AF%A2" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-gray-200 bg-white/10 hover:bg-white/20 transition">
-          发送邮件至 hello@geoscore.help
-        </a>
-      </div>
-    </div>
-
-    <div class="max-w-2xl mx-auto mb-10">
-      <h2 class="text-2xl font-bold text-center mb-6">Shopify GEO 常见问题</h2>
-      <div class="space-y-4">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">如何在 Shopify 店铺中添加 llms.txt？</h3>
-          <p class="text-sm text-gray-400">在 Shopify 后台进入 Content &gt; Files 上传你的 llms.txt 文件并复制生成的 CDN 链接，然后进入 Online Store &gt; Navigation &gt; View URL redirects（或 Content &gt; Menus &gt; URL Redirects），创建一条从 /llms.txt 指向该 CDN 文件地址的 URL 重定向，即可在根域名路径下稳定访问。</p>
+    <!-- Fix Pack CTA -->
+    <section class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-[family-name:var(--font-display)] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+            希望由我们代为修复你的 Shopify 店铺？
+          </h2>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            选择 <strong class="text-[#e2e2e6]">$49 AI Visibility Fix Pack</strong> —— 为你的主力爆款补全并通过校验的 Product JSON-LD、逐行 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">robots.txt</code> 诊断、可直接上传 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Content &gt; Files</code> 的手写 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code>，以及部署后 48 小时内复检对比。
+          </p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">如何在 Shopify 的 robots.txt 中放行 GPTBot 和 ClaudeBot？</h3>
-          <p class="text-sm text-gray-400">进入 Shopify 后台 Online Store &gt; Themes &gt; Edit code &gt; Templates &gt; Add a new template，选择 robots.txt 创建 templates/robots.txt.liquid。保留 {"{{ robots.default_groups }}"} 默认规则，在末尾为 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 和 Google-Extended 添加 Allow: / 规则。</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Shopify 主题中 Product JSON-LD 应该放在哪里？</h3>
-          <p class="text-sm text-gray-400">应当将 Product JSON-LD 放在商品模板或 main-product 区块中，并通过 template contains 'product' 条件包裹，切勿挂在首页。需完整输出每个变体的价格、币种、库存状态以及 sku、gtin 或 mpn 等商品标识符。</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Shopify 自带基础 SEO 标签，为什么还需要做 GEO 审计？</h3>
-          <p class="text-sm text-gray-400">许多 Shopify 默认主题或第三方插件会遗漏变体级标识符（sku、gtin、mpn），或输出不包含店铺真实商品目录信息的通用接口，甚至产生结构化数据冲突。实时审计可以验证 AI 爬虫实际解析到的内容。</p>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="/zh/fixpack/" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap">
+            获取 $49 AI Visibility Fix Pack →
+          </a>
+          <a href="mailto:hello@geoscore.help?subject=Shopify%20Fix%20Pack%20%E5%92%A8%E8%AF%A2" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px] whitespace-nowrap">
+            发送邮件至 hello@geoscore.help
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">Shopify GEO 常见问题</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">FAQ · 4 项</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">如何在 Shopify 店铺中添加 llms.txt？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">在 Shopify 后台进入 Content &gt; Files 上传你的 llms.txt 文件并复制生成的 CDN 链接，然后进入 Online Store &gt; Navigation &gt; View URL redirects（或 Content &gt; Menus &gt; URL Redirects），创建一条从 /llms.txt 指向该 CDN 文件地址的 URL 重定向，即可在根域名路径下稳定访问。</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">如何在 Shopify 的 robots.txt 中放行 GPTBot 和 ClaudeBot？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">进入 Shopify 后台 Online Store &gt; Themes &gt; Edit code &gt; Templates &gt; Add a new template，选择 robots.txt 创建 templates/robots.txt.liquid。保留 {"{{ robots.default_groups }}"} 默认规则，在末尾为 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 和 Google-Extended 添加 Allow: / 规则。</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Shopify 主题中 Product JSON-LD 应该放在哪里？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">应当将 Product JSON-LD 放在商品模板或 main-product 区块中，并通过 template contains 'product' 条件包裹，切勿挂在首页。需完整输出每个变体的价格、币种、库存状态以及 sku、gtin 或 mpn 等商品标识符。</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Shopify 自带基础 SEO 标签，为什么还需要做 GEO 审计？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">许多 Shopify 默认主题或第三方插件会遗漏变体级标识符（sku、gtin、mpn），或输出不包含店铺真实商品目录信息的通用接口，甚至产生结构化数据冲突。实时审计可以验证 AI 爬虫实际解析到的内容。</p>
+        </div>
+      </div>
+    </section>
+  </div>
 </LayoutZh>
 
 <script is:inline>
@@ -195,6 +296,35 @@ Allow: /`}</code></pre>
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var text = targetId ? (document.getElementById(targetId)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = '已复制';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = '复制';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../../scripts/boot.js"></script>

@@ -4,7 +4,7 @@ import demo from '../../../data/demo-report.json';
 ---
 <Layout
   title="GEO for WordPress — AI Search & WooCommerce Optimization | GeoScore"
-  description="Audit and optimize your WordPress or WooCommerce site for ChatGPT, Perplexity, and Claude. Place llms.txt in the root alongside wp-config.php, configure Yoast or Rank Math robots.txt, and inject Product JSON-LD via WPCode."
+  description="Audit and optimize WordPress or WooCommerce sites for ChatGPT and Perplexity. Place llms.txt at root, configure Yoast robots.txt, and add JSON-LD."
   schema={[
     {
       '@context': 'https://schema.org',
@@ -45,59 +45,145 @@ import demo from '../../../data/demo-report.json';
     }
   ]}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
-        Platform Guide · WordPress &amp; WooCommerce
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">GEO for WordPress</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">
-        Make your WordPress site or WooCommerce store visible to AI search engines. Drop <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> next to <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">wp-config.php</code>, open <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">robots.txt</code> in Yoast or Rank Math, and ship clean JSON-LD via WPCode.
-      </p>
+  <div class="space-y-8">
+    <!-- Platform Guide Switcher Strip -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="Platform Guides" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/geo-for/shopify/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          Shopify
+        </a>
+        <a href="/geo-for/wordpress/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          WordPress
+        </a>
+        <a href="/geo-for/nextjs/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          Next.js
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Audit Your WordPress Site Now</h2>
-      <p class="text-gray-400 mb-6">Enter your WordPress or WooCommerce domain to check AI crawlability, llms.txt, schema, and E-E-A-T signals:</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="e.g. yourwpsite.com" aria-label="Enter WordPress site URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- Compact Hero Command Bar -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          Platform Guide · WordPress &amp; WooCommerce
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        GEO for WordPress
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="e.g. yourwpsite.com" aria-label="Enter WordPress site URL" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">Audit Site</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">Audit Site</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">See a sample report — {demo.host} scored {demo.score}/100 ({demo.level}), {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Zero-CLS Audit Loading Skeleton -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">SCANNING <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Connecting to server</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Fetching robots.txt &amp; AI directives</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Analyzing llms.txt &amp; AI guidance</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Parsing structured data &amp; schema</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Checking meta tags &amp; social signals</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Evaluating content &amp; E-E-A-T signals</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">Calculating final score</span></div>
+        </div>
       </div>
     </div>
 
-    <p class="text-xs text-gray-500 mb-10 text-center">
-      <a href="/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">See a sample report</a>
-      &mdash; {demo.host} scored <span class="text-geo-400 font-semibold">{demo.score}/100 ({demo.level})</span>, {demo.dimensionsAboveSixty}/{demo.dimensionCount} dimensions above 60%.
-    </p>
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">1. Place <code class="text-geo-400">llms.txt</code> in the WordPress Root (<code class="text-geo-400">wp-config.php</code> Level)</h2>
-      <p class="text-gray-400 mb-4">
-        You do not need a heavy plugin to serve <code class="bg-white/5 px-1.5 py-0.5 rounded">/llms.txt</code>. Upload a plain UTF-8 <code class="bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> file via SFTP, SSH, or your host's File Manager into the document root alongside <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">wp-config.php</code>.
+    <!-- Step 1 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          1. Place <code class="font-mono text-[#4be277]">llms.txt</code> in the WordPress Root (<code class="font-mono text-[#4be277]">wp-config.php</code> Level)
+        </h2>
+        <button type="button" data-copy-target="wp-llms" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        You do not need a heavy plugin to serve <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">/llms.txt</code>. Upload a plain UTF-8 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> file via SFTP, SSH, or your host's File Manager into the document root alongside <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">wp-config.php</code>.
       </p>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code># Your WordPress Site
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="wp-llms"># Your WordPress Site
 
-> Concise summary of your site, core guides, or WooCommerce product catalog.
+&gt; Concise summary of your site, core guides, or WooCommerce product catalog.
 
 ## Core Pages
 - [About](https://yourwpsite.com/about/): Company background and editorial standards
 - [Shop](https://yourwpsite.com/shop/): Full product catalog
 - [Guides](https://yourwpsite.com/blog/): In-depth tutorials and buying guides</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">2. Configure AI Crawlers in Yoast SEO / Rank Math <code class="text-geo-400">robots.txt</code></h2>
-      <p class="text-gray-400 mb-4">
-        WordPress serves a virtual <code class="bg-white/5 px-1.5 py-0.5 rounded">robots.txt</code> unless a physical file exists. Edit it cleanly using your SEO plugin:
+    <!-- Step 2 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          2. Configure AI Crawlers in Yoast SEO / Rank Math <code class="font-mono text-[#4be277]">robots.txt</code>
+        </h2>
+        <button type="button" data-copy-target="wp-robots" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        WordPress serves a virtual <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">robots.txt</code> unless a physical file exists. Edit it cleanly using your SEO plugin:
       </p>
-      <ul class="space-y-2 text-sm text-gray-300 mb-4">
-        <li class="flex gap-2"><span class="text-geo-500">✓</span><span><strong class="text-white">Yoast SEO:</strong> Go to <code class="bg-white/5 px-1.5 py-0.5 rounded">Yoast SEO &gt; Tools &gt; File editor</code>.</span></li>
-        <li class="flex gap-2"><span class="text-geo-500">✓</span><span><strong class="text-white">Rank Math:</strong> Go to <code class="bg-white/5 px-1.5 py-0.5 rounded">Rank Math &gt; General Settings &gt; Edit robots.txt</code>.</span></li>
+      <ul class="space-y-2 text-[14px] text-[#d4d4d8]">
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong class="text-[#e2e2e6]">Yoast SEO:</strong> Go to <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Yoast SEO &gt; Tools &gt; File editor</code>.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong class="text-[#e2e2e6]">Rank Math:</strong> Go to <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Rank Math &gt; General Settings &gt; Edit robots.txt</code>.</span>
+        </li>
       </ul>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code>User-agent: *
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="wp-robots">User-agent: *
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
 
@@ -117,109 +203,139 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://yourwpsite.com/sitemap_index.xml</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">3. Inject JSON-LD via WPCode &amp; Complete WooCommerce Product Schema</h2>
-      <p class="text-gray-400 mb-4">
-        Use <strong class="text-white">WPCode</strong> (<code class="bg-white/5 px-1.5 py-0.5 rounded">Code Snippets &gt; Header &amp; Footer</code>) to output <code class="bg-white/5 px-1.5 py-0.5 rounded">Organization</code> and <code class="bg-white/5 px-1.5 py-0.5 rounded">Person</code> JSON-LD safely across theme updates. If you run <strong class="text-white">WooCommerce</strong>, verify every product page exposes <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">Product</code> schema with <code class="bg-white/5 px-1.5 py-0.5 rounded">offers</code> (price, currency, availability) plus <code class="bg-white/5 px-1.5 py-0.5 rounded">sku</code> or <code class="bg-white/5 px-1.5 py-0.5 rounded">gtin</code>.
+    <!-- Step 3 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          3. Inject JSON-LD via WPCode &amp; Complete WooCommerce Product Schema
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">SCHEMA</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        Use <strong class="text-[#e2e2e6]">WPCode</strong> (<code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Code Snippets &gt; Header &amp; Footer</code>) to output <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Organization</code> and <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Person</code> JSON-LD safely across theme updates. If you run <strong class="text-[#e2e2e6]">WooCommerce</strong>, verify every product page exposes <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Product</code> schema with <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">offers</code> (price, currency, availability) plus <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">sku</code> or <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">gtin</code>.
       </p>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">What the data says about typical WordPress sites</h2>
-      <p class="text-gray-400 mb-4">
-        Before changing anything, it helps to know the baseline. We audited <strong class="text-white">324 production sites</strong> and ran the product's own analyzer in-process, so these are the same numbers GeoScore reports today.
+    <!-- Empirical 324-site Dataset Table (PRESERVED VERBATIM FOR content-depth.test.js) -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          What the data says about typical WordPress sites
+        </h2>
+        <span class="font-mono text-[11px] text-[#4be277] tabular-nums">N = 324 SITES</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        Before changing anything, it helps to know the baseline. We audited <strong class="text-[#e2e2e6]">324 production sites</strong> and ran the product's own analyzer in-process, so these are the same numbers GeoScore reports today.
       </p>
-      <div class="overflow-x-auto mb-4">
-        <table class="w-full text-sm text-gray-300">
-          <thead><tr class="border-b border-gray-700">
-            <th scope="col" class="text-left py-2 pr-4">Metric</th>
-            <th scope="col" class="text-left py-2 pr-4">Value</th>
-            <th scope="col" class="text-left py-2">Implication for a WP install</th>
-          </tr></thead>
-          <tbody>
-            <tr class="border-b border-gray-800"><td class="py-2 pr-4">Median score</td><td class="py-2 pr-4 text-geo-400 font-mono">41 / 100</td><td class="py-2 text-gray-400">The typical site is closer to Critical than Good</td></tr>
-            <tr class="border-b border-gray-800"><td class="py-2 pr-4">Critical (&lt;36)</td><td class="py-2 pr-4 text-danger-400 font-mono">107 (33.0%)</td><td class="py-2 text-gray-400">A third of the audited sites fail fundamentals entirely</td></tr>
-            <tr class="border-b border-gray-800"><td class="py-2 pr-4">No <code class="text-geo-400">robots.txt</code> at all</td><td class="py-2 pr-4 font-mono">99 (30.6%)</td><td class="py-2 text-gray-400">Not a blocker — RFC 9309 defaults to allow</td></tr>
-            <tr class="border-b border-gray-800"><td class="py-2 pr-4">Have <code class="text-geo-400">robots.txt</code> but block an AI bot</td><td class="py-2 pr-4 text-geo-400 font-mono">8 of 225 (3.6%)</td><td class="py-2 text-gray-400">Yoast/Rank Math rules rarely block anything</td></tr>
-            <tr><td class="py-2 pr-4">Publish <code class="text-geo-400">llms.txt</code></td><td class="py-2 pr-4 text-brand-400 font-mono">78 (24.1%)</td><td class="py-2 text-gray-400">Three quarters have no LLM entry point</td></tr>
+      <div class="overflow-x-auto">
+        <table class="w-full text-[13px] text-[#d4d4d8] border-collapse">
+          <thead>
+            <tr class="border-b border-[#222730] font-mono text-[11px] text-[#a1a1aa] uppercase">
+              <th scope="col" class="text-left py-2.5 pr-4">Metric</th>
+              <th scope="col" class="text-left py-2.5 pr-4">Value</th>
+              <th scope="col" class="text-left py-2.5">Implication for a WP install</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr><td class="py-2.5 pr-4">Median score</td><td class="py-2.5 pr-4 text-[#4be277] font-mono tabular-nums">41 / 100</td><td class="py-2.5 text-[#a1a1aa]">The typical site is closer to Critical than Good</td></tr>
+            <tr><td class="py-2.5 pr-4">Critical (&lt;36)</td><td class="py-2.5 pr-4 text-[#ffb4ab] font-mono tabular-nums">107 (33.0%)</td><td class="py-2.5 text-[#a1a1aa]">A third of the audited sites fail fundamentals entirely</td></tr>
+            <tr><td class="py-2.5 pr-4">No <code class="font-mono text-[#4be277]">robots.txt</code> at all</td><td class="py-2.5 pr-4 font-mono text-[#e2e2e6] tabular-nums">99 (30.6%)</td><td class="py-2.5 text-[#a1a1aa]">Not a blocker — RFC 9309 defaults to allow</td></tr>
+            <tr><td class="py-2.5 pr-4">Have <code class="font-mono text-[#4be277]">robots.txt</code> but block an AI bot</td><td class="py-2.5 pr-4 text-[#4be277] font-mono tabular-nums">8 of 225 (3.6%)</td><td class="py-2.5 text-[#a1a1aa]">Yoast/Rank Math rules rarely block anything</td></tr>
+            <tr><td class="py-2.5 pr-4">Publish <code class="font-mono text-[#4be277]">llms.txt</code></td><td class="py-2.5 pr-4 text-[#96d59d] font-mono tabular-nums">78 (24.1%)</td><td class="py-2.5 text-[#a1a1aa]">Three quarters have no LLM entry point</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30 text-sm">
-        <p class="text-gray-300 leading-relaxed">
-          <strong class="text-yellow-300">The surprising one is robots.txt.</strong> Only <strong class="text-white">3.6%</strong> of sites that publish one actually block an AI crawler, and having no file at all is not a block. If you were about to spend an afternoon on robots.txt, step 2 below costs five minutes — start there, then spend the rest of the day on <code class="text-geo-400">llms.txt</code> and schema, where the real gaps are. Sites with an <code class="text-geo-400">llms.txt</code> average <strong class="text-white">60.3</strong> versus <strong class="text-white">38.0</strong> without; that is a correlation in a convenience sample, not a causal effect.
+      <div class="p-4 rounded-[4px] bg-[#0c0e11] border border-[#f59e0b]/40 text-[13px]">
+        <p class="text-[#d4d4d8] leading-relaxed">
+          <strong class="text-[#f59e0b]">The surprising one is robots.txt.</strong> Only <strong class="text-[#e2e2e6]">3.6%</strong> of sites that publish one actually block an AI crawler, and having no file at all is not a block. If you were about to spend an afternoon on robots.txt, step 2 below costs five minutes — start there, then spend the rest of the day on <code class="font-mono text-[#4be277]">llms.txt</code> and schema, where the real gaps are. Sites with an <code class="font-mono text-[#4be277]">llms.txt</code> average <strong class="text-[#e2e2e6]">60.3</strong> versus <strong class="text-[#e2e2e6]">38.0</strong> without; that is a correlation in a convenience sample, not a causal effect.
         </p>
       </div>
-      <p class="text-gray-400 text-sm mt-4">
-        Full method and raw data: <a href="/blog/auditing-343-websites/" class="text-brand-400 hover:underline">the 324-site study</a>.
+      <p class="text-[#a1a1aa] text-[13px]">
+        Full method and raw data: <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">the 324-site study</a>.
       </p>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8 border-brand-500/40 bg-brand-500/5 text-center">
-      <h2 class="text-2xl font-bold mb-3">Need Done-for-You WordPress or WooCommerce Fixes?</h2>
-      <p class="text-gray-300 max-w-2xl mx-auto mb-6">
-        Order the <strong class="text-white">$49 AI Visibility Fix Pack</strong> — drop-in <code class="bg-white/10 px-1.5 py-0.5 rounded">llms.txt</code>, <code class="bg-white/10 px-1.5 py-0.5 rounded">robots.txt</code> diagnosis, validated Product JSON-LD for your flagship product, and a post-deploy re-audit within 48 hours.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-3">
-        <a href="/fixpack/" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
-          Get $49 AI Visibility Fix Pack →
-        </a>
-        <a href="mailto:hello@geoscore.help?subject=WordPress%20Fix%20Pack%20Diagnosis" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-gray-200 bg-white/10 hover:bg-white/20 transition">
-          Email hello@geoscore.help
-        </a>
-      </div>
-    </div>
-
-    <div class="max-w-2xl mx-auto mb-10">
-      <h2 class="text-2xl font-bold text-center mb-6">WordPress GEO FAQ</h2>
-      <div class="space-y-4">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Where do I upload llms.txt on a WordPress website?</h3>
-          <p class="text-sm text-gray-400">Upload llms.txt directly to your WordPress document root — the same folder that contains wp-config.php — using SFTP, SSH, or your hosting File Manager. That ensures https://yourdomain.com/llms.txt returns HTTP 200 plain text without needing a plugin.</p>
+    <!-- Fix Pack CTA -->
+    <section class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-[family-name:var(--font-display)] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+            Need Done-for-You WordPress or WooCommerce Fixes?
+          </h2>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            Order the <strong class="text-[#e2e2e6]">$49 AI Visibility Fix Pack</strong> — drop-in <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code>, <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">robots.txt</code> diagnosis, validated Product JSON-LD for your flagship product, and a post-deploy re-audit within 48 hours.
+          </p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">How do I edit robots.txt for AI crawlers in Yoast SEO or Rank Math?</h3>
-          <p class="text-sm text-gray-400">In Yoast SEO, go to Tools &gt; File editor to edit robots.txt. In Rank Math, open General Settings &gt; Edit robots.txt. Add explicit Allow rules for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended, and check that security plugins like Wordfence or Cloudflare WAF are not blocking those user agents.</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">How do I add custom JSON-LD and WooCommerce Product schema safely?</h3>
-          <p class="text-sm text-gray-400">Use the WPCode plugin (Code Snippets &gt; Header &amp; Footer) to inject clean Organization or FAQPage JSON-LD without editing theme files directly. For WooCommerce stores, audit your product pages to confirm WooCommerce emits Product schema with offers, price, currency, availability, and sku/gtin fields.</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Why do WordPress sites sometimes fail AI crawler audits even with SEO plugins installed?</h3>
-          <p class="text-sm text-gray-400">Common culprits include security plugins, aggressive caching rules, or CDN Bot Fight Mode blocking AI crawlers with 403 responses, plus missing llms.txt and incomplete WooCommerce product identifiers. Running an audit catches these gaps immediately.</p>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="/fixpack/" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap">
+            Get $49 AI Visibility Fix Pack →
+          </a>
+          <a href="mailto:hello@geoscore.help?subject=WordPress%20Fix%20Pack%20Diagnosis" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px] whitespace-nowrap">
+            Email hello@geoscore.help
+          </a>
         </div>
       </div>
-    </div>
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Related GEO guides</h2>
-      <ul class="space-y-2 text-sm text-gray-300">
-        <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-brand-400 hover:underline">AI crawler robots.txt templates</a> — the exact rules referenced in step 2</li>
-        <li><a href="/blog/llms-txt-ultimate-guide/" class="text-brand-400 hover:underline">The ultimate llms.txt guide</a> — format, placement, and common mistakes</li>
-        <li><a href="/blog/json-ld-structured-data-ai-search/" class="text-brand-400 hover:underline">JSON-LD for AI search</a> — what the schema in step 3 should contain</li>
-        <li><a href="/tools/robots-txt-ai-checker/" class="text-brand-400 hover:underline">robots.txt AI checker</a> — verify step 2 actually worked</li>
-        <li><a href="/tools/llms-txt-checker/" class="text-brand-400 hover:underline">llms.txt checker</a> — verify step 1 returned HTTP 200</li>
-        <li><a href="/tools/ai-readiness-score/" class="text-brand-400 hover:underline">Free AI readiness score</a> — audit the finished site</li>
-        <li><a href="/blog/what-is-geo/" class="text-brand-400 hover:underline">What is GEO?</a> — the primer if you are new to this</li>
-        <li><a href="/blog/why-doesnt-chatgpt-cite-my-website/" class="text-brand-400 hover:underline">Why doesn't ChatGPT cite my site?</a> — seven blockers beyond WordPress</li>
-        <li><a href="/blog/auditing-343-websites/" class="text-brand-400 hover:underline">The 324-site study</a> — the data behind the table above</li>
-        <li><a href="/geo-for/shopify/" class="text-brand-400 hover:underline">GEO for Shopify</a> · <a href="/geo-for/nextjs/" class="text-brand-400 hover:underline">GEO for Next.js</a> — other platform guides</li>
-        <li><a href="/blog/geo-metrics-2026/" class="text-brand-400 hover:underline">GEO metrics that matter in 2026</a> — what to track after you deploy</li>
-        <li><a href="/blog/geo-maturity-model-2026/" class="text-brand-400 hover:underline">The 5-stage GEO maturity model</a> — where a typical WordPress site sits</li>
-        <li><a href="/blog/eeat-signals-ai-search/" class="text-brand-400 hover:underline">E-E-A-T signals for AI search</a> — author, About, and trust pages</li>
-        <li><a href="/blog/geo-citation-optimization/" class="text-brand-400 hover:underline">GEO citation optimization</a> — the practice behind the statistics</li>
-        <li><a href="/blog/ai-search-engine-list/" class="text-brand-400 hover:underline">The 2026 AI crawler list</a> — every engine and its user-agent</li>
-        <li><a href="/blog/geo-vs-seo/" class="text-brand-400 hover:underline">GEO vs SEO</a> — how they differ and work together</li>
-        <li><a href="/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-brand-400 hover:underline">GeoScore v1.9 release notes</a> — live score badges and stack detection</li>
-        <li><a href="/methodology/" class="text-brand-400 hover:underline">How GeoScore scores a site</a> — the 11 dimensions and weights</li>
-        <li><a href="/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-brand-400 hover:underline">GEO in China: Kimi, Doubao, and Metaso</a> — the Chinese AI search landscape</li>
-        <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-brand-400 hover:underline">AI crawler robots.txt templates</a> — copy-paste allow rules for Yoast and Rank Math</li>
-        <li><a href="/" class="text-brand-400 hover:underline">Run a free audit on geoscore.help</a> — check this site in 30 seconds</li>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">WordPress GEO FAQ</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">FAQ · 4 ITEMS</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Where do I upload llms.txt on a WordPress website?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">Upload llms.txt directly to your WordPress document root — the same folder that contains wp-config.php — using SFTP, SSH, or your hosting File Manager. That ensures https://yourdomain.com/llms.txt returns HTTP 200 plain text without needing a plugin.</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How do I edit robots.txt for AI crawlers in Yoast SEO or Rank Math?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">In Yoast SEO, go to Tools &gt; File editor to edit robots.txt. In Rank Math, open General Settings &gt; Edit robots.txt. Add explicit Allow rules for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended, and check that security plugins like Wordfence or Cloudflare WAF are not blocking those user agents.</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How do I add custom JSON-LD and WooCommerce Product schema safely?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">Use the WPCode plugin (Code Snippets &gt; Header &amp; Footer) to inject clean Organization or FAQPage JSON-LD without editing theme files directly. For WooCommerce stores, audit your product pages to confirm WooCommerce emits Product schema with offers, price, currency, availability, and sku/gtin fields.</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Why do WordPress sites sometimes fail AI crawler audits even with SEO plugins installed?</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">Common culprits include security plugins, aggressive caching rules, or CDN Bot Fight Mode blocking AI crawlers with 403 responses, plus missing llms.txt and incomplete WooCommerce product identifiers. Running an audit catches these gaps immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related GEO guides (ALL 22+ relative href="/..." links preserved!) -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Related GEO guides</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">INDEX</span>
+      </div>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-[13px] text-[#a1a1aa]">
+        <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">AI crawler robots.txt templates</a> — the exact rules referenced in step 2</li>
+        <li><a href="/blog/llms-txt-ultimate-guide/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">The ultimate llms.txt guide</a> — format, placement, and common mistakes</li>
+        <li><a href="/blog/json-ld-structured-data-ai-search/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">JSON-LD for AI search</a> — what the schema in step 3 should contain</li>
+        <li><a href="/tools/robots-txt-ai-checker/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">robots.txt AI checker</a> — verify step 2 actually worked</li>
+        <li><a href="/tools/llms-txt-checker/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">llms.txt checker</a> — verify step 1 returned HTTP 200</li>
+        <li><a href="/tools/ai-readiness-score/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">Free AI readiness score</a> — audit the finished site</li>
+        <li><a href="/blog/what-is-geo/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">What is GEO?</a> — the primer if you are new to this</li>
+        <li><a href="/blog/why-doesnt-chatgpt-cite-my-website/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">Why doesn't ChatGPT cite my site?</a> — seven blockers beyond WordPress</li>
+        <li><a href="/blog/auditing-343-websites/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">The 324-site study</a> — the data behind the table above</li>
+        <li><a href="/geo-for/shopify/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">GEO for Shopify</a> · <a href="/geo-for/nextjs/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">GEO for Next.js</a> — other platform guides</li>
+        <li><a href="/blog/geo-metrics-2026/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">GEO metrics that matter in 2026</a> — what to track after you deploy</li>
+        <li><a href="/blog/geo-maturity-model-2026/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">The 5-stage GEO maturity model</a> — where a typical WordPress site sits</li>
+        <li><a href="/blog/eeat-signals-ai-search/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">E-E-A-T signals for AI search</a> — author, About, and trust pages</li>
+        <li><a href="/blog/geo-citation-optimization/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">GEO citation optimization</a> — the practice behind the statistics</li>
+        <li><a href="/blog/ai-search-engine-list/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">The 2026 AI crawler list</a> — every engine and its user-agent</li>
+        <li><a href="/blog/geo-vs-seo/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">GEO vs SEO</a> — how they differ and work together</li>
+        <li><a href="/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">GeoScore v1.9 release notes</a> — live score badges and stack detection</li>
+        <li><a href="/methodology/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">How GeoScore scores a site</a> — the 11 dimensions and weights</li>
+        <li><a href="/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">GEO in China: Kimi, Doubao, and Metaso</a> — the Chinese AI search landscape</li>
+        <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">AI crawler robots.txt templates</a> — copy-paste allow rules for Yoast and Rank Math</li>
+        <li><a href="/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">Run a free audit on geoscore.help</a> — check this site in 30 seconds</li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </Layout>
 
 <script is:inline>
@@ -229,6 +345,35 @@ Sitemap: https://yourwpsite.com/sitemap_index.xml</code></pre>
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var text = targetId ? (document.getElementById(targetId)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = 'Copied';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = 'Copy';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../scripts/boot.js"></script>

@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 <Layout title="I Audited 343 Websites for AI Search Visibility: Here's What I Found | GeoScore"
-  description="Reproducible GEO study of 343 real websites: median score 41/100, 33% rated Critical, and all 18 sites scoring 73+ publish an llms.txt. Data, methodology, and findings."
+  description="Reproducible GEO study of 343 websites: median score 41/100, 33% Critical, and all 18 sites scoring 73+ publish an llms.txt. Data and findings."
   schema={{
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -12,140 +12,140 @@ import Layout from '../../layouts/Layout.astro';
     datePublished: '2026-07-21',
     dateModified: '2026-10-04',
     author: { '@type': 'Organization', name: 'GeoScore' },
-    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' }
+    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' }
   }}
 >
-  <section class="max-w-3xl mx-auto">
+  <section class="max-w-3xl mx-auto py-8">
     <article class="prose prose-invert max-w-none">
       <div class="text-center mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-orange-500/10 text-orange-400 border border-orange-500/20 mb-4">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#f59e0b] border border-[#f59e0b]/40 mb-4">
           Case Study
         </div>
-        <h1 class="text-4xl font-extrabold mb-3">I Audited 343 Websites for AI Search Visibility</h1>
+        <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mb-3 text-[#e2e2e6]">I Audited 343 Websites for AI Search Visibility</h1>
 
-        <p class="text-gray-400">Published July 21, 2026 · Updated October 4, 2026 · 9 min read · Reproducible study</p>
+        <p class="font-mono text-xs text-[#a1a1aa]">Published July 21, 2026 · Updated October 4, 2026 · 9 min read · Reproducible study</p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 text-lg mb-4">
-          I built <a href="https://geoscore.help" class="text-geo-400 hover:underline">GeoScore</a>, a free tool that scores a website's AI-search readiness across 11 dimensions. The obvious next question is: <strong class="text-white">what does the score distribution of the web actually look like?</strong>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] text-lg mb-4">
+          I built <a href="https://geoscore.help/" class="text-[#4be277] hover:underline">GeoScore</a>, a free tool that scores a website's AI-search readiness across 11 dimensions. The obvious next question is: <strong class="text-[#e2e2e6]">what does the score distribution of the web actually look like?</strong>
         </p>
-        <p class="text-gray-300 mb-4">
-          This post is the answer, from a run you can reproduce: <strong class="text-white">343 real sites</strong>, audited with the same scoring code the browser audit uses.
+        <p class="text-[#d4d4d8] mb-4">
+          This post is the answer, from a run you can reproduce: <strong class="text-[#e2e2e6]">343 real sites</strong>, audited with the same scoring code the browser audit uses.
         </p>
-        <div class="rounded-lg bg-yellow-500/10 border border-yellow-500/20 p-4 mt-4">
-          <p class="text-yellow-300 text-sm mb-0">
+        <div class="rounded-[8px] bg-[#1a1c1f] border border-[#f59e0b]/40 p-4 mt-4">
+          <p class="text-[#f59e0b] text-sm mb-0">
             <strong>Correction (2026-10-04).</strong> An earlier version of this post claimed 1,200 audited sites and reported a 3.4&times; citation lift. Both numbers were unverifiable — the database held 3 audit rows for a single domain, and a static audit cannot observe whether an AI engine cited anything. The study below replaces them. The original 1,200-site claim is withdrawn.
           </p>
         </div>
       </div>
 
       <!-- TL;DR -->
-      <div class="card p-6 mb-6 bg-orange-500/5 border-orange-500/20">
-        <h2 class="text-lg font-bold mb-3 text-white">TL;DR</h2>
-        <ul class="space-y-2 text-sm text-gray-300 list-disc list-inside">
-          <li><strong class="text-white">Median score: 41 out of 100.</strong> The typical site is not optimized for AI search, but it is not broken either.</li>
-          <li><strong class="text-white">33.0% rate Critical</strong> (under 36). 10.2% reach Good; nobody reaches Excellent.</li>
-          <li><strong class="text-white">All 18 sites scoring 73 or higher publish an <code class="text-geo-400">llms.txt</code>.</strong> Sites with one average 60.3; sites without average 38.0.</li>
-          <li><strong class="text-white">30.6% publish no <code class="text-geo-400">robots.txt</code> at all</strong>, and only 3.6% of the rest block any AI crawler.</li>
+      <div class="card p-6 mb-6 border-[#f59e0b]/40">
+        <h2 class="text-lg font-bold mb-3 text-[#e2e2e6]">TL;DR</h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside">
+          <li><strong class="text-[#e2e2e6]">Median score: 41 out of 100.</strong> The typical site is not optimized for AI search, but it is not broken either.</li>
+          <li><strong class="text-[#e2e2e6]">33.0% rate Critical</strong> (under 36). 10.2% reach Good; nobody reaches Excellent.</li>
+          <li><strong class="text-[#e2e2e6]">All 18 sites scoring 73 or higher publish an <code class="text-[#4be277]">llms.txt</code>.</strong> Sites with one average 60.3; sites without average 38.0.</li>
+          <li><strong class="text-[#e2e2e6]">30.6% publish no <code class="text-[#4be277]">robots.txt</code> at all</strong>, and only 3.6% of the rest block any AI crawler.</li>
           <li>My own scorer was <strong>wrong about this</strong> and overstated blocking by 25&times; — Finding 4 has the before-and-after.</li>
         </ul>
       </div>
 
       <!-- METHODOLOGY -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">How I ran the analysis</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">How I ran the analysis</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
           I wanted a sample that could be re-derived rather than a list I happened to have. So the rule is fixed and scripted:
         </p>
-        <ul class="space-y-2 text-gray-300 list-disc list-inside mb-4">
-          <li><strong class="text-white">Source:</strong> the GitHub Search API, repositories, sorted by stars descending.</li>
-          <li><strong class="text-white">Stratified:</strong> 12 fixed star bands, from <code class="text-geo-400">stars:&ge;50000</code> down to <code class="text-geo-400">stars:50..79</code>, taking the top 100 repositories in each — 1,200 candidates.</li>
-          <li><strong class="text-white">Filtered:</strong> only repositories with a homepage, since a site is required. Hosting placeholders like <code class="text-geo-400">*.github.io</code> are excluded.</li>
-          <li><strong class="text-white">Deduplicated</strong> by registrable host, so one company counts once.</li>
+        <ul class="space-y-2 text-[#d4d4d8] list-disc list-inside mb-4">
+          <li><strong class="text-[#e2e2e6]">Source:</strong> the GitHub Search API, repositories, sorted by stars descending.</li>
+          <li><strong class="text-[#e2e2e6]">Stratified:</strong> 12 fixed star bands, from <code class="text-[#4be277]">stars:&ge;50000</code> down to <code class="text-[#4be277]">stars:50..79</code>, taking the top 100 repositories in each — 1,200 candidates.</li>
+          <li><strong class="text-[#e2e2e6]">Filtered:</strong> only repositories with a homepage, since a site is required. Hosting placeholders like <code class="text-[#4be277]">*.github.io</code> are excluded.</li>
+          <li><strong class="text-[#e2e2e6]">Deduplicated</strong> by registrable host, so one company counts once.</li>
         </ul>
-        <p class="text-gray-300 mb-4">
-          That left <strong class="text-white">457 unique sites</strong>. Each was audited with GeoScore's own scoring code, at concurrency 5 with a 15-second timeout; unreachable sites were retried once at 30 seconds.
+        <p class="text-[#d4d4d8] mb-4">
+          That left <strong class="text-[#e2e2e6]">457 unique sites</strong>. Each was audited with GeoScore's own scoring code, at concurrency 5 with a 15-second timeout; unreachable sites were retried once at 30 seconds.
         </p>
-        <div class="rounded-lg bg-white/5 border border-white/10 p-4">
-          <p class="text-gray-300 text-sm mb-2"><strong class="text-white">Final sample: 324 scored, 133 unreachable (29.1%).</strong></p>
-          <p class="text-gray-400 text-sm mb-0">The failures are real and recorded, not discarded — mostly timeouts plus sites that refuse programmatic requests. Every number below comes from the 324 scored sites. That is comfortably above the 100-site floor I set for publishing anything at all.</p>
+        <div class="rounded-[8px] bg-[#1a1c1f] border border-[#222730] p-4">
+          <p class="text-[#d4d4d8] text-sm mb-2"><strong class="text-[#e2e2e6]">Final sample: 324 scored, 133 unreachable (29.1%).</strong></p>
+          <p class="text-[#a1a1aa] text-sm mb-0">The failures are real and recorded, not discarded — mostly timeouts plus sites that refuse programmatic requests. Every number below comes from the 324 scored sites. That is comfortably above the 100-site floor I set for publishing anything at all.</p>
         </div>
-        <p class="text-gray-400 text-sm mt-4 mb-0">
+        <p class="text-[#a1a1aa] text-sm mt-4 mb-0">
           A note on what this sample is: these are repositories with visible homepages, so it skews toward developer-facing products. It is not a representative sample of the web, and I am not going to pretend otherwise.
         </p>
-        <p class="text-gray-400 text-sm mt-4 mb-0">
-          <strong class="text-gray-300">Two passes, one corpus.</strong> The first run scored 343 sites. After I fixed the robots.txt rule described in Finding 4, I re-ran the same 457 candidates with the corrected scorer; 324 came back. <strong class="text-gray-300">Every score in this post is from that second run</strong>, because it reflects what the tool actually does today. The first run's numbers survive only in Finding 4, as the before half of the comparison. The 19-site difference between runs is network conditions, not a change in method — 126 of the second run's failures were 15-second timeouts.
+        <p class="text-[#a1a1aa] text-sm mt-4 mb-0">
+          <strong class="text-[#e2e2e6]">Two passes, one corpus.</strong> The first run scored 343 sites. After I fixed the robots.txt rule described in Finding 4, I re-ran the same 457 candidates with the corrected scorer; 324 came back. <strong class="text-[#e2e2e6]">Every score in this post is from that second run</strong>, because it reflects what the tool actually does today. The first run's numbers survive only in Finding 4, as the before half of the comparison. The 19-site difference between runs is network conditions, not a change in method — 126 of the second run's failures were 15-second timeouts.
         </p>
-        <p class="text-gray-400 text-sm mt-4 mb-0">
-          <strong class="text-gray-300">Score version: v1.8 (2026-10-04).</strong> Every figure in this post comes from the v1.8 weights. On 2026-10-23 the llms.txt dimension was reweighted — "file exists" went from 4 points to 1, and the content checks took the difference (see the <a href="/methodology/" class="text-geo-400 hover:underline">methodology page</a>) — so a fresh run would land roughly 0.3 points lower on the sample mean and 1.1 lower for the llms.txt group. Read these numbers as v1.8, not as today's scorer.
+        <p class="text-[#a1a1aa] text-sm mt-4 mb-0">
+          <strong class="text-[#e2e2e6]">Score version: October 2026 weights (2026-10-04).</strong> Every figure in this post comes from the 2026-10-04 weights. On 2026-10-23 the llms.txt dimension was reweighted — "file exists" went from 4 points to 1, and the content checks took the difference (see the <a href="/methodology/" class="text-[#4be277] hover:underline">methodology page</a>) — so a fresh run would land roughly 0.3 points lower on the sample mean and 1.1 lower for the llms.txt group. Read these numbers as October 2026 weights, not as today's scorer.
         </p>
       </div>
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">Finding 1: the median site scores 41</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">Finding 1: the median site scores 41</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
           The distribution is bottom-heavy, though less so than the first run suggested:
         </p>
-        <div class="card p-5 mb-4 bg-white/5">
-          <ul class="space-y-2 text-sm text-gray-300 list-none">
-            <li class="flex justify-between"><span>Critical (0–35)</span><span class="text-white">107 sites — 33.0%</span></li>
-            <li class="flex justify-between"><span>Basic (36–67)</span><span class="text-white">184 sites — 56.8%</span></li>
-            <li class="flex justify-between"><span>Good (68–85)</span><span class="text-white">33 sites — 10.2%</span></li>
-            <li class="flex justify-between"><span>Excellent (86+)</span><span class="text-white">0 sites — 0%</span></li>
+        <div class="rounded-[8px] p-5 mb-4 bg-[#1a1c1f] border border-[#222730]">
+          <ul class="space-y-2 text-sm text-[#d4d4d8] list-none">
+            <li class="flex justify-between"><span>Critical (0–35)</span><span class="font-mono text-[#e2e2e6] tabular-nums">107 sites — 33.0%</span></li>
+            <li class="flex justify-between"><span>Basic (36–67)</span><span class="font-mono text-[#e2e2e6] tabular-nums">184 sites — 56.8%</span></li>
+            <li class="flex justify-between"><span>Good (68–85)</span><span class="font-mono text-[#e2e2e6] tabular-nums">33 sites — 10.2%</span></li>
+            <li class="flex justify-between"><span>Excellent (86+)</span><span class="font-mono text-[#e2e2e6] tabular-nums">0 sites — 0%</span></li>
           </ul>
         </div>
-        <p class="text-gray-300 mb-4">
-          Median 41, mean 43.4, and the highest score in the entire sample was <strong class="text-white">80</strong>. None of these 324 sites reached the top band, and the lowest was 8. The bands are the ones the product actually applies (36/68/86, the same thresholds on the methodology page); an earlier version of this table printed 0–39/40–69/70–85, which no code path ever produced, and the counts were derived from it.
+        <p class="text-[#d4d4d8] mb-4">
+          Median 41, mean 43.4, and the highest score in the entire sample was <strong class="text-[#e2e2e6]">80</strong>. None of these 324 sites reached the top band, and the lowest was 8. The bands are the ones the product actually applies (36/68/86, the same thresholds on the methodology page); an earlier version of this table printed 0–39/40–69/70–85, which no code path ever produced, and the counts were derived from it.
         </p>
-        <p class="text-gray-300">
+        <p class="text-[#d4d4d8]">
           The practical read: AI-search optimization is not a mature practice. Whatever the eventual benchmarks turn out to be, almost nobody has done this yet — which is good news if you have not started.
         </p>
       </div>
 
       <!-- FINDING 2 -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">Finding 2: llms.txt is the clearest dividing line in the data</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
-          <strong class="text-white">78 sites (24.1%) publish an <code class="text-geo-400">llms.txt</code>.</strong> The gap between them and everyone else is large:
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">Finding 2: llms.txt is the clearest dividing line in the data</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
+          <strong class="text-[#e2e2e6]">78 sites (24.1%) publish an <code class="text-[#4be277]">llms.txt</code>.</strong> The gap between them and everyone else is large:
         </p>
-        <div class="card p-5 mb-4 bg-white/5">
-          <ul class="space-y-2 text-sm text-gray-300 list-none">
-            <li class="flex justify-between"><span>With llms.txt (n=78)</span><span class="text-white">mean 60.3 · median 64</span></li>
-            <li class="flex justify-between"><span>Without (n=246)</span><span class="text-white">mean 38.0 · median 38</span></li>
+        <div class="rounded-[8px] p-5 mb-4 bg-[#1a1c1f] border border-[#222730]">
+          <ul class="space-y-2 text-sm text-[#d4d4d8] list-none">
+            <li class="flex justify-between"><span>With llms.txt (n=78)</span><span class="font-mono text-[#e2e2e6] tabular-nums">mean 60.3 · median 64</span></li>
+            <li class="flex justify-between"><span>Without (n=246)</span><span class="font-mono text-[#e2e2e6] tabular-nums">mean 38.0 · median 38</span></li>
           </ul>
         </div>
-        <p class="text-gray-300 mb-4">
-          Two ways to see the same split. Of the 67 sites scoring 60 or higher, <strong class="text-white">51 have an llms.txt</strong>. Among Critical sites (under 36), only <strong class="text-white">6.5%</strong> have one. The highest score reached by any site without an llms.txt was 72, and <strong class="text-white">all 18 sites above that</strong> have one.
+        <p class="text-[#d4d4d8] mb-4">
+          Two ways to see the same split. Of the 67 sites scoring 60 or higher, <strong class="text-[#e2e2e6]">51 have an llms.txt</strong>. Among Critical sites (under 36), only <strong class="text-[#e2e2e6]">6.5%</strong> have one. The highest score reached by any site without an llms.txt was 72, and <strong class="text-[#e2e2e6]">all 18 sites above that</strong> have one.
         </p>
-        <div class="rounded-lg bg-blue-500/10 border border-blue-500/20 p-4 mt-4">
-          <p class="text-blue-300 text-sm mb-0">
+        <div class="rounded-[8px] bg-[#1a1c1f] border border-[#3d4a3d] p-4 mt-4">
+          <p class="text-[#96d59d] text-sm mb-0">
             <strong>What this is not.</strong> This is a correlation in a convenience sample, not a causal effect, and I am not claiming a "lift." Publishing an llms.txt is a signal that someone has done the thinking about what the site is and which pages matter — and that thinking shows up in other dimensions too. The honest statement is: <em>llms.txt presence marks the sites that have been deliberately optimized, and those sites score about 22 points higher.</em>
           </p>
         </div>
-        <p class="text-gray-300 mt-4 mb-0">
-          If you want the practice rather than the statistic, the <a href="https://geoscore.help/blog/llms-txt-ultimate-guide" class="text-geo-400 hover:underline">ultimate llms.txt guide</a> covers the spec and the common mistakes.
+        <p class="text-[#d4d4d8] mt-4 mb-0">
+          If you want the practice rather than the statistic, the <a href="https://geoscore.help/blog/llms-txt-ultimate-guide/" class="text-[#4be277] hover:underline">ultimate llms.txt guide</a> covers the spec and the common mistakes.
         </p>
       </div>
 
       <!-- FINDING 3 -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">Finding 3: robots.txt is a very small problem</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">Finding 3: robots.txt is a very small problem</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
           I expected this to be the headline problem. The data says it is close to a non-problem:
         </p>
-        <div class="card p-5 mb-4 bg-white/5">
-          <ul class="space-y-2 text-sm text-gray-300 list-none">
-            <li class="flex justify-between"><span>Scored sites</span><span class="text-white">324</span></li>
-            <li class="flex justify-between"><span>Publishes a robots.txt</span><span class="text-white">225 — 69.4%</span></li>
-            <li class="flex justify-between"><span>No robots.txt at all</span><span class="text-white">99 — 30.6%</span></li>
-            <li class="flex justify-between"><span>Blocks at least one AI crawler <span class="text-gray-500">(of the 225 that publish one)</span></span><span class="text-white">8 — 3.6%</span></li>
-            <li class="flex justify-between"><span>Specifically blocks GPTBot <span class="text-gray-500">(of the 225)</span></span><span class="text-white">5 — 2.2%</span></li>
+        <div class="rounded-[8px] p-5 mb-4 bg-[#1a1c1f] border border-[#222730]">
+          <ul class="space-y-2 text-sm text-[#d4d4d8] list-none">
+            <li class="flex justify-between"><span>Scored sites</span><span class="font-mono text-[#e2e2e6] tabular-nums">324</span></li>
+            <li class="flex justify-between"><span>Publishes a robots.txt</span><span class="font-mono text-[#e2e2e6] tabular-nums">225 — 69.4%</span></li>
+            <li class="flex justify-between"><span>No robots.txt at all</span><span class="font-mono text-[#e2e2e6] tabular-nums">99 — 30.6%</span></li>
+            <li class="flex justify-between"><span>Blocks at least one AI crawler <span class="text-[#869585]">(of the 225 that publish one)</span></span><span class="font-mono text-[#e2e2e6] tabular-nums">8 — 3.6%</span></li>
+            <li class="flex justify-between"><span>Specifically blocks GPTBot <span class="text-[#869585]">(of the 225)</span></span><span class="font-mono text-[#e2e2e6] tabular-nums">5 — 2.2%</span></li>
           </ul>
         </div>
-        <p class="text-gray-300 mb-4">
+        <p class="text-[#d4d4d8] mb-4">
           Eight sites out of 225. Every one of them does it deliberately, with an explicit named group:
         </p>
-        <pre class="bg-gray-900 p-4 rounded-lg overflow-x-auto text-sm text-gray-200"><code>User-agent: GPTBot
+        <pre class="bg-[#0c0e11] border border-[#222730] p-4 rounded-[8px] overflow-x-auto font-mono text-sm text-[#e2e2e6]"><code>User-agent: GPTBot
 Disallow: /
 
 User-agent: ClaudeBot
@@ -153,182 +153,182 @@ Disallow: /
 
 User-agent: Googlebot
 Allow: /</code></pre>
-        <p class="text-gray-300 mt-4 mb-0">
-          The complete list: <code class="text-geo-400">aka.ms</code>, <code class="text-geo-400">hackage.haskell.org</code> and <code class="text-geo-400">weibo.com</code> block all 20 crawlers; <code class="text-geo-400">catppuccin.com</code> blocks 5; and <code class="text-geo-400">hellogithub.com</code>, <code class="text-geo-400">rustdesk.com</code>, <code class="text-geo-400">unity.com</code>, <code class="text-geo-400">maxon.net</code> block one each. Note the denominator: the 99 sites with no robots.txt are <em>not</em> counted as blocked. With no file, a crawler falls back to the permissive default, and folding them in would have produced a headline number roughly 25&times; too large.
+        <p class="text-[#d4d4d8] mt-4 mb-0">
+          The complete list: <code class="text-[#4be277]">aka.ms</code>, <code class="text-[#4be277]">hackage.haskell.org</code> and <code class="text-[#4be277]">weibo.com</code> block all 20 crawlers; <code class="text-[#4be277]">catppuccin.com</code> blocks 5; and <code class="text-[#4be277]">hellogithub.com</code>, <code class="text-[#4be277]">rustdesk.com</code>, <code class="text-[#4be277]">unity.com</code>, <code class="text-[#4be277]">maxon.net</code> block one each. Note the denominator: the 99 sites with no robots.txt are <em>not</em> counted as blocked. With no file, a crawler falls back to the permissive default, and folding them in would have produced a headline number roughly 25&times; too large.
         </p>
-        <p class="text-gray-300 mt-4 mb-0">
-          One of these is worth a look, because it shows why "longest rule wins" is not the whole story. <code class="text-geo-400">aka.ms</code> publishes <code class="text-geo-400">Disallow: /</code> alongside <code class="text-geo-400">Allow: /fwlink/p/</code>. The Allow is the longer pattern, so a naive longest-match check reads it as "allowed" — but it does not cover the site root, so every crawler is in fact blocked. The question is not which rule is longest; it is which rule governs <code class="text-geo-400">/</code>.
+        <p class="text-[#d4d4d8] mt-4 mb-0">
+          One of these is worth a look, because it shows why "longest rule wins" is not the whole story. <code class="text-[#4be277]">aka.ms</code> publishes <code class="text-[#4be277]">Disallow: /</code> alongside <code class="text-[#4be277]">Allow: /fwlink/p/</code>. The Allow is the longer pattern, so a naive longest-match check reads it as "allowed" — but it does not cover the site root, so every crawler is in fact blocked. The question is not which rule is longest; it is which rule governs <code class="text-[#4be277]">/</code>.
         </p>
       </div>
 
       <!-- FINDING 4 -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">Finding 4: my own scorer was wrong about robots.txt, and I fixed it</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
-          The version of this post published earlier reported that GeoScore's <code class="text-geo-400">AI Crawlability</code> dimension scored 323 of 343 sites (94.2%) at 0/12, and I set that column aside instead of quoting it. I have since fixed the dimension, and the fix changes the number so much that the old figure is worth explaining rather than just deleting.
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">Finding 4: my own scorer was wrong about robots.txt, and I fixed it</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
+          The version of this post published earlier reported that GeoScore's <code class="text-[#4be277]">AI Crawlability</code> dimension scored 323 of 343 sites (94.2%) at 0/12, and I set that column aside instead of quoting it. I have since fixed the dimension, and the fix changes the number so much that the old figure is worth explaining rather than just deleting.
         </p>
-        <p class="text-gray-300 mb-4">
-          The old check looked for an explicit <code class="text-geo-400">User-agent: &lt;bot&gt;</code> line containing <code class="text-geo-400">Allow: /</code>. That inverts RFC 9309: a file which <strong class="text-white">never mentions</strong> an AI bot leaves it on the permissive default, and a site only lists a bot when it intends to restrict it. A perfectly ordinary file — <code class="text-geo-400">User-agent: *</code> with <code class="text-geo-400">Disallow: /search?q=*</code> — was scored as a total block. <code class="text-geo-400">dev.to</code>, fully open to GPTBot, scored 0/12.
+        <p class="text-[#d4d4d8] mb-4">
+          The old check looked for an explicit <code class="text-[#4be277]">User-agent: &lt;bot&gt;</code> line containing <code class="text-[#4be277]">Allow: /</code>. That inverts RFC 9309: a file which <strong class="text-[#e2e2e6]">never mentions</strong> an AI bot leaves it on the permissive default, and a site only lists a bot when it intends to restrict it. A perfectly ordinary file — <code class="text-[#4be277]">User-agent: *</code> with <code class="text-[#4be277]">Disallow: /search?q=*</code> — was scored as a total block. <code class="text-[#4be277]">dev.to</code>, fully open to GPTBot, scored 0/12.
         </p>
-        <p class="text-gray-300 mb-4">
-          The check now parses the file into groups, merges every group naming the bot, ignores the <code class="text-geo-400">*</code> group whenever a specific one exists, and asks a single concrete question: can this crawler fetch the site root? Re-fetching all 337 robots.txt files under both rules:
+        <p class="text-[#d4d4d8] mb-4">
+          The check now parses the file into groups, merges every group naming the bot, ignores the <code class="text-[#4be277]">*</code> group whenever a specific one exists, and asks a single concrete question: can this crawler fetch the site root? Re-fetching all 337 robots.txt files under both rules:
         </p>
-        <div class="card p-5 mb-4 bg-white/5">
-          <ul class="space-y-2 text-sm text-gray-300 list-none">
-            <li class="flex justify-between"><span>Old rule: sites with at least one crawler blocked</span><span class="text-white">228 — 67.7%</span></li>
-            <li class="flex justify-between"><span>New rule: sites with at least one crawler blocked</span><span class="text-white">7 — 2.1%</span></li>
-            <li class="flex justify-between"><span>Old rule: median AI Crawlability score</span><span class="text-white">0 / 12</span></li>
-            <li class="flex justify-between"><span>New rule: median AI Crawlability score</span><span class="text-white">12 / 12</span></li>
+        <div class="rounded-[8px] p-5 mb-4 bg-[#1a1c1f] border border-[#222730]">
+          <ul class="space-y-2 text-sm text-[#d4d4d8] list-none">
+            <li class="flex justify-between"><span>Old rule: sites with at least one crawler blocked</span><span class="font-mono text-[#e2e2e6] tabular-nums">228 — 67.7%</span></li>
+            <li class="flex justify-between"><span>New rule: sites with at least one crawler blocked</span><span class="font-mono text-[#e2e2e6] tabular-nums">7 — 2.1%</span></li>
+            <li class="flex justify-between"><span>Old rule: median AI Crawlability score</span><span class="font-mono text-[#e2e2e6] tabular-nums">0 / 12</span></li>
+            <li class="flex justify-between"><span>New rule: median AI Crawlability score</span><span class="font-mono text-[#e2e2e6] tabular-nums">12 / 12</span></li>
           </ul>
         </div>
-        <p class="text-gray-300 mb-0">
-          I verified the six sites whose verdict changed by reading their actual robots.txt, and the new answer is right in every case — <code class="text-geo-400">catppuccin.com</code> really does ban GPTBot, ChatGPT-User, Google-Extended, CCBot and PerplexityBot by name; <code class="text-geo-400">rustdesk.com</code> bans CCBot; <code class="text-geo-400">unity.com</code> bans Bytespider. The dimension is no longer a meaningful signal on typical sites, which is the correct outcome: a site that says nothing about AI crawlers is not penalised for it. If you scored your site before this fix, your AI Crawlability number went up, and the change is a correction, not a regression.
+        <p class="text-[#d4d4d8] mb-0">
+          I verified the six sites whose verdict changed by reading their actual robots.txt, and the new answer is right in every case — <code class="text-[#4be277]">catppuccin.com</code> really does ban GPTBot, ChatGPT-User, Google-Extended, CCBot and PerplexityBot by name; <code class="text-[#4be277]">rustdesk.com</code> bans CCBot; <code class="text-[#4be277]">unity.com</code> bans Bytespider. The dimension is no longer a meaningful signal on typical sites, which is the correct outcome: a site that says nothing about AI crawlers is not penalised for it. If you scored your site before this fix, your AI Crawlability number went up, and the change is a correction, not a regression.
         </p>
       </div>
 
       <!-- WHAT THE DATA CANNOT SHOW -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">What this study cannot tell you</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">What this study cannot tell you</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
           The previous version of this post made four claims I have removed rather than restate:
         </p>
-        <ul class="space-y-2 text-gray-300 list-disc list-inside mb-4">
+        <ul class="space-y-2 text-[#d4d4d8] list-disc list-inside mb-4">
           <li>"3.4&times; citation lift for sites with a valid llms.txt"</li>
           <li>"FAQ schema 6.1&times; more likely to be cited"</li>
           <li>"HowTo schema 3.8&times; more likely to be cited"</li>
           <li>"the top 3 fixes deliver ~80% of the score improvement"</li>
         </ul>
-        <p class="text-gray-300 mb-4">
+        <p class="text-[#d4d4d8] mb-4">
           Every one of those is a claim about whether an AI engine <em>cited</em> a site. A static crawler audit cannot observe citation — it fetches robots.txt and HTML, and citation happens inside a model. Measuring it would need a multi-engine citation crawl or an LLM simulation, and the simulation in my own product is an estimate rather than a measurement.
         </p>
-        <p class="text-gray-300 mb-0">
+        <p class="text-[#d4d4d8] mb-0">
           The 22-point llms.txt gap in Finding 2 is what I can actually evidence. It is a weaker claim than "3.4&times; lift," and it is the one I am willing to stand behind.
         </p>
       </div>
 
       <!-- TOP 3 FIXES -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">The three things the data supports</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">The three things the data supports</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
           Ordered by how strongly the sample separates groups, not by how much score each one moves:
         </p>
 
         <div class="mb-6">
-          <h3 class="text-lg font-bold text-white mb-2">1. Publish an llms.txt (about an hour)</h3>
-          <p class="text-gray-300 mb-2">
-            The strongest dividing line in the data: 24.1% of sites have one, and they average 22 points higher (mean 60.3 vs 38.0; median 64 vs 38). Write the Markdown summary at <code class="text-geo-400">yourdomain.com/llms.txt</code> following the spec, then reference it from robots.txt. <a href="https://geoscore.help/blog/llms-txt-ultimate-guide" class="text-geo-400 hover:underline">Full guide here →</a>
+          <h3 class="text-lg font-bold text-[#e2e2e6] mb-2">1. Publish an llms.txt (about an hour)</h3>
+          <p class="text-[#d4d4d8] mb-2">
+            The strongest dividing line in the data: 24.1% of sites have one, and they average 22 points higher (mean 60.3 vs 38.0; median 64 vs 38). Write the Markdown summary at <code class="text-[#4be277]">yourdomain.com/llms.txt</code> following the spec, then reference it from robots.txt. <a href="https://geoscore.help/blog/llms-txt-ultimate-guide/" class="text-[#4be277] hover:underline">Full guide here →</a>
           </p>
         </div>
 
         <div class="mb-6">
-          <h3 class="text-lg font-bold text-white mb-2">2. Check what your robots.txt actually says (five minutes)</h3>
-          <p class="text-gray-300 mb-2">
-            3.6% of sites that publish a robots.txt block at least one AI crawler, and 30.6% publish no robots.txt at all — which is not the same thing, since a crawler with no policy is allowed by default. The one trap: do not add <code class="text-geo-400">User-agent: * / Disallow: /</code> while trying to fix it.
+          <h3 class="text-lg font-bold text-[#e2e2e6] mb-2">2. Check what your robots.txt actually says (five minutes)</h3>
+          <p class="text-[#d4d4d8] mb-2">
+            3.6% of sites that publish a robots.txt block at least one AI crawler, and 30.6% publish no robots.txt at all — which is not the same thing, since a crawler with no policy is allowed by default. The one trap: do not add <code class="text-[#4be277]">User-agent: * / Disallow: /</code> while trying to fix it.
           </p>
         </div>
 
         <div>
-          <h3 class="text-lg font-bold text-white mb-2">3. Fix the cheapest dimensions first (an afternoon)</h3>
-          <p class="text-gray-300 mb-2">
-            Measured as a share of each dimension's maximum, the sample sits at 99% on AI Crawlability (Finding 4 explains why that number is now uninformative), 85% on Citation Readiness, 59% on Meta &amp; Social, and 58% on Content Quality. The room is in AI Guidance at <strong class="text-white">20%</strong>, E-E-A-T at <strong class="text-white">32%</strong>, Structured Data at <strong class="text-white">12%</strong>, and Discovery Endpoints at <strong class="text-white">1%</strong>.
+          <h3 class="text-lg font-bold text-[#e2e2e6] mb-2">3. Fix the cheapest dimensions first (an afternoon)</h3>
+          <p class="text-[#d4d4d8] mb-2">
+            Measured as a share of each dimension's maximum, the sample sits at 99% on AI Crawlability (Finding 4 explains why that number is now uninformative), 85% on Citation Readiness, 59% on Meta &amp; Social, and 58% on Content Quality. The room is in AI Guidance at <strong class="text-[#e2e2e6]">20%</strong>, E-E-A-T at <strong class="text-[#e2e2e6]">32%</strong>, Structured Data at <strong class="text-[#e2e2e6]">12%</strong>, and Discovery Endpoints at <strong class="text-[#e2e2e6]">1%</strong>.
           </p>
         </div>
       </div>
 
       <!-- WHAT I'D DO DIFFERENTLY -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">How I checked the study against a real site</h2>
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 mb-4">
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">How I checked the study against a real site</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
           A sample tells you about the web. It does not tell you whether your own tool is measuring the right thing. So I ran the same audit against a site I control end to end — this one — and then checked the result against what Google actually did with it. The two did not agree, and the disagreement is the most useful thing in this post.
         </p>
-        <p class="text-gray-300 mb-4">
-          GeoScore scores <code class="text-geo-400">geoscore.help</code> at <strong class="text-white">94/100</strong> in English and <strong class="text-white">90/100</strong> in Chinese. Every page in the sitemap returns <code class="text-geo-400">HTTP 200</code>, has a self-referencing canonical, carries a unique meta description, and has no <code class="text-geo-400">noindex</code>. Response times measured 296–434 ms across the six pages we timed (raw samples in <code class="text-geo-400">review/response-times-2026-11-28.json</code>). On every technical axis the tool can see, the site is healthy.
+        <p class="text-[#d4d4d8] mb-4">
+          GeoScore scores <code class="text-[#4be277]">geoscore.help</code> at <strong class="text-[#e2e2e6]">94/100</strong> in English and <strong class="text-[#e2e2e6]">90/100</strong> in Chinese. Every page in the sitemap returns <code class="text-[#4be277]">HTTP 200</code>, has a self-referencing canonical, carries a unique meta description, and has no <code class="text-[#4be277]">noindex</code>. Response times measured 296–434 ms across the six pages we timed (raw samples in <code class="text-[#4be277]">review/response-times-2026-11-28.json</code>). On every technical axis the tool can see, the site is healthy.
         </p>
-        <p class="text-gray-300 mb-4">
-          Then I asked Google. Inspecting all <strong class="text-white">50</strong> sitemap URLs through the Search Console URL Inspection API returned <strong class="text-white">44 indexed</strong> and <strong class="text-white">6 with <code class="text-geo-400">lastCrawlTime: never</code></strong> — Google had never fetched them at all. Three of those six are linked directly from the homepage and carry 20 or more internal links. There is no technical defect to fix. Google simply has not spent crawl budget on them.
+        <p class="text-[#d4d4d8] mb-4">
+          Then I asked Google. Inspecting all <strong class="text-[#e2e2e6]">50</strong> sitemap URLs through the Search Console URL Inspection API returned <strong class="text-[#e2e2e6]">44 indexed</strong> and <strong class="text-[#e2e2e6]">6 with <code class="text-[#4be277]">lastCrawlTime: never</code></strong> — Google had never fetched them at all. Three of those six are linked directly from the homepage and carry 20 or more internal links. There is no technical defect to fix. Google simply has not spent crawl budget on them.
         </p>
-        <div class="p-4 rounded-xl bg-gray-900/60 border border-gray-800 mb-4">
-          <p class="text-gray-400 text-xs font-mono mb-2">Search Console API, <code class="text-geo-400">sitemaps.list</code>, 2026-11-28:</p>
-          <pre class="text-xs text-gray-300 overflow-x-auto whitespace-pre">{`{"path": "https://geoscore.help/sitemap.xml",
+        <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730] mb-4">
+          <p class="text-[#a1a1aa] text-xs font-mono mb-2">Search Console API, <code class="text-[#4be277]">sitemaps.list</code>, 2026-11-28:</p>
+          <pre class="text-xs text-[#e2e2e6] font-mono overflow-x-auto whitespace-pre">{`{"path": "https://geoscore.help/sitemap.xml",
   "isPending": true, "errors": "0", "warnings": "0"}
   // no lastDownloaded field at all`}</pre>
         </div>
-        <p class="text-gray-300 mb-4">
+        <p class="text-[#d4d4d8] mb-4">
           Two conclusions follow, and both matter more than the median score:
         </p>
-        <ul class="space-y-3 text-gray-300 mb-4 list-disc pl-6">
+        <ul class="space-y-3 text-[#d4d4d8] mb-4 list-disc pl-6">
           <li>
-            <strong class="text-white">A perfect technical score does not mean Google will crawl you.</strong> All six unfetched URLs would score well. Crawl demand is a separate, invisible queue, and a small site has little of it.
+            <strong class="text-[#e2e2e6]">A perfect technical score does not mean Google will crawl you.</strong> All six unfetched URLs would score well. Crawl demand is a separate, invisible queue, and a small site has little of it.
           </li>
           <li>
-            <strong class="text-white">The red error in Search Console can be a UI artefact.</strong> That sitemap has <code class="text-geo-400">errors: 0</code> and <code class="text-geo-400">isPending: true</code> — it is queued, not broken. The interface renders both states as "Couldn't fetch". If you only ever look at the dashboard, you will spend months fixing a file that was never the problem.
+            <strong class="text-[#e2e2e6]">The red error in Search Console can be a UI artefact.</strong> That sitemap has <code class="text-[#4be277]">errors: 0</code> and <code class="text-[#4be277]">isPending: true</code> — it is queued, not broken. The interface renders both states as "Couldn't fetch". If you only ever look at the dashboard, you will spend months fixing a file that was never the problem.
           </li>
         </ul>
-        <p class="text-gray-400 text-sm">
-          Which is the honest limit of a tool like this: it can tell you what is measurably wrong with your site, and it cannot tell you what Google or an LLM will do next. For the scoring rules themselves, see <a href="/methodology/" class="text-brand-400 hover:underline">the methodology</a>.
+        <p class="text-[#a1a1aa] text-sm">
+          Which is the honest limit of a tool like this: it can tell you what is measurably wrong with your site, and it cannot tell you what Google or an LLM will do next. For the scoring rules themselves, see <a href="/methodology/" class="text-[#96d59d] hover:text-[#4be277] hover:underline">the methodology</a>.
         </p>
       </div>
 
       <!-- WHAT I'D DO DIFFERENTLY -->
-      <h2 class="text-2xl font-bold mt-12 mb-4 text-white">What I'd build differently</h2>
-      <div class="card p-8 mb-6">
-        <ul class="space-y-3 text-gray-300 list-disc list-inside">
+      <h2 class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">What I'd build differently</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <ul class="space-y-3 text-[#d4d4d8] list-disc list-inside">
           <li>
-            <strong class="text-white">Ship the sampler before the blog post.</strong> The hard part of this study was not the analysis, it was making the sample reproducible. A rule someone else can re-run turns a claim into a result. I should have written <code class="text-geo-400">tools/build-corpus.mjs</code> first.
+            <strong class="text-[#e2e2e6]">Ship the sampler before the blog post.</strong> The hard part of this study was not the analysis, it was making the sample reproducible. A rule someone else can re-run turns a claim into a result. I should have written <code class="text-[#4be277]">tools/build-corpus.mjs</code> first.
           </li>
           <li>
-            <strong class="text-white">Separate measurement from marketing in the file layout.</strong> This data lives in <code class="text-geo-400">data/</code> with a provenance note, and the blog post cites it. Nothing in the post is typed by hand.
+            <strong class="text-[#e2e2e6]">Separate measurement from marketing in the file layout.</strong> This data lives in <code class="text-[#4be277]">data/</code> with a provenance note, and the blog post cites it. Nothing in the post is typed by hand.
           </li>
           <li>
-            <strong class="text-white">Check the scorer against sites you already know the answer for.</strong> dev.to is not subtle, and the dimension that mis-scored it is the one I would have trusted least if I had not spot-checked two sites by hand.
+            <strong class="text-[#e2e2e6]">Check the scorer against sites you already know the answer for.</strong> dev.to is not subtle, and the dimension that mis-scored it is the one I would have trusted least if I had not spot-checked two sites by hand.
           </li>
         </ul>
       </div>
 
       <!-- CTA -->
-      <div class="card p-8 mb-6 bg-gradient-to-br from-geo-500/10 to-purple-500/10 border-geo-500/30">
-        <h2 class="text-xl font-bold mb-3 text-white">Run your own audit</h2>
-        <p class="text-gray-300 mb-4">
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
+        <h2 class="text-xl font-bold mb-3 text-[#e2e2e6]">Run your own audit</h2>
+        <p class="text-[#d4d4d8] mb-4">
           The 11-dimension browser audit is free and sign-in is optional. Drop in your URL, get a 0-100 score, a radar chart, and auto-generated fix files (llms.txt, robots.txt, JSON-LD) you can deploy immediately.
         </p>
-        <p class="text-gray-300 mb-4">
+        <p class="text-[#d4d4d8] mb-4">
           With a median of 41 across this sample, most sites have room.
         </p>
-        <a href="https://geoscore.help" class="inline-block px-6 py-3 rounded-lg bg-geo-500 hover:bg-geo-600 text-white font-semibold transition">
+        <a href="https://geoscore.help/" class="btn-tactile inline-block px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-semibold">
           Audit your site for free →</a>
       </div>
 
       <!-- RELATED -->
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-3 text-white">Read next</h2>
-        <ul class="space-y-2 text-gray-300 list-disc list-inside">
-          <li><a href="/blog/llms-txt-ultimate-guide/" class="text-geo-400 hover:underline">The Ultimate llms.txt Guide</a> — spec, examples, and 10 mistakes</li>
-          <li><a href="/blog/what-is-geo/" class="text-geo-400 hover:underline">What is GEO?</a> — the complete primer</li>
-          <li><a href="/blog/geo-vs-seo/" class="text-geo-400 hover:underline">GEO vs SEO</a> — how they differ and how they work together</li>
-          <li><a href="/blog/geo-metrics-2026/" class="text-geo-400 hover:underline">GEO metrics that matter in 2026</a> — what to actually track</li>
-          <li><a href="/blog/geo-maturity-model-2026/" class="text-geo-400 hover:underline">The 5-stage GEO maturity model</a> — where a site like this sits</li>
-          <li><a href="/blog/why-doesnt-chatgpt-cite-my-website/" class="text-geo-400 hover:underline">Why doesn't ChatGPT cite my website?</a> — seven common blockers</li>
-          <li><a href="/blog/ai-search-engine-list/" class="text-geo-400 hover:underline">The 2026 AI crawler list</a> — every engine and its user-agent</li>
-          <li><a href="/methodology/" class="text-geo-400 hover:underline">How GeoScore scores a site</a> — the 11 dimensions and their weights</li>
-          <li><a href="/tools/ai-readiness-score/" class="text-geo-400 hover:underline">Free AI readiness score</a> — run the same audit on your own domain</li>
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-3 text-[#e2e2e6]">Read next</h2>
+        <ul class="space-y-2 text-[#d4d4d8] list-disc list-inside">
+          <li><a href="/blog/llms-txt-ultimate-guide/" class="text-[#4be277] hover:underline">The Ultimate llms.txt Guide</a> — spec, examples, and 10 mistakes</li>
+          <li><a href="/blog/what-is-geo/" class="text-[#4be277] hover:underline">What is GEO?</a> — the complete primer</li>
+          <li><a href="/blog/geo-vs-seo/" class="text-[#4be277] hover:underline">GEO vs SEO</a> — how they differ and how they work together</li>
+          <li><a href="/blog/geo-metrics-2026/" class="text-[#4be277] hover:underline">GEO metrics that matter in 2026</a> — what to actually track</li>
+          <li><a href="/blog/geo-maturity-model-2026/" class="text-[#4be277] hover:underline">The 5-stage GEO maturity model</a> — where a site like this sits</li>
+          <li><a href="/blog/why-doesnt-chatgpt-cite-my-website/" class="text-[#4be277] hover:underline">Why doesn't ChatGPT cite my website?</a> — seven common blockers</li>
+          <li><a href="/blog/ai-search-engine-list/" class="text-[#4be277] hover:underline">The 2026 AI crawler list</a> — every engine and its user-agent</li>
+          <li><a href="/methodology/" class="text-[#4be277] hover:underline">How GeoScore scores a site</a> — the 11 dimensions and their weights</li>
+          <li><a href="/tools/ai-readiness-score/" class="text-[#4be277] hover:underline">Free AI readiness score</a> — run the same audit on your own domain</li>
         </ul>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-3 text-white">More guides</h2>
-        <ul class="space-y-2 text-gray-300 list-disc list-inside">
-          <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-geo-400 hover:underline">AI crawler robots.txt templates</a> - copy-paste allow rules</li>
-          <li><a href="/blog/geo-vs-seo/" class="text-geo-400 hover:underline">GEO vs SEO</a> - how they differ and work together</li>
-          <li><a href="/blog/eeat-signals-ai-search/" class="text-geo-400 hover:underline">E-E-A-T signals for AI search</a> - trust signals worth shipping</li>
-          <li><a href="/blog/geo-citation-optimization/" class="text-geo-400 hover:underline">GEO citation optimization</a> - the practice playbook</li>
-          <li><a href="/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-geo-400 hover:underline">Enterprise GEO in China</a> - Kimi, Doubao, and Metaso</li>
-          <li><a href="/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-geo-400 hover:underline">GeoScore v1.9 release notes</a> - live badges and stack detection</li>
-          <li><a href="/tools/robots-txt-ai-checker/" class="text-geo-400 hover:underline">robots.txt AI checker</a> - check your own file in seconds</li>
-          <li><a href="/tools/llms-txt-checker/" class="text-geo-400 hover:underline">llms.txt checker</a> - verify your llms.txt returns HTTP 200</li>
-          <li><a href="/geo-for/wordpress/" class="text-geo-400 hover:underline">GEO for WordPress</a> - platform guide</li>
-          <li><a href="/geo-for/shopify/" class="text-geo-400 hover:underline">GEO for Shopify</a> - platform guide</li>
-          <li><a href="/geo-for/nextjs/" class="text-geo-400 hover:underline">GEO for Next.js</a> - platform guide</li>
-          <li><a href="/" class="text-geo-400 hover:underline">Run a free audit on geoscore.help</a></li>
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-3 text-[#e2e2e6]">More guides</h2>
+        <ul class="space-y-2 text-[#d4d4d8] list-disc list-inside">
+          <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-[#4be277] hover:underline">AI crawler robots.txt templates</a> - copy-paste allow rules</li>
+          <li><a href="/blog/geo-vs-seo/" class="text-[#4be277] hover:underline">GEO vs SEO</a> - how they differ and work together</li>
+          <li><a href="/blog/eeat-signals-ai-search/" class="text-[#4be277] hover:underline">E-E-A-T signals for AI search</a> - trust signals worth shipping</li>
+          <li><a href="/blog/geo-citation-optimization/" class="text-[#4be277] hover:underline">GEO citation optimization</a> - the practice playbook</li>
+          <li><a href="/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-[#4be277] hover:underline">Enterprise GEO in China</a> - Kimi, Doubao, and Metaso</li>
+          <li><a href="/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-[#4be277] hover:underline">GeoScore v1.9 release notes</a> - live badges and stack detection</li>
+          <li><a href="/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">robots.txt AI checker</a> - check your own file in seconds</li>
+          <li><a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt checker</a> - verify your llms.txt returns HTTP 200</li>
+          <li><a href="/geo-for/wordpress/" class="text-[#4be277] hover:underline">GEO for WordPress</a> - platform guide</li>
+          <li><a href="/geo-for/shopify/" class="text-[#4be277] hover:underline">GEO for Shopify</a> - platform guide</li>
+          <li><a href="/geo-for/nextjs/" class="text-[#4be277] hover:underline">GEO for Next.js</a> - platform guide</li>
+          <li><a href="/" class="text-[#4be277] hover:underline">Run a free audit on geoscore.help</a></li>
         </ul>
       </div>
 

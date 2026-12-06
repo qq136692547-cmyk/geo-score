@@ -1,19 +1,26 @@
 /**
  * GeoScore toast notifications
  * Non-blocking replacement for the browser alert dialog.
- * showToast(message, type) where type is 'info' | 'success' | 'error'.
- * Messages stack; messages auto-dismiss (info/success ~5s, error ~8s).
- * Styling reuses the site design tokens and the existing .card class.
+ * showToast(message, type) where type is 'info' | 'success' | 'warn' | 'error'.
+ * Flat Obsidian Telemetry surface (#1e2023 + 1px #222730 + 2px semantic left accent).
  */
 
 var CONTAINER_ID = 'geoscore-toast-container';
 
-var DURATIONS = { info: 5000, success: 5000, error: 8000 };
+var DURATIONS = { info: 5000, success: 5000, warn: 6000, error: 8000 };
 
 var ACCENTS = {
-  info: 'var(--color-brand-400)',
-  success: 'var(--color-geo-500)',
-  error: 'var(--color-danger-400)'
+  info: '#96d59d',
+  success: '#4be277',
+  warn: '#f59e0b',
+  error: '#ef4444'
+};
+
+var TOAST_SVGS = {
+  info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  warn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
 };
 
 function getContainer() {
@@ -37,37 +44,37 @@ function getContainer() {
 }
 
 export function showToast(message, type) {
-  var kind = (type === 'success' || type === 'error') ? type : 'info';
+  var kind = (type === 'success' || type === 'error' || type === 'warn') ? type : 'info';
   var host = getContainer();
 
   var el = document.createElement('div');
-  el.className = 'card slide-up';
+  el.className = 'slide-up';
+  el.style.backgroundColor = '#1e2023';
+  el.style.border = '1px solid #222730';
+  el.style.borderLeft = '2px solid ' + ACCENTS[kind];
+  el.style.borderRadius = '8px';
   el.style.padding = '0.75rem 1rem';
   el.style.display = 'flex';
   el.style.alignItems = 'flex-start';
-  el.style.gap = '0.5rem';
+  el.style.gap = '0.625rem';
   el.style.fontSize = '0.875rem';
   el.style.lineHeight = '1.4';
-  el.style.color = 'var(--color-text-primary)';
-  el.style.borderLeft = '2px solid ' + ACCENTS[kind];
-  el.style.boxShadow = '0 8px 30px rgba(0,0,0,0.2)';
+  el.style.color = '#e2e2e6';
   el.style.pointerEvents = 'auto';
 
-  if (kind === 'info') {
-    el.appendChild(document.createTextNode(String(message == null ? '' : message)));
-  } else {
-    var mark = document.createElement('span');
-    mark.textContent = kind === 'error' ? '\u2715' : '\u2713';
-    mark.style.color = ACCENTS[kind];
-    mark.style.flexShrink = '0';
-    el.appendChild(mark);
-    el.appendChild(document.createTextNode(String(message == null ? '' : message)));
-  }
+  var mark = document.createElement('span');
+  mark.innerHTML = TOAST_SVGS[kind];
+  mark.style.color = ACCENTS[kind];
+  mark.style.flexShrink = '0';
+  mark.style.marginTop = '1px';
+  mark.style.display = 'inline-flex';
+  el.appendChild(mark);
+  el.appendChild(document.createTextNode(String(message == null ? '' : message)));
 
   host.appendChild(el);
 
   setTimeout(function() {
-    el.style.transition = 'opacity 200ms ease, transform 200ms ease';
+    el.style.transition = 'opacity 200ms cubic-bezier(0.4, 0, 0.2, 1), transform 200ms cubic-bezier(0.4, 0, 0.2, 1)';
     el.style.opacity = '0';
     el.style.transform = 'translateY(8px)';
     setTimeout(function() {

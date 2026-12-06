@@ -2,54 +2,315 @@
 import Layout from '../../layouts/Layout.astro';
 
 const posts = [
-  { slug: 'geoscore-v1-9-live-badges-stack-detection', title: 'GeoScore v1.9: Live GEO Score SVG Badges, Stack Auto-Detection & Platform Playbooks', tag: 'Release v1.9 · 6 min', excerpt: 'Embed live 0-100 GEO score SVG badges in GitHub READMEs and footers, get automatic Shopify/WordPress/Next.js stack detection in Chrome Extension v1.9.0, and explore 6 new platform guides.' },
-  { slug: 'enterprise-geo-china-kimi-doubao-metaso', title: '2026 Enterprise GEO in China: Getting Cited by Kimi, Doubao, and Metaso', tag: 'Playbook · 11 min', excerpt: 'Comprehensive playbook for enterprise websites targeting Chinese AI search engines. Master ICP filing trust signals, robots.txt crawler policies, soft-404 defense, and structured knowledge grounding.' },
-  { slug: 'geoscore-chrome-extension-launch', title: 'GeoScore Chrome Extension Launches: Audit AI Search Readiness Directly in Your Browser (Behind WAF & Localhost)', tag: 'Launch · 8 min', excerpt: 'Directly audit any open tab from Chrome\'s Side Panel. Bypass Cloudflare WAF 5s shields, inspect private localhost/staging apps, and optimize your site for ChatGPT, Perplexity, and Claude.' },
-  { slug: 'geoscore-update-multi-page-security', title: 'GeoScore Engine Update: Multi-Page Scanning & CJK Support', tag: 'Changelog · 7 min', excerpt: 'Engine upgrade: multi-page structured data aggregation, HTTP security header verification, and full Chinese/CJK language scoring accuracy.' },
-  { slug: 'ai-crawler-robots-txt-templates', title: 'AI Crawler Robots.txt Templates for ChatGPT, Claude & Perplexity', tag: 'Checklist · 8 min', excerpt: 'Copy-paste robots.txt policies for full access, selective access, search-only, and strict protection — then verify your live file.' },
-  { slug: 'why-doesnt-chatgpt-cite-my-website', title: 'Why Doesn\'t ChatGPT Cite My Website? 7 Reasons (And How to Fix Them)', tag: 'Popular · 12 min', excerpt: '7 common reasons your site is invisible to AI search engines — and exactly how to fix each one.' },
-  { slug: 'what-is-geo', title: 'What is GEO (Generative Engine Optimization)? 2026 Complete Guide', tag: 'Guide · 8 min', excerpt: 'Complete introduction to Generative Engine Optimization and the 11 dimensions of readiness.' },
-  { slug: 'geo-vs-seo', title: 'GEO vs SEO: 7 Key Differences (2026 Comparison)', tag: 'Guide · 10 min', excerpt: 'What\'s the difference? Target engines, crawlers, content strategy, and how they work together.' },
-  { slug: 'llms-txt-ultimate-guide', title: 'llms.txt Ultimate Guide: How to Write One (With Examples)', tag: 'Tutorial · 15 min', excerpt: 'Step-by-step guide with real examples for creating an llms.txt file for your website.' },
-  { slug: 'ai-search-engine-list', title: 'AI Search Engine List 2026: Crawlers, Bots & User Agents', tag: 'Reference · 9 min', excerpt: 'Complete list of AI crawlers — GPTBot, ClaudeBot, PerplexityBot — and how to allow them.' },
-  { slug: 'json-ld-structured-data-ai-search', title: 'JSON-LD for AI Search: Complete Structured Data Guide', tag: 'Guide · 14 min', excerpt: 'Complete guide to structured data that helps ChatGPT, Perplexity, and Claude cite your content.' },
-  { slug: 'eeat-signals-ai-search', title: 'E-E-A-T Signals for AI Search: Building Trust with AI Engines', tag: 'Guide · 12 min', excerpt: 'Build trust signals that get your content cited by ChatGPT, Perplexity, and Claude.' },
-  { slug: 'multimodal-geo-2026', title: 'Multimodal GEO 2026: Optimizing Images, Video & Audio for AI Search', tag: 'Guide · 11 min', excerpt: 'Optimize images, video, and audio for AI search visibility.' },
-  { slug: 'geo-tracking-ai-visibility', title: 'GEO Tracking & AI Visibility: How to Monitor Your AI Search Presence', tag: 'Guide · 14 min', excerpt: 'How to monitor your AI search visibility — citation rate, mention frequency, and sentiment tracking.' },
-  { slug: 'geo-metrics-2026', title: 'GEO Metrics That Matter: How to Measure AI Search Performance in 2026', tag: 'Guide · 12 min', excerpt: 'The 5 core GEO metrics — citation rate, mention frequency, sentiment accuracy, share of voice, and zero-click reach — with measurement methods and targets.' },
-  { slug: 'geo-citation-optimization', title: 'GEO Citation Optimization: How to Get Cited by AI Engines in 2026', tag: 'Guide · 12 min', excerpt: 'The 5 pillars of AI citation optimization — structured data, semantic clarity, source authority, content uniqueness, and multimodal coverage — with a 10-step checklist.' },
-  { slug: 'geo-maturity-model-2026', title: 'GEO Maturity Model 2026: From Experiment to Scale', tag: 'Guide · 14 min', excerpt: 'The five-stage GEO maturity model — Experiment, Validate, Standardize, Scale, Optimize — with the AAES framework, key metrics per stage, and enterprise implementation paths.' },
-  { slug: 'auditing-343-websites', title: 'Auditing 343 Websites for AI Readiness: What We Learned', tag: 'Analysis · 10 min', excerpt: 'Key findings from large-scale GEO audits — common gaps, patterns, and quick wins.' },
+  {
+    slug: 'enterprise-geo-china-kimi-doubao-metaso',
+    category: 'playbooks',
+    tag: 'Playbook · 11 min',
+    date: '2026-11-19',
+    title: '2026 Enterprise GEO in China: Getting Cited by Kimi, Doubao, and Metaso',
+    excerpt: 'Technical indexing requirements, ICP filing trust signals, RFC 9309 crawler rules, soft-404 defense, and structured citation signals for domestic Chinese LLM search engines.'
+  },
+  {
+    slug: 'geoscore-chrome-extension-launch',
+    category: 'releases',
+    tag: 'Launch · 8 min',
+    date: '2026-11-18',
+    title: 'GeoScore Chrome Extension Launches: Audit AI Search Readiness Directly in Your Browser (Behind WAF & Localhost)',
+    excerpt: 'Run full 85-check deterministic audits directly inside your browser Side Panel on staging environments, localhost, and Cloudflare-protected routes.'
+  },
+  {
+    slug: 'geoscore-update-multi-page-security',
+    category: 'releases',
+    tag: 'Changelog · 7 min',
+    date: '2026-09-08',
+    title: 'GeoScore Engine Update: Multi-Page Scanning & CJK Support',
+    excerpt: 'Engine upgrade: multi-page structured data aggregation, live HTTP security header verification for HSTS/CSP, and full Chinese/CJK language scoring accuracy.'
+  },
+  {
+    slug: 'ai-crawler-robots-txt-templates',
+    category: 'checklists',
+    tag: 'Checklist · 8 min',
+    date: '2026-08-31',
+    title: 'AI Crawler Robots.txt Templates for ChatGPT, Claude & Perplexity',
+    excerpt: 'Copy-paste robots.txt directives for full access, selective access, search-only, and strict protection to separate retrieval bots from training scrapers.'
+  },
+  {
+    slug: 'why-doesnt-chatgpt-cite-my-website',
+    category: 'analysis',
+    tag: 'Popular · 12 min',
+    date: '2026-07-23',
+    title: "Why Doesn't ChatGPT Cite My Website? 7 Reasons (And How to Fix Them)",
+    excerpt: 'Diagnosing blocked AI crawlers, missing llms.txt files, absent JSON-LD structured data, thin content, missing E-E-A-T signals, and low entity-density markup.'
+  },
+  {
+    slug: 'what-is-geo',
+    category: 'guides',
+    tag: 'Guide · 8 min',
+    date: '2026-07-01',
+    title: 'What is GEO (Generative Engine Optimization)? 2026 Complete Guide',
+    excerpt: 'How retrieval-augmented generation changes technical SEO, and the 11 deterministic engineering dimensions that govern AI citation readiness.'
+  },
+  {
+    slug: 'geo-vs-seo',
+    category: 'guides',
+    tag: 'Guide · 10 min',
+    date: '2026-07-01',
+    title: 'GEO vs SEO: 7 Key Differences (2026 Comparison)',
+    excerpt: 'Comparing target engines, AI crawlers, llms.txt vs sitemaps, entity signals, and how to combine traditional SEO with Generative Engine Optimization.'
+  },
+  {
+    slug: 'llms-txt-ultimate-guide',
+    category: 'guides',
+    tag: 'Tutorial · 15 min',
+    date: '2026-07-21',
+    title: 'llms.txt Ultimate Guide: How to Write One (With Examples)',
+    excerpt: 'Specification breakdown, markdown hierarchy, real-world examples, and 10 common mistakes to avoid when shipping /llms.txt and /llms-full.txt.'
+  },
+  {
+    slug: 'ai-search-engine-list',
+    category: 'analysis',
+    tag: 'Reference · 9 min',
+    date: '2026-07-01',
+    title: 'AI Search Engine List 2026: Crawlers, Bots & User Agents',
+    excerpt: 'Verified user-agent strings, server log grep commands, and crawl behaviors for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, DeepSeekBot, and Applebot.'
+  },
+  {
+    slug: 'json-ld-structured-data-ai-search',
+    category: 'guides',
+    tag: 'Guide · 14 min',
+    date: '2026-07-24',
+    title: 'JSON-LD for AI Search: Complete Structured Data Guide',
+    excerpt: 'Implementing Organization, WebSite, Article, FAQPage, HowTo, and Product schemas that LLM retrieval pipelines parse reliably.'
+  },
+  {
+    slug: 'eeat-signals-ai-search',
+    category: 'guides',
+    tag: 'Guide · 12 min',
+    date: '2026-07-27',
+    title: 'E-E-A-T Signals for AI Search: Building Trust with AI Engines',
+    excerpt: 'Build verifiable Experience, Expertise, Authoritativeness, and Trustworthiness signals with Person schema, author bios, and primary citations.'
+  },
+  {
+    slug: 'multimodal-geo-2026',
+    category: 'guides',
+    tag: 'Guide · 11 min',
+    date: '2026-08-01',
+    title: 'Multimodal GEO 2026: Optimizing Images, Video & Audio for AI Search',
+    excerpt: 'Optimize image alt text, figure captions, video transcripts, and audio metadata with ImageObject and VideoObject schema for AI retrieval.'
+  },
+  {
+    slug: 'geo-tracking-ai-visibility',
+    category: 'guides',
+    tag: 'Guide · 14 min',
+    date: '2026-07-29',
+    title: 'GEO Tracking & AI Visibility: How to Monitor Your AI Search Presence',
+    excerpt: 'How to monitor AI search visibility with fixed query sets across ChatGPT, Perplexity, and AI Overviews: citation rate, mention frequency, and sentiment.'
+  },
+  {
+    slug: 'geo-metrics-2026',
+    category: 'guides',
+    tag: 'Guide · 12 min',
+    date: '2026-08-02',
+    title: 'GEO Metrics That Matter: How to Measure AI Search Performance in 2026',
+    excerpt: 'The 5 core GEO metrics — citation rate, mention frequency, sentiment accuracy, share of voice, and zero-click reach — with measurement cadences.'
+  },
+  {
+    slug: 'geo-citation-optimization',
+    category: 'guides',
+    tag: 'Guide · 12 min',
+    date: '2026-08-08',
+    title: 'GEO Citation Optimization: How to Get Cited by AI Engines in 2026',
+    excerpt: 'The 5 pillars of AI citation optimization — structured data, semantic clarity, source authority, content uniqueness, and multimodal coverage.'
+  },
+  {
+    slug: 'geo-maturity-model-2026',
+    category: 'guides',
+    tag: 'Guide · 14 min',
+    date: '2026-08-14',
+    title: 'GEO Maturity Model 2026: From Experiment to Scale',
+    excerpt: 'The five-stage GEO maturity model — Experiment, Validate, Standardize, Scale, Optimize — with the AAES framework and stage KPIs.'
+  }
 ];
 ---
 <Layout title="GEO Blog & Guides | GeoScore"
-  description="In-depth Generative Engine Optimization (GEO) guides, research studies, and tutorials on llms.txt, AI crawler robots.txt rules, JSON-LD schema, and E-E-A-T signals."
+  description="Generative Engine Optimization (GEO) guides, research studies, and tutorials on llms.txt, AI crawler robots.txt rules, JSON-LD schema, and E-E-A-T."
   schema={{
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'GeoScore Blog',
     description: 'In-depth guides on Generative Engine Optimization (GEO), AI search visibility, structured data, and llms.txt.',
     url: 'https://geoscore.help/blog/',
-    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' }
+    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' }
   }}
 >
-  <section class="max-w-4xl mx-auto py-12">
-    <div class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
-        GeoScore Blog
+  <div class="space-y-8 py-4">
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#222730]">
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">GEO Guides &amp; Articles</h1>
+      <div class="flex flex-wrap items-center gap-2" id="category-filters" role="group" aria-label="Filter articles by category">
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">All (18)</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="releases" type="button">Releases</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="playbooks" type="button">Playbooks</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="checklists" type="button">Checklists</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="guides" type="button">Guides</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="analysis" type="button">Analysis</button>
       </div>
-      <h1 class="text-4xl font-extrabold mb-3">GEO Guides & Articles</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">In-depth guides on Generative Engine Optimization, AI search visibility, structured data, and getting your content cited by ChatGPT, Perplexity, and Claude.</p>
-    </div>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {posts.filter(p => p.tag !== 'Redirect').map((post) => (
-        <a href={`/blog/${post.slug}/`} class="card card-hover card-lift p-6 block">
-          <div class="text-xs text-gray-500 mb-2">{post.tag}</div>
-          <h2 class="text-lg font-bold mb-2">{post.title}</h2>
-          <p class="text-gray-400 text-sm">{post.excerpt}</p>
-        </a>
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4" id="featured-grid">
+      <article class="article-card surface-interactive lg:col-span-7 bg-[#1e2023] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] rounded-[8px] p-6 flex flex-col justify-between gap-4" data-category="releases">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-medium text-[#4be277] border border-[#3d4a3d] bg-[#22c55e]/10 px-2 py-0.5 rounded-[2px]">Release v1.9 · 6 min</span>
+            <span class="font-mono text-[11px] text-[#a1a1aa] tabular-nums">LATEST · 2026-11-25</span>
+          </div>
+          <h2 class="font-[family-name:var(--font-display)] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+            <a class="hover:text-[#4be277] transition-colors" href="/blog/geoscore-v1-9-live-badges-stack-detection/">GeoScore v1.9: Live GEO Score SVG Badges, Stack Auto-Detection &amp; Platform Playbooks</a>
+          </h2>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            Embed real-time AI readiness telemetry in your README, auto-detect Shopify/WordPress/Next.js stacks in Chrome Extension v1.9.0, and explore targeted deployment playbooks.
+          </p>
+        </div>
+        <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <code class="font-mono text-[11px] text-[#bccbb9] truncate select-all">![GeoScore](https://geoscore.help/badge/example.com)</code>
+          <div class="inline-flex items-center shrink-0 border border-[#222730] rounded-[2px] overflow-hidden font-mono text-[11px]">
+            <span class="bg-[#1e2023] px-2 py-0.5 text-[#e2e2e6]">GeoScore</span>
+            <span class="bg-[#22c55e] px-2 py-0.5 text-[#003915] font-semibold tabular-nums">84/100</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card surface-interactive lg:col-span-5 bg-[#1e2023] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] rounded-[8px] p-6 flex flex-col justify-between gap-4" data-category="analysis">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block font-mono text-[11px] font-medium text-[#bccbb9] border border-[#222730] bg-[#1a1c1f] px-2 py-0.5 rounded-[2px]">Analysis · 10 min</span>
+            <span class="font-mono text-[11px] text-[#a1a1aa] tabular-nums">2026-10-04</span>
+          </div>
+          <h2 class="font-[family-name:var(--font-display)] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+            <a class="hover:text-[#4be277] transition-colors" href="/blog/auditing-343-websites/">Auditing 343 Websites for AI Readiness: What We Learned</a>
+          </h2>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            Reproducible study across 324 scored domains: median 41/100, 33.0% Critical, and why 24.1% publishing llms.txt score 22 points higher.
+          </p>
+        </div>
+        <div class="border-t border-[#222730] divide-y divide-[#222730]">
+          <div class="py-2 flex items-center justify-between">
+            <span class="font-mono text-[12px] text-[#a1a1aa]">Sample Size</span>
+            <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">324 scored / 343 run</span>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <span class="font-mono text-[12px] text-[#a1a1aa]">Evaluation Scope</span>
+            <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">11 dimensions</span>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <span class="font-mono text-[12px] text-[#a1a1aa]">Rule Engine</span>
+            <span class="font-mono text-[12px] text-[#4be277] tabular-nums">85 deterministic checks</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4" id="articles-grid">
+      {posts.map((post) => (
+        <article class="article-card surface-interactive bg-[#1e2023] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] rounded-[8px] p-6 flex flex-col justify-between gap-3" data-category={post.category}>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-medium text-[#bccbb9] bg-[#1a1c1f] border border-[#222730] px-2 py-0.5 rounded-[2px]">{post.tag}</span>
+              <span class="font-mono text-[11px] text-[#869585] tabular-nums">{post.date}</span>
+            </div>
+            <h3 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+              <a class="hover:text-[#4be277] transition-colors" href={`/blog/${post.slug}/`}>{post.title}</a>
+            </h3>
+            <p class="text-[14px] leading-[21px] text-[#d4d4d8]">{post.excerpt}</p>
+          </div>
+        </article>
       ))}
-    </div>
-  </section>
+    </section>
+
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <form action="/" class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5" method="GET">
+        <div class="relative flex-1">
+          <span class="font-mono text-[13px] text-[#869585] absolute left-3 top-1/2 -translate-y-1/2 select-none" aria-hidden="true">$</span>
+          <input aria-label="Website URL to audit" class="w-full bg-[#0c0e11] border border-[#222730] focus:border-[#4be277] focus:outline-none rounded-[4px] pl-7 pr-3 py-2 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] transition-colors" name="url" placeholder="e.g. example.com" type="text" />
+        </div>
+        <button class="btn-tactile cursor-pointer bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-semibold text-[13px] px-4 py-2 rounded-[4px] shrink-0" type="submit">
+          Run Free Audit
+        </button>
+      </form>
+      <div class="flex items-center justify-between sm:justify-end gap-3 bg-[#0c0e11] border border-[#222730] rounded-[4px] px-3 py-2">
+        <code class="font-mono text-[13px] text-[#bccbb9] select-all">npx geoscore</code>
+        <button aria-label="Copy CLI command" class="btn-tactile cursor-pointer text-[#a1a1aa] hover:text-[#4be277] flex items-center" id="copy-cli" type="button">
+          <svg class="w-4 h-4 copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <svg class="w-4 h-4 check-icon hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var pills = document.querySelectorAll('.filter-pill');
+      var cards = document.querySelectorAll('.article-card');
+      var featuredGrid = document.getElementById('featured-grid');
+      var articlesGrid = document.getElementById('articles-grid');
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+
+          pills.forEach(function (p) {
+            p.classList.remove('border-[#4be277]', 'bg-[#22c55e]/10', 'text-[#4be277]');
+            p.classList.add('border-[#222730]', 'bg-[#1a1c1f]', 'text-[#a1a1aa]');
+          });
+
+          pill.classList.remove('border-[#222730]', 'bg-[#1a1c1f]', 'text-[#a1a1aa]');
+          pill.classList.add('border-[#4be277]', 'bg-[#22c55e]/10', 'text-[#4be277]');
+
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          if (featuredGrid) {
+            var featuredVisible = featuredGrid.querySelectorAll('.article-card:not(.hidden)').length;
+            featuredGrid.classList.toggle('hidden', featuredVisible === 0);
+          }
+          if (articlesGrid) {
+            var gridVisible = articlesGrid.querySelectorAll('.article-card:not(.hidden)').length;
+            articlesGrid.classList.toggle('hidden', gridVisible === 0);
+          }
+        });
+      });
+
+      var copyBtn = document.getElementById('copy-cli');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText('npx geoscore').then(function () {
+            var copyIcon = copyBtn.querySelector('.copy-icon');
+            var checkIcon = copyBtn.querySelector('.check-icon');
+            if (copyIcon && checkIcon) {
+              copyIcon.classList.add('hidden');
+              checkIcon.classList.remove('hidden');
+              checkIcon.classList.add('icon-morph');
+              setTimeout(function () {
+                checkIcon.classList.add('hidden');
+                checkIcon.classList.remove('icon-morph');
+                copyIcon.classList.remove('hidden');
+                copyIcon.classList.add('icon-morph');
+                setTimeout(function () { copyIcon.classList.remove('icon-morph'); }, 180);
+              }, 1500);
+            }
+          });
+        });
+      }
+    })();
+  </script>
 </Layout>

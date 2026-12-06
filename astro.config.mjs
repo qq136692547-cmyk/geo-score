@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'static',
   site: 'https://geoscore.help',
+  trailingSlash: 'always',
   vite: {
     plugins: [tailwindcss()],
     ssr: {

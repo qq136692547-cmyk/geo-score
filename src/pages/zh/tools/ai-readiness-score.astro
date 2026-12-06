@@ -3,7 +3,7 @@ import LayoutZh from '../../../layouts/LayoutZh.astro';
 import demo from '../../../../data/demo-report.json';
 ---
 <LayoutZh title="AI 就绪评分 — 检测你的网站 AI 搜索可见性 | GeoScore"
-  description="免费在线 AI 就绪评分工具：从 11 个 GEO 维度获取 0-100 综合得分，评估 ChatGPT、Perplexity、Claude 与国内 AI 搜索对网站的发现与引用能力。"
+  description="免费在线 AI 就绪评分工具：从 11 个 GEO 维度与 85 项确定性检查获取 0-100 综合得分，全面评估 ChatGPT、Perplexity、Claude 与 Google AI Overviews 对网站的抓取、解析与引用就绪度，并自动生成可直接部署的修复文件与方案。"
   schema={{
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -16,84 +16,250 @@ import demo from '../../../../data/demo-report.json';
     isPartOf: { '@type': 'WebApplication', name: 'GeoScore', url: 'https://geoscore.help' }
   }}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
-        免费工具
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">AI 就绪评分</h1>
+  <div class="space-y-8">
+    <!-- 工具切换导航栏 -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="GEO 工具切换" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/zh/tools/ai-readiness-score/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          AI 就绪评分
+        </a>
+        <a href="/zh/tools/llms-txt-checker/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          llms.txt 检测
+        </a>
+        <a href="/zh/tools/robots-txt-ai-checker/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          robots.txt AI 检测
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">检测你的 AI 就绪度</h2>
-      <p class="text-gray-400 mb-6">输入你的 URL，获取完整的 11 维度审计和可操作的修复建议：</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="输入网址，如 example.com" aria-label="请输入网站网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- 紧凑型输入命令行 -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          免费工具
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        AI 就绪评分
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="输入网址，如 example.com" aria-label="请输入网站网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">为我的网站评分</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">为我的网站评分</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/zh/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">查看样例报告 — {demo.host} 得分 {demo.score}/100（{demo.level}），{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 零布局偏移加载骨架 -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">正在扫描 <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">连接目标服务器</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">抓取 robots.txt 与 AI 爬虫指令</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">解析 llms.txt 与 AI 引导文件</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">检查 JSON-LD 结构化数据</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">校验 Meta 与社交标签信号</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">评估正文质量与 E-E-A-T 信号</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">计算综合 GEO 得分</span></div>
+        </div>
       </div>
     </div>
 
-      <p class="text-xs text-gray-500 mb-10 text-center">
-        <a href="/zh/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">查看样例报告</a>
-        &mdash; {demo.host} 得分 <span class="text-geo-400 font-semibold">{demo.score}/100（{demo.level}）</span>，{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%。跑一遍你自己的。
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
+
+    <!-- 双栏诊断架构矩阵 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- 左侧：11 个评分维度 -->
+      <div class="lg:col-span-7 bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+        <div class="flex items-center justify-between pb-4 border-b border-[#222730]">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+            11 个评分维度 · 85 项确定性检查
+          </h2>
+          <span class="font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">权重</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+          <div class="divide-y divide-[#222730]">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">结构化数据 (Schema)</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">14%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">AI 可爬性 (Robots.txt)</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">12%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">AI 引导 (llms.txt)</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">12%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">内容质量</span>
+              <span class="font-mono text-[12px] text-[#4be277] tabular-nums">12%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Meta 和社交标签</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">10%</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-[#222730] sm:border-b-0">
+              <span class="text-[14px] text-[#e2e2e6]">E-E-A-T 信号</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">8%</span>
+            </div>
+          </div>
+          <div class="divide-y divide-[#222730]">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">品牌和实体</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">8%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">引用就绪度</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">8%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">发现端点</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">6%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">Agent 友好性</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">4%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">新鲜度和维护</span>
+              <span class="font-mono text-[12px] text-[#bccbb9] tabular-nums">4%</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-[14px] text-[#e2e2e6]">负面信号</span>
+              <span class="font-mono text-[12px] text-[#ffb4ab] tabular-nums">-2%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：评分分段 + CLI / MCP -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">评分分段</h2>
+            <span class="font-mono text-[11px] text-[#a1a1aa]">CALIBRATION</span>
+          </div>
+          <div class="divide-y divide-[#222730]">
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#22c55e]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">86–100</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px]">优秀</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#96d59d]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">68–85</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#222730] bg-[#1a1c1f] text-[#96d59d] font-mono text-[11px]">良好</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">36–67</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#f59e0b] font-mono text-[11px]">一般</span>
+            </div>
+            <div class="flex items-center justify-between pt-3 pb-1">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
+                <span class="font-mono text-[12px] text-[#e2e2e6] tabular-nums">0–35</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[2px] border border-[#93000a] bg-[#93000a]/30 text-[#ffb4ab] font-mono text-[11px]">较差</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">本地与智能体运行</h2>
+            <span class="font-mono text-[11px] text-[#a1a1aa]">CLI / MCP</span>
+          </div>
+          <div class="space-y-3 pt-4">
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-[11px] text-[#869585] select-none">CLI</span>
+                <code class="font-mono text-[12px] text-[#e2e2e6] truncate">npx geoscore example.com</code>
+              </div>
+              <button type="button" data-copy="npx geoscore example.com" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+                <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="copy-label">复制</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-[11px] text-[#869585] select-none">MCP</span>
+                <code class="font-mono text-[12px] text-[#e2e2e6] truncate">npx -y geoscore-mcp</code>
+              </div>
+              <button type="button" data-copy="npx -y geoscore-mcp" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+                <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="copy-label">复制</span>
+              </button>
+            </div>
+            <a href="/zh/#chrome-extension" class="surface-interactive flex items-center justify-between px-3 py-2.5 rounded-[4px] bg-[#0c0e11] border border-[#222730] text-[#a1a1aa] hover:text-[#4be277] font-mono text-[12px]">
+              <span>Chrome 扩展（绕过 WAF / 本地 localhost 侧边栏审计）</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 什么是 AI 就绪度 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">什么是 AI 就绪度？</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">DEFINITION</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        AI 就绪度衡量你的网站被生成式 AI 搜索引擎发现、理解和引用的有效程度。与传统 SEO 不同，AI 就绪度从 <strong class="text-[#e2e2e6]">11 个维度</strong>评估你的网站，包括 AI 可爬性、结构化数据、引用就绪度和 Agent 友好性。
       </p>
-
-
-      <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-center">获取 0-100 评分，了解 ChatGPT、Perplexity、Google AI Overviews 等 AI 搜索引擎能否发现、理解并引用你的网站。</p>
-
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">什么是 AI 就绪度？</h2>
-      <p class="text-gray-400 mb-4">
-        AI 就绪度衡量你的网站被生成式 AI 搜索引擎发现、理解和引用的有效程度。与传统 SEO 不同，AI 就绪度从 <strong class="text-white">11 个维度</strong>评估你的网站，包括 AI 可爬性、结构化数据、引用就绪度和 Agent 友好性。
+      <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+        高 AI 就绪分数意味着你的网站更有可能出现在 AI 生成的回答中，被 ChatGPT 和 Perplexity 引用，并在 Google AI Overviews 中展示。查看 <a href="/zh/methodology/" class="text-[#4be277] hover:underline">完整评分方法论</a>。
       </p>
-      <p class="text-gray-400">
-        高 AI 就绪分数意味着你的网站更有可能出现在 AI 生成的回答中，被 ChatGPT 和 Perplexity 引用，并在 Google AI Overviews 中展示。
-      </p>
-    </div>
-
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">11 个评分维度</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">12%</span><span class="text-gray-300 text-sm">AI 可爬性 (Robots.txt)</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">12%</span><span class="text-gray-300 text-sm">AI 引导 (llms.txt)</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">14%</span><span class="text-gray-300 text-sm">结构化数据 (Schema)</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">10%</span><span class="text-gray-300 text-sm">Meta 和社交标签</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">12%</span><span class="text-gray-300 text-sm">内容质量</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">8%</span><span class="text-gray-300 text-sm">E-E-A-T 信号</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">8%</span><span class="text-gray-300 text-sm">品牌和实体</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">8%</span><span class="text-gray-300 text-sm">引用就绪度</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">6%</span><span class="text-gray-300 text-sm">发现端点</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">4%</span><span class="text-gray-300 text-sm">Agent 友好性</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">4%</span><span class="text-gray-300 text-sm">新鲜度和维护</span></div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5"><span class="text-brand-400 font-bold text-sm w-8">2%</span><span class="text-gray-300 text-sm">负面信号</span></div>
-      </div>
-    </div>
-
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">评分分段</h2>
-      <div class="space-y-3">
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-geo-500/10 border border-geo-500/20">
-          <span class="text-2xl font-extrabold text-geo-500">86-100</span>
-          <div><strong class="text-white">优秀</strong> <span class="text-gray-400 text-sm">— 你的网站对 AI 搜索引擎高度可见。</span></div>
-        </div>
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-brand-500/10 border border-brand-500/20">
-          <span class="text-2xl font-extrabold text-brand-500">68-85</span>
-          <div><strong class="text-white">良好</strong> <span class="text-gray-400 text-sm">— 基础扎实，仍有提升空间。</span></div>
-        </div>
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-warn-500/10 border border-warn-500/20">
-          <span class="text-2xl font-extrabold text-warn-500">36-67</span>
-          <div><strong class="text-white">一般</strong> <span class="text-gray-400 text-sm">— AI 引擎可能难以理解你的网站。</span></div>
-        </div>
-        <div class="flex items-center gap-4 p-3 rounded-lg bg-danger-500/10 border border-danger-500/20">
-          <span class="text-2xl font-extrabold text-danger-500">0-35</span>
-          <div><strong class="text-white">差</strong> <span class="text-gray-400 text-sm">— 你的网站对 AI 搜索几乎不可见。</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </LayoutZh>
 
 <script is:inline>
@@ -103,6 +269,34 @@ import demo from '../../../../data/demo-report.json';
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = '已复制';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = '复制';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../../scripts/boot.js"></script>

@@ -3,7 +3,7 @@ import LayoutZh from '../../../layouts/LayoutZh.astro';
 import demo from '../../../../data/demo-report.json';
 ---
 <LayoutZh title="llms.txt 检测器 — 免费 AI 引导文件审计 | GeoScore"
-  description="免费在线 llms.txt 检测器：一键检查网站根目录是否配置合规的 llms.txt AI 引导文件，帮助 ChatGPT、Claude 与 Perplexity 快速理解核心内容。"
+  description="免费在线 llms.txt 检测器：一键检查网站根目录是否配置合规的 llms.txt AI 引导文件，逐项校验一级标题、摘要、分区与绝对链接等 5 项核心结构规范，帮助 ChatGPT、Claude 与 Perplexity 快速理解你的重点页面并生成可直接部署的标准示例文件。"
   schema={{
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -16,61 +16,157 @@ import demo from '../../../../data/demo-report.json';
     isPartOf: { '@type': 'WebApplication', name: 'GeoScore', url: 'https://geoscore.help' }
   }}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
-        免费工具
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">llms.txt 检测器</h1>
+  <div class="space-y-8">
+    <!-- 工具切换导航栏 -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="GEO 工具切换" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/zh/tools/ai-readiness-score/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          AI 就绪评分
+        </a>
+        <a href="/zh/tools/llms-txt-checker/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          llms.txt 检测
+        </a>
+        <a href="/zh/tools/robots-txt-ai-checker/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          robots.txt AI 检测
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">如何检测你的 llms.txt</h2>
-      <p class="text-gray-400 mb-6">输入你的网站 URL，运行完整的 GEO 审计，包括 llms.txt 分析：</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="输入网址，如 example.com" aria-label="请输入网站网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- 紧凑型输入命令行 -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          免费工具
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        llms.txt 检测器
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="输入网址，如 example.com" aria-label="请输入网站网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">检测</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">检测</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/zh/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">查看样例报告 — {demo.host} 得分 {demo.score}/100（{demo.level}），{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 零布局偏移加载骨架 -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">正在扫描 <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">连接目标服务器</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">抓取 robots.txt 与 AI 爬虫指令</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">解析 llms.txt 与 AI 引导文件</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">检查 JSON-LD 结构化数据</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">校验 Meta 与社交标签信号</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">评估正文质量与 E-E-A-T 信号</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">计算综合 GEO 得分</span></div>
+        </div>
       </div>
     </div>
 
-      <p class="text-xs text-gray-500 mb-10 text-center">
-        <a href="/zh/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">查看样例报告</a>
-        &mdash; {demo.host} 得分 <span class="text-geo-400 font-semibold">{demo.score}/100（{demo.level}）</span>，{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%。跑一遍你自己的。
-      </p>
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
 
+    <!-- 双栏诊断网格 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-3">
+          <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">什么是 llms.txt？</h2>
+            <span class="font-mono text-[11px] text-[#a1a1aa]">OVERVIEW</span>
+          </div>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> 是一个提议标准（类似 robots.txt），为 AI 语言模型提供关于你网站的结构化信息。它帮助 AI 搜索引擎了解你的网站主题、哪些内容需要优先处理，以及如何引用你的页面。
+          </p>
+          <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+            随着 <strong class="text-[#e2e2e6]">ChatGPT</strong>、<strong class="text-[#e2e2e6]">Perplexity</strong>、<strong class="text-[#e2e2e6]">Claude</strong> 和 <strong class="text-[#e2e2e6]">Google AI Overviews</strong> 等 AI 搜索引擎成为主流，拥有正确的 llms.txt 文件对 AI 可见性至关重要。
+          </p>
+        </div>
 
-      <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-center">检测你的网站是否有 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> 文件，引导 ChatGPT、Claude、Perplexity 等 AI 模型理解你的内容。</p>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">llms.txt 最佳实践</h2>
+            <span class="font-mono text-[11px] text-[#4be277]">SPECIFICATION</span>
+          </div>
+          <ul class="space-y-3 text-[14px] text-[#d4d4d8]">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>将 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> 放在域名根目录（如 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">https://example.com/llms.txt</code>）</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>包含网站或项目的简要描述</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>列出 AI 模型应优先关注的关键 URL</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>使用 Markdown 风格的格式以提高可读性</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>保持简洁 — 2KB 以下为佳</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>添加重要新内容板块时及时更新</span>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">什么是 llms.txt？</h2>
-      <p class="text-gray-400 mb-4">
-        <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> 是一个提议标准（类似 robots.txt），为 AI 语言模型提供关于你网站的结构化信息。它帮助 AI 搜索引擎了解你的网站主题、哪些内容需要优先处理，以及如何引用你的页面。
-      </p>
-      <p class="text-gray-400 mb-4">
-        随着 <strong class="text-white">ChatGPT</strong>、<strong class="text-white">Perplexity</strong>、<strong class="text-white">Claude</strong> 和 <strong class="text-white">Google AI Overviews</strong> 等 AI 搜索引擎成为主流，拥有正确的 llms.txt 文件对 AI 可见性至关重要。
-      </p>
-    </div>
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#222730]">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">llms.txt 示例文件</h2>
+            <button type="button" data-copy-target="example-llms-zh" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px]">
+              <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="copy-label">复制</span>
+            </button>
+          </div>
+          <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="example-llms-zh"># 示例网站
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">llms.txt 最佳实践</h2>
-      <ul class="space-y-3 text-gray-400">
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>将 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> 放在域名根目录（如 <code class="bg-white/5 px-1.5 py-0.5 rounded">https://example.com/llms.txt</code>）</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>包含网站或项目的简要描述</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>列出 AI 模型应优先关注的关键 URL</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>使用 Markdown 风格的格式以提高可读性</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>保持简洁 — 2KB 以下为佳</span></li>
-        <li class="flex gap-3"><span class="text-geo-500 flex-shrink-0">✓</span><span>添加重要新内容板块时及时更新</span></li>
-      </ul>
-    </div>
-
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">llms.txt 示例文件</h2>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code># 示例网站
-
-> 关于这个网站的简要描述。
+&gt; 关于这个网站的简要描述。
 
 ## 关键页面
 - [关于我们](https://example.com/about): 公司背景
@@ -81,14 +177,17 @@ import demo from '../../../../data/demo-report.json';
 ## 可选
 - [隐私政策](https://example.com/privacy)
 - [使用条款](https://example.com/terms)</code></pre>
-    </div>
+        </div>
 
-    <div class="text-center mb-8">
-      <a href="/zh/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
-        运行完整 GEO 审计 →
-      </a>
-    </div>
-  </section>
+        <div class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-5 flex items-center justify-between gap-4">
+          <div class="text-[13px] text-[#bccbb9]">需要全量 11 维度评分与修复文件？</div>
+          <a href="/zh/" class="btn-tactile px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap">
+            运行完整 GEO 审计 →
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
 </LayoutZh>
 
 <script is:inline>
@@ -98,6 +197,35 @@ import demo from '../../../../data/demo-report.json';
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var text = targetId ? (document.getElementById(targetId)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = '已复制';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = '复制';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../../scripts/boot.js"></script>

@@ -4,7 +4,7 @@ import demo from '../../../../data/demo-report.json';
 ---
 <LayoutZh
   title="WordPress GEO 优化指南 — AI 搜索与 WooCommerce 可见度 | GeoScore"
-  description="WordPress 与 WooCommerce 站点 GEO 优化及免费审计：在 wp-config.php 同级根目录放置 llms.txt，使用 Yoast SEO / Rank Math 配置 AI 爬虫 robots.txt，通过 WPCode 注入 JSON-LD。"
+  description="WordPress 与 WooCommerce 站点 GEO 优化及免费审计：在 wp-config.php 同级根目录放置 llms.txt，使用 Yoast SEO 或 Rank Math 配置 AI 爬虫 robots.txt，并通过 WPCode 注入 JSON-LD 结构化数据。"
   schema={[
     {
       '@context': 'https://schema.org',
@@ -45,59 +45,145 @@ import demo from '../../../../data/demo-report.json';
     }
   ]}
 >
-  <section class="max-w-4xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
-        平台优化指南 · WordPress &amp; WooCommerce
-      </div>
-      <h1 class="text-4xl font-extrabold mb-3">WordPress GEO 优化</h1>
-      <p class="text-gray-400 max-w-2xl mx-auto">
-        让你的 WordPress 内容站或 WooCommerce 商店被 AI 搜索引擎准确收录。将 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> 放在 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">wp-config.php</code> 同级根目录，用 Yoast / Rank Math 放行 AI 爬虫，并用 WPCode 稳定输出 JSON-LD。
-      </p>
+  <div class="space-y-8">
+    <!-- 平台指南切换导航条 -->
+    <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="平台指南切换" class="inline-flex items-center p-0.5 rounded-[4px] bg-[#1a1c1f] border border-[#222730] overflow-x-auto max-w-full">
+        <a href="/zh/geo-for/shopify/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          Shopify
+        </a>
+        <a href="/zh/geo-for/wordpress/" aria-current="page" class="px-3 py-1.5 rounded-[2px] bg-[#1e2023] text-[#4be277] border border-[#3d4a3d] font-mono text-[12px] font-medium whitespace-nowrap">
+          WordPress
+        </a>
+        <a href="/zh/geo-for/nextjs/" class="px-3 py-1.5 rounded-[2px] text-[#a1a1aa] hover:text-[#e2e2e6] font-mono text-[12px] font-medium transition-colors whitespace-nowrap">
+          Next.js
+        </a>
+      </nav>
+      <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1aa] tracking-[0.04em] tabular-nums">
+        85 CHECKS · DETERMINISTIC
+      </span>
     </div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">立即审计你的 WordPress 站点</h2>
-      <p class="text-gray-400 mb-6">输入 WordPress 或 WooCommerce 域名，检测 AI 可爬性、llms.txt、结构化数据与 E-E-A-T 信号：</p>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <div class="flex-1 relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <input id="url-input" type="url" placeholder="输入站点网址，如 yourwpsite.com" aria-label="请输入 WordPress 网站网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" />
+    <!-- 紧凑型输入命令行 -->
+    <section id="hero-section" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border border-[#3d4a3d] bg-[#175428]/30 text-[#4be277] font-mono text-[11px] font-medium">
+          平台优化指南 · WordPress &amp; WooCommerce
+        </span>
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        WordPress GEO 优化
+      </h1>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-3xl pt-1">
+        <div class="relative flex-1 flex items-center bg-[#0c0e11] border border-[#222730] focus-within:border-[#22c55e] rounded-[4px] transition-colors">
+          <span class="pl-3.5 pr-2 font-mono text-[13px] text-[#869585] select-none" aria-hidden="true">$</span>
+          <input id="url-input" type="url" placeholder="输入站点网址，如 yourwpsite.com" aria-label="请输入 WordPress 网站网址" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" class="w-full bg-transparent border-0 py-2.5 pr-3.5 font-mono text-[13px] text-[#e2e2e6] placeholder:text-[#869585] focus:ring-0 focus:outline-none" />
         </div>
-        <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-lg shadow-brand-500/20 whitespace-nowrap">检测站点</button>
+        <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span class="audit-btn-label">检测站点</span>
+        </button>
+      </div>
+
+      <div class="pt-0.5">
+        <a href="/zh/report/demo/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1aa] hover:text-[#4be277] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="tabular-nums">查看样例报告 — {demo.host} 得分 {demo.score}/100（{demo.level}），{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 零布局偏移加载骨架 -->
+    <div id="loading-section" class="hidden max-w-4xl mx-auto py-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 min-h-[340px]">
+        <div class="carbon-skeleton h-10 mb-6 flex items-center px-4 justify-between">
+          <span class="font-mono text-[12px] text-[#a1a1aa]">正在扫描 <span id="scanning-url" class="text-[#e2e2e6]"></span></span>
+          <span class="font-mono text-[11px] text-[#4be277] tabular-nums">85 CHECKS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-6">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="carbon-skeleton w-28 h-28 flex items-center justify-center">
+              <svg class="w-20 h-20 text-[#222730]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="7" stroke-dasharray="10 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-8 space-y-3">
+            <div class="carbon-skeleton h-4 w-full"></div>
+            <div class="carbon-skeleton h-4 w-11/12"></div>
+            <div class="carbon-skeleton h-4 w-5/6"></div>
+            <div class="carbon-skeleton h-4 w-4/5"></div>
+            <div class="carbon-skeleton h-4 w-3/4"></div>
+          </div>
+        </div>
+        <div class="border-t border-[#222730] pt-4 space-y-1" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">连接目标服务器</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">抓取 robots.txt 与 AI 爬虫指令</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">解析 llms.txt 与 AI 引导文件</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">检查 JSON-LD 结构化数据</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">校验 Meta 与社交标签信号</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">评估正文质量与 E-E-A-T 信号</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">计算综合 GEO 得分</span></div>
+        </div>
       </div>
     </div>
 
-    <p class="text-xs text-gray-500 mb-10 text-center">
-      <a href="/zh/report/demo/" class="text-gray-400 hover:text-geo-400 transition underline underline-offset-2">查看样例报告</a>
-      &mdash; {demo.host} 得分 <span class="text-geo-400 font-semibold">{demo.score}/100（{demo.level}）</span>，{demo.dimensionCount} 个维度中 {demo.dimensionsAboveSixty} 个超过 60%。
-    </p>
+    <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">1. 在 WordPress 根目录（<code class="text-geo-400">wp-config.php</code> 同级）放置 <code class="text-geo-400">llms.txt</code></h2>
-      <p class="text-gray-400 mb-4">
-        不需要安装额外插件。通过 SFTP、SSH 或服务器面板的文件管理器，将 UTF-8 编码的 <code class="bg-white/5 px-1.5 py-0.5 rounded">llms.txt</code> 上传到与 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">wp-config.php</code> 相同的网站根目录即可。
+    <!-- Step 1 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          1. 在 WordPress 根目录（<code class="font-mono text-[#4be277]">wp-config.php</code> 同级）放置 <code class="font-mono text-[#4be277]">llms.txt</code>
+        </h2>
+        <button type="button" data-copy-target="wp-llms-zh" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">复制</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        不需要安装额外插件。通过 SFTP、SSH 或服务器面板的文件管理器，将 UTF-8 编码的 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code> 上传到与 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">wp-config.php</code> 相同的网站根目录即可。
       </p>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code># Your WordPress Site
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="wp-llms-zh"># Your WordPress Site
 
-> 网站定位、核心栏目或 WooCommerce 商品目录简介。
+&gt; 网站定位、核心栏目或 WooCommerce 商品目录简介。
 
 ## Core Pages
 - [About](https://yourwpsite.com/about/): 团队背景与编辑规范
 - [Shop](https://yourwpsite.com/shop/): 全部商品目录
 - [Guides](https://yourwpsite.com/blog/): 深度评测与选购指南</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">2. 通过 Yoast SEO / Rank Math 配置 AI 爬虫 <code class="text-geo-400">robots.txt</code></h2>
-      <p class="text-gray-400 mb-4">
-        如果根目录没有物理文件，WordPress 会由 SEO 插件接管虚拟 <code class="bg-white/5 px-1.5 py-0.5 rounded">robots.txt</code> 输出：
+    <!-- Step 2 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          2. 通过 Yoast SEO / Rank Math 配置 AI 爬虫 <code class="font-mono text-[#4be277]">robots.txt</code>
+        </h2>
+        <button type="button" data-copy-target="wp-robots-zh" class="copy-btn btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d] font-mono text-[11px] shrink-0">
+          <svg class="w-3.5 h-3.5 icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="w-3.5 h-3.5 icon-check hidden text-[#4be277]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-label">复制</span>
+        </button>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        如果根目录没有物理文件，WordPress 会由 SEO 插件接管虚拟 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">robots.txt</code> 输出：
       </p>
-      <ul class="space-y-2 text-sm text-gray-300 mb-4">
-        <li class="flex gap-2"><span class="text-geo-500">✓</span><span><strong class="text-white">Yoast SEO：</strong>进入 <code class="bg-white/5 px-1.5 py-0.5 rounded">Yoast SEO &gt; Tools &gt; File editor</code> 编辑。</span></li>
-        <li class="flex gap-2"><span class="text-geo-500">✓</span><span><strong class="text-white">Rank Math：</strong>进入 <code class="bg-white/5 px-1.5 py-0.5 rounded">Rank Math &gt; General Settings &gt; Edit robots.txt</code> 编辑。</span></li>
+      <ul class="space-y-2 text-[14px] text-[#d4d4d8]">
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong class="text-[#e2e2e6]">Yoast SEO：</strong>进入 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Yoast SEO &gt; Tools &gt; File editor</code> 编辑。</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong class="text-[#e2e2e6]">Rank Math：</strong>进入 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Rank Math &gt; General Settings &gt; Edit robots.txt</code> 编辑。</span>
+        </li>
       </ul>
-      <pre class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto"><code>User-agent: *
+      <pre class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4 font-mono text-[12px] leading-[18px] text-[#d4d4d8] overflow-x-auto"><code id="wp-robots-zh">User-agent: *
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
 
@@ -117,52 +203,69 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://yourwpsite.com/sitemap_index.xml</code></pre>
-    </div>
+    </section>
 
-    <div class="card p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">3. 使用 WPCode 注入 JSON-LD 并补全 WooCommerce Product Schema</h2>
-      <p class="text-gray-400 mb-4">
-        安装 <strong class="text-white">WPCode</strong>（<code class="bg-white/5 px-1.5 py-0.5 rounded">Code Snippets &gt; Header &amp; Footer</code>），安全注入 <code class="bg-white/5 px-1.5 py-0.5 rounded">Organization</code> 与 <code class="bg-white/5 px-1.5 py-0.5 rounded">Person</code> 结构化数据，避免主题更新丢失代码。若站点使用 <strong class="text-white">WooCommerce</strong>，请确认商品页完整输出 <code class="text-geo-400 bg-white/5 px-1.5 py-0.5 rounded">Product</code> Schema 的 <code class="bg-white/5 px-1.5 py-0.5 rounded">offers</code>（价格、币种、库存）及 <code class="bg-white/5 px-1.5 py-0.5 rounded">sku</code> / <code class="bg-white/5 px-1.5 py-0.5 rounded">gtin</code>。
-      </p>
-    </div>
-
-    <div class="card p-8 mb-8 border-brand-500/40 bg-brand-500/5 text-center">
-      <h2 class="text-2xl font-bold mb-3">需要 WordPress / WooCommerce 一站式修复代做？</h2>
-      <p class="text-gray-300 max-w-2xl mx-auto mb-6">
-        选择 <strong class="text-white">$49 AI Visibility Fix Pack</strong> —— 交付可直接放入根目录的 <code class="bg-white/10 px-1.5 py-0.5 rounded">llms.txt</code>、<code class="bg-white/10 px-1.5 py-0.5 rounded">robots.txt</code> 诊断、主力商品的完整 Product JSON-LD，以及部署后 48 小时内复检对比报告。
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-3">
-        <a href="/zh/fixpack/" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
-          获取 $49 AI Visibility Fix Pack →
-        </a>
-        <a href="mailto:hello@geoscore.help?subject=WordPress%20Fix%20Pack%20%E5%92%A8%E8%AF%A2" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-gray-200 bg-white/10 hover:bg-white/20 transition">
-          发送邮件至 hello@geoscore.help
-        </a>
+    <!-- Step 3 -->
+    <section class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-[#222730]">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">
+          3. 使用 WPCode 注入 JSON-LD 并补全 WooCommerce Product Schema
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">SCHEMA</span>
       </div>
-    </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        安装 <strong class="text-[#e2e2e6]">WPCode</strong>（<code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Code Snippets &gt; Header &amp; Footer</code>），安全注入 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Organization</code> 与 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Person</code> 结构化数据，避免主题更新丢失代码。若站点使用 <strong class="text-[#e2e2e6]">WooCommerce</strong>，请确认商品页完整输出 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">Product</code> Schema 的 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">offers</code>（价格、币种、库存）及 <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">sku</code> / <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">gtin</code>。
+      </p>
+    </section>
 
-    <div class="max-w-2xl mx-auto mb-10">
-      <h2 class="text-2xl font-bold text-center mb-6">WordPress GEO 常见问题</h2>
-      <div class="space-y-4">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">WordPress 网站的 llms.txt 应该放在哪个目录？</h3>
-          <p class="text-sm text-gray-400">通过 SFTP、SSH 或主机文件管理器，将 llms.txt 直接上传到 WordPress 网站根目录（与 wp-config.php 同级目录），无需额外插件即可让 https://yourdomain.com/llms.txt 返回 HTTP 200 纯文本。</p>
+    <!-- Fix Pack CTA -->
+    <section class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-[family-name:var(--font-display)] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+            需要 WordPress / WooCommerce 一站式修复代做？
+          </h2>
+          <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+            选择 <strong class="text-[#e2e2e6]">$49 AI Visibility Fix Pack</strong> —— 交付可直接放入根目录的 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">llms.txt</code>、<code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px]">robots.txt</code> 诊断、主力商品的完整 Product JSON-LD，以及部署后 48 小时内复检对比报告。
+          </p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">如何在 Yoast SEO 或 Rank Math 中为 AI 爬虫配置 robots.txt？</h3>
-          <p class="text-sm text-gray-400">在 Yoast SEO 中进入 Tools &gt; File editor 编辑 robots.txt；在 Rank Math 中进入 General Settings &gt; Edit robots.txt。添加 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 和 Google-Extended 的 Allow: / 规则，并检查 Wordfence 或 Cloudflare WAF 是否误拦截。</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">如何在 WordPress 安全注入 JSON-LD 与 WooCommerce Product Schema？</h3>
-          <p class="text-sm text-gray-400">使用 WPCode 插件（Code Snippets &gt; Header &amp; Footer）注入 Organization 或 FAQPage JSON-LD，避免主题更新覆盖修改。若使用 WooCommerce，请检查商品页是否正确输出含价格、币种、库存及 sku/gtin 的 Product Schema。</p>
-        </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">为什么安装了 SEO 插件后 WordPress 仍可能在 AI 审计中失分？</h3>
-          <p class="text-sm text-gray-400">常见原因包括安全插件或 CDN Bot Fight Mode 对 AI 爬虫返回 403、缺少根目录 llms.txt、以及 WooCommerce 商品缺少标识符或变体报价。运行一次实时审计可以立刻定位这些问题。</p>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="/zh/fixpack/" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold whitespace-nowrap">
+            获取 $49 AI Visibility Fix Pack →
+          </a>
+          <a href="mailto:hello@geoscore.help?subject=WordPress%20Fix%20Pack%20%E5%92%A8%E8%AF%A2" class="btn-tactile inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px] whitespace-nowrap">
+            发送邮件至 hello@geoscore.help
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">WordPress GEO 常见问题</h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">FAQ · 4 项</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">WordPress 网站的 llms.txt 应该放在哪个目录？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">通过 SFTP、SSH 或主机文件管理器，将 llms.txt 直接上传到 WordPress 网站根目录（与 wp-config.php 同级目录），无需额外插件即可让 https://yourdomain.com/llms.txt 返回 HTTP 200 纯文本。</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">如何在 Yoast SEO 或 Rank Math 中为 AI 爬虫配置 robots.txt？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">在 Yoast SEO 中进入 Tools &gt; File editor 编辑 robots.txt；在 Rank Math 中进入 General Settings &gt; Edit robots.txt。添加 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 和 Google-Extended 的 Allow: / 规则，并检查 Wordfence 或 Cloudflare WAF 是否误拦截。</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">如何在 WordPress 安全注入 JSON-LD 与 WooCommerce Product Schema？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">使用 WPCode 插件（Code Snippets &gt; Header &amp; Footer）注入 Organization 或 FAQPage JSON-LD，避免主题更新覆盖修改。若使用 WooCommerce，请检查商品页是否正确输出含价格、币种、库存及 sku/gtin 的 Product Schema。</p>
+        </div>
+        <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">为什么安装了 SEO 插件后 WordPress 仍可能在 AI 审计中失分？</h3>
+          <p class="text-[14px] leading-[20px] text-[#a1a1aa]">常见原因包括安全插件或 CDN Bot Fight Mode 对 AI 爬虫返回 403、缺少根目录 llms.txt、以及 WooCommerce 商品缺少标识符或变体报价。运行一次实时审计可以立刻定位这些问题。</p>
+        </div>
+      </div>
+    </section>
+  </div>
 </LayoutZh>
 
 <script is:inline>
@@ -172,6 +275,35 @@ Sitemap: https://yourwpsite.com/sitemap_index.xml</code></pre>
       window[n] = function() { queue.push({ n: n, a: arguments }); };
     });
     window.__geoFlush = function() { queue.splice(0).forEach(function(q) { window[q.n].apply(null, q.a); }); };
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var text = targetId ? (document.getElementById(targetId)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var copyIcon = btn.querySelector('.icon-copy');
+        var checkIcon = btn.querySelector('.icon-check');
+        var label = btn.querySelector('.copy-label');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          checkIcon.classList.add('icon-morph');
+        }
+        if (label) label.textContent = '已复制';
+        btn.classList.add('text-[#4be277]', 'border-[#3d4a3d]');
+        setTimeout(function () {
+          if (copyIcon && checkIcon) {
+            checkIcon.classList.add('hidden');
+            checkIcon.classList.remove('icon-morph');
+            copyIcon.classList.remove('hidden');
+          }
+          if (label) label.textContent = '复制';
+          btn.classList.remove('text-[#4be277]', 'border-[#3d4a3d]');
+        }, 1500);
+      });
+    });
   })();
 </script>
 <script src="../../../scripts/boot.js"></script>

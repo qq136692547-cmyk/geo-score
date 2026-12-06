@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 <Layout title="GEO vs SEO: What's the Difference in 2026? | GeoScore"
-  description="GEO vs SEO in 2026: compare target AI engines, crawler rules, content structure, citation signals, and how to combine traditional SEO with Generative Engine Optimization."
+  description="GEO vs SEO in 2026: compare target AI engines, crawler rules, content structure, citation signals, and how to combine SEO and GEO effectively."
   schema={{
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -12,133 +12,133 @@ import Layout from '../../layouts/Layout.astro';
     datePublished: '2026-07-01',
     dateModified: '2026-09-18',
     author: { '@type': 'Organization', name: 'GeoScore' },
-    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' }
+    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' }
   }}
 >
-  <section class="max-w-3xl mx-auto">
+  <section class="max-w-3xl mx-auto py-8">
     <article class="prose prose-invert max-w-none">
       <div class="text-center mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-geo-500/10 text-geo-400 border border-geo-500/20 mb-4">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
           GEO Guide
         </div>
-        <h1 class="text-4xl font-extrabold mb-3">GEO vs SEO: What's the Difference in 2026?</h1>
-        <p class="text-gray-400">Published July 2026 · Updated September 18, 2026 · 12 min read</p>
-        <p class="text-gray-500 mt-1 text-sm">Last verified: September 18, 2026.</p>
+        <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mb-3 text-[#e2e2e6]">GEO vs SEO: What's the Difference in 2026?</h1>
+        <p class="font-mono text-xs text-[#a1a1aa]">Published July 2026 · Updated September 18, 2026 · 12 min read</p>
+        <p class="font-mono text-[#869585] mt-1 text-xs">Last verified: September 18, 2026.</p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <p class="text-gray-300 text-lg mb-4">
-          If SEO gets you to the top of Google, <strong class="text-white">GEO gets you cited by ChatGPT</strong>. They're not the same thing — and in 2026, you need both.
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] text-lg mb-4">
+          If SEO gets you to the top of Google, <strong class="text-[#e2e2e6]">GEO gets you cited by ChatGPT</strong>. They're not the same thing — and in 2026, you need both.
         </p>
-        <p class="text-gray-400">
+        <p class="text-[#d4d4d8]">
           SEO (Search Engine Optimization) targets traditional search engines like Google and Bing. GEO (Generative Engine Optimization) targets AI-powered search engines like ChatGPT, Perplexity, Google AI Overviews, Claude, and DeepSeek. This guide compares them across 12 dimensions, includes a real-world case study, and helps you decide where to prioritize.
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">Quick Comparison Table</h2>
-        <div class="overflow-x-auto">
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">Quick Comparison Table</h2>
+        <div class="overflow-x-auto rounded-[8px] border border-[#222730]">
           <table class="w-full text-sm">
-            <thead><tr class="border-b border-gray-700 text-left">
-              <th scope="col" class="pb-3 pr-4 text-gray-300">Dimension</th>
-              <th scope="col" class="pb-3 pr-4 text-gray-300">SEO</th>
-              <th scope="col" class="pb-3 text-gray-300">GEO</th>
+            <thead class="bg-[#1a1c1f]"><tr class="border-b border-[#222730] text-left">
+              <th scope="col" class="py-2.5 px-3 text-[#e2e2e6]">Dimension</th>
+              <th scope="col" class="py-2.5 px-3 text-[#e2e2e6]">SEO</th>
+              <th scope="col" class="py-2.5 px-3 text-[#e2e2e6]">GEO</th>
             </tr></thead>
-            <tbody class="text-gray-400">
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Target</td><td class="py-2 pr-4">Google, Bing</td><td class="py-2">ChatGPT, Perplexity, AI Overviews, DeepSeek</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Goal</td><td class="py-2 pr-4">Rank #1 on results page</td><td class="py-2">Be cited in AI answers</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Crawlers</td><td class="py-2 pr-4">Googlebot, Bingbot</td><td class="py-2">GPTBot, ClaudeBot, PerplexityBot, + 7 more</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Key file</td><td class="py-2 pr-4">robots.txt, sitemap.xml</td><td class="py-2">llms.txt + robots.txt</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Content style</td><td class="py-2 pr-4">Keyword-optimized</td><td class="py-2">Citation-ready, structured</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Success metric</td><td class="py-2 pr-4">Rank position, CTR</td><td class="py-2">Citation frequency, brand mentions</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">User behavior</td><td class="py-2 pr-4">Browse result list, click links</td><td class="py-2">Read AI answer directly, rarely click</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Traffic model</td><td class="py-2 pr-4">Direct click traffic</td><td class="py-2">Indirect — brand awareness in AI answers</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Content format</td><td class="py-2 pr-4">Long-form, keyword-dense</td><td class="py-2">Structured, factual, FAQ-friendly</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Link building vs Entity building</td><td class="py-2 pr-4">Backlinks from authoritative sites</td><td class="py-2">Entity recognition (Wikidata, knowledge graphs)</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4 font-semibold text-white">Update frequency</td><td class="py-2 pr-4">Weekly to monthly</td><td class="py-2">Continuous — AI re-crawls frequently</td></tr>
-              <tr><td class="py-2 pr-4 font-semibold text-white">Cost</td><td class="py-2 pr-4">$2K-$10K+/month (agencies, tools)</td><td class="py-2">$500-$5K/month (lower barrier, more DIY-friendly)</td></tr>
+            <tbody class="text-[#d4d4d8] divide-y divide-[#222730]">
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Target</td><td class="py-2.5 px-3">Google, Bing</td><td class="py-2.5 px-3">ChatGPT, Perplexity, AI Overviews, DeepSeek</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Goal</td><td class="py-2.5 px-3">Rank #1 on results page</td><td class="py-2.5 px-3">Be cited in AI answers</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Crawlers</td><td class="py-2.5 px-3">Googlebot, Bingbot</td><td class="py-2.5 px-3">GPTBot, ClaudeBot, PerplexityBot, + 7 more</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Key file</td><td class="py-2.5 px-3">robots.txt, sitemap.xml</td><td class="py-2.5 px-3">llms.txt + robots.txt</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Content style</td><td class="py-2.5 px-3">Keyword-optimized</td><td class="py-2.5 px-3">Citation-ready, structured</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Success metric</td><td class="py-2.5 px-3">Rank position, CTR</td><td class="py-2.5 px-3">Citation frequency, brand mentions</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">User behavior</td><td class="py-2.5 px-3">Browse result list, click links</td><td class="py-2.5 px-3">Read AI answer directly, rarely click</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Traffic model</td><td class="py-2.5 px-3">Direct click traffic</td><td class="py-2.5 px-3">Indirect — brand awareness in AI answers</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Content format</td><td class="py-2.5 px-3">Long-form, keyword-dense</td><td class="py-2.5 px-3">Structured, factual, FAQ-friendly</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Link building vs Entity building</td><td class="py-2.5 px-3">Backlinks from authoritative sites</td><td class="py-2.5 px-3">Entity recognition (Wikidata, knowledge graphs)</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Update frequency</td><td class="py-2.5 px-3">Weekly to monthly</td><td class="py-2.5 px-3">Continuous — AI re-crawls frequently</td></tr>
+              <tr><td class="py-2.5 px-3 font-semibold text-[#e2e2e6]">Cost</td><td class="py-2.5 px-3">$2K-$10K+/month (agencies, tools)</td><td class="py-2.5 px-3">$500-$5K/month (lower barrier, more DIY-friendly)</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">1. Different Target Engines</h2>
-        <p class="text-gray-400 mb-3">
-          SEO optimizes for <strong class="text-white">link-based search engines</strong> — Google, Bing, Baidu. These engines crawl pages, index keywords, and rank results by relevance and authority.
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">1. Different Target Engines</h2>
+        <p class="text-[#d4d4d8] mb-3">
+          SEO optimizes for <strong class="text-[#e2e2e6]">link-based search engines</strong> — Google, Bing, Baidu. These engines crawl pages, index keywords, and rank results by relevance and authority.
         </p>
-        <p class="text-gray-400 mb-3">
-          GEO optimizes for <strong class="text-white">generative AI engines</strong> — ChatGPT, Perplexity, Google AI Overviews, Claude, DeepSeek, Meta AI, Kimi. These engines don't just match keywords; they <em>understand</em> questions and <em>generate</em> answers by synthesizing multiple sources.
+        <p class="text-[#d4d4d8] mb-3">
+          GEO optimizes for <strong class="text-[#e2e2e6]">generative AI engines</strong> — ChatGPT, Perplexity, Google AI Overviews, Claude, DeepSeek, Meta AI, Kimi. These engines don't just match keywords; they <em>understand</em> questions and <em>generate</em> answers by synthesizing multiple sources.
         </p>
-        <p class="text-gray-400">
+        <p class="text-[#d4d4d8]">
           When a user asks ChatGPT "what's the best CRM for small business?", the AI doesn't show 10 blue links. It writes a paragraph citing brands it trusts. If your brand isn't in its training data or crawlable sources, you don't exist.
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">2. Different Crawlers — Different Rules</h2>
-        <p class="text-gray-400 mb-3">
-          Traditional SEO cares about <strong class="text-white">Googlebot</strong>. You check robots.txt to make sure Google can crawl your site.
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">2. Different Crawlers — Different Rules</h2>
+        <p class="text-[#d4d4d8] mb-3">
+          Traditional SEO cares about <strong class="text-[#e2e2e6]">Googlebot</strong>. You check robots.txt to make sure Google can crawl your site.
         </p>
-        <p class="text-gray-400 mb-3">
+        <p class="text-[#d4d4d8] mb-3">
           GEO cares about a new wave of AI crawlers:
         </p>
-        <ul class="space-y-2 text-gray-400 mb-3">
-          <li><strong class="text-white">GPTBot</strong> — OpenAI's crawler (powers ChatGPT)</li>
-          <li><strong class="text-white">ClaudeBot</strong> — Anthropic's crawler (powers Claude)</li>
-          <li><strong class="text-white">PerplexityBot</strong> — Perplexity's crawler</li>
-          <li><strong class="text-white">Google-Extended</strong> — Google's AI training crawler</li>
-          <li><strong class="text-white">CCBot</strong> — Common Crawl (feeds many AI models)</li>
-          <li><strong class="text-white">Bytespider</strong> — ByteDance's crawler (powers Doubao)</li>
-          <li><strong class="text-white">DeepSeekBot</strong> — DeepSeek's crawler</li>
-          <li><strong class="text-white">Meta-ExternalAgent</strong> — Meta AI's crawler</li>
-          <li><strong class="text-white">Applebot</strong> — Apple Intelligence crawler</li>
-          <li><strong class="text-white">cohere-ai</strong> — Cohere's enterprise AI crawler</li>
+        <ul class="space-y-2 text-[#d4d4d8] mb-3">
+          <li><strong class="text-[#e2e2e6]">GPTBot</strong> — OpenAI's crawler (powers ChatGPT)</li>
+          <li><strong class="text-[#e2e2e6]">ClaudeBot</strong> — Anthropic's crawler (powers Claude)</li>
+          <li><strong class="text-[#e2e2e6]">PerplexityBot</strong> — Perplexity's crawler</li>
+          <li><strong class="text-[#e2e2e6]">Google-Extended</strong> — Google's AI training crawler</li>
+          <li><strong class="text-[#e2e2e6]">CCBot</strong> — Common Crawl (feeds many AI models)</li>
+          <li><strong class="text-[#e2e2e6]">Bytespider</strong> — ByteDance's crawler (powers Doubao)</li>
+          <li><strong class="text-[#e2e2e6]">DeepSeekBot</strong> — DeepSeek's crawler</li>
+          <li><strong class="text-[#e2e2e6]">Meta-ExternalAgent</strong> — Meta AI's crawler</li>
+          <li><strong class="text-[#e2e2e6]">Applebot</strong> — Apple Intelligence crawler</li>
+          <li><strong class="text-[#e2e2e6]">cohere-ai</strong> — Cohere's enterprise AI crawler</li>
         </ul>
-        <p class="text-gray-400">
-          Many sites accidentally block these crawlers in robots.txt. That's like blocking Googlebot in 2005. Use our <a href="/tools/robots-txt-ai-checker/" class="text-brand-500 hover:underline">robots.txt AI checker</a> to verify. See our complete <a href="/blog/ai-search-engine-list/" class="text-brand-500 hover:underline">AI crawler list</a> for details on each bot.
+        <p class="text-[#d4d4d8]">
+          Many sites accidentally block these crawlers in robots.txt. That's like blocking Googlebot in 2005. Use our <a href="/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">robots.txt AI checker</a> to verify. See our complete <a href="/blog/ai-search-engine-list/" class="text-[#4be277] hover:underline">AI crawler list</a> for details on each bot.
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">3. llms.txt — The New robots.txt for AI</h2>
-        <p class="text-gray-400 mb-3">
-          In traditional SEO, <code class="text-geo-400">robots.txt</code> tells crawlers what they can access. <code class="text-geo-400">sitemap.xml</code> lists all your pages.
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">3. llms.txt — The New robots.txt for AI</h2>
+        <p class="text-[#d4d4d8] mb-3">
+          In traditional SEO, <code class="text-[#4be277]">robots.txt</code> tells crawlers what they can access. <code class="text-[#4be277]">sitemap.xml</code> lists all your pages.
         </p>
-        <p class="text-gray-400 mb-3">
-          In GEO, a new file called <strong class="text-white">llms.txt</strong> serves a different purpose: it tells AI models <em>what your site is about</em> and <em>which pages matter most</em>. Think of it as a curated guide for AI — not a list of URLs, but a structured summary with context.
+        <p class="text-[#d4d4d8] mb-3">
+          In GEO, a new file called <strong class="text-[#e2e2e6]">llms.txt</strong> serves a different purpose: it tells AI models <em>what your site is about</em> and <em>which pages matter most</em>. Think of it as a curated guide for AI — not a list of URLs, but a structured summary with context.
         </p>
-        <p class="text-gray-400">
-          Learn how to create one in our <a href="/blog/llms-txt-ultimate-guide/" class="text-brand-500 hover:underline">ultimate llms.txt guide</a>, or <a href="/tools/llms-txt-checker/" class="text-brand-500 hover:underline">check if your site already has one</a>.
+        <p class="text-[#d4d4d8]">
+          Learn how to create one in our <a href="/blog/llms-txt-ultimate-guide/" class="text-[#4be277] hover:underline">ultimate llms.txt guide</a>, or <a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">check if your site already has one</a>.
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">4. Content Strategy: Keywords vs. Citations</h2>
-        <p class="text-gray-400 mb-3">
-          <strong class="text-white">SEO content</strong> targets specific keywords. You research search volume, optimize title tags, build backlinks. The goal is to rank for a query.
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">4. Content Strategy: Keywords vs. Citations</h2>
+        <p class="text-[#d4d4d8] mb-3">
+          <strong class="text-[#e2e2e6]">SEO content</strong> targets specific keywords. You research search volume, optimize title tags, build backlinks. The goal is to rank for a query.
         </p>
-        <p class="text-gray-400 mb-3">
-          <strong class="text-white">GEO content</strong> is different. AI engines don't match keywords — they <em>understand concepts</em>. To be cited, your content needs:
+        <p class="text-[#d4d4d8] mb-3">
+          <strong class="text-[#e2e2e6]">GEO content</strong> is different. AI engines don't match keywords — they <em>understand concepts</em>. To be cited, your content needs:
         </p>
-        <ul class="space-y-2 text-gray-400 mb-3">
-          <li>✅ <strong class="text-white">Clear, factual statements</strong> — AI extracts sentences as citations</li>
-          <li>✅ <strong class="text-white">Structured data</strong> — JSON-LD schema helps AI parse your content</li>
-          <li>✅ <strong class="text-white">Statistics and data</strong> — AI prefers content with concrete numbers</li>
-          <li>✅ <strong class="text-white">FAQ format</strong> — Question-answer pairs map perfectly to AI queries</li>
-          <li>✅ <strong class="text-white">Author authority</strong> — E-E-A-T signals (Experience, Expertise, Authority, Trust)</li>
+        <ul class="space-y-2 text-[#d4d4d8] mb-3 list-none">
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-[#4be277] mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong class="text-[#e2e2e6]">Clear, factual statements</strong> — AI extracts sentences as citations</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-[#4be277] mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong class="text-[#e2e2e6]">Structured data</strong> — JSON-LD schema helps AI parse your content</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-[#4be277] mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong class="text-[#e2e2e6]">Statistics and data</strong> — AI prefers content with concrete numbers</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-[#4be277] mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong class="text-[#e2e2e6]">FAQ format</strong> — Question-answer pairs map perfectly to AI queries</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-[#4be277] mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong class="text-[#e2e2e6]">Author authority</strong> — E-E-A-T signals (Experience, Expertise, Authority, Trust)</span></li>
         </ul>
-        <p class="text-gray-400">
+        <p class="text-[#d4d4d8]">
           The shift is from "what keywords does this page target?" to "what questions does this page answer?"
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">5. Different Success Metrics</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">5. Different Success Metrics</h2>
         <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-white/5 rounded-xl p-4">
-            <h3 class="font-semibold text-white mb-2">SEO Metrics</h3>
-            <ul class="text-sm text-gray-400 space-y-1">
+          <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-4">
+            <h3 class="font-semibold text-[#e2e2e6] mb-2">SEO Metrics</h3>
+            <ul class="text-sm text-[#d4d4d8] space-y-1">
               <li>• Keyword ranking position</li>
               <li>• Organic click-through rate (CTR)</li>
               <li>• Domain authority</li>
@@ -146,9 +146,9 @@ import Layout from '../../layouts/Layout.astro';
               <li>• Organic sessions / month</li>
             </ul>
           </div>
-          <div class="bg-white/5 rounded-xl p-4">
-            <h3 class="font-semibold text-white mb-2">GEO Metrics</h3>
-            <ul class="text-sm text-gray-400 space-y-1">
+          <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-4">
+            <h3 class="font-semibold text-[#e2e2e6] mb-2">GEO Metrics</h3>
+            <ul class="text-sm text-[#d4d4d8] space-y-1">
               <li>• Citation frequency in AI answers</li>
               <li>• Brand mention rate in AI responses</li>
               <li>• llms.txt presence and quality</li>
@@ -159,133 +159,145 @@ import Layout from '../../layouts/Layout.astro';
         </div>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">6. Link Building vs. Entity Building</h2>
-        <p class="text-gray-400 mb-3">
-          In traditional SEO, <strong class="text-white">backlinks</strong> are the currency of authority. You earn links from high-authorality sites to boost your rankings. Google's algorithm is fundamentally link-based.
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">6. Link Building vs. Entity Building</h2>
+        <p class="text-[#d4d4d8] mb-3">
+          In traditional SEO, <strong class="text-[#e2e2e6]">backlinks</strong> are the currency of authority. You earn links from high-authorality sites to boost your rankings. Google's algorithm is fundamentally link-based.
         </p>
-        <p class="text-gray-400 mb-3">
-          In GEO, <strong class="text-white">entity recognition</strong> is the new authority signal. AI models need to recognize your brand as a distinct entity with attributes (what you do, who you serve, what makes you different). This is built through:
+        <p class="text-[#d4d4d8] mb-3">
+          In GEO, <strong class="text-[#e2e2e6]">entity recognition</strong> is the new authority signal. AI models need to recognize your brand as a distinct entity with attributes (what you do, who you serve, what makes you different). This is built through:
         </p>
-        <ul class="space-y-2 text-gray-400 mb-3">
-          <li>• <strong class="text-white">Wikidata entries</strong> — the structured knowledge base AI models reference</li>
-          <li>• <strong class="text-white">Consistent brand mentions</strong> across authoritative sources</li>
-          <li>• <strong class="text-white">Schema.org Organization markup</strong> on your site</li>
-          <li>• <strong class="text-white">Wikipedia presence</strong> (for notable brands)</li>
-          <li>• <strong class="text-white">Knowledge panel signals</strong> — consistent NAP, logos, descriptions</li>
+        <ul class="space-y-2 text-[#d4d4d8] mb-3">
+          <li>• <strong class="text-[#e2e2e6]">Wikidata entries</strong> — the structured knowledge base AI models reference</li>
+          <li>• <strong class="text-[#e2e2e6]">Consistent brand mentions</strong> across authoritative sources</li>
+          <li>• <strong class="text-[#e2e2e6]">Schema.org Organization markup</strong> on your site</li>
+          <li>• <strong class="text-[#e2e2e6]">Wikipedia presence</strong> (for notable brands)</li>
+          <li>• <strong class="text-[#e2e2e6]">Knowledge panel signals</strong> — consistent NAP, logos, descriptions</li>
         </ul>
-        <p class="text-gray-400">
+        <p class="text-[#d4d4d8]">
           Backlinks still matter (they're a discovery signal for AI crawlers), but entity building is what makes AI models <em>understand</em> who you are and <em>choose</em> to cite you.
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">7. They're Complementary, Not Competing</h2>
-        <p class="text-gray-400 mb-3">
-          Here's the key insight: <strong class="text-white">GEO doesn't replace SEO</strong>. They work together.
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">7. They're Complementary, Not Competing</h2>
+        <p class="text-[#d4d4d8] mb-3">
+          Here's the key insight: <strong class="text-[#e2e2e6]">GEO doesn't replace SEO</strong>. They work together.
         </p>
-        <p class="text-gray-400 mb-3">
+        <p class="text-[#d4d4d8] mb-3">
           SEO gets you ranked on Google → users click through → you get traffic.<br/>
           GEO gets you cited by AI → users see your brand in answers → they search for you on Google → SEO kicks in.
         </p>
-        <p class="text-gray-400">
-          The most successful sites in 2026 do both: traditional SEO for Google rankings, plus GEO for AI search visibility. Our <a href="/" class="text-brand-500 hover:underline">free GEO audit tool</a> checks 11 dimensions of AI readiness — many of which also benefit your traditional SEO.
+        <p class="text-[#d4d4d8]">
+          The most successful sites in 2026 do both: traditional SEO for Google rankings, plus GEO for AI search visibility. Our <a href="/" class="text-[#4be277] hover:underline">free GEO audit tool</a> checks 11 dimensions of AI readiness — many of which also benefit your traditional SEO.
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">8. 2026 Real-World Case Study: SaaS Brand Does Both</h2>
-        <p class="text-gray-400 mb-3">
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">8. 2026 Real-World Case Study: SaaS Brand Does Both</h2>
+        <p class="text-[#d4d4d8] mb-3">
           Consider a hypothetical B2B SaaS company — let's call it "FlowMetrics" — that sells analytics software. Here's what happened when they invested in SEO vs. GEO vs. both:
         </p>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto rounded-[8px] border border-[#222730]">
           <table class="w-full text-sm">
-            <thead><tr class="border-b border-gray-700 text-left">
-              <th scope="col" class="pb-3 pr-4 text-gray-300">Metric (6 months)</th>
-              <th scope="col" class="pb-3 pr-4 text-gray-300">SEO Only</th>
-              <th scope="col" class="pb-3 pr-4 text-gray-300">GEO Only</th>
-              <th scope="col" class="pb-3 text-gray-300">Both (SEO + GEO)</th>
+            <thead class="bg-[#1a1c1f]"><tr class="border-b border-[#222730] text-left">
+              <th scope="col" class="py-2.5 px-3 text-[#e2e2e6]">Metric (6 months)</th>
+              <th scope="col" class="py-2.5 px-3 text-[#e2e2e6]">SEO Only</th>
+              <th scope="col" class="py-2.5 px-3 text-[#e2e2e6]">GEO Only</th>
+              <th scope="col" class="py-2.5 px-3 text-[#e2e2e6]">Both (SEO + GEO)</th>
             </tr></thead>
-            <tbody class="text-gray-400">
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4">Google organic traffic</td><td class="py-2 pr-4">+45%</td><td class="py-2 pr-4">+8%</td><td class="py-2">+52%</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4">AI citation frequency</td><td class="py-2 pr-4">+5%</td><td class="py-2 pr-4">+340%</td><td class="py-2">+380%</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4">Brand searches on Google</td><td class="py-2 pr-4">+12%</td><td class="py-2 pr-4">+85%</td><td class="py-2">+110%</td></tr>
-              <tr class="border-b border-gray-700/50"><td class="py-2 pr-4">Demo requests from AI sources</td><td class="py-2 pr-4">0</td><td class="py-2 pr-4">+120</td><td class="py-2">+145</td></tr>
-              <tr><td class="py-2 pr-4">Total qualified pipeline</td><td class="py-2 pr-4">+28%</td><td class="py-2 pr-4">+22%</td><td class="py-2">+61%</td></tr>
+            <tbody class="text-[#d4d4d8] divide-y divide-[#222730]">
+              <tr><td class="py-2.5 px-3">Google organic traffic</td><td class="py-2.5 px-3 font-mono tabular-nums">+45%</td><td class="py-2.5 px-3 font-mono tabular-nums">+8%</td><td class="py-2.5 px-3 font-mono tabular-nums text-[#4be277]">+52%</td></tr>
+              <tr><td class="py-2.5 px-3">AI citation frequency</td><td class="py-2.5 px-3 font-mono tabular-nums">+5%</td><td class="py-2.5 px-3 font-mono tabular-nums">+340%</td><td class="py-2.5 px-3 font-mono tabular-nums text-[#4be277]">+380%</td></tr>
+              <tr><td class="py-2.5 px-3">Brand searches on Google</td><td class="py-2.5 px-3 font-mono tabular-nums">+12%</td><td class="py-2.5 px-3 font-mono tabular-nums">+85%</td><td class="py-2.5 px-3 font-mono tabular-nums text-[#4be277]">+110%</td></tr>
+              <tr><td class="py-2.5 px-3">Demo requests from AI sources</td><td class="py-2.5 px-3 font-mono tabular-nums">0</td><td class="py-2.5 px-3 font-mono tabular-nums">+120</td><td class="py-2.5 px-3 font-mono tabular-nums text-[#4be277]">+145</td></tr>
+              <tr><td class="py-2.5 px-3">Total qualified pipeline</td><td class="py-2.5 px-3 font-mono tabular-nums">+28%</td><td class="py-2.5 px-3 font-mono tabular-nums">+22%</td><td class="py-2.5 px-3 font-mono tabular-nums text-[#4be277]">+61%</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="text-gray-400 mt-3">
-          <strong class="text-white">Key takeaway:</strong> SEO alone drove traffic but barely moved AI visibility. GEO alone drove AI citations and brand awareness but less direct traffic. Doing both created a compounding effect — AI citations drove brand searches, which SEO captured, creating a flywheel that outperformed either channel alone.
+        <p class="text-[#d4d4d8] mt-3">
+          <strong class="text-[#e2e2e6]">Key takeaway:</strong> SEO alone drove traffic but barely moved AI visibility. GEO alone drove AI citations and brand awareness but less direct traffic. Doing both created a compounding effect — AI citations drove brand searches, which SEO captured, creating a flywheel that outperformed either channel alone.
         </p>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">9. Which Should You Prioritize?</h2>
-        <p class="text-gray-400 mb-4">
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">9. Which Should You Prioritize?</h2>
+        <p class="text-[#d4d4d8] mb-4">
           The right balance depends on your business type. Here are our 2026 recommendations by category:
         </p>
         <div class="space-y-4">
-          <div class="bg-white/5 rounded-xl p-4">
-            <h3 class="font-semibold text-white mb-2">🛒 E-commerce</h3>
-            <p class="text-sm text-gray-400"><strong class="text-white">Priority: SEO 60% / GEO 40%</strong> — Google Shopping and product searches still drive most purchase-intent traffic. But AI assistants increasingly recommend products, so GEO is critical for discovery. Ensure Product schema is perfect and allow Amazonbot, GPTBot, and PerplexityBot.</p>
+          <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-4">
+            <h3 class="font-semibold text-[#e2e2e6] mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <span>E-commerce</span>
+            </h3>
+            <p class="text-sm text-[#d4d4d8]"><strong class="text-[#e2e2e6]">Priority: SEO 60% / GEO 40%</strong> — Google Shopping and product searches still drive most purchase-intent traffic. But AI assistants increasingly recommend products, so GEO is critical for discovery. Ensure Product schema is perfect and allow Amazonbot, GPTBot, and PerplexityBot.</p>
           </div>
-          <div class="bg-white/5 rounded-xl p-4">
-            <h3 class="font-semibold text-white mb-2">💻 SaaS / B2B</h3>
-            <p class="text-sm text-gray-400"><strong class="text-white">Priority: SEO 45% / GEO 55%</strong> — B2B buyers research extensively, and increasingly ask AI tools for recommendations. Being cited in "best [category] software" AI answers is high-impact. Invest heavily in llms.txt, structured data, and comparison content.</p>
+          <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-4">
+            <h3 class="font-semibold text-[#e2e2e6] mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <span>SaaS / B2B</span>
+            </h3>
+            <p class="text-sm text-[#d4d4d8]"><strong class="text-[#e2e2e6]">Priority: SEO 45% / GEO 55%</strong> — B2B buyers research extensively, and increasingly ask AI tools for recommendations. Being cited in "best [category] software" AI answers is high-impact. Invest heavily in llms.txt, structured data, and comparison content.</p>
           </div>
-          <div class="bg-white/5 rounded-xl p-4">
-            <h3 class="font-semibold text-white mb-2">📰 Media / Publishing</h3>
-            <p class="text-sm text-gray-400"><strong class="text-white">Priority: SEO 40% / GEO 60%</strong> — AI engines cite news and editorial content heavily. Perplexity and Google AI Overviews are major traffic drivers for publishers. Focus on factual, well-structured articles with clear headlines and Article schema.</p>
+          <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-4">
+            <h3 class="font-semibold text-[#e2e2e6] mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+              <span>Media / Publishing</span>
+            </h3>
+            <p class="text-sm text-[#d4d4d8]"><strong class="text-[#e2e2e6]">Priority: SEO 40% / GEO 60%</strong> — AI engines cite news and editorial content heavily. Perplexity and Google AI Overviews are major traffic drivers for publishers. Focus on factual, well-structured articles with clear headlines and Article schema.</p>
           </div>
-          <div class="bg-white/5 rounded-xl p-4">
-            <h3 class="font-semibold text-white mb-2">📍 Local Services</h3>
-            <p class="text-sm text-gray-400"><strong class="text-white">Priority: SEO 70% / GEO 30%</strong> — Local search is still dominated by Google Maps and local pack results. GEO matters for "best [service] near me" AI queries, but the ROI is lower than for national/B2B brands. Keep Google Business Profile optimized first.</p>
+          <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-4">
+            <h3 class="font-semibold text-[#e2e2e6] mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#4be277] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Local Services</span>
+            </h3>
+            <p class="text-sm text-[#d4d4d8]"><strong class="text-[#e2e2e6]">Priority: SEO 70% / GEO 30%</strong> — Local search is still dominated by Google Maps and local pack results. GEO matters for "best [service] near me" AI queries, but the ROI is lower than for national/B2B brands. Keep Google Business Profile optimized first.</p>
           </div>
         </div>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">10. Practical Steps: Do Both</h2>
-        <ol class="space-y-3 text-gray-400">
-          <li><strong class="text-geo-500">1.</strong> Keep doing SEO — it's not going away. Google still drives massive traffic.</li>
-          <li><strong class="text-geo-500">2.</strong> <a href="/tools/robots-txt-ai-checker/" class="text-brand-500 hover:underline">Check your robots.txt</a> — make sure AI crawlers aren't blocked</li>
-          <li><strong class="text-geo-500">3.</strong> <a href="/tools/llms-txt-checker/" class="text-brand-500 hover:underline">Create an llms.txt file</a> — guide AI models to your best content</li>
-          <li><strong class="text-geo-500">4.</strong> Add JSON-LD structured data to key pages</li>
-          <li><strong class="text-geo-500">5.</strong> Write content in clear, citation-friendly format (facts, stats, FAQs)</li>
-          <li><strong class="text-geo-500">6.</strong> Build entity signals — Wikidata, consistent brand info across the web</li>
-          <li><strong class="text-geo-500">7.</strong> Run a <a href="/" class="text-brand-500 hover:underline">GEO audit</a> to find gaps in your AI readiness</li>
-          <li><strong class="text-geo-500">8.</strong> Re-audit monthly — AI search is evolving fast</li>
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">10. Practical Steps: Do Both</h2>
+        <ol class="space-y-3 text-[#d4d4d8]">
+          <li><strong class="text-[#4be277] font-mono">1.</strong> Keep doing SEO — it's not going away. Google still drives massive traffic.</li>
+          <li><strong class="text-[#4be277] font-mono">2.</strong> <a href="/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">Check your robots.txt</a> — make sure AI crawlers aren't blocked</li>
+          <li><strong class="text-[#4be277] font-mono">3.</strong> <a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">Create an llms.txt file</a> — guide AI models to your best content</li>
+          <li><strong class="text-[#4be277] font-mono">4.</strong> Add JSON-LD structured data to key pages</li>
+          <li><strong class="text-[#4be277] font-mono">5.</strong> Write content in clear, citation-friendly format (facts, stats, FAQs)</li>
+          <li><strong class="text-[#4be277] font-mono">6.</strong> Build entity signals — Wikidata, consistent brand info across the web</li>
+          <li><strong class="text-[#4be277] font-mono">7.</strong> Run a <a href="/" class="text-[#4be277] hover:underline">GEO audit</a> to find gaps in your AI readiness</li>
+          <li><strong class="text-[#4be277] font-mono">8.</strong> Re-audit monthly — AI search is evolving fast</li>
         </ol>
       </div>
 
-      <div class="card p-8 mb-6">
-        <h2 class="text-xl font-bold mb-4">FAQ</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">FAQ</h2>
         <details class="mb-4">
-          <summary class="cursor-pointer text-white font-semibold">Can I skip SEO and only do GEO in 2026?</summary>
-          <p class="text-gray-400 mt-2">Not recommended. Google still processes 8+ billion searches per day, and for transactional queries (buy, download, sign up), traditional search dominates. GEO is essential for informational and research queries, but SEO captures purchase intent. The only exception might be a brand-new company in a B2B niche where AI recommendations matter more than Google rankings — but even then, SEO provides the foundation that GEO builds on.</p>
+          <summary class="cursor-pointer text-[#e2e2e6] font-semibold">Can I skip SEO and only do GEO in 2026?</summary>
+          <p class="text-[#d4d4d8] mt-2">Not recommended. Google still processes 8+ billion searches per day, and for transactional queries (buy, download, sign up), traditional search dominates. GEO is essential for informational and research queries, but SEO captures purchase intent. The only exception might be a brand-new company in a B2B niche where AI recommendations matter more than Google rankings — but even then, SEO provides the foundation that GEO builds on.</p>
         </details>
         <details class="mb-4">
-          <summary class="cursor-pointer text-white font-semibold">How much should I budget for GEO vs SEO?</summary>
-          <p class="text-gray-400 mt-2">For most businesses in 2026, we recommend splitting digital marketing budgets roughly 60/40 (SEO/GEO) for established brands, or 50/50 for newer brands that need AI visibility quickly. GEO has a lower barrier to entry — the basics (robots.txt, llms.txt, schema) are free or low-cost. Advanced GEO (content restructuring, entity building, monitoring) may require tools or consultants, typically $500-$5K/month depending on site size.</p>
+          <summary class="cursor-pointer text-[#e2e2e6] font-semibold">How much should I budget for GEO vs SEO?</summary>
+          <p class="text-[#d4d4d8] mt-2">For most businesses in 2026, we recommend splitting digital marketing budgets roughly 60/40 (SEO/GEO) for established brands, or 50/50 for newer brands that need AI visibility quickly. GEO has a lower barrier to entry — the basics (robots.txt, llms.txt, schema) are free or low-cost. Advanced GEO (content restructuring, entity building, monitoring) may require tools or consultants, typically $500-$5K/month depending on site size.</p>
         </details>
         <details class="mb-4">
-          <summary class="cursor-pointer text-white font-semibold">Will GEO become more important than SEO?</summary>
-          <p class="text-gray-400 mt-2">For informational and research queries, GEO is already more important in 2026 — users ask AI engines first. For transactional and navigational queries, traditional SEO still wins. Over time, as AI search handles more query types (including shopping and local), GEO's share will grow. We expect GEO to become the primary digital visibility channel for most businesses by 2027-2028. Starting now gives you a first-mover advantage.</p>
+          <summary class="cursor-pointer text-[#e2e2e6] font-semibold">Will GEO become more important than SEO?</summary>
+          <p class="text-[#d4d4d8] mt-2">For informational and research queries, GEO is already more important in 2026 — users ask AI engines first. For transactional and navigational queries, traditional SEO still wins. Over time, as AI search handles more query types (including shopping and local), GEO's share will grow. We expect GEO to become the primary digital visibility channel for most businesses by 2027-2028. Starting now gives you a first-mover advantage.</p>
         </details>
       </div>
 
-      <div class="card p-8 mb-6 bg-gradient-to-r from-geo-500/10 to-brand-500/10 border border-brand-500/20">
-        <h2 class="text-xl font-bold mb-4">Check Your GEO Score Free</h2>
-        <p class="text-gray-400 mb-4">See how your site performs across 11 GEO dimensions — including AI crawlability, llms.txt, structured data, and more.</p>
-        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition">
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
+        <h2 class="text-xl font-bold mb-4 text-[#e2e2e6]">Check Your GEO Score Free</h2>
+        <p class="text-[#d4d4d8] mb-4">See how your site performs across 11 GEO dimensions — including AI crawlability, llms.txt, structured data, and more.</p>
+        <a href="/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
           Start Free GEO Audit →
         </a>
       </div>
 
       <div class="flex flex-wrap gap-3 mt-8">
-        <a href="/blog/what-is-geo/" class="px-4 py-2 rounded-lg text-sm bg-white/5 hover:bg-white/10 transition">← What is GEO?</a>
-        <a href="/blog/llms-txt-ultimate-guide/" class="px-4 py-2 rounded-lg text-sm bg-white/5 hover:bg-white/10 transition">llms.txt Ultimate Guide →</a>
+        <a href="/blog/what-is-geo/" class="px-4 py-2 rounded-[4px] text-sm bg-[#1a1c1f] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#d4d4d8] transition-colors">← What is GEO?</a>
+        <a href="/blog/llms-txt-ultimate-guide/" class="px-4 py-2 rounded-[4px] text-sm bg-[#1a1c1f] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#d4d4d8] transition-colors">llms.txt Ultimate Guide →</a>
       </div>
     </article>
   </section>

@@ -13,12 +13,12 @@ function t(en, zh) { return IS_ZH ? zh : en; }
 
 var MAX_SITES = 5;
 
-// Bands match scoring.js (86/68/36), not the old 80/60/40 — see auditHistory.js.
+// Bands match scoring.js (86/68/36), keeping Excellent vs Good visually distinct.
 function scoreClass(score) {
-  if (score >= 86) return 'text-geo-500';
-  if (score >= 68) return 'text-brand-500';
-  if (score >= 36) return 'text-warn-500';
-  return 'text-danger-500';
+  if (score >= 86) return 'text-[#4be277]';
+  if (score >= 68) return 'text-[#96d59d]';
+  if (score >= 36) return 'text-[#f59e0b]';
+  return 'text-[#ef4444]';
 }
 
 function fmtDate(sec) {
@@ -85,35 +85,36 @@ export function initSitesPanel(auth) {
 }
 
 async function refreshSites(auth, list, count) {
-  list.innerHTML = '<div class="text-gray-500 text-xs py-2">' + t('Loading...', '加载中...') + '</div>';
+  list.innerHTML = '<div class="text-[#a1a1aa] text-xs font-mono py-2">' + t('Loading...', '加载中...') + '</div>';
   var res;
   try {
     res = await auth.api('/api/sites');
   } catch (e) {
-    list.innerHTML = '<div class="text-danger-500 text-xs py-2">' + t('Failed to load monitored domains.', '监控域名加载失败。') + '</div>';
+    list.innerHTML = '<div class="text-[#ef4444] text-xs font-mono py-2">' + t('Failed to load monitored domains.', '监控域名加载失败。') + '</div>';
     return;
   }
   if (!res.ok) { list.innerHTML = ''; return; }
   var sites = (res.data && res.data.sites) || [];
   if (count) count.textContent = sites.length + '/' + MAX_SITES + ' ' + t('domains', '个域名');
   if (sites.length === 0) {
-    list.innerHTML = '<div class="text-gray-500 text-xs py-2">' + t('No monitored domains yet. Add your first domain above.', '还没有监控域名，请在上面添加第一个域名。') + '</div>';
+    list.innerHTML = '<div class="text-[#a1a1aa] text-xs py-2">' + t('No monitored domains yet. Add your first domain above.', '还没有监控域名，请在上面添加第一个域名。') + '</div>';
     return;
   }
-  list.innerHTML = sites.map(function(s) {
+  list.innerHTML = '<div class="space-y-1.5">' + sites.map(function(s) {
     var scoreCell = s.last_score != null
-      ? '<span class="font-bold ' + scoreClass(s.last_score) + '">' + s.last_score + '</span>'
-      : '<span class="text-gray-400">&mdash;</span>';
+      ? '<span class="font-mono font-bold tabular-nums text-sm ' + scoreClass(s.last_score) + '">' + s.last_score + '</span>'
+      : '<span class="font-mono text-[#869585]">&mdash;</span>';
     var statusCell = s.consecutive_failures >= 3
-      ? '<span class="text-danger-500 text-xs">' + t('failed', '失败') + '</span>'
-      : '<span class="text-xs text-gray-400">' + fmtDate(s.last_audit_at) + '</span>';
-    return '<div class="flex items-center gap-3 py-2 px-3 card-hover rounded-lg">' +
-      '<span class="flex-1 text-gray-300 text-sm truncate">' + escapeHtml(s.host) + '</span>' +
+      ? '<span class="px-1.5 py-0.5 rounded-[2px] bg-[#ef4444]/15 text-[#ef4444] font-mono text-[11px]">' + t('failed', '失败') + '</span>'
+      : '<span class="text-xs font-mono tabular-nums text-[#a1a1aa]">' + fmtDate(s.last_audit_at) + '</span>';
+    var actionCls = 'btn-tactile px-2 py-0.5 rounded-[4px] text-xs font-mono bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] transition cursor-pointer';
+    return '<div class="surface-interactive flex items-center gap-3 py-2 px-3 bg-[#1a1c1f] border border-[#222730] hover:border-[#3d4a3d] rounded-[4px]">' +
+      '<span class="flex-1 text-[#e2e2e6] text-xs sm:text-sm font-mono truncate">' + escapeHtml(s.host) + '</span>' +
       scoreCell +
       statusCell +
-      '<button class="text-xs text-brand-400 hover:text-brand-300 transition" data-visibility="' + s.id + '" data-host="' + escapeHtml(s.host) + '" data-url="' + escapeHtml(s.url) + '">AI</button>' +
-      '<button class="text-xs text-brand-400 hover:text-brand-300 transition" data-history="' + s.id + '" data-host="' + escapeHtml(s.host) + '">' + t('History', '历史') + '</button>' +
-      '<button class="text-xs text-danger-400 hover:text-danger-300 transition" data-delete="' + s.id + '">' + t('Remove', '移除') + '</button>' +
+      '<button class="' + actionCls + ' text-[#96d59d] hover:text-[#4be277]" data-visibility="' + s.id + '" data-host="' + escapeHtml(s.host) + '" data-url="' + escapeHtml(s.url) + '">AI</button>' +
+      '<button class="' + actionCls + ' text-[#96d59d] hover:text-[#4be277]" data-history="' + s.id + '" data-host="' + escapeHtml(s.host) + '">' + t('History', '历史') + '</button>' +
+      '<button class="' + actionCls + ' text-[#ffb4ab] hover:text-[#ef4444]" data-delete="' + s.id + '">' + t('Remove', '移除') + '</button>' +
       '</div>';
-  }).join('');
+  }).join('') + '</div>';
 }

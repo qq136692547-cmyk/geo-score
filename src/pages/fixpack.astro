@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="AI Visibility Fix Pack — Product Schema, robots.txt and llms.txt, $49 | GeoScore"
-  description="Done-for-you GEO fixes for one product: Product JSON-LD completed and validated (variant offers, price, currency, availability, identifiers), a robots.txt diagnosis naming the AI crawlers your rules block and the exact lines to delete, a hand-written llms.txt, and a re-audit after you deploy. $49 one-time, 48-hour delivery."
+  description="Done-for-you GEO Fix Pack ($49 one-time, 48h delivery): validated Product JSON-LD, robots.txt AI crawler diagnosis, curated llms.txt, and post-deploy re-audit."
   schema={{
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -20,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
       {
         '@type': 'Question',
         name: 'Does llms.txt actually get read by AI engines?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Rarely, on current evidence. Ahrefs\' June 2026 study of 137,210 domains found 97% of published llms.txt files got zero requests in May 2026, and Google says it ignores the file. We include a hand-written llms.txt because it is free, harmless, and read by some agents and tools — but the measurable parts of this pack are the robots.txt diagnosis and the Product schema. We will never promise you citations.' }
+        acceptedAnswer: { '@type': 'Answer', text: "Rarely, on current evidence. Ahrefs' June 2026 study of 137,210 domains found 97% of published llms.txt files got zero requests in May 2026, and Google says it ignores the file. We include a hand-written llms.txt because it is free, harmless, and read by some agents and tools — but the measurable parts of this pack are the robots.txt diagnosis and the Product schema. We will never promise you citations." }
       },
       {
         '@type': 'Question',
@@ -35,166 +35,420 @@ import Layout from '../layouts/Layout.astro';
       {
         '@type': 'Question',
         name: 'What do you need from me?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Just your store URL and which product sells best. No admin access, no passwords. On Shopify, llms.txt is not a file you upload — since May 2026 the platform generates /agents.md and points /llms.txt at it, and the only supported override is a theme template (Online Store > Themes > Edit code > Templates > add llms.txt.liquid). We write that template for you and your developer adds it in one step. Two things we handle so you do not break anything: a custom template replaces Shopify\'s output instead of merging with it, so it must carry the UCP and MCP discovery links across, and it renders in a restricted Liquid context where shop, collections and pages are blank — so the content is curated and static rather than generated from your catalogue, and it needs a refresh when your range changes. Plain-HTML and WordPress sites get files they can drop in as-is.' }
+        acceptedAnswer: { '@type': 'Answer', text: "Just your store URL and which product sells best. No admin access, no passwords. On Shopify, llms.txt is not a file you upload — since May 2026 the platform generates /agents.md and points /llms.txt at it, and the only supported override is a theme template (Online Store > Themes > Edit code > Templates > add llms.txt.liquid). We write that template for you and your developer adds it in one step. Two things we handle so you do not break anything: a custom template replaces Shopify's output instead of merging with it, so it must carry the UCP and MCP discovery links across, and it renders in a restricted Liquid context where shop, collections and pages are blank — so the content is curated and static rather than generated from your catalogue, and it needs a refresh when your range changes. Plain-HTML and WordPress sites get files they can drop in as-is." }
       }
     ]
   }}>
-  <section class="max-w-4xl mx-auto py-12">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
-        Done for you · One-time payment
+  <div class="space-y-12 py-4">
+    <!-- Asymmetric 2-Column Hero Section (7 cols left / 5 cols right) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left 7 cols -->
+      <div class="lg:col-span-7 flex flex-col justify-between space-y-6 pt-1">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] border border-[#222730] bg-[#1a1c1f]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
+            <span class="font-mono text-[11px] font-medium text-[#a1a1aa]">Done for you · One-time payment</span>
+          </div>
+          <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+            AI Visibility Fix Pack
+          </h1>
+        </div>
+        <div class="space-y-5">
+          <div class="flex items-baseline gap-3 tabular-nums">
+            <span class="font-mono text-[24px] leading-[32px] font-semibold text-[#4be277]">$49</span>
+            <span class="font-mono text-[13px] font-medium text-[#a1a1aa]">one-time · 48-hour delivery</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              id="fixpack-email-cta"
+              data-fixpack-cta="hero"
+              href="mailto:hello@geoscore.help?subject=Fix%20Pack%20Consultation%20%26%20Diagnosis%20%E2%80%94%20My%20Store%20URL"
+              class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold"
+            >
+              <span>Email hello@geoscore.help for free diagnosis →</span>
+            </a>
+          </div>
+          <p class="font-mono text-[11px] text-[#a1a1aa] tabular-nums">
+            No admin access · Extended 10-product pack $129 · <a href="/" class="text-[#4be277] hover:underline">Run free GeoScore audit first</a> · <a href="/pricing/" class="text-[#4be277] hover:underline">Compare monitoring plans</a>
+          </p>
+        </div>
       </div>
-      <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-        AI Visibility <span class="gradient-text">Fix Pack</span>
-      </h1>
-      <p class="text-lg text-gray-400 max-w-2xl mx-auto">
-        Your product data, made machine-readable. We check what a shopping agent can actually parse,
-        fix what is missing, and re-audit after you deploy.
-        <span class="text-white font-semibold">$49 one-time · 48-hour delivery.</span>
-      </p>
-    </div>
 
-    <!-- The problem, with receipts -->
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">Why most stores are invisible to AI search</h2>
-      <div class="text-sm text-gray-400 space-y-3">
-        <p>
-          On 2026-11-01 we parsed the product page of 25 well-known direct-to-consumer stores for
-          <span class="font-mono text-gray-300">Product</span> structured data. 16 served a product node, and
-          <strong class="text-gray-200">13 of those carried every property a shopping surface needs</strong> —
-          name, image, and an offer with price, currency and availability. The other three were each missing one.
-          That split is the honest picture, and it decides what you actually need: on Shopify the platform already
-          emits most of this, so the work is finding the variant offers, identifiers and offer blocks that are
-          wrong or empty. On WooCommerce, Webflow or a custom build the usual number is zero.
-        </p>
-        <p>
-          When a shopper asks ChatGPT or Perplexity for a product, the engine can only use what its crawlers
-          can read. On 2026-11-01 we checked the <span class="font-mono text-gray-300">llms.txt</span> and <span class="font-mono text-gray-300">robots.txt</span>
-          of 25 well-known direct-to-consumer stores ourselves. <strong class="text-gray-200">20 of them return an
-          <span class="font-mono text-gray-300">llms.txt</span>, and not one describes what the store sells.</strong>
-          17 serve the platform's agent-integration guide — it explains how an agent should build a cart and
-          where the MCP endpoint lives, and says nothing about the catalogue. 3 serve a skeleton with no
-          product facts. 2 return 404, and the rest are rate-limited or broken.
-        </p>
-        <p>
-          Access is not the problem. 23 of those stores publish a readable
-          <span class="font-mono text-gray-300">robots.txt</span>, 4 mention GPTBot or ClaudeBot, and exactly one
-          blocks anything at all. The problem is that the file an AI reads when it arrives says nothing about
-          the business. On general websites the gap looks different again: across our separate audit of 324
-          sites the median scores <strong class="text-gray-200">41/100</strong> and
-          <strong class="text-gray-200">75.9%</strong> have no <span class="font-mono text-gray-300">llms.txt</span>
-          at all, because no platform generates one for them.
-        </p>
-        <p>
-          Run the <a href="/" class="text-brand-400 hover:underline">free GeoScore audit</a> on your store first.
-          If your structured data, crawler access or AI guidance dimensions are weak, this pack fixes exactly those files.
-        </p>
+      <!-- Right 5 cols: Before / After Deliverable Diff Telemetry Panel -->
+      <div class="card-spotlight lg:col-span-5 bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+        <div class="px-5 py-3 border-b border-[#222730] bg-[#0c0e11] flex items-center justify-between">
+          <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">Before / After Deliverable Diff</span>
+          <span class="font-mono text-[11px] font-medium text-[#4be277] border border-[#3d4a3d] bg-[#175428]/40 px-2 py-0.5 rounded-[2px]">4 FILES</span>
+        </div>
+        <div class="divide-y divide-[#222730]">
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">Product JSON-LD</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">PASS</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">missing sku/availability -&gt; validated offers + gtin/sku</p>
+          </div>
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">robots.txt</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">PASS</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">blocked bots flagged -&gt; exact lines to delete</p>
+          </div>
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">llms.txt.liquid</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">PASS</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">generic /agents.md -&gt; curated catalog + UCP/MCP preserved</p>
+          </div>
+          <div class="px-5 py-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] font-medium text-[#e2e2e6]">Post-Deploy Re-Audit</span>
+              <span class="font-mono text-[11px] font-medium text-[#4be277]">11-DIM</span>
+            </div>
+            <p class="font-mono text-[11px] text-[#a1a1aa]">11-dimension before/after delta</p>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Deliverables -->
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">What you get</h2>
-      <ul class="text-sm text-gray-300 space-y-3">
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">Product JSON-LD, completed and validated</strong> — for your best-seller: every variant's offer with price, currency and availability, plus the identifiers (sku, gtin, mpn) a shopping surface uses to match your product to the same product elsewhere. Validated before delivery, and we tell you exactly which properties were missing when we started.</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">robots.txt diagnosis</strong> — which AI crawlers your current rules block on that page, and the exact lines to delete so they can get in. <strong class="text-white">I do not rewrite your file</strong>: appending an <code class="text-gray-200">Allow:</code> never overrides a longer <code class="text-gray-200">Disallow:</code>, so a merged "patch" would silently do nothing — and re-allowing a bot you deliberately blocked is your call, not mine.</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">A curated llms.txt</strong> — written by hand from what your site publishes publicly: categories, best-sellers, the pages worth reading. On Shopify this ships as a theme template that keeps your UCP and MCP discovery links intact. Included because it is free and harmless, not because we can promise it gets read — see the FAQ below.</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">1-page audit summary</strong> — your 11-dimension scores and the exact gaps the files address, in plain language.</span></li>
-        <li class="flex gap-2"><span class="text-brand-500">✓</span><span><strong class="text-white">Post-deploy re-audit</strong> — once the template or files are live, we re-run the audit and send before/after scores. If the override did not take effect, you see it here, not months later.</span></li>
-      </ul>
-      <p class="text-xs text-gray-500 mt-4">
-        Need more products or sitewide schema? The extended pack ($129) covers up to 10 products — simply ask via email.
-      </p>
-    </div>
-
-    <!-- Honest note on llms.txt -->
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">An honest note on llms.txt</h2>
-      <div class="text-sm text-gray-400 space-y-3">
-        <p>
-          The largest log study so far — Ahrefs, June 2026, server logs from 137,210 domains — found that
-          <strong class="text-gray-200">97% of published llms.txt files received zero requests in May 2026</strong>,
-          and no major AI provider has said it reads the file. Google's AI search guide says it is not
-          required and is ignored by Google Search. So we do not sell llms.txt as a citation lever — and you
-          should be suspicious of anyone who does.
-        </p>
-        <p>
-          Why include one at all? It costs nothing, does no harm, and some AI agents and developer tools do
-          fetch it — and if anything reads yours, a file that actually describes what you sell beats the
-          platform's protocol guide. The parts of this pack with machine-verifiable effect are the Product
-          schema and the robots.txt diagnosis, and the post-deploy re-audit shows you exactly what changed.
-        </p>
+    <!-- Interactive Deliverable Spec Preview Panel -->
+    <section class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#222730] bg-[#0c0e11] px-4 py-2.5">
+        <div id="fixpack-spec-tablist" class="pill-tablist" role="tablist" aria-label="Deliverable specification preview">
+          <span id="fixpack-pill-indicator" class="pill-indicator" aria-hidden="true"></span>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-tab="jsonld"
+            class="spec-tab relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#e2e2e6] whitespace-nowrap cursor-pointer transition-colors"
+          >
+            Product JSON-LD
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="robots"
+            class="spec-tab relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#a1a1aa] hover:text-[#e2e2e6] whitespace-nowrap cursor-pointer transition-colors"
+          >
+            robots.txt Diagnosis
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="llms"
+            class="spec-tab relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium text-[#a1a1aa] hover:text-[#e2e2e6] whitespace-nowrap cursor-pointer transition-colors"
+          >
+            Shopify llms.txt.liquid
+          </button>
+        </div>
+        <span class="font-mono text-[11px] text-[#869585]">DELIVERABLE PREVIEW</span>
       </div>
-    </div>
 
-    <!-- How it works -->
-    <div class="card p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold mb-4">How it works</h2>
-      <ol class="text-sm text-gray-300 space-y-3 list-none">
-        <li class="flex gap-3"><span class="font-bold text-brand-400">1.</span><span><strong class="text-white">Free diagnosis first.</strong> Email your store URL to <a href="mailto:hello@geoscore.help?subject=Fix%20Pack%20Consultation%20%26%20Diagnosis%20%E2%80%94%20My%20Store%20URL" class="text-brand-400 hover:underline">hello@geoscore.help</a>. You get a 1-paragraph diagnosis of what AI crawlers actually see — free, no obligation.</span></li>
-        <li class="flex gap-3"><span class="font-bold text-brand-400">2.</span><span><strong class="text-white">Confirm & $49 delivery.</strong> If the diagnosis shows real gaps and you decide to proceed, confirm via email. No admin access or passwords are ever requested.</span></li>
-        <li class="flex gap-3"><span class="font-bold text-brand-400">3.</span><span><strong class="text-white">Delivery within 48 hours.</strong> A Shopify theme template (<span class="font-mono text-gray-300">llms.txt.liquid</span>) that keeps your UCP/MCP discovery links intact, or drop-in files for plain HTML — with install notes for both.</span></li>
-        <li class="flex gap-3"><span class="font-bold text-brand-400">4.</span><span><strong class="text-white">You deploy, we re-audit.</strong> Paste the files (or hand them to your developer), tell us via email that they're live, and receive your before/after re-audit report.</span></li>
-      </ol>
-      <div class="mt-6">
-        <a id="fixpack-email-cta" href="mailto:hello@geoscore.help?subject=Fix%20Pack%20Consultation%20%26%20Diagnosis%20%E2%80%94%20My%20Store%20URL" class="block w-full text-center px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 shadow-md shadow-brand-500/20 hover:shadow-brand-500/30 transition text-base">
-          Email store URL for free diagnosis (hello@geoscore.help) →
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#222730]">
+        <!-- Left Side: Monospace Code Preview -->
+        <div class="lg:col-span-7 bg-[#0c0e11] p-6 overflow-x-auto">
+          <pre id="code-jsonld" role="tabpanel" class="spec-code font-mono text-[12px] leading-[1.6] text-[#e2e2e6]"><code>{`{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Merino Base Layer Crew",
+  "sku": "MBL-CRW-BLK-M",
+  "gtin13": "0890123456789",
+  "brand": {
+    "@type": "Brand",
+    "name": "Northline"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://northline.example/products/merino-crew",
+    "priceCurrency": "USD",
+    "price": "88.00",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}`}</code></pre>
+          <pre id="code-robots" role="tabpanel" class="spec-code hidden font-mono text-[12px] leading-[1.6] text-[#e2e2e6]"><code>{`# Diagnosis: 2 AI crawlers blocked on /products/
+# Action: Delete lines 14-18 below. Do not rewrite existing rules.
+
+- User-agent: GPTBot
+- Disallow: /products/
+-
+- User-agent: ClaudeBot
+- Disallow: /products/
+
+# Preserved:
+User-agent: *
+Allow: /
+Sitemap: https://northline.example/sitemap.xml`}</code></pre>
+          <pre id="code-llms" role="tabpanel" class="spec-code hidden font-mono text-[12px] leading-[1.6] text-[#e2e2e6]"><code>{`# Northline — Technical Apparel
+> Curated product catalog for AI agents. UCP/MCP endpoints preserved.
+
+## Core Products
+- [Merino Base Layer Crew](/products/merino-crew): 100% 18.5-micron merino, $88 USD, SKU MBL-CRW-BLK-M
+- [Alpine Shell Jacket](/products/alpine-shell): 3-layer waterproof membrane, $290 USD, SKU ASJ-OLV-L
+
+## Policies & Specs
+- [Shipping & Returns](/policies/shipping-policy)
+- [Size Matrix](/pages/sizing)`}</code></pre>
+        </div>
+
+        <!-- Right Side: 5-Item Deliverable Checklist -->
+        <div class="lg:col-span-5 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h2 class="font-[family-name:var(--font-display)] text-[16px] leading-[24px] font-semibold text-[#e2e2e6]">Deliverable Checklist</h2>
+            <ul class="space-y-3">
+              {[
+                { title: 'Product JSON-LD completed & validated', desc: 'Variant offers, price, currency, availability, and sku/gtin/mpn identifiers.' },
+                { title: 'robots.txt diagnosis — exact lines to delete', desc: 'Never rewritten with Allow: patches that longer Disallow: rules silently override.' },
+                { title: 'Hand-written curated llms.txt', desc: 'Written from your public catalog; ships as llms.txt.liquid on Shopify keeping UCP/MCP links.' },
+                { title: '1-page 11-dimension audit summary', desc: 'Plain-language breakdown of scores and exact gaps addressed.' },
+                { title: 'Post-deploy before/after re-audit', desc: 'Verified once live so you confirm overrides took effect.' },
+              ].map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#4be277] shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6.5" />
+                    <path d="M5.5 8.2l1.7 1.7 3.3-3.6" />
+                  </svg>
+                  <div class="space-y-0.5">
+                    <div class="text-[14px] leading-[20px] font-medium text-[#e2e2e6]">{item.title}</div>
+                    <div class="text-[12px] leading-[18px] text-[#a1a1aa]">{item.desc}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-[#222730] flex items-center justify-between">
+            <span class="font-mono text-[11px] text-[#a1a1aa]">SCHEMA.ORG + RFC 9309</span>
+            <span class="font-mono text-[11px] font-medium text-[#4be277]">READY FOR DROP-IN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Empirical Receipts & Honest Note Section -->
+    <section class="scroll-reveal grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Left Card: 2026-11-01 Benchmark Audit -->
+      <div class="card-spotlight bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-[#222730] pb-3">
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">2026-11-01 Benchmark Audit</h2>
+          <span class="font-mono text-[11px] text-[#869585]">EMPIRICAL DATA</span>
+        </div>
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <div class="font-mono text-[12px] text-[#a1a1aa]">25 DTC Stores Audited</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-nums">
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">16/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">Product node</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">13/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">Complete offers</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">20/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">Return llms.txt</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#ffb4ab]">0/25</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">Describe products</div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[12px] text-[#a1a1aa]">324 General Sites</div>
+            <div class="grid grid-cols-2 gap-2 tabular-nums">
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">41/100</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">Median score</div>
+              </div>
+              <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-3">
+                <div class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">75.9%</div>
+                <div class="font-mono text-[11px] text-[#a1a1aa]">Missing llms.txt</div>
+              </div>
+            </div>
+          </div>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">
+            17 of 25 DTC stores serve a platform agent-integration guide (<code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">/agents.md</code>) saying nothing about their catalog. Run our <a href="/" class="text-[#4be277] hover:underline">free GeoScore audit</a> to check your own store first.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Card: Honest Note on llms.txt -->
+      <div class="card-spotlight bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#222730] pb-3">
+            <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">Honest Note on llms.txt</h2>
+            <span class="font-mono text-[11px] text-[#869585]">AHREFS JUNE 2026</span>
+          </div>
+          <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+            Ahrefs' June 2026 log study of 137,210 domains found that <strong class="text-[#e2e2e6] font-medium">97% of published <code class="font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">llms.txt</code> files received zero requests in May 2026</strong>, and Google says it ignores the file.
+          </p>
+          <div class="bg-[#0c0e11] border border-[#222730] rounded-[4px] p-4">
+            <p class="text-[14px] leading-[22px] text-[#e2e2e6]">
+              We do not sell llms.txt as a citation lever and never promise AI citations. Measurable scope: Product JSON-LD + robots.txt access + post-deploy re-audit.
+            </p>
+          </div>
+        </div>
+        <div class="font-mono text-[11px] text-[#869585]">
+          NO CITATION GUARANTEES · VERIFIABLE STRUCTURAL FIXES ONLY
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Horizontal Process Strip -->
+    <section class="scroll-reveal bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#222730]">
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 01</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Free Diagnosis</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Email store URL to hello@geoscore.help for a free 1-paragraph audit summary.</p>
+        </div>
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 02</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Confirm &amp; $49</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Proceed only if gaps exist. No admin passwords or collaborator access requested.</p>
+        </div>
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 03</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">48h Delivery</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Shopify <code class="font-mono text-[12px] text-[#e2e2e6]">llms.txt.liquid</code> or plain HTML drop-ins with install notes.</p>
+        </div>
+        <div class="p-6 space-y-2">
+          <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 04</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Re-Audit</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Before/after 11-dimension verification once your files are live.</p>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-[#0c0e11] border-t border-[#222730] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="font-mono text-[11px] text-[#869585]">
+          Built and delivered by Deng Li, developer of GeoScore — the same engine that scores this site 94/100.
+        </p>
+        <a
+          data-fixpack-cta="process"
+          href="mailto:hello@geoscore.help?subject=Fix%20Pack%20Consultation%20%26%20Diagnosis%20%E2%80%94%20My%20Store%20URL"
+          class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap"
+        >
+          Email hello@geoscore.help →
         </a>
       </div>
-      <p class="text-xs text-gray-500 mt-3 text-center">Built and delivered by Deng Li, developer of GeoScore — the same engine that scores this site 94/100.</p>
-    </div>
+    </section>
 
-    <!-- FAQ (must stay in sync with the FAQPage schema above) -->
-    <div class="max-w-2xl mx-auto">
-      <h2 class="text-2xl font-bold text-center mb-6">Fix Pack FAQ</h2>
-      <div class="space-y-4">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">What does the Fix Pack include?</h3>
-          <p class="text-sm text-gray-400">Product JSON-LD for one best-seller, completed and validated: every variant offer with price, currency and availability, plus the sku, gtin or mpn identifiers a shopping surface uses to match your product elsewhere. Plus a robots.txt diagnosis: which AI crawlers your rules block on that page and the exact lines to delete — I do not rewrite your file. Plus a curated llms.txt written by hand from what your site publishes publicly (not a platform template), a 1-page audit summary, and a re-audit with before/after scores once you have deployed the files.</p>
+    <!-- Compact 2-Column Fix Pack FAQ Cards (must stay in sync with FAQPage JSON-LD) -->
+    <section class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">Fix Pack FAQ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">What does the Fix Pack include?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Product JSON-LD for one best-seller, completed and validated: every variant offer with price, currency and availability, plus the sku, gtin or mpn identifiers a shopping surface uses to match your product elsewhere. Plus a robots.txt diagnosis: which AI crawlers your rules block on that page and the exact lines to delete — I do not rewrite your file. Plus a curated llms.txt written by hand from what your site publishes publicly (not a platform template), a 1-page audit summary, and a re-audit with before/after scores once you have deployed the files.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">How is this different from the free fix file generator?</h3>
-          <p class="text-sm text-gray-400">The free generator produces a generic skeleton from your homepage title and description. The Fix Pack is built by a human from your public pages, checked against your live robots.txt and schema, and verified with a re-audit after deployment. You are paying for the catalog work, the checking, and the verification — not for three files any chatbot can draft.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How is this different from the free fix file generator?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">The free generator produces a generic skeleton from your homepage title and description. The Fix Pack is built by a human from your public pages, checked against your live robots.txt and schema, and verified with a re-audit after deployment. You are paying for the catalog work, the checking, and the verification — not for three files any chatbot can draft.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Does llms.txt actually get read by AI engines?</h3>
-          <p class="text-sm text-gray-400">Rarely, on current evidence. Ahrefs' June 2026 study of 137,210 domains found 97% of published llms.txt files got zero requests in May 2026, and Google says it ignores the file. We include a hand-written llms.txt because it is free, harmless, and read by some agents and tools — but the measurable parts of this pack are the robots.txt access rules and the Product schema. We will never promise you citations.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Does llms.txt actually get read by AI engines?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Rarely, on current evidence. Ahrefs' June 2026 study of 137,210 domains found 97% of published llms.txt files got zero requests in May 2026, and Google says it ignores the file. We include a hand-written llms.txt because it is free, harmless, and read by some agents and tools — but the measurable parts of this pack are the robots.txt diagnosis and the Product schema. We will never promise you citations.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">Do you guarantee rankings or AI citations?</h3>
-          <p class="text-sm text-gray-400">No — and no honest provider can. AI answers depend on the engines, your content, and your market. What we guarantee is the deliverable: correct, catalog-specific files, deployed-ready, plus a re-audit showing exactly what changed in your 11-dimension score.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Do you guarantee rankings or AI citations?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">No — and no honest provider can. AI answers depend on the engines, your content, and your market. What we guarantee is the deliverable: correct, catalog-specific files, deployed-ready, plus a re-audit showing exactly what changed in your 11-dimension score.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">How do I order and pay?</h3>
-          <p class="text-sm text-gray-400">Email us your store URL at <a href="mailto:hello@geoscore.help" class="text-brand-400 hover:underline">hello@geoscore.help</a> first and get a free 1-paragraph diagnosis. If the diagnosis shows real gaps and you want to proceed, we complete and deliver the fix files within 48 hours, followed by a post-deployment re-audit.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How do I order and pay?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Email us your store URL at <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a> first and get a free 1-paragraph diagnosis. If the diagnosis shows real gaps and you want to proceed, we complete and deliver the fix files within 48 hours, followed by a post-deployment re-audit.</p>
         </div>
-        <div class="card p-5">
-          <h3 class="font-semibold mb-2">What do you need from me?</h3>
-          <p class="text-sm text-gray-400">Just your store URL and which product sells best. No admin access, no passwords. On Shopify, llms.txt is not a file you upload — the platform generates <span class="font-mono text-gray-300">/agents.md</span> and points <span class="font-mono text-gray-300">/llms.txt</span> at it, and the only supported override is a theme template. We write <span class="font-mono text-gray-300">templates/llms.txt.liquid</span> for you; your developer adds it in one step. We handle the two traps: a custom template <em>replaces</em> Shopify's output rather than merging with it, so it must carry the UCP and MCP discovery links across, and it renders in a restricted Liquid context where shop, collections and pages are blank — so the content is curated and static, and needs a refresh when your range changes.</p>
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">What do you need from me?</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Just your store URL and which product sells best. No admin access, no passwords. On Shopify, llms.txt is not a file you upload — since May 2026 the platform generates <code class="font-mono text-[12px] text-[#e2e2e6]">/agents.md</code> and points <code class="font-mono text-[12px] text-[#e2e2e6]">/llms.txt</code> at it, and the only supported override is a theme template (Online Store &gt; Themes &gt; Edit code &gt; Templates &gt; add <code class="font-mono text-[12px] text-[#e2e2e6]">llms.txt.liquid</code>). We write that template for you and your developer adds it in one step. Two things we handle so you do not break anything: a custom template replaces Shopify's output instead of merging with it, so it must carry the UCP and MCP discovery links across, and it renders in a restricted Liquid context where shop, collections and pages are blank — so the content is curated and static rather than generated from your catalogue, and it needs a refresh when your range changes. Plain-HTML and WordPress sites get files they can drop in as-is.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'AI Visibility Fix Pack',
     serviceType: 'GEO (Generative Engine Optimization) remediation',
-    provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help' },
+    provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
     description: 'Done-for-you GEO fix package: Product JSON-LD completed and validated for your best-seller, a robots.txt diagnosis, a curated llms.txt, a 1-page audit, and a post-deploy re-audit.',
     offers: { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI Visibility Fix Pack (one-time)', availability: 'https://schema.org/InStock', url: 'https://geoscore.help/fixpack/' }
   })} />
 </Layout>
 
 <script>
+  function prefersReducedMotion() {
+    return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function updateSlidingPill(tablist, activeTab, indicatorEl, instant) {
+    if (!tablist || !activeTab || !indicatorEl) return;
+    const x = activeTab.offsetLeft;
+    const w = activeTab.offsetWidth;
+    if (instant || prefersReducedMotion()) {
+      indicatorEl.style.transition = 'none';
+      indicatorEl.style.transform = `translateX(${x}px) scaleX(${w})`;
+      void indicatorEl.offsetWidth;
+      indicatorEl.style.transition = '';
+    } else {
+      indicatorEl.style.transform = `translateX(${x}px) scaleX(${w})`;
+    }
+  }
+
+  const specTablist = document.getElementById('fixpack-spec-tablist');
+  const specIndicator = document.getElementById('fixpack-pill-indicator');
+  const tabs = document.querySelectorAll('.spec-tab');
+  const panels = document.querySelectorAll('.spec-code');
+  let activeSpecTab = tabs[0] || null;
+
+  function activateSpecTab(tab, instant) {
+    if (!tab) return;
+    activeSpecTab = tab;
+    const target = tab.getAttribute('data-tab');
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.classList.toggle('text-[#e2e2e6]', selected);
+      t.classList.toggle('text-[#a1a1aa]', !selected);
+      t.classList.toggle('hover:text-[#e2e2e6]', !selected);
+    });
+    panels.forEach((p) => {
+      const isMatch = p.id === 'code-' + target;
+      p.classList.toggle('hidden', !isMatch);
+      if (isMatch && !instant && typeof window.geoAnimateSwap === 'function') {
+        window.geoAnimateSwap(p, 'panel-swap-in');
+      }
+    });
+    updateSlidingPill(specTablist, tab, specIndicator, instant);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', function () {
+      activateSpecTab(tab, false);
+    });
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { activateSpecTab(activeSpecTab, true); });
+  } else {
+    activateSpecTab(activeSpecTab, true);
+  }
+  window.addEventListener('resize', function () {
+    updateSlidingPill(specTablist, activeSpecTab, specIndicator, true);
+  });
+
   if (window.geoTrack) {
     window.geoTrack('fixpack_viewed', { source_type: window.geoSource ? window.geoSource() : 'other' });
   }
-  var cta = document.getElementById('fixpack-email-cta');
-  if (cta) {
+  const ctaLinks = document.querySelectorAll('#fixpack-email-cta, [data-fixpack-cta]');
+  ctaLinks.forEach((cta) => {
     cta.addEventListener('click', function () {
       if (window.geoTrack) window.geoTrack('fixpack_cta_clicked', { placement: 'fixpack_page', transport_type: 'beacon' });
     });
-  }
+  });
 </script>

@@ -1,43 +1,45 @@
 ---
 import LayoutZh from '../../layouts/LayoutZh.astro';
 ---
-<LayoutZh title="隐私政策 — GeoScore" description="GeoScore 隐私政策：单次浏览器审计数据仅存储在本地 localStorage，分析脚本仅在用户同意后加载，详细说明 Pro 监控数据的处理与保护方式。">
-  <section class="max-w-3xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-4">
+<LayoutZh title="隐私政策 — GeoScore" description="GeoScore 隐私政策：单次免费浏览器审计在本地运行，审计历史仅保留在浏览器 localStorage 中，绝不经过第三方公共 CORS 代理，统计脚本仅在获得用户明确同意后加载；本文详细说明 Pro 定时监控、AI 可见度估算、邮件登录验证与第三方服务商的数据处理与保护方式。">
+  <section class="max-w-3xl mx-auto py-4 space-y-8">
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] border border-[#222730] bg-[#1a1c1f] font-mono text-[11px] font-medium text-[#4be277]">
         法律
       </div>
-      <h1 class="text-4xl font-extrabold mb-3">隐私政策</h1>
-      <p class="text-gray-400">最后更新：2026-11-01</p>
+      <h1 class="font-[family-name:var(--font-display)] text-[28px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+        隐私政策
+      </h1>
+      <p class="font-mono text-[12px] text-[#869585]">最后更新：2026-11-01</p>
     </div>
 
-    <div class="card p-8 space-y-6 text-gray-300 leading-relaxed">
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">1. 概述</h2>
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 sm:p-8 space-y-6 text-[14px] leading-[22px] text-[#d4d4d8]">
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">1. 概述</h2>
         <p>
           GeoScore 是一个开源 GEO 审计工具，提供免费单次浏览器审计和可选 Pro 监控。本政策解释不同模式分别收集哪些数据以及原因。
         </p>
-        <p class="mt-2">
-          两种模式的数据处理方式不同。<strong>免费审计在你的浏览器里运行</strong>；<strong>Pro 监控在服务端运行</strong>——你添加的站点会由我们的服务器按周自动审计，结果（含站点 URL）存入我们的数据库，用于展示历史、告警和 PDF 导出。
+        <p>
+          两种模式的数据处理方式不同。<strong class="text-[#e2e2e6] font-medium">免费审计在你的浏览器里运行</strong>；<strong class="text-[#e2e2e6] font-medium">Pro 监控在服务端运行</strong>——你添加的站点会由我们的服务器按周自动审计，结果（含站点 URL）存入我们的数据库，用于展示历史、告警和 PDF 导出。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">2. 你审计的 URL</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">2. 你审计的 URL</h2>
         <p>免费审计在你的浏览器里运行。当你输入一个 URL：</p>
-        <ul class="list-disc list-inside space-y-1 mt-2">
-          <li>URL 直接从你的浏览器获取到目标站点。当目标站点阻止浏览器直连时，会经过 GeoScore 自建的代理 proxy.geoscore.help——<strong>绝不经过第三方公共 CORS 代理</strong>。</li>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li>URL 直接从你的浏览器获取到目标站点。当目标站点阻止浏览器直连时，会经过 GeoScore 自建的代理 proxy.geoscore.help——<strong class="text-[#e2e2e6] font-medium">绝不经过第三方公共 CORS 代理</strong>。</li>
           <li>URL 不会记录在我们的服务器上，我们也不为匿名访客保留审计历史。你的审计历史只存在你自己浏览器的本地存储里。</li>
-          <li><strong>域名会被发送给 Google Analytics</strong>，作为审计事件的属性（例如 <code class="text-gray-400 bg-white/5 px-1.5 py-0.5 rounded">example.com</code>，不含路径和查询字符串），用于了解哪些域名被审计。它不会被发送给任何广告网络。</li>
+          <li><strong class="text-[#e2e2e6] font-medium">域名会被发送给 Google Analytics</strong>，作为审计事件的属性（例如 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">example.com</code>，不含路径和查询字符串），用于了解哪些域名被审计。它不会被发送给任何广告网络。</li>
           <li>如果你使用可选的「我来帮你修」表单，你填的 URL 和邮箱会存入我们的数据库，以便我们回复你。这是免费审计中唯一会存储 URL 的情形。</li>
-          <li>如果你运行 <strong>AI 可见度估算</strong>（Pro，或需要登录的免费版检查），我们会把结果存入数据库：站点 URL 与域名、自动生成的提问、模型回答，以及它被归属的模拟引擎。发送给模型的是你页面的纯文本样本——标题、meta 描述，以及最多 1,200 字符的正文。这些回答由大模型扮演各个引擎生成，是估算，不代表真实引擎流量。</li>
+          <li>如果你运行 <strong class="text-[#e2e2e6] font-medium">AI 可见度估算</strong>（Pro，或需要登录的免费版检查），我们会把结果存入数据库：站点 URL 与域名、自动生成的提问、模型回答，以及它被归属的模拟引擎。发送给模型的是你页面的纯文本样本——标题、meta 描述，以及最多 1,200 字符的正文。这些回答由大模型扮演各个引擎生成，是估算，不代表真实引擎流量。</li>
         </ul>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">3. 我们收集的数据</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">3. 我们收集的数据</h2>
         <p>我们使用 Google Analytics 4 (GA4) 了解聚合流量模式。GA4 收集：</p>
-        <ul class="list-disc list-inside space-y-1 mt-2">
+        <ul class="list-disc list-inside space-y-1.5">
           <li>页面浏览（仅 URL 路径，不含审计 URL 的查询字符串）</li>
           <li>被审计的域名，作为审计事件的属性（仅域名，不含完整 URL）</li>
           <li>来源（你来自的上一个网站）</li>
@@ -45,63 +47,63 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
           <li>设备类型、浏览器、操作系统</li>
           <li>屏幕分辨率和视口大小</li>
         </ul>
-        <p class="mt-2">已启用 IP 匿名化。我们未启用 Google Signals。GeoScore 不投放任何第三方商业广告，亦不加载任何广告追踪脚本。</p>
+        <p>已启用 IP 匿名化。我们未启用 Google Signals。GeoScore 不投放任何第三方商业广告，亦不加载任何广告追踪脚本。</p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">4. Cookie</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">4. Cookie</h2>
         <p>
-          GeoScore 不使用第一方 Cookie。GA4 可能设置自己的 Cookie 用于访客识别；你可以通过浏览器的 Do Not Track 设置、<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" class="text-brand-400 hover:underline">Google Analytics 退测浏览器插件</a>，或在浏览器中阻止第三方 Cookie 来退出。本站不加载任何广告 Cookie 或设备标识符。
+          GeoScore 不使用第一方 Cookie。GA4 可能设置自己的 Cookie 用于访客识别；你可以通过浏览器的 Do Not Track 设置、<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">Google Analytics 退测浏览器插件</a>，或在浏览器中阻止第三方 Cookie 来退出。本站不加载任何广告 Cookie 或设备标识符。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">5. 你的 Cookie 选择</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">5. 你的 Cookie 选择</h2>
         <p>
           在你允许之前，统计脚本会被拦截。首次访问时页面底部会弹出选择面板，征询你的同意；在你做出选择之前，不会向 Google Analytics 发起任何请求。
         </p>
-        <ul class="list-disc list-inside space-y-1 mt-2">
-          <li><strong>分析统计</strong> —— Google Analytics 4 页面浏览统计。</li>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong class="text-[#e2e2e6] font-medium">分析统计</strong> —— Google Analytics 4 页面浏览统计。</li>
         </ul>
-        <p class="mt-2">
-          你的选择保存在浏览器本地存储中，键为 <code class="text-gray-400 bg-white/5 px-1.5 py-0.5 rounded">geoscore-consent-v1</code>，不会发送给我们。如需更改或撤回，请打开页脚的<strong>Cookie 设置</strong>，选择「仅必要」或关闭开关。新开启的类别会立即加载；撤回后，相应脚本在下次页面加载时不再被请求（当前页面中已运行的脚本不会被卸载）。清除浏览器存储也会删除该选择，并重新弹出面板。
+        <p>
+          你的选择保存在浏览器本地存储中，键为 <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">geoscore-consent-v1</code>，不会发送给我们。如需更改或撤回，请打开页脚的<strong class="text-[#e2e2e6] font-medium">Cookie 设置</strong>，选择「仅必要」或关闭开关。新开启的类别会立即加载；撤回后，相应脚本在下次页面加载时不再被请求（当前页面中已运行的脚本不会被卸载）。清除浏览器存储也会删除该选择，并重新弹出面板。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">6. 第三方服务</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">6. 第三方服务</h2>
         <p>GeoScore 依赖以下第三方服务，各有其自己的隐私政策：</p>
-        <ul class="list-disc list-inside space-y-1 mt-2">
-          <li><strong>Cloudflare</strong>（Pages 托管、自建 CORS 代理、D1 数据库）— <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="text-brand-400 hover:underline">Cloudflare 隐私政策</a></li>
-          <li><strong>Google Analytics 4</strong>（分析）— <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-brand-400 hover:underline">Google 隐私政策</a></li>
-          <li><strong>Google 登录</strong>（Pro 的可选 OAuth 登录）— <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-brand-400 hover:underline">Google 隐私政策</a></li>
-          <li><strong>Creem</strong>（支付；作为记录商户 MoR，付费方案的法律卖方是它）— <a href="https://www.creem.io/privacy" target="_blank" rel="noopener" class="text-brand-400 hover:underline">Creem 隐私政策</a></li>
-          <li><strong>Resend</strong>（事务邮件：登录验证码与收据通知）— <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener" class="text-brand-400 hover:underline">Resend 隐私政策</a></li>
-          <li><strong>TokenRhythm</strong>（AI 可见度<em>估算</em>所用的大模型服务商；登录用户发起检测时，被审计页面的标题、meta 描述与最多约 1,200 字的正文摘要，连同自动生成的提问，会发送给其 API）— <a href="https://tokenrhythm.studio/" target="_blank" rel="noopener" class="text-brand-400 hover:underline">TokenRhythm</a></li>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong class="text-[#e2e2e6] font-medium">Cloudflare</strong>（Pages 托管、自建 CORS 代理、D1 数据库）— <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">Cloudflare 隐私政策</a></li>
+          <li><strong class="text-[#e2e2e6] font-medium">Google Analytics 4</strong>（分析）— <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">Google 隐私政策</a></li>
+          <li><strong class="text-[#e2e2e6] font-medium">Google 登录</strong>（Pro 的可选 OAuth 登录）— <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">Google 隐私政策</a></li>
+          <li><strong class="text-[#e2e2e6] font-medium">Creem</strong>（支付；作为记录商户 MoR，付费方案的法律卖方是它）— <a href="https://www.creem.io/privacy" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">Creem 隐私政策</a></li>
+          <li><strong class="text-[#e2e2e6] font-medium">Resend</strong>（事务邮件：登录验证码与收据通知）— <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">Resend 隐私政策</a></li>
+          <li><strong class="text-[#e2e2e6] font-medium">TokenRhythm</strong>（AI 可见度<em>估算</em>所用的大模型服务商；登录用户发起检测时，被审计页面的标题、meta 描述与最多约 1,200 字的正文摘要，连同自动生成的提问，会发送给其 API）— <a href="https://tokenrhythm.studio/" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">TokenRhythm</a></li>
         </ul>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">7. 儿童隐私</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">7. 儿童隐私</h2>
         <p>
           GeoScore 不面向 13 岁以下的儿童。我们不会有意收集儿童信息。如果你认为有儿童提供了信息，请联系我们以便删除。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">8. 政策变更</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">8. 政策变更</h2>
         <p>
           我们可能不定期更新本政策。变更将发布在此页面并更新"最后更新"日期。重大变更将在 GitHub 仓库更新日志中注明。
         </p>
       </section>
 
-      <section>
-        <h2 class="text-xl font-bold text-white mb-3">9. 联系我们</h2>
+      <section class="space-y-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold text-[#e2e2e6]">9. 联系我们</h2>
         <p>
-          如有隐私问题或数据请求，请在 <a href="https://github.com/qq136692547-cmyk/geo-score/issues" target="_blank" rel="noopener" class="text-brand-400 hover:underline">GitHub Issues</a> 提交 issue。
+          如有隐私问题或数据请求，请在 <a href="https://github.com/qq136692547-cmyk/geo-score/issues" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">GitHub Issues</a> 提交 issue。
         </p>
         <p>
-          您也可以通过电子邮件联系我们：<a href="mailto:hello@geoscore.help" class="text-brand-400 hover:underline">hello@geoscore.help</a>。
+          您也可以通过电子邮件联系我们：<a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>。
         </p>
       </section>
     </div>

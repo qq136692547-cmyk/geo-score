@@ -1,8 +1,23 @@
 ---
 import LayoutZh from '../../layouts/LayoutZh.astro';
 import demo from '../../../data/demo-report.json';
+
+const auditDate = new Date(demo.generatedAt).toISOString().slice(0, 10);
+const botsAllowed = demo.aiBots.filter((b) => b.allowed).length;
+const heroDashOffset = (251.2 * (1 - demo.score / 100)).toFixed(1);
+const heroScoreStroke = demo.score >= 86 ? '#4be277' : demo.score >= 68 ? '#96d59d' : demo.score >= 36 ? '#f59e0b' : '#ef4444';
+const heroScoreTextClass = demo.score >= 86 ? 'text-[#4be277]' : demo.score >= 68 ? 'text-[#96d59d]' : demo.score >= 36 ? 'text-[#f59e0b]' : 'text-[#ef4444]';
+const heroLevelZh = { Excellent: '优秀', Good: '良好', Basic: '基础', Critical: '严重' }[demo.level] || demo.level;
+const heroDims = ['aiCrawlability', 'aiGuidance', 'structuredData', 'contentQuality', 'eeat']
+  .map((key) => demo.dimensions.find((d) => d.key === key))
+  .filter(Boolean);
+const dimBarBg = (pct) => (pct >= 80 ? 'bg-[#22c55e]' : pct >= 50 ? 'bg-[#f59e0b]' : 'bg-[#ef4444]');
+const dimTextClass = (pct) => (pct >= 80 ? 'text-[#4be277]' : pct >= 50 ? 'text-[#f59e0b]' : 'text-[#ef4444]');
+const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
+  .map((name) => demo.aiBots.find((b) => b.bot === name))
+  .filter(Boolean);
 ---
-<LayoutZh title="GeoScore - 免费 GEO 审计工具" description="免费开源的 GEO（生成式引擎优化）审计工具。从 11 个维度为网站 AI 搜索可见性打分（0-100），检测 20 个 AI 爬虫并一键生成 llms.txt、robots.txt 与 JSON-LD 修复文件。" schema={{
+<LayoutZh title="GeoScore — 免费开源 GEO 审计工具" description="GeoScore 免费开源 GEO 审计工具，从 11 个维度和 85 项检查为网站 AI 搜索可见性打分（0-100），覆盖 ChatGPT、Perplexity 与 Claude，检测 20 个 AI 爬虫并一键生成 llms.txt、robots.txt 与 JSON-LD 修复文件。" schema={{
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
@@ -27,7 +42,7 @@ import demo from '../../../data/demo-report.json';
       name: '什么是 llms.txt？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'llms.txt 是放置在网站根目录的 Markdown 文件（yoursite.com/llms.txt），为 AI 模型提供网站的结构化摘要：网站是什么、服务谁、哪些页面最重要。它是"关于"页面的机器可读版本，设计为可被 ChatGPT、Perplexity、Claude 等 LLM 爬虫一次性获取。'
+        text: 'llms.txt 是放置在网站根目录的 Markdown 文件（yoursite.com/llms.txt），为 AI 模型提供网站的结构化摘要：网站是什么、服务谁、哪些页面最重要。它是“关于”页面的机器可读版本，设计为可被 ChatGPT、Perplexity、Claude 等 LLM 爬虫一次性获取。'
       }
     },
     {
@@ -67,193 +82,224 @@ import demo from '../../../data/demo-report.json';
     })();
   </script>
 
-  <section class="hero-grid-bg text-center py-8 md:py-16" id="hero-section">
-    <div class="max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-6">
-        <span class="w-1.5 h-1.5 rounded-full bg-geo-500 loading-dot" style="display:inline-block"></span>
-        生成式引擎优化
-      </div>
-      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-[1.1]">
-        检测你的网站<br/>
-        <span class="gradient-text">GEO 就绪度</span>
-      </h1>
-      <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-2">
-        为你的网站进行 AI 搜索可见性评分 — ChatGPT、Perplexity、Claude、Gemini、Google AI Overviews。
-      </p>
-      <p class="text-sm text-gray-500 mb-10">
-        11 个维度 · 20 个 AI 爬虫 · 100 分制评分 · 免费开源
-      </p>
+  <!-- 1. Hero 区：非对称分栏开发者控制台 -->
+  <section class="border-b border-[#222730] pb-12 pt-2 lg:pt-6" id="hero-section">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- 左侧 (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <h1 class="font-[family-name:var(--font-display)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">
+          GeoScore — 免费开源 GEO 审计工具
+        </h1>
 
-      <div class="max-w-xl mx-auto mb-5 px-1">
-        <div id="hero-mode-tablist" class="geo-tablist mb-3 sm:justify-center" role="tablist" focusgroup="tablist nomemory" aria-label="检测模式">
-          <button type="button" role="tab" class="geo-tab" id="mode-tab-single" data-mode-tab="single" aria-selected="true" tabindex="0" focusgroupstart>单页检测</button>
-          <button type="button" role="tab" class="geo-tab" id="mode-tab-batch" data-mode-tab="batch" aria-selected="false" tabindex="-1">Sitemap 批量</button>
-          <button type="button" role="tab" class="geo-tab" id="mode-tab-compare" data-mode-tab="compare" aria-selected="false" tabindex="-1">站点对比</button>
-        </div>
+        <!-- 审计控制台表单 -->
+        <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-4 sm:p-5 flex flex-col gap-4" id="audit-input">
+          <!-- 滑动胶囊模式切换 -->
+          <div id="hero-mode-tablist" class="pill-tablist self-start max-w-full overflow-x-auto" role="tablist" focusgroup="tablist nomemory" aria-label="检测模式">
+            <span class="pill-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" class="relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer text-[#e2e2e6]" id="mode-tab-single" data-mode-tab="single" aria-selected="true" tabindex="0" focusgroupstart>单页检测</button>
+            <button type="button" role="tab" class="relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer text-[#a1a1aa] hover:text-[#e2e2e6]" id="mode-tab-batch" data-mode-tab="batch" aria-selected="false" tabindex="-1">Sitemap 批量</button>
+            <button type="button" role="tab" class="relative z-10 px-3 py-1.5 rounded-[2px] font-mono text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer text-[#a1a1aa] hover:text-[#e2e2e6]" id="mode-tab-compare" data-mode-tab="compare" aria-selected="false" tabindex="-1">站点对比</button>
+          </div>
 
-        <div role="tabpanel" id="mode-panel-single" data-mode-panel="single" aria-labelledby="mode-tab-single">
-          <div class="flex flex-col sm:flex-row gap-3">
-            <div class="flex-1 relative">
-              <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-              <input id="url-input" type="text" placeholder="输入网址，如 geoscore.help" aria-label="请输入网站网址" autofocus class="w-full pl-12 pr-5 py-3.5 rounded-xl bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-lg transition" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" />
+          <!-- 单页检测面板 -->
+          <div role="tabpanel" id="mode-panel-single" data-mode-panel="single" aria-labelledby="mode-tab-single">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[12px] text-[#869585] select-none" aria-hidden="true">$</span>
+                <input id="url-input" type="text" placeholder="https://geoscore.help" aria-label="请输入网站网址" autofocus class="cmd-input-shell w-full pl-7 pr-3 py-2.5 rounded-[4px] bg-[#0c0e11] border border-[#222730] text-[#e2e2e6] font-mono text-[13px] placeholder:text-[#869585] focus:border-[#22c55e] focus:outline-none" onkeydown="if(event.key==='Enter'){document.getElementById('audit-btn').click();}" />
+              </div>
+              <button id="audit-btn" type="button" class="btn-tactile cursor-pointer px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap shrink-0">
+                <span class="audit-btn-label">开始审计</span>
+              </button>
             </div>
-            <button id="audit-btn" class="px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 active:from-geo-700 active:to-brand-700 transition shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 whitespace-nowrap w-full sm:w-auto">开始审计</button>
+          </div>
+
+          <!-- Sitemap 批量检测面板 -->
+          <div role="tabpanel" id="mode-panel-batch" data-mode-panel="batch" aria-labelledby="mode-tab-batch" hidden="until-found">
+            <div id="batch-section" class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 text-left">
+              <h3 class="font-mono text-[12px] font-semibold mb-2.5 text-[#e2e2e6]">从 Sitemap 批量审计</h3>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="sitemap-url" type="url" placeholder="https://example.com/sitemap.xml" aria-label="请输入 sitemap 网址" class="flex-1 px-3 py-2 rounded-[4px] bg-[#111317] border border-[#222730] text-[#e2e2e6] font-mono text-[12px] placeholder:text-[#869585] focus:border-[#22c55e] focus:outline-none transition-colors" onkeydown="if(event.key==='Enter'){document.getElementById('batch-btn').click();}" />
+                <button id="batch-btn" type="button" class="btn-tactile cursor-pointer px-4 py-2 rounded-[4px] font-mono text-[12px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] whitespace-nowrap">开始批量扫描</button>
+              </div>
+              <div id="batch-progress" class="mt-3 hidden">
+                <div class="w-full h-1.5 rounded-[2px] bg-[#1a1c1f] overflow-hidden">
+                  <div id="batch-bar" class="h-full bg-[#22c55e] transition-transform duration-200" style="width:100%; transform-origin: left center; transform: scaleX(0);"></div>
+                </div>
+                <p id="batch-status" class="font-mono text-[11px] text-[#a1a1aa] tabular-nums mt-1.5"></p>
+              </div>
+              <div id="batch-results" class="mt-3 text-xs text-left max-h-60 overflow-y-auto space-y-1"></div>
+            </div>
+          </div>
+
+          <!-- 站点对比面板 -->
+          <div role="tabpanel" id="mode-panel-compare" data-mode-panel="compare" aria-labelledby="mode-tab-compare" hidden="until-found">
+            <div id="compare-section" class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 text-left">
+              <h3 class="font-mono text-[12px] font-semibold mb-2.5 text-[#e2e2e6]">选择要对比的网站</h3>
+              <div id="compare-list" class="space-y-1 mb-3 max-h-40 overflow-y-auto text-xs text-[#a1a1aa]"></div>
+              <button id="compare-btn" type="button" class="btn-tactile cursor-pointer px-4 py-1.5 rounded-[4px] font-mono text-[12px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915]">对比已选</button>
+            </div>
+          </div>
+
+          <!-- 轻量工具链接 -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 font-mono text-[12px] text-[#a1a1aa]">
+            <a class="inline-flex items-center gap-1.5 hover:text-[#4be277] transition-colors" href="/zh/report/demo/">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>样例报告：{demo.host} &middot; <span class={`${heroScoreTextClass} tabular-nums`}>{demo.score}/100</span>（{demo.level}）</span>
+            </a>
+            <span class="text-[#3d4a3d]" aria-hidden="true">&middot;</span>
+            <a class="inline-flex items-center gap-1.5 hover:text-[#4be277] transition-colors" href="#chrome-extension">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/></svg>
+              <span>Chrome 官方插件（Localhost 与 WAF）</span>
+            </a>
           </div>
         </div>
 
-        <div role="tabpanel" id="mode-panel-batch" data-mode-panel="batch" aria-labelledby="mode-tab-batch" hidden="until-found">
-          <div id="batch-section" class="card p-4 text-left">
-            <h3 class="text-sm font-semibold mb-2 text-gray-300">从 Sitemap 批量审计</h3>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="sitemap-url" type="url" placeholder="例如 example.com/sitemap.xml" aria-label="请输入 sitemap 网址" class="flex-1 px-4 py-2.5 rounded-lg bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-sm transition" onkeydown="if(event.key==='Enter'){document.getElementById('batch-btn').click();}" />
-              <button id="batch-btn" class="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition whitespace-nowrap">开始批量扫描</button>
-            </div>
-            <div id="batch-progress" class="mt-3 hidden">
-              <div class="w-full h-1 rounded-full bg-gray-700/50 overflow-hidden"><div id="batch-bar" class="h-full rounded-full bg-brand-500" style="width:0%"></div></div>
-              <p id="batch-status" class="text-xs text-gray-500 mt-1"></p>
-            </div>
-            <div id="batch-results" class="mt-3 text-xs text-left max-h-60 overflow-y-auto"></div>
+        <!-- 紧凑遥测指标条 -->
+        <div class="grid grid-cols-3 border border-[#222730] rounded-[8px] bg-[#1a1c1f] divide-x divide-[#222730]">
+          <div class="px-4 py-3">
+            <div class="font-mono text-[20px] font-semibold text-[#e2e2e6] tabular-nums">11</div>
+            <div class="font-mono text-[11px] text-[#a1a1aa]">GEO 评估维度</div>
           </div>
-        </div>
-
-        <div role="tabpanel" id="mode-panel-compare" data-mode-panel="compare" aria-labelledby="mode-tab-compare" hidden="until-found">
-          <div id="compare-section" class="card p-4 text-left">
-            <h3 class="text-sm font-semibold mb-2 text-gray-300">选择要对比的网站</h3>
-            <div id="compare-list" class="space-y-1 mb-3 max-h-40 overflow-y-auto text-xs text-gray-400"></div>
-            <button id="compare-btn" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 transition">对比已选</button>
+          <div class="px-4 py-3">
+            <div class="font-mono text-[20px] font-semibold text-[#4be277] tabular-nums">85</div>
+            <div class="font-mono text-[11px] text-[#a1a1aa]">确定性检查项</div>
+          </div>
+          <div class="px-4 py-3">
+            <div class="font-mono text-[20px] font-semibold text-[#e2e2e6] tabular-nums">20</div>
+            <div class="font-mono text-[11px] text-[#a1a1aa]">主流 AI 爬虫检测</div>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center justify-center gap-4 text-xs">
-        <a href="/zh/report/demo/" class="text-gray-500 hover:text-geo-400 transition underline underline-offset-2">查看样例报告：{demo.host} 得分 <span class="text-geo-400 font-semibold">{demo.score}/100（{demo.level}）</span> &mdash; 跑一遍你自己的</a>
-      </div>
-      <div id="chrome-ext-cta" class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-gray-700 hover:border-brand-500/50 hover:bg-white/10 transition text-gray-300">
-        <svg class="w-4 h-4 text-brand-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
-          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" fill="none"/>
-        </svg>
-        <span>调试 <strong>Localhost</strong> 或遇到 WAF 拦截？</span>
-        <a href="#chrome-extension" class="text-brand-400 hover:text-brand-300 font-semibold underline underline-offset-2">使用 Chrome 官方插件 &rarr;</a>
+      <!-- 右侧 (5 cols): 示例诊断终端计分卡（绑定 data/demo-report.json） -->
+      <div class="lg:col-span-5 card-spotlight relative bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden" id="telemetry-card" data-telemetry-card>
+        <div class="telemetry-scan-beam" aria-hidden="true"></div>
+        <div class="flex items-center justify-between px-4 py-2.5 bg-[#1e2023] border-b border-[#222730]">
+          <span class="font-mono text-[12px] text-[#bccbb9]">$ npx geoscore {demo.host}</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-replay-telemetry aria-label="重播遥测动画" class="btn-tactile cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] font-mono text-[10px] text-[#a1a1aa] hover:text-[#4be277]">
+              <svg class="w-3 h-3 replay-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>重播</span>
+            </button>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#0c0e11] border border-[#3d4a3d] font-mono text-[11px] text-[#a1a1aa] tabular-nums">
+              <span class="telemetry-ping w-1.5 h-1.5 rounded-full bg-[#4be277]" aria-hidden="true"></span>
+              示例 &middot; {auditDate}
+            </span>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 flex flex-col gap-5">
+          <!-- 分数圆环与摘要 -->
+          <div class="flex items-center gap-5">
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" fill="none" r="40" stroke="#282a2d" stroke-width="6"></circle>
+                <circle class="hero-ring-boot" cx="48" cy="48" fill="none" r="40" stroke={heroScoreStroke} stroke-dasharray="251.2" stroke-dashoffset={heroDashOffset} data-target-offset={heroDashOffset} data-circumference="251.2" stroke-linecap="butt" stroke-width="6"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span data-count-target={demo.score} class={`font-mono text-[24px] leading-none font-semibold tabular-nums ${heroScoreTextClass}`}>{demo.score}</span>
+                <span class="font-mono text-[11px] text-[#a1a1aa] tabular-nums mt-1">/ 100</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1 min-w-0">
+              <span class={`font-mono text-[11px] tracking-wider uppercase ${heroScoreTextClass}`}>示例审计 &middot; {heroLevelZh}</span>
+              <span class="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#e2e2e6]">{demo.host}</span>
+              <span class="font-mono text-[12px] text-[#a1a1aa] tabular-nums">{demo.dimensionsAboveSixty}/{demo.dimensionCount} 维度 &ge;60% &middot; {botsAllowed}/{demo.aiBots.length} AI 爬虫放行</span>
+            </div>
+          </div>
+
+          <!-- 维度进度条 -->
+          <div class="flex flex-col gap-2.5 border-t border-[#222730] pt-4">
+            {heroDims.map((d, idx) => (
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-mono text-[12px]">
+                  <span class="text-[#e2e2e6]">{d.labelZh}</span>
+                  <span class={`${dimTextClass(d.pct)} tabular-nums`}>{d.pct}%</span>
+                </div>
+                <div class="h-1.5 w-full bg-[#0c0e11] rounded-[2px] overflow-hidden">
+                  <div class={`bar-animate h-full ${dimBarBg(d.pct)}`} style={`width:${d.pct}%; --stagger-i:${idx};`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- 爬虫放行状态行 -->
+          <div class="border-t border-[#222730] pt-3 flex flex-col divide-y divide-[#222730]">
+            {heroBots.map((b, idx) => (
+              <div class="bot-row-reveal py-2 flex items-center justify-between font-mono text-[12px]" style={`--stagger-i:${idx};`}>
+                <span class="text-[#e2e2e6]">{b.bot}</span>
+                <span class={`inline-flex items-center gap-1.5 ${b.allowed ? 'text-[#4be277]' : 'text-[#ef4444]'}`}>
+                  <span class={`w-1.5 h-1.5 rounded-full ${b.allowed ? 'bg-[#4be277]' : 'bg-[#ef4444]'}`} aria-hidden="true"></span>
+                  {b.allowed ? 'Allowed' : 'Blocked'}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Chrome 插件生态介绍卡片 -->
-  <section id="chrome-extension" class="max-w-4xl mx-auto mb-8 scroll-mt-20">
-    <div class="card p-6 border-brand-500/30 bg-gradient-to-br from-brand-950/20 via-transparent to-geo-950/20">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="flex-1 text-left">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-3">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-            Chrome 官方插件 (MV3)
-          </div>
-          <h2 class="text-xl font-bold text-white mb-2">突破防火墙拦截，支持 Localhost 与真实渲染 DOM 审计</h2>
-          <p class="text-sm text-gray-300 mb-4 leading-relaxed">
-            在浏览器侧边栏（Side Panel）直接审计当前标签页。彻底突破 Cloudflare 等 WAF 拦截，支持私有测试环境与 <code class="text-brand-300">localhost:3000</code> 本地调试，并能一键对比服务端 SSR 初始 HTML 与客户端 JS 渲染后的 CSR 真实 DOM，网页原位高亮排查。
+  <!-- 由 boot.js 在审计从工具页跳转而来时填充 -->
+  <div id="audit-origin" class="hidden max-w-3xl mx-auto my-6"></div>
+
+  <!-- 零 CLS 碳骨架扫描态 + 扫描步骤进度 -->
+  <div id="loading-section" class="hidden max-w-3xl mx-auto py-8">
+    <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-6 pb-6 border-b border-[#222730]">
+        <div class="w-24 h-24 rounded-[8px] carbon-skeleton shrink-0"></div>
+        <div class="flex-1 space-y-3">
+          <div class="h-5 w-48 carbon-skeleton"></div>
+          <p class="font-mono text-[12px] text-[#a1a1aa]">
+            正在分析 <span class="text-[#4be277] font-mono" id="scanning-url"></span>
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-400">
-            <div class="flex items-center gap-2">
-              <span class="text-geo-400 font-bold">✓</span> 支持 Localhost 本地页面
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-geo-400 font-bold">✓</span> 突破 Cloudflare/WAF 阻断
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-geo-400 font-bold">✓</span> SSR vs CSR DOM 深度对比
-            </div>
-          </div>
-        </div>
-        <div class="shrink-0 flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
-          <a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener" class="text-center px-5 py-2.5 rounded-lg font-semibold text-sm text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition shadow-md shadow-brand-500/20">
-            前往 Chrome 商店安装 →
-          </a>
-          <a href="https://github.com/qq136692547-cmyk/geo-score/blob/main/extension/README.md#%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8%E5%BC%80%E5%8F%91%E8%80%85%E6%A8%A1%E5%BC%8F" target="_blank" rel="noopener" class="text-center px-5 py-2 rounded-lg font-medium text-xs text-gray-300 bg-white/5 hover:bg-white/10 transition border border-gray-700">
-            GitHub 源码与开发者安装
-          </a>
+          <div class="h-3 w-full max-w-md carbon-skeleton"></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- WorkBuddy 国内企业官网 GEO 专家团卡片 -->
-  <section id="workbuddy-expert" class="max-w-4xl mx-auto mb-8 scroll-mt-20">
-    <div class="card p-6 border-emerald-500/30 bg-gradient-to-br from-emerald-950/20 via-transparent to-geo-950/20">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="flex-1 text-left">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
-            腾讯 WorkBuddy 官方上架 · 一次性买断 ¥29
-          </div>
-          <h2 class="text-xl font-bold text-white mb-2">国内企业官网 GEO 引文优化专家团（1 主理人 + 4 专项专家）</h2>
-          <p class="text-sm text-gray-300 mb-4 leading-relaxed">
-            专为面向 Kimi、豆包、DeepSeek、秘塔与元宝等国产大模型的企业官网打造。内置纯本地零依赖检测引擎，一次买断永久拥有，无需外币订阅或绑定外部 API Key。
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-400">
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-400 font-bold">✓</span> 9 大国产 AI 爬虫 + 备案核验
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-400 font-bold">✓</span> 中文修复包 + 离线可视化战报
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-400 font-bold">✓</span> ¥29 一次性买断，国内便捷支付
-            </div>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 items-start">
+        <div class="space-y-1 text-left" id="scan-steps">
+          <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">正在连接服务器</span></div>
+          <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">获取 robots.txt 和 AI 指令</span></div>
+          <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">分析 llms.txt 和 AI 引导</span></div>
+          <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">解析结构化数据和 Schema</span></div>
+          <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">检查 meta 标签和社交信号</span></div>
+          <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">评估内容和 E-E-A-T 信号</span></div>
+          <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="font-mono text-[12px]">计算最终得分</span></div>
         </div>
-        <div class="shrink-0 flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
-          <a href="https://www.workbuddy.cn/share/asset?shareCode=uAZqr7A5thAbrsgBgOfP4Q&sig=hq2cpnWtrzyM5upa" target="_blank" rel="noopener noreferrer" class="text-center px-5 py-2.5 rounded-lg font-semibold text-sm text-white bg-gradient-to-r from-emerald-600 to-geo-600 hover:from-emerald-500 hover:to-geo-500 transition shadow-md shadow-emerald-500/20 whitespace-nowrap">
-            前往 WorkBuddy 召唤专家团 →
-          </a>
-          <a href="/zh/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-center px-5 py-2 rounded-lg font-medium text-xs text-gray-300 bg-white/5 hover:bg-white/10 transition border border-gray-700 whitespace-nowrap">
-            查看国内企业 GEO 实战指南
-          </a>
+        <div class="space-y-3 pt-1" aria-hidden="true">
+          <div class="h-4 w-full carbon-skeleton"></div>
+          <div class="h-4 w-11/12 carbon-skeleton"></div>
+          <div class="h-4 w-10/12 carbon-skeleton"></div>
+          <div class="h-4 w-full carbon-skeleton"></div>
+          <div class="h-4 w-9/12 carbon-skeleton"></div>
+          <div class="h-4 w-11/12 carbon-skeleton"></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 由 boot.js 在审计从工具页跳转而来时填充，标明本次审计的发起页。
-       刻意放在 #loading-section 与 #report-section 之外：它要在扫描动画结束后
-       继续存在，并在报告替换报告容器后仍然可见。 -->
-  <div id="audit-origin" class="hidden max-w-2xl mx-auto mb-4"></div>
-
-  <div id="loading-section" class="hidden max-w-lg mx-auto py-12">
-    <div class="card p-8 text-center">
-      <div class="scan-bar rounded-full mb-8"></div>
-      <div class="space-y-1 mb-8" id="scan-steps">
-        <div class="scan-step active" data-step="0"><span class="scan-step-dot"></span><span class="text-sm text-gray-300">正在连接服务器</span></div>
-        <div class="scan-step" data-step="1"><span class="scan-step-dot"></span><span class="text-sm text-gray-300">获取 robots.txt 和 AI 指令</span></div>
-        <div class="scan-step" data-step="2"><span class="scan-step-dot"></span><span class="text-sm text-gray-300">分析 llms.txt 和 AI 引导</span></div>
-        <div class="scan-step" data-step="3"><span class="scan-step-dot"></span><span class="text-sm text-gray-300">解析结构化数据和 Schema</span></div>
-        <div class="scan-step" data-step="4"><span class="scan-step-dot"></span><span class="text-sm text-gray-300">检查 meta 标签和社交信号</span></div>
-        <div class="scan-step" data-step="5"><span class="scan-step-dot"></span><span class="text-sm text-gray-300">评估内容和 E-E-A-T 信号</span></div>
-        <div class="scan-step" data-step="6"><span class="scan-step-dot"></span><span class="text-sm text-gray-300">计算最终得分</span></div>
-      </div>
-      <p class="text-xs text-gray-500">正在分析 <span class="text-gray-300 font-mono" id="scanning-url"></span></p>
     </div>
   </div>
 
-  <div id="report-section" class="hidden max-w-6xl mx-auto"></div>
-  <div id="history-root" class="max-w-2xl mx-auto mb-8"></div>
-  <div id="pro-monitor-root" class="hidden max-w-2xl mx-auto mb-8">
-    <div id="pro-upgrade-teaser" class="card p-6 hidden">
-      <div class="flex items-start justify-between gap-4">
+  <div id="report-section" class="hidden max-w-6xl mx-auto my-6"></div>
+  <div id="history-root" class="max-w-3xl mx-auto my-6"></div>
+  <div id="pro-monitor-root" class="hidden max-w-3xl mx-auto my-6">
+    <div id="pro-upgrade-teaser" class="bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
-          <h2 class="text-lg font-bold mb-1">使用 Pro 监控你的域名</h2>
-          <p class="text-sm text-gray-400">最多监控 5 个域名：每周自动审计、30 天云端历史、分数下降告警和 PDF 导出。</p>
+          <h2 class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6] mb-1">使用 Pro 监控你的域名</h2>
+          <p class="text-[13px] text-[#a1a1aa]">最多监控 5 个域名：每周自动审计、30 天云端历史、分数下降告警和 PDF 导出。</p>
         </div>
-        <a href="/zh/pricing/" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition whitespace-nowrap self-start">升级 Pro</a>
+        <a href="/zh/pricing/" class="btn-tactile px-4 py-2 rounded-[4px] font-mono text-[12px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] whitespace-nowrap self-start">升级 Pro</a>
       </div>
     </div>
     <div id="pro-monitor-panel" class="hidden">
-      <div class="card p-6">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="font-bold">监控域名</h2>
-          <span id="pro-monitor-count" class="text-xs text-gray-500"></span>
+          <h2 class="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#e2e2e6]">监控域名</h2>
+          <span id="pro-monitor-count" class="font-mono text-[12px] text-[#a1a1aa] tabular-nums"></span>
         </div>
-        <form id="pro-add-form" class="flex gap-2 mb-4">
-          <input id="pro-site-input" type="text" placeholder="例如 example.com" aria-label="请输入要监控的域名" class="w-full px-4 py-2 rounded-lg bg-white/5 text-white placeholder-gray-500 border border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 text-sm transition" />
-          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-geo-600 to-brand-600 hover:from-geo-500 hover:to-brand-500 transition whitespace-nowrap">添加域名</button>
+        <form id="pro-add-form" class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input id="pro-site-input" type="text" placeholder="例如 example.com" aria-label="请输入要监控的域名" class="w-full px-3 py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730] text-[#e2e2e6] placeholder:text-[#869585] focus:border-[#22c55e] focus:outline-none font-mono text-[13px] transition-colors" />
+          <button type="submit" class="btn-tactile cursor-pointer px-4 py-2 rounded-[4px] font-mono text-[12px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] whitespace-nowrap">添加域名</button>
         </form>
         <div id="pro-sites-list"></div>
       </div>
@@ -262,17 +308,281 @@ import demo from '../../../data/demo-report.json';
     </div>
   </div>
 
-  <!-- SEO 内容区 -->
-  <section class="max-w-4xl mx-auto py-12 border-t border-gray-700/50">
+  <!-- 2. 开发者与浏览器工具条 -->
+  <section class="scroll-reveal border-b border-[#222730] py-8" id="tools">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#222730] rounded-[8px] bg-[#1a1c1f] divide-y sm:divide-y-0 sm:divide-x divide-[#222730] overflow-hidden">
+      <div class="p-4 flex flex-col gap-1.5 hover:bg-[#282a2d] transition-colors">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] text-[#4be277]">WEB</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h2 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">在线审计 &middot; $0</h2>
+      </div>
+      <div class="p-4 flex flex-col gap-1.5 hover:bg-[#282a2d] transition-colors">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] text-[#4be277]">EXTENSION</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/></svg>
+        </div>
+        <h2 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">Chrome MV3 &middot; SSR vs CSR</h2>
+      </div>
+      <div class="p-4 flex flex-col gap-1.5 hover:bg-[#282a2d] transition-colors">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] text-[#4be277]">CLI</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </div>
+        <h2 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">CLI &middot; npx geoscore</h2>
+      </div>
+      <div class="p-4 flex flex-col gap-1.5 hover:bg-[#282a2d] transition-colors">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] text-[#4be277]">MCP</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4l-5.5 6.5"/><path d="M12 11l5.5 6.5"/></svg>
+        </div>
+        <h2 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">MCP &middot; npx -y geoscore-mcp</h2>
+      </div>
+    </div>
+  </section>
 
-    <div class="mb-12">
-      <h2 class="text-2xl font-bold text-center mb-6">什么是 GEO（生成式引擎优化）？</h2>
-      <div class="prose prose-invert max-w-none text-gray-300 leading-relaxed">
+  <!-- Chrome 插件生态介绍卡片 -->
+  <section id="chrome-extension" class="scroll-reveal border-b border-[#222730] py-8 scroll-mt-20">
+    <div class="card-spotlight bg-[#1e2023] border border-[#222730] rounded-[8px] p-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex-1 text-left">
+          <div class="inline-flex items-center gap-2 px-2 py-0.5 rounded-[2px] font-mono text-[11px] bg-[#0c0e11] text-[#4be277] border border-[#3d4a3d] mb-3">
+            CHROME 官方插件 (MV3)
+          </div>
+          <h2 class="font-[family-name:var(--font-display)] text-[20px] font-semibold text-[#e2e2e6] mb-2">突破防火墙拦截，支持 Localhost 与真实渲染 DOM 审计</h2>
+          <p class="text-[14px] text-[#d4d4d8] mb-4 leading-relaxed">
+            在浏览器侧边栏（Side Panel）直接审计当前标签页。突破 Cloudflare 等 WAF 拦截，支持私有测试环境与 <code class="font-mono text-[#4be277] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">localhost:3000</code> 本地调试，一键对比服务端 SSR 初始 HTML 与客户端 JS 渲染后的 CSR 真实 DOM。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-[12px] text-[#a1a1aa]">
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4be277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>支持 Localhost 本地页面</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4be277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>突破 Cloudflare/WAF 阻断</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4be277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>SSR vs CSR DOM 深度对比</span>
+            </div>
+          </div>
+        </div>
+        <div class="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto">
+          <a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener" class="btn-tactile text-center px-5 py-2.5 rounded-[4px] font-mono text-[12px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915]">
+            前往 Chrome 商店安装 &rarr;
+          </a>
+          <a href="https://github.com/qq136692547-cmyk/geo-score/blob/main/extension/README.md#%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8%E5%BC%80%E5%8F%91%E8%80%85%E6%A8%A1%E5%BC%8F" target="_blank" rel="noopener" class="btn-tactile text-center px-5 py-2 rounded-[4px] font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] hover:bg-[#282a2d]">
+            GitHub 源码与开发者安装
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WorkBuddy 国内企业官网 GEO 专家团卡片 -->
+  <section id="workbuddy-expert" class="scroll-reveal border-b border-[#222730] py-8 scroll-mt-20">
+    <div class="card-spotlight bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex-1 text-left">
+          <div class="inline-flex items-center gap-2 px-2 py-0.5 rounded-[2px] font-mono text-[11px] bg-[#0c0e11] text-[#4be277] border border-[#3d4a3d] mb-3">
+            腾讯 WorkBuddy 官方上架 &middot; 一次性买断 ¥29
+          </div>
+          <h2 class="font-[family-name:var(--font-display)] text-[20px] font-semibold text-[#e2e2e6] mb-2">国内企业官网 GEO 引文优化专家团（1 主理人 + 4 专项专家）</h2>
+          <p class="text-[14px] text-[#d4d4d8] mb-4 leading-relaxed">
+            专为面向 Kimi、豆包、DeepSeek、秘塔与元宝等国产大模型的企业官网打造。内置纯本地零依赖检测引擎，一次买断永久拥有，无需外币订阅或绑定外部 API Key。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-[12px] text-[#a1a1aa]">
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4be277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>9 大国产 AI 爬虫 + 备案核验</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4be277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>中文修复包 + 离线可视化战报</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4be277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>¥29 一次性买断，国内便捷支付</span>
+            </div>
+          </div>
+        </div>
+        <div class="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto">
+          <a href="https://www.workbuddy.cn/share/asset?shareCode=uAZqr7A5thAbrsgBgOfP4Q&sig=hq2cpnWtrzyM5upa" target="_blank" rel="noopener noreferrer" class="btn-tactile text-center px-5 py-2.5 rounded-[4px] font-mono text-[12px] font-semibold bg-[#22c55e] hover:bg-[#4be277] text-[#003915] whitespace-nowrap">
+            前往 WorkBuddy 召唤专家团 &rarr;
+          </a>
+          <a href="/zh/blog/enterprise-geo-china-kimi-doubao-metaso/" class="btn-tactile text-center px-5 py-2 rounded-[4px] font-mono text-[12px] text-[#e2e2e6] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] hover:bg-[#282a2d] whitespace-nowrap">
+            查看国内企业 GEO 实战指南
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 诊断引擎与自动生成修复文件预览 (双栏) -->
+  <section class="scroll-reveal border-b border-[#222730] py-12" id="methodology">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- 左侧：确定性引擎明细 -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">
+          85 项确定性审计，无大模型幻觉
+        </h2>
+        <div class="flex flex-col divide-y divide-[#222730] border-y border-[#222730]">
+          <div class="py-3.5 flex items-center gap-3">
+            <span class="font-mono text-[12px] text-[#4be277] tabular-nums">01</span>
+            <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">20 个 AI 爬虫规则校验</h3>
+          </div>
+          <div class="py-3.5 flex items-center gap-3">
+            <span class="font-mono text-[12px] text-[#4be277] tabular-nums">02</span>
+            <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">SSR vs CSR 可提取性对比</h3>
+          </div>
+          <div class="py-3.5 flex items-center gap-3">
+            <span class="font-mono text-[12px] text-[#4be277] tabular-nums">03</span>
+            <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">可直接部署的修复文件</h3>
+          </div>
+        </div>
+        <div>
+          <a href="/zh/methodology/" class="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#4be277] hover:underline">
+            查看评分方法论 &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- 右侧：交互式修复文件代码预览 -->
+      <div class="lg:col-span-7 bg-[#1a1c1f] border border-[#222730] rounded-[8px] overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#1e2023] border-b border-[#222730]">
+          <div id="fix-preview-tablist" class="pill-tablist max-w-full overflow-x-auto" role="tablist" aria-label="修复文件预览">
+            <span class="pill-indicator" aria-hidden="true"></span>
+            <button id="fix-tab-robots" class="fix-tab relative z-10 px-2.5 py-1 rounded-[2px] font-mono text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer text-[#e2e2e6]" data-fix-tab="robots" role="tab" aria-selected="true" tabindex="0" type="button">robots.txt</button>
+            <button id="fix-tab-llms" class="fix-tab relative z-10 px-2.5 py-1 rounded-[2px] font-mono text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer text-[#a1a1aa] hover:text-[#e2e2e6]" data-fix-tab="llms" role="tab" aria-selected="false" tabindex="-1" type="button">llms.txt</button>
+            <button id="fix-tab-jsonld" class="fix-tab relative z-10 px-2.5 py-1 rounded-[2px] font-mono text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer text-[#a1a1aa] hover:text-[#e2e2e6]" data-fix-tab="jsonld" role="tab" aria-selected="false" tabindex="-1" type="button">schema.jsonld</button>
+          </div>
+          <button class="btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] font-mono text-[12px] text-[#e2e2e6] shrink-0" id="copy-fix-btn" type="button">
+            <span data-copy-icon class="inline-flex items-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </span>
+            <span id="copy-fix-label">复制</span>
+          </button>
+        </div>
+        <pre class="p-5 font-mono text-[13px] text-[#e2e2e6] overflow-x-auto leading-relaxed bg-[#0c0e11]" id="fix-code-preview"><code><span class="text-[#869585]"># Auto-generated by GeoScore</span>
+<span class="text-[#4be277]">User-agent:</span> GPTBot
+<span class="text-[#4be277]">Allow:</span> /
+
+<span class="text-[#4be277]">User-agent:</span> OAI-SearchBot
+<span class="text-[#4be277]">Allow:</span> /
+
+<span class="text-[#4be277]">User-agent:</span> ClaudeBot
+<span class="text-[#4be277]">Allow:</span> /
+
+<span class="text-[#4be277]">User-agent:</span> PerplexityBot
+<span class="text-[#4be277]">Allow:</span> /
+
+<span class="text-[#4be277]">Sitemap:</span> https://example.com/sitemap.xml</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 透明开源定价与 $49 Fix Pack -->
+  <section class="scroll-reveal border-b border-[#222730] py-12 flex flex-col gap-6" id="pricing">
+    <div class="flex items-center justify-between gap-4">
+      <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6]">定价与 Fix Pack</h2>
+      <a href="/zh/pricing/" class="font-mono text-[12px] text-[#4be277] hover:underline">查看完整方案 &rarr;</a>
+    </div>
+
+    <!-- 横向定价矩阵 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#222730] rounded-[8px] bg-[#1a1c1f] divide-y sm:divide-y-0 sm:divide-x divide-[#222730] overflow-hidden">
+      <div class="p-5 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-[11px] text-[#4be277]">OPEN-CORE MIT</span>
+          <div class="flex items-baseline gap-1">
+            <span class="font-[family-name:var(--font-display)] text-[24px] font-semibold text-[#e2e2e6] tabular-nums">$0</span>
+            <span class="font-mono text-[12px] text-[#a1a1aa]">永久免费</span>
+          </div>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">
+            &bull; CLI、MCP 与 Chrome MV3<br/>
+            &bull; 单页网页端即时审计
+          </p>
+        </div>
+        <a class="btn-tactile w-full text-center py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] hover:bg-[#282a2d] font-mono text-[12px] text-[#e2e2e6]" href="#url-input">免费运行</a>
+      </div>
+
+      <div class="p-5 flex flex-col justify-between gap-5 bg-[#1e2023]">
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] text-[#4be277]">PRO</span>
+            <span class="px-1.5 py-0.5 rounded-[2px] bg-[#0c0e11] border border-[#3d4a3d] font-mono text-[10px] text-[#96d59d]">年付 $79/yr</span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span class="font-[family-name:var(--font-display)] text-[24px] font-semibold text-[#e2e2e6] tabular-nums">$9</span>
+            <span class="font-mono text-[12px] text-[#a1a1aa]">/月</span>
+          </div>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">
+            &bull; 5 个域名每周自动审计<br/>
+            &bull; 30 天历史与 PDF 导出
+          </p>
+        </div>
+        <a class="btn-tactile w-full text-center py-2 rounded-[4px] bg-[#0c0e11] border border-[#3d4a3d] hover:border-[#4be277] hover:bg-[#282a2d] font-mono text-[12px] text-[#e2e2e6]" href="/zh/pricing/">选择 Pro</a>
+      </div>
+
+      <div class="p-5 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-[11px] text-[#a1a1aa]">STUDIO</span>
+          <div class="flex items-baseline gap-1">
+            <span class="font-[family-name:var(--font-display)] text-[24px] font-semibold text-[#e2e2e6] tabular-nums">$29</span>
+            <span class="font-mono text-[12px] text-[#a1a1aa]">/月</span>
+          </div>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">
+            &bull; 15 个域名每日自动审计<br/>
+            &bull; 12 个月历史与 API 访问
+          </p>
+        </div>
+        <a class="btn-tactile w-full text-center py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] hover:bg-[#282a2d] font-mono text-[12px] text-[#e2e2e6]" href="/zh/pricing/">选择 Studio</a>
+      </div>
+
+      <div class="p-5 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-[11px] text-[#a1a1aa]">AGENCY</span>
+          <div class="flex items-baseline gap-1">
+            <span class="font-[family-name:var(--font-display)] text-[24px] font-semibold text-[#e2e2e6] tabular-nums">$59</span>
+            <span class="font-mono text-[12px] text-[#a1a1aa]">/月</span>
+          </div>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">
+            &bull; 50 个域名每小时自动审计<br/>
+            &bull; 团队工作区与白标报告
+          </p>
+        </div>
+        <a class="btn-tactile w-full text-center py-2 rounded-[4px] bg-[#0c0e11] border border-[#222730] hover:border-[#3d4a3d] hover:bg-[#282a2d] font-mono text-[12px] text-[#e2e2e6]" href="/zh/pricing/">选择 Agency</a>
+      </div>
+    </div>
+
+    <!-- $49 一次性 Fix Pack 行动框 -->
+    <div class="card-spotlight bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" id="fix-pack">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded-[2px] bg-[#0c0e11] border border-[#3d4a3d] font-mono text-[11px] text-[#4be277]">ONE-TIME</span>
+          <h3 class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6]">$49 一次性 Fix Pack 人工定制</h3>
+        </div>
+        <p class="text-[14px] text-[#d4d4d8] max-w-2xl leading-relaxed">
+          48 小时内交付专属 <code class="font-mono text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">robots.txt</code> 诊断、人工撰写的 <code class="font-mono text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">llms.txt</code> 与校验通过的 <code class="font-mono text-[#e2e2e6] bg-[#0c0e11] px-1.5 py-0.5 rounded-[2px] border border-[#222730]">JSON-LD</code>，先邮件免费初诊：<a href="mailto:hello@geoscore.help" class="font-mono text-[#4be277] hover:underline">hello@geoscore.help</a>。
+        </p>
+      </div>
+      <a class="btn-tactile px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold shrink-0" href="/zh/fixpack/">
+        获取 $49 Fix Pack
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. SEO 内容区：什么是 GEO、免费工具与学习资源 -->
+  <section class="scroll-reveal border-b border-[#222730] py-12 flex flex-col gap-12">
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 sm:p-8">
+      <h2 class="font-[family-name:var(--font-display)] text-[22px] font-semibold text-[#e2e2e6] mb-4">什么是 GEO（生成式引擎优化）？</h2>
+      <div class="prose prose-invert max-w-none text-[14px] text-[#d4d4d8] leading-relaxed">
         <p class="mb-4">
-          <strong class="text-white">生成式引擎优化（GEO）</strong>是优化你的网站，使 AI 驱动的搜索引擎——包括 ChatGPT、Perplexity、Google AI Overviews、Claude 和 Gemini——能够发现、理解并引用你的内容。与传统 SEO 优化蓝色链接排名列表不同，GEO 优化的是在 AI 生成的回答中被选为引用来源。
+          <strong class="text-[#e2e2e6]">生成式引擎优化（GEO）</strong>是优化你的网站，使 AI 驱动的搜索引擎——包括 ChatGPT、Perplexity、Google AI Overviews、Claude 和 Gemini——能够发现、理解并引用你的内容。与传统 SEO 优化蓝色链接排名列表不同，GEO 优化的是在 AI 生成的回答中被选为引用来源。
         </p>
         <p class="mb-4">
-          这一转变是根本性的。2026 年，Google 上超过 40% 的搜索会话以零点击结束，越来越多的查询根本不到达 Google——用户直接去 ChatGPT 或 Perplexity。对内容创作者、SaaS 创始人和出版商来说，这意味着需要一门新学科。你的网站需要对 AI 爬虫可读（robots.txt、llms.txt）、机器可解析（JSON-LD schema）、且具有权威性（E-E-A-T 信号、第三方引用）。
+          越来越多的搜索会话在 AI 回答中直接以零点击结束，大量查询甚至不再经过传统搜索引擎。对内容创作者、SaaS 创始人和出版商来说，这意味着需要一门新学科。你的网站需要对 AI 爬虫可读（robots.txt、llms.txt）、机器可解析（JSON-LD schema）、且具有权威性（E-E-A-T 信号、第三方引用）。
         </p>
         <p class="mb-4">
           GeoScore 衡量这种就绪度的 11 个维度：AI 可爬性（哪些爬虫可以访问你的网站）、AI 引导（是否提供了结构化的 llms.txt）、结构化数据（JSON-LD 覆盖率和质量）、meta 和社交信号、内容质量和深度、E-E-A-T 信号（作者署名、信任页面、评论）、品牌和实体存在、引用就绪度（外部来源、专家引用、.edu/.gov 链接）、发现（sitemap、AI 专用端点如 /ai/summary.json）、Agent 友好性（API 文档、结构化输出）以及内容新鲜度。
@@ -286,89 +596,108 @@ import demo from '../../../data/demo-report.json';
       </div>
     </div>
 
-    <h2 class="text-2xl font-bold text-center mb-8">免费 GEO 工具</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-      <a href="/zh/tools/llms-txt-checker/" class="card card-hover card-lift p-6 block">
-        <div class="text-geo-400 text-sm font-mono mb-2">/zh/tools/llms-txt-checker</div>
-        <h3 class="text-lg font-bold mb-2">llms.txt 检测器</h3>
-        <p class="text-gray-400 text-sm">检测你的网站是否有帮助 ChatGPT、Claude 和 Perplexity 理解内容的 AI 引导文件。</p>
-      </a>
-      <a href="/zh/tools/robots-txt-ai-checker/" class="card card-hover card-lift p-6 block">
-        <div class="text-brand-400 text-sm font-mono mb-2">/zh/tools/robots-txt-ai-checker</div>
-        <h3 class="text-lg font-bold mb-2">Robots.txt AI 检测器</h3>
-        <p class="text-gray-400 text-sm">验证你的 robots.txt 是否阻止了 GPTBot、ClaudeBot、PerplexityBot 等 AI 爬虫。</p>
-      </a>
-      <a href="/zh/tools/ai-readiness-score/" class="card card-hover card-lift p-6 block">
-        <div class="text-brand-400 text-sm font-mono mb-2">/zh/tools/ai-readiness-score</div>
-        <h3 class="text-lg font-bold mb-2">AI 就绪评分</h3>
-        <p class="text-gray-400 text-sm">获取 11 个维度 AI 搜索可见性的 0-100 评分和可操作的修复建议。</p>
-      </a>
-    </div>
-
-    <h2 class="text-2xl font-bold text-center mb-8">学习 GEO</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-      <a href="/zh/blog/geoscore-update-multi-page-security/" class="card card-hover card-lift p-6 block ring-1 ring-brand-500/20">
-        <div class="text-xs text-brand-400 mb-2">更新 · 7 分钟</div>
-        <h3 class="text-base font-bold mb-2">GeoScore 引擎升级：多页面扫描、HTTP 安全头与中文深度支持</h3>
-        <p class="text-gray-400 text-sm">核心引擎重大升级：自动聚合子页面结构化数据、直接校验 HTTP 响应头 HSTS/CSP，以及 CJK 中文全套评分规则优化。</p>
-      </a>
-      <a href="/blog/" class="card card-hover card-lift p-6 block">
-        <div class="text-xs text-gray-500 mb-2">指南库 · 英文</div>
-        <h3 class="text-base font-bold mb-2">完整 GEO 指南库（英文版）</h3>
-        <p class="text-gray-400 text-sm">15 篇深度指南：什么是 GEO、GEO vs SEO、llms.txt、JSON-LD、E-E-A-T 信号等。中文版陆续翻译中。</p>
-      </a>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-      <a href="/zh/methodology/" class="card card-hover card-lift p-6 block">
-        <div class="text-xs text-gray-500 mb-2">参考</div>
-        <h3 class="text-lg font-bold mb-2">评分方法论</h3>
-        <p class="text-gray-400 text-sm">GeoScore 如何计算 11 个维度的 0-100 分的详细说明。</p>
-      </a>
-      <a href="https://github.com/qq136692547-cmyk/geo-score/tree/main/docs/handbook" target="_blank" rel="noopener" class="card card-hover card-lift p-6 block">
-        <div class="text-xs text-gray-500 mb-2">外部资源</div>
-        <h3 class="text-lg font-bold mb-2">GEO 优化手册</h3>
-        <p class="text-gray-400 text-sm">涵盖高级 GEO 策略和最佳实践的综合手册。</p>
-      </a>
-    </div>
-
-    <div class="text-center">
-      <h2 class="text-2xl font-bold mb-4">为什么选择 GeoScore？</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-        <div class="text-left">
-          <div class="text-geo-500 text-3xl font-extrabold mb-2">11</div>
-          <p class="text-gray-400 text-sm">分析维度——从 AI 可爬性到引用就绪度</p>
-        </div>
-        <div class="text-left">
-          <div class="text-brand-500 text-3xl font-extrabold mb-2">85</div>
-          <p class="text-gray-400 text-sm">所有维度的独立检查项，提供具体修复建议</p>
-        </div>
-        <div class="text-left">
-          <div class="text-geo-500 text-3xl font-extrabold mb-2">100%</div>
-          <p class="text-gray-400 text-sm">单次浏览器审计免费——开源，可选 Pro 云端监控</p>
-        </div>
+    <!-- 免费 GEO 工具 -->
+    <div>
+      <h2 class="font-[family-name:var(--font-display)] text-[22px] font-semibold text-[#e2e2e6] mb-6">免费 GEO 工具</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="/zh/tools/llms-txt-checker/" class="surface-interactive bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 block">
+          <div class="font-mono text-[12px] text-[#4be277] mb-2">/zh/tools/llms-txt-checker</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#e2e2e6] mb-1.5">llms.txt 检测器</h3>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">检测你的网站是否有帮助 ChatGPT、Claude 和 Perplexity 理解内容的 AI 引导文件。</p>
+        </a>
+        <a href="/zh/tools/robots-txt-ai-checker/" class="surface-interactive bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 block">
+          <div class="font-mono text-[12px] text-[#4be277] mb-2">/zh/tools/robots-txt-ai-checker</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#e2e2e6] mb-1.5">Robots.txt AI 检测器</h3>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">验证你的 robots.txt 是否阻止了 GPTBot、ClaudeBot、PerplexityBot 等 AI 爬虫。</p>
+        </a>
+        <a href="/zh/tools/ai-readiness-score/" class="surface-interactive bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 block">
+          <div class="font-mono text-[12px] text-[#4be277] mb-2">/zh/tools/ai-readiness-score</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#e2e2e6] mb-1.5">AI 就绪评分</h3>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">获取 11 个维度 AI 搜索可见性的 0-100 评分和可操作的修复建议。</p>
+        </a>
       </div>
     </div>
 
-    <!-- FAQ：与上方 FAQPage JSON-LD 逐条一致。
-         只在 schema 里声明而页面上不显示，会失去富媒体结果资格。 -->
-    <hr class="border-gray-700/50 my-12">
-    <div class="max-w-3xl mx-auto text-left">
-      <h2 class="text-2xl font-bold text-center mb-8">常见问题</h2>
+    <!-- 学习 GEO -->
+    <div>
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h2 class="font-[family-name:var(--font-display)] text-[22px] font-semibold text-[#e2e2e6]">学习 GEO</h2>
+        <a href="/zh/blog/" class="font-mono text-[12px] text-[#4be277] hover:underline">查看中文博客 &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <a href="/zh/blog/geoscore-update-multi-page-security/" class="surface-interactive bg-[#1e2023] border border-[#3d4a3d] rounded-[8px] p-5 block">
+          <div class="font-mono text-[11px] text-[#4be277] mb-2">更新 &middot; 7 分钟</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6] mb-1.5">GeoScore 引擎升级：多页面扫描、HTTP 安全头与中文深度支持</h3>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">核心引擎重大升级：自动聚合子页面结构化数据、直接校验 HTTP 响应头 HSTS/CSP，以及 CJK 中文全套评分规则优化。</p>
+        </a>
+        <a href="/blog/" class="surface-interactive bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 block">
+          <div class="font-mono text-[11px] text-[#869585] mb-2">指南库 &middot; 英文</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6] mb-1.5">完整 GEO 指南库（英文版）</h3>
+          <p class="text-[13px] text-[#a1a1aa] leading-relaxed">15 篇深度指南：什么是 GEO、GEO vs SEO、llms.txt、JSON-LD、E-E-A-T 信号等。</p>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="/zh/methodology/" class="surface-interactive bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 block">
+          <div class="font-mono text-[11px] text-[#869585] mb-2">参考</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#e2e2e6] mb-1.5">评分方法论</h3>
+          <p class="text-[13px] text-[#a1a1aa]">GeoScore 如何计算 11 个维度的 0-100 分的详细说明。</p>
+        </a>
+        <a href="https://github.com/qq136692547-cmyk/geo-score/tree/main/docs/handbook" target="_blank" rel="noopener" class="surface-interactive bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 block">
+          <div class="font-mono text-[11px] text-[#869585] mb-2">外部资源</div>
+          <h3 class="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#e2e2e6] mb-1.5">GEO 优化手册</h3>
+          <p class="text-[13px] text-[#a1a1aa]">涵盖高级 GEO 策略和最佳实践的综合手册。</p>
+        </a>
+      </div>
+    </div>
 
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">GEO 和 SEO 有什么区别？</h3>
-      <p class="text-gray-400">SEO 优化的是 Google、Bing 等搜索引擎上蓝色链接排名列表。GEO 优化的是在 AI 生成的回答中被引用为来源。两者有大量重叠——优质内容、结构化数据和权威性对两者都有帮助——但 GEO 需要在 robots.txt 中明确允许 AI 爬虫、提供 llms.txt 文件，以及 AI 模型可解析的 schema。</p>
+    <!-- 为什么选择 GeoScore？ -->
+    <div>
+      <h2 class="font-[family-name:var(--font-display)] text-[22px] font-semibold text-[#e2e2e6] mb-5">为什么选择 GeoScore？</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 border border-[#222730] rounded-[8px] bg-[#1a1c1f] divide-y md:divide-y-0 md:divide-x divide-[#222730]">
+        <div class="p-5">
+          <div class="font-mono text-[28px] font-semibold text-[#4be277] tabular-nums mb-1.5">11</div>
+          <p class="text-[13px] text-[#a1a1aa]">分析维度——从 AI 可爬性到引用就绪度，含负面信号与提示词注入检测</p>
+        </div>
+        <div class="p-5">
+          <div class="font-mono text-[28px] font-semibold text-[#e2e2e6] tabular-nums mb-1.5">85</div>
+          <p class="text-[13px] text-[#a1a1aa]">所有维度的独立确定性检查项，提供具体修复建议</p>
+        </div>
+        <div class="p-5">
+          <div class="font-mono text-[28px] font-semibold text-[#4be277] tabular-nums mb-1.5">100%</div>
+          <p class="text-[13px] text-[#a1a1aa]">单次浏览器审计免费——MIT 开源，可选 Pro 云端监控</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">什么是 llms.txt？</h3>
-      <p class="text-gray-400">llms.txt 是放置在网站根目录的 Markdown 文件（yoursite.com/llms.txt），为 AI 模型提供网站的结构化摘要：网站是什么、服务谁、哪些页面最重要。它是“关于”页面的机器可读版本，设计为可被 ChatGPT、Perplexity、Claude 等 LLM 爬虫一次性获取。</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">GeoScore 如何工作？</h3>
-      <p class="text-gray-400">GeoScore 从 11 个维度审计任何公开 URL 的 GEO 就绪度（AI 可爬性、llms.txt 存在性、结构化数据、meta 标签、内容质量、E-E-A-T 信号、品牌实体、引用就绪度、发现端点、Agent 友好性和新鲜度），生成 0-100 分和优先修复列表。单次浏览器审计免费；浏览器审计不会把 URL 发送给 GeoScore 存储。</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">GeoScore 是免费的吗？</h3>
-      <p class="text-gray-400">开源的浏览器审计、CLI 和 MCP Server 免费。可选 Pro、Studio 和 Agency 计划提供自动化监控，起价 $9/月——详见定价页。源代码可在 <a href="https://github.com/qq136692547-cmyk/geo-score" target="_blank" rel="noopener" class="text-geo-400 hover:underline">GitHub 源码 (MIT)</a> 获取。</p>
-
-      <h3 class="text-lg font-bold text-white mt-6 mb-2">robots.txt 中应该允许哪些 AI 爬虫？</h3>
-      <p class="text-gray-400">至少应允许：GPTBot 和 OAI-SearchBot（OpenAI/ChatGPT）、ClaudeBot 和 anthropic-ai（Anthropic/Claude）、PerplexityBot（Perplexity）、Google-Extended（Google Gemini 和 AI Overviews）以及 CCBot（Common Crawl，被许多模型使用）。GeoScore 会告诉你当前正在阻止哪些爬虫。</p>
+  <!-- 6. 常见问题：与上方 FAQPage JSON-LD 逐条一致 -->
+  <section class="py-12" id="faq">
+    <h2 class="font-[family-name:var(--font-display)] text-[24px] leading-[32px] font-semibold tracking-[-0.015em] text-[#e2e2e6] mb-6">常见问题</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
+        <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">什么是 GEO？</h3>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">GEO（生成式引擎优化）是优化你的网站，使其能被 AI 驱动的搜索引擎（如 ChatGPT、Perplexity、Google AI Overviews、Claude 和 Gemini）发现、理解和引用的实践。它专注于 AI 爬虫访问、机器可读内容（llms.txt、JSON-LD schema）和权威信号（E-E-A-T）。</p>
+      </div>
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
+        <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">GEO 和 SEO 有什么区别？</h3>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">SEO 优化的是 Google、Bing 等搜索引擎上蓝色链接排名列表。GEO 优化的是在 AI 生成的回答中被引用为来源。两者有大量重叠——优质内容、结构化数据和权威性对两者都有帮助——但 GEO 需要在 robots.txt 中明确允许 AI 爬虫、提供 llms.txt 文件，以及 AI 模型可解析的 schema。</p>
+      </div>
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
+        <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">什么是 llms.txt？</h3>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">llms.txt 是放置在网站根目录的 Markdown 文件（yoursite.com/llms.txt），为 AI 模型提供网站的结构化摘要：网站是什么、服务谁、哪些页面最重要。它是“关于”页面的机器可读版本，设计为可被 ChatGPT、Perplexity、Claude 等 LLM 爬虫一次性获取。</p>
+      </div>
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
+        <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">GeoScore 如何工作？</h3>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">GeoScore 从 11 个维度审计任何公开 URL 的 GEO 就绪度（AI 可爬性、llms.txt 存在性、结构化数据、meta 标签、内容质量、E-E-A-T 信号、品牌实体、引用就绪度、发现端点、Agent 友好性和新鲜度），生成 0-100 分和优先修复列表。单次浏览器审计免费；浏览器审计不会把 URL 发送给 GeoScore 存储。</p>
+      </div>
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
+        <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">GeoScore 是免费的吗？</h3>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">开源的浏览器审计、CLI 和 MCP Server 免费。可选 Pro、Studio 和 Agency 计划提供自动化监控，起价 $9/月——详见<a href="/zh/pricing/" class="text-[#4be277] hover:underline">定价页</a>。源代码可在 <a href="https://github.com/qq136692547-cmyk/geo-score" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">GitHub 源码 (MIT)</a> 获取。</p>
+      </div>
+      <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
+        <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">robots.txt 中应该允许哪些 AI 爬虫？</h3>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">至少应允许：GPTBot 和 OAI-SearchBot（OpenAI/ChatGPT）、ClaudeBot 和 anthropic-ai（Anthropic/Claude）、PerplexityBot（Perplexity）、Google-Extended（Google Gemini 和 AI Overviews）以及 CCBot（Common Crawl，被许多模型使用）。GeoScore 会告诉你当前正在阻止哪些爬虫。</p>
+      </div>
     </div>
   </section>
 
@@ -389,5 +718,116 @@ import demo from '../../../data/demo-report.json';
     totalTime: 'PT2M'
   })} />
 </LayoutZh>
+
+<script is:inline>
+  (function () {
+    var tablist = document.getElementById('fix-preview-tablist');
+    var fixTabs = tablist ? tablist.querySelectorAll('[data-fix-tab]') : [];
+    var fixPreview = document.getElementById('fix-code-preview');
+    var copyBtn = document.getElementById('copy-fix-btn');
+    var copyLabel = document.getElementById('copy-fix-label');
+
+    var snippets = {
+      robots: '<span class="text-[#869585]"># Auto-generated by GeoScore</span>\n' +
+        '<span class="text-[#4be277]">User-agent:</span> GPTBot\n' +
+        '<span class="text-[#4be277]">Allow:</span> /\n\n' +
+        '<span class="text-[#4be277]">User-agent:</span> OAI-SearchBot\n' +
+        '<span class="text-[#4be277]">Allow:</span> /\n\n' +
+        '<span class="text-[#4be277]">User-agent:</span> ClaudeBot\n' +
+        '<span class="text-[#4be277]">Allow:</span> /\n\n' +
+        '<span class="text-[#4be277]">User-agent:</span> PerplexityBot\n' +
+        '<span class="text-[#4be277]">Allow:</span> /\n\n' +
+        '<span class="text-[#4be277]">Sitemap:</span> https://example.com/sitemap.xml',
+      llms: '<span class="text-[#869585]"># example.com — llms.txt</span>\n' +
+        '<span class="text-[#4be277]">&gt;</span> 面向 AI Agent 的确定性技术文档摘要。\n\n' +
+        '<span class="text-[#4be277]">## 核心入口</span>\n' +
+        '- [API 文档](https://example.com/docs/api): REST 与 GraphQL Schema\n' +
+        '- [定价方案](https://example.com/zh/pricing/): 开源核心版与云端方案\n' +
+        '- [更新日志](https://example.com/changelog): 版本发布记录',
+      jsonld: '{\n' +
+        '  <span class="text-[#4be277]">"@context"</span>: "https://schema.org",\n' +
+        '  <span class="text-[#4be277]">"@type"</span>: "SoftwareApplication",\n' +
+        '  <span class="text-[#4be277]">"name"</span>: "GeoScore",\n' +
+        '  <span class="text-[#4be277]">"applicationCategory"</span>: "DeveloperApplication",\n' +
+        '  <span class="text-[#4be277]">"operatingSystem"</span>: "Web, CLI, Chrome",\n' +
+        '  <span class="text-[#4be277]">"license"</span>: "https://opensource.org/licenses/MIT"\n' +
+        '}'
+    };
+
+    function moveIndicator(tab) {
+      if (!tablist || !tab) return;
+      if (typeof window.updateSlidingPill === 'function') {
+        window.updateSlidingPill(tablist, tab);
+        return;
+      }
+      var ind = tablist.querySelector('.pill-indicator');
+      if (ind && tab.offsetWidth) {
+        ind.style.transform = 'translateX(' + tab.offsetLeft + 'px) scaleX(' + tab.offsetWidth + ')';
+      }
+    }
+
+    function selectFixTab(tab, focusTab) {
+      var key = tab.getAttribute('data-fix-tab');
+      fixTabs.forEach(function (t) {
+        var active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('tabindex', active ? '0' : '-1');
+        t.classList.toggle('text-[#e2e2e6]', active);
+        t.classList.toggle('text-[#a1a1aa]', !active);
+      });
+      moveIndicator(tab);
+      if (fixPreview && snippets[key]) {
+        fixPreview.innerHTML = '<code>' + snippets[key] + '</code>';
+        if (typeof window.geoAnimateSwap === 'function') {
+          window.geoAnimateSwap(fixPreview, 'panel-swap-in');
+        }
+      }
+      if (focusTab) tab.focus();
+    }
+
+    fixTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () { selectFixTab(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % fixTabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + fixTabs.length) % fixTabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = fixTabs.length - 1;
+        if (next !== -1) {
+          e.preventDefault();
+          selectFixTab(fixTabs[next], true);
+        }
+      });
+    });
+
+    if (fixTabs.length > 0) moveIndicator(fixTabs[0]);
+
+    if (copyBtn && fixPreview) {
+      copyBtn.addEventListener('click', function () {
+        var text = fixPreview.innerText || fixPreview.textContent || '';
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        if (typeof window.geoMorphCopyIcon === 'function') {
+          window.geoMorphCopyIcon(copyBtn);
+        } else {
+          var iconWrap = copyBtn.querySelector('[data-copy-icon]');
+          if (iconWrap) {
+            if (!iconWrap.hasAttribute('data-orig-svg')) iconWrap.setAttribute('data-orig-svg', iconWrap.innerHTML);
+            iconWrap.innerHTML = '<span class="inline-flex icon-morph text-[#4be277]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>';
+            setTimeout(function () {
+              var orig = iconWrap.getAttribute('data-orig-svg');
+              if (orig !== null) iconWrap.innerHTML = orig;
+            }, 1500);
+          }
+        }
+        if (copyLabel) {
+          copyLabel.textContent = '已复制';
+          setTimeout(function () { copyLabel.textContent = '复制'; }, 1500);
+        }
+      });
+    }
+  })();
+</script>
 
 <script src="../../scripts/boot.js"></script>
