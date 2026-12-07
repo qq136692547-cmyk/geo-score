@@ -8,6 +8,7 @@
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v1.9.0-blue?logo=google-chrome)](https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn)
 [![Built with Astro](https://img.shields.io/badge/Built%20with-Astro-ff5a03?logo=astro)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)](https://geoscore.help/)
+[![Glama MCP Server](https://glama.ai/mcp/servers/qq136692547-cmyk/geo-score/badges/score.svg)](https://glama.ai/mcp/servers/qq136692547-cmyk/geo-score)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 <p align="center">
@@ -28,6 +29,14 @@
 > 💡 **Open-Core Model**:
 > - **Free & Open-Source (MIT)**: Core 11-dimension 85-signal audit engine, CLI scanner (`npx geoscore`), Chrome Side Panel extension, and MCP Server.
 > - **Commercial Services on [geoscore.help](https://geoscore.help/)**: 1-Click **$49 Automated Code Fix Pack** (`llms.txt`, `robots.txt`, JSON-LD schemas), weekly automated AI search citation monitoring, and bespoke enterprise consulting.
+
+### Glama MCP Directory & Online Inspector
+
+Browse GeoScore MCP's tools (`audit_url`, `generate_fixes`), check its quality score, or test it directly online with [MCP Inspector](https://glama.ai/mcp/inspector) on the [Glama MCP Server listing](https://glama.ai/mcp/servers/qq136692547-cmyk/geo-score):
+
+<a href="https://glama.ai/mcp/servers/qq136692547-cmyk/geo-score">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/qq136692547-cmyk/geo-score/badge" alt="GeoScore MCP server" />
+</a>
 
 ## 🏷️ Live GEO Score Badge for Your README
 

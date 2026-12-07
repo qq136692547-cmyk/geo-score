@@ -1,0 +1,67 @@
+{
+  "author": "qq136692547-cmyk",
+  "authorUrl": "https://github.com/qq136692547-cmyk",
+  "description": "Zero-dependency GEO audit CLI and stdio MCP server checking 85 deterministic AI search readiness signals across 11 dimensions",
+  "homepage": "https://geoscore.help/",
+  "identifier": "qq136692547-cmyk-geo-score",
+  "name": "geoscore",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "geo",
+    "seo",
+    "ai-search",
+    "llms-txt",
+    "robots-txt",
+    "json-ld",
+    "mcp",
+    "mcp-server",
+    "audit",
+    "cli"
+  ],
+  "tools": [
+    {
+      "name": "audit_url",
+      "description": "Audit a website's GEO (Generative Engine Optimization) score. Checks AI crawlability (20 AI crawlers), structured data (JSON-LD), meta tags, content quality, E-E-A-T signals, citation readiness, AI discovery endpoints, agent-friendliness, freshness, negative signals, and prompt injection. Returns a score 0-100 with 11 dimension breakdowns and actionable recommendations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The URL to audit (e.g., https://example.com). Protocol optional."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "summary",
+              "full"
+            ],
+            "description": "Output format: \"json\" (raw JSON), \"summary\" (score + dimension percentages), \"full\" (score + dimensions + negative signals + prompt injection + recommendations). Default: \"full\".",
+            "default": "full"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "generate_fixes",
+      "description": "Generate fix files (llms.txt, robots.txt, JSON-LD schema) for a website based on its GEO audit results. Returns the content of each fix file so you can apply them directly.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The URL to generate fixes for."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  ],
+  "version": "1.8.0"
+}
