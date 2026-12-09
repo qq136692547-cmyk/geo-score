@@ -3,6 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 
 const posts = [
   {
+    slug: 'nano-banana-3-geo-benchmark',
+    category: 'analysis',
+    tag: 'Benchmark · 12 min',
+    date: '2026-12-09',
+    title: 'Nano Banana 3 GEO Benchmark: Auditing 44 AI Image Ecosystem & Indie Launch Sites',
+    excerpt: 'Empirical scan of 44 deduplicated Nano Banana 3 sites (39 scored, median 67, mean 64.4, 5 unreachable): 200 HTML llms.txt catch-alls, CSR shells, and ImageObject schema gaps.'
+  },
+  {
     slug: 'enterprise-geo-china-kimi-doubao-metaso',
     category: 'playbooks',
     tag: 'Playbook · 11 min',
@@ -93,10 +101,10 @@ const posts = [
   {
     slug: 'multimodal-geo-2026',
     category: 'guides',
-    tag: 'Guide · 11 min',
-    date: '2026-08-01',
-    title: 'Multimodal GEO 2026: Optimizing Images, Video & Audio for AI Search',
-    excerpt: 'Optimize image alt text, figure captions, video transcripts, and audio metadata with ImageObject and VideoObject schema for AI retrieval.'
+    tag: 'Guide · 15 min',
+    date: '2026-12-09',
+    title: 'Multimodal GEO 2026: C2PA Provenance, Layered SVG & Media Schema for AI Search',
+    excerpt: 'Preserve C2PA Content Credentials and SynthID provenance across sharp and CDNs, ship layered accessible SVGs instead of opaque PNGs, and structure ImageObject and VideoObject schema.'
   },
   {
     slug: 'geo-tracking-ai-visibility',
@@ -147,7 +155,7 @@ const posts = [
     <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#222730]">
       <h1 class="font-[family-name:var(--font-display)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">GEO Guides &amp; Articles</h1>
       <div class="flex flex-wrap items-center gap-2" id="category-filters" role="group" aria-label="Filter articles by category">
-        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">All (18)</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">All (19)</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="releases" type="button">Releases</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="playbooks" type="button">Playbooks</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="checklists" type="button">Checklists</button>

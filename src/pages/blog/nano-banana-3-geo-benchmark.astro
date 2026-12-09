@@ -1,0 +1,388 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout
+  title="Nano Banana 3 GEO Benchmark: Auditing 44 AI Image Sites | GeoScore"
+  description="Nano Banana 3 GEO benchmark: 44 sites scanned, 39 scored (median 67, mean 64.4), 5 unreachable, plus llms.txt catch-alls, CSR shells, and ImageObject gaps."
+  schema={[
+    {
+      '@type': 'Article',
+      headline: 'Nano Banana 3 GEO Benchmark: Auditing 44 AI Image Ecosystem & Indie Launch Sites',
+      description: 'Empirical static GEO audit of 44 deduplicated Nano Banana 3 websites (24 official/ecosystem, 20 third-party indie): 39 scored (median 67, mean 64.4), 5 unreachable (4 WAF-blocked, 1 HTTP 503), 5 HTML catch-all llms.txt traps, and ImageObject/SoftwareApplication schema gaps.',
+      url: 'https://geoscore.help/blog/nano-banana-3-geo-benchmark/',
+      datePublished: '2026-12-09',
+      dateModified: '2026-12-09',
+      author: { '@type': 'Organization', name: 'GeoScore' },
+      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
+      keywords: 'Nano Banana 3 GEO benchmark, AI image generator SEO, llms.txt HTML fallback, CSR empty shell, ImageObject JSON-LD, SoftwareApplication schema'
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How many Nano Banana 3 sites were audited and what were the headline scores?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'We audited 44 deduplicated candidate websites (24 official ecosystem platforms and 20 third-party indie wrappers/directories) on 2026-12-09. Exactly 39 sites returned scorable HTTP 200 HTML (median 67, mean 64.4, min 26, max 83), while 5 were unreachable (4 HTTP 403 WAF blocks and 1 HTTP 503).'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Why did Google AI Studio score 35 out of 100 while OpenRouter scored 83?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'aistudio.google.com serves a CSR empty shell with only 3 visible words in raw SSR HTML and zero JSON-LD structured data, scoring 0/12 on Content Quality and 0/8 on Citation Readiness. OpenRouter pairs 3,641 SSR words with valid llms.txt, SoftwareApplication, Organization, and FAQPage JSON-LD to reach 83/100.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'What is a 200 HTML catch-all llms.txt failure and how common was it?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'A 200 HTML catch-all happens when an SPA router serves the site index.html shell at /llms.txt with HTTP 200 instead of plain Markdown. In our 39 scored sites, 32 (82.1%) returned HTTP 200 at /llms.txt, but 5 were HTML catch-alls, leaving 27 (69.2%) valid non-HTML files.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'How does GeoScore handle Cloudflare and WAF-blocked sites in benchmarks?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'A preflight probe checks HTTP status and challenge markers before scoring. Sites returning HTTP 403/429 or bot-challenge pages (pollo.ai, ideogram.ai, civitai.com, toolify.ai) are recorded honestly as unreachable (waf_blocked) with score null rather than mis-scoring an error page.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Can a static GeoScore audit tell if ChatGPT or Gemini cites my site?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. A static technical GEO audit measures crawlability, AI guidance files, structured data, metadata, and SSR HTML content, and cannot observe live ChatGPT, Perplexity, or Gemini citation share or causal citation lift.'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <section class="max-w-3xl mx-auto py-8">
+    <article class="prose prose-invert max-w-none">
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+          Benchmark Study · Reproducible Cohort (n=44 / 39 Scored)
+        </div>
+        <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mb-3 text-[#e2e2e6] leading-tight">
+          Nano Banana 3 GEO Benchmark: Auditing 44 AI Image Ecosystem &amp; Indie Launch Sites
+        </h1>
+        <p class="font-mono text-xs text-[#a1a1aa]">Published December 9, 2026 · 12 min read · Dataset: data/nano-banana-3-sites.json</p>
+      </div>
+
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
+        <p class="text-[#d4d4d8] text-lg mb-4">
+          Every major generative model release triggers a wave of official model cards, API gateway pages, and indie wrapper launches within days. When <strong class="text-[#e2e2e6]">Nano Banana 3</strong> shipped, we wanted to know how well those pages actually prepare their HTML, metadata, and discovery files for AI search crawlers.
+        </p>
+        <p class="text-[#d4d4d8] mb-4">
+          On <strong class="text-[#e2e2e6]">2026-12-09</strong>, we ran the exact deterministic <a href="/" class="text-[#4be277] hover:underline">GeoScore</a> scanner (<code class="text-[#4be277]">src/lib/node-scanner.js</code>, 11 dimensions and 85 checks) across <strong class="text-[#e2e2e6]">44 deduplicated websites</strong> across the Nano Banana / Gemini image ecosystem and indie launch trackers: <strong class="text-[#e2e2e6]">39</strong> returned scorable HTML (median <strong class="text-[#e2e2e6]">67</strong>, mean <strong class="text-[#e2e2e6]">64.4</strong>), while <strong class="text-[#e2e2e6]">5</strong> were unreachable (<strong class="text-[#f59e0b]">4 WAF-blocked</strong>, <strong class="text-[#f87171]">1 HTTP 503</strong>).
+        </p>
+
+        <div class="rounded-[8px] bg-[#1a1c1f] border border-[#f59e0b]/40 p-4 mt-4">
+          <p class="text-[#f59e0b] text-sm mb-1"><strong>Static Audit Boundary (Scope &amp; Honest Limits)</strong></p>
+          <p class="text-[#d4d4d8] text-xs leading-relaxed mb-0">
+            GeoScore is a deterministic <strong class="text-[#e2e2e6]">static technical GEO audit</strong>. It measures <code class="text-[#4be277]">robots.txt</code> crawlability, <code class="text-[#4be277]">llms.txt</code> guidance, JSON-LD structured data, meta/social headers, discovery endpoints, and SSR HTML content. It <strong class="text-[#e2e2e6]">cannot observe</strong> live ChatGPT, Perplexity, or Gemini citation share or causal citation lift, and it does not execute client-side JavaScript or bypass HTTP 403 bot walls.
+          </p>
+        </div>
+      </div>
+
+      <div class="card p-6 mb-6">
+        <h2 class="text-lg font-bold mb-3 text-[#e2e2e6]">Headline Findings (2026-12-09 Run)</h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><strong class="text-[#e2e2e6]">Median 67, Mean 64.4 (range 26 to 83 across 39 scored sites):</strong> Official ecosystem hosts outscore indie wrappers (<strong class="text-[#4be277]">median 70, mean 68</strong> vs. <strong class="text-[#f59e0b]">median 59, mean 60.1</strong>), yet <strong class="text-[#e2e2e6]">0 of 39</strong> sites reach Excellent (86–100).</li>
+          <li><strong class="text-[#e2e2e6]">llms.txt adoption looks like 82.1% (32/39) until you inspect MIME types:</strong> <strong class="text-[#f59e0b]">5 sites</strong> serve an HTTP 200 HTML SPA catch-all at <code class="text-[#4be277]">/llms.txt</code>, leaving <strong class="text-[#4be277]">27 valid non-HTML files (69.2%)</strong>.</li>
+          <li><strong class="text-[#e2e2e6]">Google properties lag third-party API aggregators:</strong> <code class="text-[#4be277]">openrouter.ai</code> leads at <strong class="text-[#4be277]">83</strong>, while <code class="text-[#4be277]">blog.google</code> scores <strong class="text-[#f59e0b]">63</strong>, <code class="text-[#4be277]">deepmind.google</code> <strong class="text-[#f59e0b]">56</strong>, and <code class="text-[#4be277]">aistudio.google.com</code> drops to <strong class="text-[#f87171]">35</strong> (CSR empty shell with 3 SSR words).</li>
+          <li><strong class="text-[#e2e2e6]">Schema and discovery endpoints are the widest gap:</strong> Only <strong class="text-[#e2e2e6]">7/39 (17.9%)</strong> ship <code class="text-[#4be277]">SoftwareApplication</code>, <strong class="text-[#e2e2e6]">5/39 (12.8%)</strong> ship <code class="text-[#4be277]">WebApplication</code>, <strong class="text-[#e2e2e6]">7/39 (17.9%)</strong> ship <code class="text-[#4be277]">ImageObject</code>, and Discovery Endpoints averages <strong class="text-[#f87171]">0.2/6 (2.5%)</strong>.</li>
+        </ul>
+      </div>
+
+      <nav class="my-8 p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+        <p class="text-sm font-semibold text-[#e2e2e6] mb-3">Contents</p>
+        <ul class="text-sm text-[#a1a1aa] space-y-1.5">
+          <li><a href="#methodology" class="hover:text-[#4be277] transition-colors">1. Cohort Discovery &amp; Scan Methodology</a></li>
+          <li><a href="#distribution" class="hover:text-[#4be277] transition-colors">2. Headline Score Distribution &amp; Stratum Split</a></li>
+          <li><a href="#dimensions" class="hover:text-[#4be277] transition-colors">3. 11-Dimension Averages Across 39 Scored Sites</a></li>
+          <li><a href="#failures" class="hover:text-[#4be277] transition-colors">4. Five Technical Failure Modes on Rushed AI Launch Sites</a></li>
+          <li><a href="#notable-sites" class="hover:text-[#4be277] transition-colors">5. Representative Site Teardowns (Score 83 Down to 26 + WAF Blocks)</a></li>
+          <li><a href="#remediation" class="hover:text-[#4be277] transition-colors">6. How to Fix These Gaps Before Your Next Model Launch</a></li>
+          <li><a href="#faq" class="hover:text-[#4be277] transition-colors">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="methodology" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">1. Cohort Discovery &amp; Scan Methodology</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
+          To avoid cherry-picking, we curated a reproducible <strong class="text-[#e2e2e6]">44-site cohort</strong> on <strong class="text-[#e2e2e6]">2026-12-09</strong> using live search queries across official Google domains, model API platforms, and indie Nano Banana 3 tool directories, stored verbatim in <code class="text-[#4be277]">data/nano-banana-3-sites.json</code> and <code class="text-[#4be277]">data/nano-banana-3-sites.csv</code>.
+        </p>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-4">
+          <li><strong class="text-[#e2e2e6]">Strict registrable-domain (eTLD+1) deduplication:</strong> At most 1 canonical URL per registrable host across all 44 candidates (keeping distinct Google TLDs like <code class="text-[#4be277]">blog.google</code>, <code class="text-[#4be277]">deepmind.google</code>, <code class="text-[#4be277]">gemini.google</code>, and <code class="text-[#4be277]">antigravity.google</code> separate alongside one <code class="text-[#4be277]">google.com</code> surface, <code class="text-[#4be277]">aistudio.google.com</code>).</li>
+          <li><strong class="text-[#e2e2e6]">Two explicit strata:</strong> <strong class="text-[#e2e2e6]">24</strong> <code class="text-[#4be277]">official_ecosystem</code> URLs (Google/DeepMind pages plus major model platforms like OpenRouter, fal.ai, Replicate, Runway, Krea, Higgsfield, Getimg, Pika) and <strong class="text-[#e2e2e6]">20</strong> <code class="text-[#4be277]">third_party_indie</code> URLs (standalone Nano Banana 3 wrappers, prompt hubs, and directories).</li>
+          <li><strong class="text-[#e2e2e6]">Single-fetch WAF preflight guard:</strong> Before invoking <code class="text-[#4be277]">auditUrl(url)</code>, <code class="text-[#4be277]">tools/scan-nano-banana-3.mjs</code> inspects HTTP status and Cloudflare/bot challenge signatures. HTTP 403/429 challenges are classified as <code class="text-[#f59e0b]">waf_blocked</code> (<strong class="text-[#e2e2e6]">4 sites</strong>) and HTTP 503 as <code class="text-[#f87171]">network_error</code> (<strong class="text-[#e2e2e6]">1 site</strong>), leaving <strong class="text-[#e2e2e6]">39 scored sites</strong>.</li>
+        </ul>
+        <p class="text-xs text-[#a1a1aa] mb-0">
+          Compare this fast-moving AI launch cohort against our broader <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">324-site empirical web study</a> (median 41, 24.1% <code class="text-[#4be277]">llms.txt</code>) and review exact weights on our <a href="/methodology/" class="text-[#4be277] hover:underline">scoring methodology</a> page.
+        </p>
+      </div>
+
+      <h2 id="distribution" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">2. Headline Score Distribution &amp; Stratum Split</h2>
+      <p class="text-[#d4d4d8] mb-4">
+        AI-native launch sites outperform general developer homepages on surface SEO hygiene (median <strong class="text-[#e2e2e6]">67</strong> vs. 41 in our 324-site GitHub sample), yet none of the 39 scorable sites cleared the <strong class="text-[#4be277]">86–100</strong> Excellent threshold.
+      </p>
+
+      <div class="overflow-x-auto my-4 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">Score Band / Metric</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Count / Value</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Share (of 39 Scored)</th>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">Diagnostic Read</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr>
+              <td class="p-3 font-medium text-[#f87171]">Critical (0–35)</td>
+              <td class="p-3 text-right font-mono tabular-nums">2</td>
+              <td class="p-3 text-right font-mono tabular-nums">5.1%</td>
+              <td class="p-3 text-[#a1a1aa]">CSR empty shell (<code class="text-[#4be277]">aistudio.google.com</code>, 35) &amp; crawler-blocking thin page (<code class="text-[#4be277]">poe.com</code>, 26)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#f59e0b]">Basic (36–67)</td>
+              <td class="p-3 text-right font-mono tabular-nums">18</td>
+              <td class="p-3 text-right font-mono tabular-nums">46.2%</td>
+              <td class="p-3 text-[#a1a1aa]">Missing schema, absent/invalid <code class="text-[#4be277]">llms.txt</code>, or weak E-E-A-T/social tags</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#4be277]">Good (68–85)</td>
+              <td class="p-3 text-right font-mono tabular-nums">19</td>
+              <td class="p-3 text-right font-mono tabular-nums">48.7%</td>
+              <td class="p-3 text-[#a1a1aa]">Solid SSR copy + valid <code class="text-[#4be277]">llms.txt</code>, stalled below 86 by missing discovery endpoints</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#4be277]">Excellent (86–100)</td>
+              <td class="p-3 text-right font-mono tabular-nums">0</td>
+              <td class="p-3 text-right font-mono tabular-nums">0.0%</td>
+              <td class="p-3 text-[#a1a1aa]">Max observed score is 83 (<code class="text-[#4be277]">openrouter.ai</code>)</td>
+            </tr>
+            <tr class="bg-[#1a1c1f]/60">
+              <td class="p-3 font-semibold text-[#e2e2e6]">All Scored Sites (min 26, max 83)</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">39 / 44</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">Median 67 · Mean 64.4</td>
+              <td class="p-3 text-[#a1a1aa]">5 unreachable excluded from score denominator (4 WAF 403 + 1 HTTP 503)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="overflow-x-auto my-6 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">Cohort Stratum</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Candidates</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Scored</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Unreachable</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Median</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Mean</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Min / Max</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">official_ecosystem</td>
+              <td class="p-3 text-right font-mono tabular-nums">24</td>
+              <td class="p-3 text-right font-mono tabular-nums">21</td>
+              <td class="p-3 text-right font-mono tabular-nums">3 (3 WAF)</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">70</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">68</td>
+              <td class="p-3 text-right font-mono tabular-nums">26 / 83</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#f59e0b]">third_party_indie</td>
+              <td class="p-3 text-right font-mono tabular-nums">20</td>
+              <td class="p-3 text-right font-mono tabular-nums">18</td>
+              <td class="p-3 text-right font-mono tabular-nums">2 (1 WAF, 1 503)</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">59</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">60.1</td>
+              <td class="p-3 text-right font-mono tabular-nums">38 / 81</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="dimensions" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">3. 11-Dimension Averages Across 39 Scored Sites</h2>
+      <p class="text-[#d4d4d8] mb-4">
+        Breaking down the 39 scored sites across all 11 GeoScore dimensions explains why almost half of the cohort stalls in Basic (36–67) and nobody reaches 86+: crawlability and citation formatting are high, while <strong class="text-[#e2e2e6]">Discovery Endpoints (2.5%)</strong>, <strong class="text-[#e2e2e6]">Structured Data (40.9%)</strong>, and <strong class="text-[#e2e2e6]">E-E-A-T (55.6%)</strong> drag down totals.
+      </p>
+      <div class="overflow-x-auto my-4 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">GeoScore Dimension</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Mean Score</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Max</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Mean %</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr><td class="p-3">AI Crawlability (<code class="text-[#4be277]">robots.txt</code>)</td><td class="p-3 text-right font-mono tabular-nums">11.7</td><td class="p-3 text-right font-mono tabular-nums">12</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">97.2%</td></tr>
+            <tr><td class="p-3">Citation Readiness (SSR formatting &amp; headings)</td><td class="p-3 text-right font-mono tabular-nums">7.7</td><td class="p-3 text-right font-mono tabular-nums">8</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">96.2%</td></tr>
+            <tr><td class="p-3">Meta &amp; Social Tags</td><td class="p-3 text-right font-mono tabular-nums">8.8</td><td class="p-3 text-right font-mono tabular-nums">10</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">88.2%</td></tr>
+            <tr><td class="p-3">Content Quality (word depth &amp; structure)</td><td class="p-3 text-right font-mono tabular-nums">9.8</td><td class="p-3 text-right font-mono tabular-nums">12</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">81.9%</td></tr>
+            <tr><td class="p-3">Agent Friendliness</td><td class="p-3 text-right font-mono tabular-nums">2.9</td><td class="p-3 text-right font-mono tabular-nums">4</td><td class="p-3 text-right font-mono tabular-nums">73.1%</td></tr>
+            <tr><td class="p-3">Freshness</td><td class="p-3 text-right font-mono tabular-nums">2.7</td><td class="p-3 text-right font-mono tabular-nums">4</td><td class="p-3 text-right font-mono tabular-nums">68.3%</td></tr>
+            <tr><td class="p-3">AI Guidance (<code class="text-[#4be277]">llms.txt</code>)</td><td class="p-3 text-right font-mono tabular-nums">7.7</td><td class="p-3 text-right font-mono tabular-nums">12</td><td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">63.9%</td></tr>
+            <tr><td class="p-3">Brand &amp; Entity</td><td class="p-3 text-right font-mono tabular-nums">5</td><td class="p-3 text-right font-mono tabular-nums">8</td><td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">62.8%</td></tr>
+            <tr><td class="p-3">E-E-A-T Trust Signals</td><td class="p-3 text-right font-mono tabular-nums">4.4</td><td class="p-3 text-right font-mono tabular-nums">8</td><td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">55.6%</td></tr>
+            <tr><td class="p-3">Structured Data (JSON-LD)</td><td class="p-3 text-right font-mono tabular-nums">5.7</td><td class="p-3 text-right font-mono tabular-nums">14</td><td class="p-3 text-right font-mono tabular-nums text-[#f87171]">40.9%</td></tr>
+            <tr><td class="p-3">Discovery Endpoints (<code class="text-[#4be277]">/.well-known/ai.txt</code>, <code class="text-[#4be277]">/ai/summary.json</code>, <code class="text-[#4be277]">/ai/faq.json</code>)</td><td class="p-3 text-right font-mono tabular-nums">0.2</td><td class="p-3 text-right font-mono tabular-nums">6</td><td class="p-3 text-right font-mono tabular-nums text-[#f87171]">2.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="failures" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">4. Five Technical Failure Modes on Rushed AI Launch Sites</h2>
+      <p class="text-[#d4d4d8] mb-4">
+        Inspecting the raw crawl flags in <code class="text-[#4be277]">data/nano-banana-3-sites.json</code> surfaces five recurring implementation bugs across both official platforms and indie wrappers:
+      </p>
+      <div class="overflow-x-auto my-4 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">Failure Mode</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Observed Count</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">Rate</th>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">Real Examples &amp; Fix</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">200 HTML catch-all at <code class="text-[#4be277]">/llms.txt</code></td>
+              <td class="p-3 text-right font-mono tabular-nums">5 of 32 HTTP 200</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">15.6% of files</td>
+              <td class="p-3 text-[#a1a1aa]"><code class="text-[#4be277]">poe.com</code>, <code class="text-[#4be277]">nano-banana.ai</code>, <code class="text-[#4be277]">nanobana.net</code>, <code class="text-[#4be277]">nanobananaprompt.org</code>, <code class="text-[#4be277]">nanabanana.pro</code>. Verify with the <a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt checker</a>.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Missing <code class="text-[#4be277]">llms.txt</code> entirely</td>
+              <td class="p-3 text-right font-mono tabular-nums">7 of 39</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">17.9% missing</td>
+              <td class="p-3 text-[#a1a1aa]">Includes <code class="text-[#4be277]">blog.google</code> and <code class="text-[#4be277]">gemini.google</code>. Follow the <a href="/blog/llms-txt-ultimate-guide/" class="text-[#4be277] hover:underline">llms.txt ultimate guide</a>.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Missing App / Image JSON-LD</td>
+              <td class="p-3 text-right font-mono tabular-nums">22 of 39</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f87171]">56.4% lack all three</td>
+              <td class="p-3 text-[#a1a1aa]">Only 7 (17.9%) have <code class="text-[#4be277]">SoftwareApplication</code>, 5 (12.8%) <code class="text-[#4be277]">WebApplication</code>, 7 (17.9%) <code class="text-[#4be277]">ImageObject</code> (17 or 43.6% have at least one).</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">CSR empty shell / thin SSR HTML</td>
+              <td class="p-3 text-right font-mono tabular-nums">1 CSR / 2 thin</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f87171]">2.6% / 5.1%</td>
+              <td class="p-3 text-[#a1a1aa]"><code class="text-[#4be277]">aistudio.google.com</code> (3 words, CSR empty shell) and <code class="text-[#4be277]">poe.com</code> (134 words). Check SSR in our <a href="/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js GEO guide</a>.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">AI crawler blocks in <code class="text-[#4be277]">robots.txt</code></td>
+              <td class="p-3 text-right font-mono tabular-nums">2 of 39</td>
+              <td class="p-3 text-right font-mono tabular-nums">5.1% (0 GPTBot)</td>
+              <td class="p-3 text-[#a1a1aa]">All 39 publish <code class="text-[#4be277]">robots.txt</code>; <code class="text-[#4be277]">poe.com</code> and <code class="text-[#4be277]">orcarouter.ai</code> block specific bots. Test via <a href="/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">robots.txt AI checker</a>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-[#d4d4d8]">
+        Across all 39 scored sites, <code class="text-[#4be277]">Organization</code> JSON-LD appears on <strong class="text-[#e2e2e6]">25 sites (64.1%)</strong> and <code class="text-[#4be277]">FAQPage</code> on <strong class="text-[#e2e2e6]">18 sites (46.2%)</strong>, while <code class="text-[#4be277]">ImageObject</code> sits at just <strong class="text-[#e2e2e6]">7 sites (17.9%)</strong>—even though every site in this cohort is built around image generation. For C2PA Content Credentials, SynthID preservation, and <code class="text-[#4be277]">ImageObject</code> markup, read our updated <a href="/blog/multimodal-geo-2026/" class="text-[#4be277] hover:underline">Multimodal GEO 2026 guide</a>.
+      </p>
+
+      <h2 id="notable-sites" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">5. Representative Site Teardowns (Score 83 Down to 26 + WAF Blocks)</h2>
+      <div class="card p-6 sm:p-8 mb-6 space-y-4">
+        <div>
+          <h3 class="text-lg font-semibold text-[#4be277] mb-1">Top Performers: openrouter.ai (83), higgsfield.ai (82), dev.runwayml.com (82), getimg.ai (82), nano-banana.art (81)</h3>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            <code class="text-[#4be277]">openrouter.ai</code> (83) pairs 3,641 SSR words with valid <code class="text-[#4be277]">llms.txt</code> and <code class="text-[#4be277]">SoftwareApplication</code> + <code class="text-[#4be277]">Offer</code> + <code class="text-[#4be277]">FAQPage</code> + <code class="text-[#4be277]">Organization</code> schema. <code class="text-[#4be277]">higgsfield.ai</code> (82) hits 14/14 on Structured Data with <code class="text-[#4be277]">ImageObject</code>, <code class="text-[#4be277]">HowTo</code>, and <code class="text-[#4be277]">FAQPage</code>. <code class="text-[#4be277]">dev.runwayml.com</code> (82) is one of the few hosts scoring 2/6 on Discovery Endpoints, while indie leader <code class="text-[#4be277]">nano-banana.art</code> (81) achieves 14/14 Structured Data via <code class="text-[#4be277]">WebApplication</code> + <code class="text-[#4be277]">FAQPage</code> + <code class="text-[#4be277]">HowTo</code>.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">Google Properties: antigravity.google (73), blog.google (63), gemini.google (61), deepmind.google (56), aistudio.google.com (35)</h3>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            <code class="text-[#4be277]">blog.google</code> (63, 2,056 words) ships <code class="text-[#4be277]">ImageObject</code>, <code class="text-[#4be277]">NewsArticle</code>, and <code class="text-[#4be277]">VideoObject</code>, yet scores <strong class="text-[#f59e0b]">0/12 on AI Guidance</strong> because it lacks <code class="text-[#4be277]">llms.txt</code>. <code class="text-[#4be277]">deepmind.google</code> (56, 2,258 words) has a valid <code class="text-[#4be277]">llms.txt</code> (12/12) but scores <strong class="text-[#f87171]">0/14 Structured Data</strong> and <strong class="text-[#f87171]">0/10 Meta &amp; Social</strong>. Worst of all, <code class="text-[#4be277]">aistudio.google.com</code> (35) serves an Angular/SPA shell containing only <strong class="text-[#f87171]">3 visible SSR words</strong> and zero JSON-LD.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-[#f87171] mb-1">Bottom Scored &amp; Unreachable Hosts: poe.com (26), 4 WAF 403s, 1 HTTP 503</h3>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            <code class="text-[#4be277]">poe.com</code> (26) combines 134 thin SSR words, partial AI crawler restrictions in <code class="text-[#4be277]">robots.txt</code>, and an HTML catch-all at <code class="text-[#4be277]">/llms.txt</code>. Meanwhile, <code class="text-[#4be277]">pollo.ai</code>, <code class="text-[#4be277]">ideogram.ai</code>, <code class="text-[#4be277]">civitai.com</code>, and <code class="text-[#4be277]">toolify.ai</code> returned HTTP 403 bot blocks (recorded honestly as <code class="text-[#f59e0b]">waf_blocked</code>), and <code class="text-[#4be277]">nanobanana.org</code> returned HTTP 503 (<code class="text-[#f87171]">network_error</code>). If your site sits behind Cloudflare, use our <a href="/blog/geoscore-chrome-extension-launch/" class="text-[#4be277] hover:underline">Chrome MV3 Extension</a> to audit the live rendered DOM directly in your browser.
+          </p>
+        </div>
+      </div>
+
+      <h2 id="remediation" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">6. How to Fix These Gaps Before Your Next Model Launch</h2>
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
+        <ol class="space-y-3 text-sm text-[#d4d4d8] list-decimal list-inside mb-6">
+          <li><strong class="text-[#e2e2e6]">Serve real SSR copy + <code class="text-[#4be277]">llms.txt</code> as <code class="text-[#4be277]">text/markdown</code>:</strong> Never let your SPA fallback rewrite <code class="text-[#4be277]">/llms.txt</code> to <code class="text-[#4be277]">index.html</code>. Check platform steps for <a href="/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js</a>, <a href="/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify</a>, and <a href="/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress</a>.</li>
+          <li><strong class="text-[#e2e2e6]">Ship <code class="text-[#4be277]">SoftwareApplication</code> / <code class="text-[#4be277]">WebApplication</code> + <code class="text-[#4be277]">ImageObject</code> JSON-LD:</strong> Follow our <a href="/blog/json-ld-structured-data-ai-search/" class="text-[#4be277] hover:underline">JSON-LD structured data guide</a> and preserve C2PA/SynthID provenance plus layered editable SVG diagrams via our <a href="/blog/multimodal-geo-2026/" class="text-[#4be277] hover:underline">Multimodal GEO 2026 playbook</a>.</li>
+          <li><strong class="text-[#e2e2e6]">Publish <code class="text-[#4be277]">/ai/summary.json</code> and <code class="text-[#4be277]">/ai/faq.json</code>:</strong> Only 3 of 39 sites (<code class="text-[#4be277]">runwayml.com</code>, <code class="text-[#4be277]">pika.art</code>, and <code class="text-[#4be277]">nanobananaprompt.org</code> at 2/6) scored above zero on Discovery Endpoints while 36 of 39 (92.3%) scored 0/6—adding these static JSON files immediately differentiates your launch page.</li>
+        </ol>
+
+        <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730] mb-5">
+          <p class="text-xs font-mono text-[#a1a1aa] mb-2">Run the exact same deterministic audit locally via CLI or MCP:</p>
+          <pre class="text-xs font-mono text-[#4be277] overflow-x-auto mb-0"><code>npx geoscore https://your-launch-site.com
+npx -y geoscore-mcp</code></pre>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+            Run Free Web Audit &rarr;
+          </a>
+          <a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener noreferrer" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-medium text-sm text-[#e2e2e6] bg-[#1a1c1f] hover:bg-[#282a2d] border border-[#222730] hover:border-[#3d4a3d]">
+            Chrome MV3 Extension
+          </a>
+          <a href="/fixpack/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-medium text-sm text-[#e2e2e6] bg-[#1a1c1f] hover:bg-[#282a2d] border border-[#222730] hover:border-[#3d4a3d]">
+            Get $49 Fix Pack
+          </a>
+          <a href="/pricing/" class="text-sm text-[#4be277] hover:underline ml-1">View Pro Plans</a>
+        </div>
+      </div>
+
+      <h2 id="faq" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">Frequently Asked Questions</h2>
+      <div class="space-y-4 mb-10">
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">How many Nano Banana 3 sites were audited and what were the headline scores?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">We audited 44 deduplicated candidate websites (24 official ecosystem platforms and 20 third-party indie wrappers/directories) on 2026-12-09. Exactly 39 sites returned scorable HTTP 200 HTML (median 67, mean 64.4, min 26, max 83), while 5 were unreachable (4 HTTP 403 WAF blocks and 1 HTTP 503).</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">Why did Google AI Studio score 35 out of 100 while OpenRouter scored 83?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0"><code class="text-[#4be277]">aistudio.google.com</code> serves a CSR empty shell with only 3 visible words in raw SSR HTML and zero JSON-LD structured data, scoring 0/12 on Content Quality and 0/8 on Citation Readiness. OpenRouter pairs 3,641 SSR words with valid <code class="text-[#4be277]">llms.txt</code>, <code class="text-[#4be277]">SoftwareApplication</code>, <code class="text-[#4be277]">Organization</code>, and <code class="text-[#4be277]">FAQPage</code> JSON-LD to reach 83/100.</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">What is a 200 HTML catch-all llms.txt failure and how common was it?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">A 200 HTML catch-all happens when an SPA router serves the site <code class="text-[#4be277]">index.html</code> shell at <code class="text-[#4be277]">/llms.txt</code> with HTTP 200 instead of plain Markdown. In our 39 scored sites, 32 (82.1%) returned HTTP 200 at <code class="text-[#4be277]">/llms.txt</code>, but 5 were HTML catch-alls, leaving 27 (69.2%) valid non-HTML files.</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">How does GeoScore handle Cloudflare and WAF-blocked sites in benchmarks?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">A preflight probe checks HTTP status and challenge markers before scoring. Sites returning HTTP 403/429 or bot-challenge pages (<code class="text-[#4be277]">pollo.ai</code>, <code class="text-[#4be277]">ideogram.ai</code>, <code class="text-[#4be277]">civitai.com</code>, <code class="text-[#4be277]">toolify.ai</code>) are recorded honestly as unreachable (<code class="text-[#4be277]">waf_blocked</code>) with score <code class="text-[#4be277]">null</code> rather than mis-scoring an error page.</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">Can a static GeoScore audit tell if ChatGPT or Gemini cites my site?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">No. A static technical GEO audit measures crawlability, AI guidance files, structured data, metadata, and SSR HTML content, and cannot observe live ChatGPT, Perplexity, or Gemini citation share or causal citation lift.</p>
+        </div>
+      </div>
+
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-3 text-[#e2e2e6]">Related Tools &amp; Guides</h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><a href="/tools/ai-readiness-score/" class="text-[#4be277] hover:underline">Free AI Readiness Score Tool</a> — test your URL across all 11 dimensions</li>
+          <li><a href="/blog/multimodal-geo-2026/" class="text-[#4be277] hover:underline">Multimodal GEO 2026</a> — C2PA provenance, SynthID preservation, and layered SVG diagrams</li>
+          <li><a href="/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-[#4be277] hover:underline">GeoScore v1.9 Release</a> — live SVG badges and stack auto-detection</li>
+          <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-[#4be277] hover:underline">AI Crawler robots.txt Templates</a> — verified directives for 20 AI bots</li>
+          <li><a href="/blog/eeat-signals-ai-search/" class="text-[#4be277] hover:underline">E-E-A-T Signals for AI Search</a> — closing the 55.6% trust gap</li>
+          <li><a href="/blog/what-is-geo/" class="text-[#4be277] hover:underline">What is GEO?</a> — complete primer on generative engine optimization</li>
+          <li><a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">中文版基准测试报告（Nano Banana 3 GEO Benchmark ZH）</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+</Layout>

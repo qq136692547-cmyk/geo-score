@@ -1,0 +1,403 @@
+---
+import LayoutZh from '../../../layouts/LayoutZh.astro';
+---
+<LayoutZh
+  title="Nano Banana 3 生态 GEO 基准测试：44 个网站实测拆解 | GeoScore"
+  description="Nano Banana 3 生态 GEO 基准测试：实测 44 个官方与独立站（39 个可评分，中位数 67、均值 64.4，5 个不可达），拆解 llms.txt 200 HTML 假阳性回退、CSR 空壳、ImageObject 缺口、C2PA/SynthID 溯源与分层可编辑 SVG 实战。"
+  schema={[
+    {
+      '@type': 'Article',
+      headline: 'Nano Banana 3 生态 GEO 基准测试：44 个官方与独立发版站点实测拆解',
+      description: '2026-12-09 使用 GeoScore 11 维 85 项确定性引擎扫描 44 个去重 Nano Banana 3 网站（24 个官方/生态平台、20 个第三方独立站）：39 个可评分（中位数 67、均值 64.4），5 个不可达（4 个 WAF 403、1 个 HTTP 503），深度解析 llms.txt HTML 伪回退、CSR 空壳、ImageObject 缺失与 C2PA/SynthID 及分层 SVG 最佳实践。',
+      url: 'https://geoscore.help/zh/blog/nano-banana-3-geo-benchmark/',
+      datePublished: '2026-12-09',
+      dateModified: '2026-12-09',
+      author: { '@type': 'Organization', name: 'GeoScore' },
+      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
+      keywords: 'Nano Banana 3 GEO 基准测试, AI 图像生成 SEO, llms.txt HTML 回退, CSR 空壳, ImageObject, C2PA Content Credentials, SynthID 溯源, 分层 SVG'
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '本次 Nano Banana 3 生态 GEO 基准测试共审计了多少个站点？整体得分如何？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '我们在 2026-12-09 共筛选并去重扫描了 44 个候选域名（24 个官方与生态平台、20 个第三方独立站）。其中 39 个站点返回可评分的 HTTP 200 HTML（中位数 67、均值 64.4、最低 26、最高 83），另有 5 个站点不可达（4 个 HTTP 403 WAF 拦截、1 个 HTTP 503）。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '为什么 Google AI Studio 仅得 35 分，而 OpenRouter 与独立站能达到 80 分以上？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'aistudio.google.com 返回的是纯客户端渲染（CSR）空壳页面，原始 SSR HTML 仅包含 3 个可见词且零 JSON-LD 结构化数据，内容质量得 0/12、引文就绪度得 0/8。相反，OpenRouter（83 分）将 3,641 词完整服务端文案与有效 llms.txt、SoftwareApplication、Organization 和 FAQPage JSON-LD 结合，从而稳居榜首。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '什么是 llms.txt 返回 200 HTML 假阳性回退？本次实测中有多少站点踩坑？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '当 SPA 路由把未命中的 /llms.txt 请求重写并返回站点 index.html 外壳时，状态码仍是 HTTP 200，但内容并非纯文本 Markdown。本次 39 个可评分站点中，32 个（82.1%）返回 HTTP 200，但其中 5 个属于 HTML 假阳性回退，实际有效的非 HTML llms.txt 为 27 个（69.2%）。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '为什么必须同时关注 C2PA/SynthID 溯源保留与分层可编辑 SVG？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'sharp/libvips 即使开启 keepMetadata() 或 withMetadata() 也仅保留 EXIF/ICC/XMP/IPTC，仍会丢弃 C2PA 的 JUMBF/APP11 清单，且任何重编码都会破坏硬绑定哈希（派生图需用 c2patool/c2pa-node 重签）；CDN 自动转码默认也会剥离 C2PA（除非显式开启溯源透传），过度有损降采样则会削弱 Google SynthID 水印；而分层可编辑 SVG 将 <title>、<desc> 与 <text> 节点直接暴露在 HTML DOM 中，无需视觉 OCR 即可被大模型确定性提取。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '静态 GEO 审计能否直接观测 ChatGPT、Perplexity 或 Gemini 的真实引文占比？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '不能。GeoScore 静态技术审计测量的是爬虫可抓取性、llms.txt 引导、JSON-LD 结构化数据、元信息与 SSR HTML 内容质量，无法直接观测线上大模型的实时引文占比或因果引文效应。'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <section class="max-w-3xl mx-auto py-8">
+    <article class="prose prose-invert max-w-none">
+      <div class="mb-10">
+        <a href="/zh/blog/" class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.06em] text-[#4be277] hover:underline no-underline mb-4">&larr; 返回中文博客</a>
+        <div class="mb-4">
+          <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d]">
+            实证基准测试 · 可复现样本库（44 候选 / 39 可评分）
+          </span>
+        </div>
+        <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mb-3 text-[#e2e2e6] leading-tight">
+          Nano Banana 3 生态 GEO 基准测试：44 个官方与独立发版站点实测拆解
+        </h1>
+        <p class="font-mono text-xs text-[#a1a1aa]">发布于 2026 年 12 月 9 日 · 阅读约 12 分钟 · 数据源：data/nano-banana-3-sites.json</p>
+      </div>
+
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
+        <p class="text-[#d4d4d8] text-lg mb-4">
+          每当重磅视觉模型发布，官方模型卡、API 聚合网关与大量第三方套壳站会在几天内集中上线。围绕 <strong class="text-[#e2e2e6]">Nano Banana 3</strong>，我们想知道：这些抢先上线的页面，在 AI 搜索引擎爬虫真正读取的底层 HTML、发现文件与结构化数据上到底做得如何？
+        </p>
+        <p class="text-[#d4d4d8] mb-4">
+          <strong class="text-[#e2e2e6]">2026-12-09</strong>，我们使用线上完全一致的 <a href="/zh/" class="text-[#4be277] hover:underline">GeoScore</a> 确定性引擎（11 个维度、85 项检查）对 <strong class="text-[#e2e2e6]">44 个按可注册主域（eTLD+1）严格去重的 Nano Banana 3 相关网站</strong>进行了可复现扫描：共有 <strong class="text-[#e2e2e6]">39 个</strong>可评分（中位数 <strong class="text-[#e2e2e6]">67</strong>、均值 <strong class="text-[#e2e2e6]">64.4</strong>），<strong class="text-[#e2e2e6]">5 个</strong>不可达（<strong class="text-[#f59e0b]">4 个 WAF 403 拦截</strong>、<strong class="text-[#f87171]">1 个 HTTP 503</strong>）。
+        </p>
+
+        <div class="rounded-[8px] bg-[#1a1c1f] border border-[#f59e0b]/40 p-4 mt-4">
+          <p class="text-[#f59e0b] text-sm mb-1"><strong>静态审计边界声明（Static Audit Boundary）</strong></p>
+          <p class="text-[#d4d4d8] text-xs leading-relaxed mb-0">
+            GeoScore 属于确定性<strong class="text-[#e2e2e6]">静态技术 GEO 审计</strong>工具：它直接测量 <code class="text-[#4be277]">robots.txt</code> 可抓取性、<code class="text-[#4be277]">llms.txt</code> 引导文件、JSON-LD 结构化数据、元信息与服务端渲染（SSR）HTML 内容，但<strong class="text-[#e2e2e6]">无法观测</strong>线上 ChatGPT、Perplexity 或 Gemini 的真实引文占比与因果引文效应，也不会绕过 HTTP 403 反爬防火墙对拦截页强行打分。
+          </p>
+        </div>
+      </div>
+
+      <div class="card p-6 mb-6">
+        <h2 class="text-lg font-bold mb-3 text-[#e2e2e6]">核心实测结论速览</h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><strong class="text-[#e2e2e6]">中位数 67、均值 64.4（区间 26–83）：</strong>官方与生态平台（<strong class="text-[#4be277]">中位数 70、均值 68</strong>）显著领先第三方独立站（<strong class="text-[#f59e0b]">中位数 59、均值 60.1</strong>），但 39 个可评分站点中<strong class="text-[#e2e2e6]">没有任何站点达到优秀档（86–100）</strong>。</li>
+          <li><strong class="text-[#e2e2e6]">表面 82.1% 的 <code class="text-[#4be277]">llms.txt</code> 覆盖率藏着 5 个假阳性坑：</strong>32 个（82.1%）站点在 <code class="text-[#4be277]">/llms.txt</code> 返回 HTTP 200，但其中 <strong class="text-[#f59e0b]">5 个是 SPA 的 HTML 回退页面</strong>，真正有效的非 HTML <code class="text-[#4be277]">llms.txt</code> 为 <strong class="text-[#4be277]">27 个（69.2%）</strong>。</li>
+          <li><strong class="text-[#e2e2e6]">Google 官方阵列反而落后于第三方 API 平台：</strong><code class="text-[#4be277]">openrouter.ai</code> 以 <strong class="text-[#4be277]">83 分</strong>领跑，而 <code class="text-[#4be277]">blog.google</code> 仅 <strong class="text-[#f59e0b]">63 分</strong>、<code class="text-[#4be277]">deepmind.google</code> <strong class="text-[#f59e0b]">56 分</strong>，<code class="text-[#4be277]">aistudio.google.com</code> 更因 CSR 空壳（SSR 仅 3 个可见词）跌至 <strong class="text-[#f87171]">35 分</strong>。</li>
+          <li><strong class="text-[#e2e2e6]">结构化数据与发现端点严重缺失：</strong>仅 <strong class="text-[#e2e2e6]">7/39（17.9%）</strong>部署了 <code class="text-[#4be277]">SoftwareApplication</code>、<strong class="text-[#e2e2e6]">5/39（12.8%）</strong>部署了 <code class="text-[#4be277]">WebApplication</code>、<strong class="text-[#e2e2e6]">7/39（17.9%）</strong>部署了 <code class="text-[#4be277]">ImageObject</code>，而发现端点（Discovery Endpoints）平均得分仅 <strong class="text-[#f87171]">0.2/6（2.5%）</strong>。</li>
+        </ul>
+      </div>
+
+      <nav class="my-8 p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+        <p class="text-sm font-semibold text-[#e2e2e6] mb-3">目录导航</p>
+        <ul class="text-sm text-[#a1a1aa] space-y-1.5">
+          <li><a href="#methodology" class="hover:text-[#4be277] transition-colors">1. 样本构建与去重扫描方法论</a></li>
+          <li><a href="#distribution" class="hover:text-[#4be277] transition-colors">2. 总分分布与官方/独立站分层对比</a></li>
+          <li><a href="#dimensions" class="hover:text-[#4be277] transition-colors">3. 11 个 GeoScore 维度平均得分拆解</a></li>
+          <li><a href="#failures" class="hover:text-[#4be277] transition-colors">4. 仓促上线 AI 站点的五大高频技术故障</a></li>
+          <li><a href="#notable-sites" class="hover:text-[#4be277] transition-colors">5. 代表性站点逐一拆解（83 分到 26 分及 WAF 拦截）</a></li>
+          <li><a href="#provenance-svg" class="hover:text-[#4be277] transition-colors">6. 进阶实战：C2PA/SynthID 溯源保留与分层可编辑 SVG 检索</a></li>
+          <li><a href="#remediation" class="hover:text-[#4be277] transition-colors">7. 上线自检清单与立即修复入口</a></li>
+          <li><a href="#faq" class="hover:text-[#4be277] transition-colors">常见问题</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="methodology" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">1. 样本构建与去重扫描方法论</h2>
+      <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
+          为确保实验可被外部开发者完整复现，我们在 <strong class="text-[#e2e2e6]">2026-12-09</strong> 通过检索筛选出 <strong class="text-[#e2e2e6]">44 个真实线上站点</strong>，完整原始数据固化于 <code class="text-[#4be277]">data/nano-banana-3-sites.json</code> 与 <code class="text-[#4be277]">data/nano-banana-3-sites.csv</code>，并遵循三条严格规则：
+        </p>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-4">
+          <li><strong class="text-[#e2e2e6]">可注册主域（eTLD+1）严格去重：</strong>每个可注册主域最多保留 1 个规范 URL（将 <code class="text-[#4be277]">blog.google</code>、<code class="text-[#4be277]">deepmind.google</code>、<code class="text-[#4be277]">gemini.google</code> 与 <code class="text-[#4be277]">antigravity.google</code> 等独立顶域分开保留，<code class="text-[#4be277]">google.com</code> 仅保留 <code class="text-[#4be277]">aistudio.google.com</code> 一个代表入口）。</li>
+          <li><strong class="text-[#e2e2e6]">双层样本结构：</strong><strong class="text-[#e2e2e6]">24 个</strong> <code class="text-[#4be277]">official_ecosystem</code>（Google/DeepMind 官方页及 OpenRouter、fal.ai、Replicate、Runway、Krea、Higgsfield、Getimg、Pika 等主流模型平台）与 <strong class="text-[#e2e2e6]">20 个</strong> <code class="text-[#4be277]">third_party_indie</code>（第三方独立生图应用、提示词库与导航站）。</li>
+          <li><strong class="text-[#e2e2e6]">WAF 前置探针保护：</strong>在调用 <code class="text-[#4be277]">auditUrl()</code> 前先进行单次预检抓取，将返回 HTTP 403/429 或 Cloudflare 质询页的站点诚实记录为 <code class="text-[#f59e0b]">waf_blocked</code>（<strong class="text-[#e2e2e6]">4 个</strong>），将 HTTP 503 记为 <code class="text-[#f87171]">network_error</code>（<strong class="text-[#e2e2e6]">1 个</strong>），仅对剩余 <strong class="text-[#e2e2e6]">39 个</strong>站点计算评分与统计分布。</li>
+        </ul>
+        <p class="text-xs text-[#a1a1aa] mb-0">
+          更多背景可对照我们此前的 <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">324 站点全网样本研究</a>（中位数 41）以及 <a href="/zh/methodology/" class="text-[#4be277] hover:underline">GeoScore 11 维评分方法论</a>。
+        </p>
+      </div>
+
+      <h2 id="distribution" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">2. 总分分布与官方/独立站分层对比</h2>
+      <div class="overflow-x-auto my-4 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">评分区间 / 指标</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">站点数 / 数值</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">占比（以 39 为分母）</th>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">主要特征</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr>
+              <td class="p-3 font-medium text-[#f87171]">高危 Critical (0–35)</td>
+              <td class="p-3 text-right font-mono tabular-nums">2</td>
+              <td class="p-3 text-right font-mono tabular-nums">5.1%</td>
+              <td class="p-3 text-[#a1a1aa]">CSR 空壳页（<code class="text-[#4be277]">aistudio.google.com</code> 35 分）与低词量限爬页（<code class="text-[#4be277]">poe.com</code> 26 分）</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#f59e0b]">基础 Basic (36–67)</td>
+              <td class="p-3 text-right font-mono tabular-nums">18</td>
+              <td class="p-3 text-right font-mono tabular-nums">46.2%</td>
+              <td class="p-3 text-[#a1a1aa]">缺少结构化数据、<code class="text-[#4be277]">llms.txt</code> 缺失或 HTML 假回退、E-E-A-T 信号薄弱</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#4be277]">良好 Good (68–85)</td>
+              <td class="p-3 text-right font-mono tabular-nums">19</td>
+              <td class="p-3 text-right font-mono tabular-nums">48.7%</td>
+              <td class="p-3 text-[#a1a1aa]">SSR 文案扎实且具备有效 <code class="text-[#4be277]">llms.txt</code>，但普遍卡在发现端点缺失</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#4be277]">优秀 Excellent (86–100)</td>
+              <td class="p-3 text-right font-mono tabular-nums">0</td>
+              <td class="p-3 text-right font-mono tabular-nums">0.0%</td>
+              <td class="p-3 text-[#a1a1aa]">全场最高仅为 83 分（<code class="text-[#4be277]">openrouter.ai</code>）</td>
+            </tr>
+            <tr class="bg-[#1a1c1f]/60">
+              <td class="p-3 font-semibold text-[#e2e2e6]">全样本可评分汇总（最低 26 / 最高 83）</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">39 / 44</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">中位数 67 · 均值 64.4</td>
+              <td class="p-3 text-[#a1a1aa]">另 5 个不可达（4 个 WAF 403 + 1 个 HTTP 503）不计入评分分母</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="overflow-x-auto my-6 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">分层（Stratum）</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">候选数</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">可评分</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">不可达</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">中位数</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">均值</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">最低 / 最高</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">official_ecosystem（官方与生态平台）</td>
+              <td class="p-3 text-right font-mono tabular-nums">24</td>
+              <td class="p-3 text-right font-mono tabular-nums">21</td>
+              <td class="p-3 text-right font-mono tabular-nums">3（均为 WAF）</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">70</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">68</td>
+              <td class="p-3 text-right font-mono tabular-nums">26 / 83</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#f59e0b]">third_party_indie（第三方独立站）</td>
+              <td class="p-3 text-right font-mono tabular-nums">20</td>
+              <td class="p-3 text-right font-mono tabular-nums">18</td>
+              <td class="p-3 text-right font-mono tabular-nums">2（1 WAF + 1 503）</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">59</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#e2e2e6]">60.1</td>
+              <td class="p-3 text-right font-mono tabular-nums">38 / 81</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="dimensions" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">3. 11 个 GeoScore 维度平均得分拆解</h2>
+      <div class="overflow-x-auto my-4 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">GeoScore 评估维度</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">平均分</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">满分</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">得分率</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr><td class="p-3">AI 可抓取性（<code class="text-[#4be277]">robots.txt</code>）</td><td class="p-3 text-right font-mono tabular-nums">11.7</td><td class="p-3 text-right font-mono tabular-nums">12</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">97.2%</td></tr>
+            <tr><td class="p-3">引文就绪度（SSR 结构与标题层级）</td><td class="p-3 text-right font-mono tabular-nums">7.7</td><td class="p-3 text-right font-mono tabular-nums">8</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">96.2%</td></tr>
+            <tr><td class="p-3">Meta 与社交标签</td><td class="p-3 text-right font-mono tabular-nums">8.8</td><td class="p-3 text-right font-mono tabular-nums">10</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">88.2%</td></tr>
+            <tr><td class="p-3">内容质量（词量与信息密度）</td><td class="p-3 text-right font-mono tabular-nums">9.8</td><td class="p-3 text-right font-mono tabular-nums">12</td><td class="p-3 text-right font-mono tabular-nums text-[#4be277]">81.9%</td></tr>
+            <tr><td class="p-3">Agent 友好度</td><td class="p-3 text-right font-mono tabular-nums">2.9</td><td class="p-3 text-right font-mono tabular-nums">4</td><td class="p-3 text-right font-mono tabular-nums">73.1%</td></tr>
+            <tr><td class="p-3">内容时效性（Freshness）</td><td class="p-3 text-right font-mono tabular-nums">2.7</td><td class="p-3 text-right font-mono tabular-nums">4</td><td class="p-3 text-right font-mono tabular-nums">68.3%</td></tr>
+            <tr><td class="p-3">AI 引导文件（<code class="text-[#4be277]">llms.txt</code>）</td><td class="p-3 text-right font-mono tabular-nums">7.7</td><td class="p-3 text-right font-mono tabular-nums">12</td><td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">63.9%</td></tr>
+            <tr><td class="p-3">品牌实体信号（Brand &amp; Entity）</td><td class="p-3 text-right font-mono tabular-nums">5</td><td class="p-3 text-right font-mono tabular-nums">8</td><td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">62.8%</td></tr>
+            <tr><td class="p-3">E-E-A-T 权威信任信号</td><td class="p-3 text-right font-mono tabular-nums">4.4</td><td class="p-3 text-right font-mono tabular-nums">8</td><td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">55.6%</td></tr>
+            <tr><td class="p-3">结构化数据（JSON-LD）</td><td class="p-3 text-right font-mono tabular-nums">5.7</td><td class="p-3 text-right font-mono tabular-nums">14</td><td class="p-3 text-right font-mono tabular-nums text-[#f87171]">40.9%</td></tr>
+            <tr><td class="p-3">发现端点（<code class="text-[#4be277]">/ai/summary.json</code> 等）</td><td class="p-3 text-right font-mono tabular-nums">0.2</td><td class="p-3 text-right font-mono tabular-nums">6</td><td class="p-3 text-right font-mono tabular-nums text-[#f87171]">2.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="failures" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">4. 仓促上线 AI 站点的五大高频技术故障</h2>
+      <div class="overflow-x-auto my-4 rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">技术缺陷类型</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">命中数量</th>
+              <th scope="col" class="text-right p-3 font-semibold text-[#e2e2e6]">比例</th>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">典型站点与排查入口</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]"><code class="text-[#4be277]">/llms.txt</code> 返回 200 HTML 假回退</td>
+              <td class="p-3 text-right font-mono tabular-nums">32 中占 5 个</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">占返回 200 的 15.6%</td>
+              <td class="p-3 text-[#a1a1aa]"><code class="text-[#4be277]">poe.com</code>、<code class="text-[#4be277]">nano-banana.ai</code>、<code class="text-[#4be277]">nanobana.net</code>、<code class="text-[#4be277]">nanobananaprompt.org</code>、<code class="text-[#4be277]">nanabanana.pro</code>。可用 <a href="/zh/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt 检测器</a> 核验。</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">完全缺失 <code class="text-[#4be277]">llms.txt</code></td>
+              <td class="p-3 text-right font-mono tabular-nums">7 / 39</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f59e0b]">17.9%</td>
+              <td class="p-3 text-[#a1a1aa]">含 <code class="text-[#4be277]">blog.google</code> 与 <code class="text-[#4be277]">gemini.google</code>。</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">缺失应用 / 图像 JSON-LD</td>
+              <td class="p-3 text-right font-mono tabular-nums">22 / 39 全缺</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f87171]">56.4%</td>
+              <td class="p-3 text-[#a1a1aa]">仅 7 个（17.9%）含 <code class="text-[#4be277]">SoftwareApplication</code>、5 个（12.8%）含 <code class="text-[#4be277]">WebApplication</code>、7 个（17.9%）含 <code class="text-[#4be277]">ImageObject</code>（三者任一为 17 个 / 43.6%）。</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">CSR 空壳页 / 薄弱 SSR 内容</td>
+              <td class="p-3 text-right font-mono tabular-nums">1 CSR / 2 薄内容</td>
+              <td class="p-3 text-right font-mono tabular-nums text-[#f87171]">2.6% / 5.1%</td>
+              <td class="p-3 text-[#a1a1aa]"><code class="text-[#4be277]">aistudio.google.com</code>（SSR 仅 3 词）与 <code class="text-[#4be277]">poe.com</code>（134 词）。参见 <a href="/zh/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js GEO 指南</a>。</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]"><code class="text-[#4be277]">robots.txt</code> 拦截 AI 爬虫</td>
+              <td class="p-3 text-right font-mono tabular-nums">2 / 39</td>
+              <td class="p-3 text-right font-mono tabular-nums">5.1%（0 站封禁 GPTBot）</td>
+              <td class="p-3 text-[#a1a1aa]">39 站均有 <code class="text-[#4be277]">robots.txt</code>；仅 <code class="text-[#4be277]">poe.com</code> 与 <code class="text-[#4be277]">orcarouter.ai</code> 屏蔽部分 AI 爬虫。可用 <a href="/zh/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">Robots.txt AI 检测器</a> 自查。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-[#d4d4d8]">
+        在结构化数据覆盖率上，虽然 <code class="text-[#4be277]">Organization</code> 达到 <strong class="text-[#e2e2e6]">25 站（64.1%）</strong>、<code class="text-[#4be277]">FAQPage</code> 达到 <strong class="text-[#e2e2e6]">18 站（46.2%）</strong>，但作为生图站点最核心的 <code class="text-[#4be277]">ImageObject</code> 却只有 <strong class="text-[#e2e2e6]">7 站（17.9%）</strong>。
+      </p>
+
+      <h2 id="notable-sites" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">5. 代表性站点逐一拆解（83 分到 26 分及 WAF 拦截）</h2>
+      <div class="card p-6 sm:p-8 mb-6 space-y-4">
+        <div>
+          <h3 class="text-lg font-semibold text-[#4be277] mb-1">头部标杆：openrouter.ai (83)、higgsfield.ai (82)、dev.runwayml.com (82)、getimg.ai (82)、nano-banana.art (81)</h3>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            <code class="text-[#4be277]">openrouter.ai</code>（83 分）在 SSR HTML 中提供 3,641 词详尽模型说明，并同时配置有效 <code class="text-[#4be277]">llms.txt</code> 与 <code class="text-[#4be277]">SoftwareApplication</code> + <code class="text-[#4be277]">Offer</code> + <code class="text-[#4be277]">FAQPage</code>；<code class="text-[#4be277]">higgsfield.ai</code>（82 分）结构化数据拿到满分 14/14（含 <code class="text-[#4be277]">ImageObject</code> 与 <code class="text-[#4be277]">HowTo</code>）；<code class="text-[#4be277]">dev.runwayml.com</code>（82 分）是极少数发现端点非零的页面；第三方独立站第一名 <code class="text-[#4be277]">nano-banana.art</code>（81 分）凭借 <code class="text-[#4be277]">WebApplication</code> + <code class="text-[#4be277]">FAQPage</code> + <code class="text-[#4be277]">HowTo</code> 同样拿下 14/14 结构化数据。
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-[#f59e0b] mb-1">Google 官方站点群：antigravity.google (73)、blog.google (63)、gemini.google (61)、deepmind.google (56)、aistudio.google.com (35)</h3>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            <code class="text-[#4be277]">blog.google</code>（63 分）自带 <code class="text-[#4be277]">ImageObject</code>、<code class="text-[#4be277]">NewsArticle</code> 与 <code class="text-[#4be277]">VideoObject</code>，但因缺少 <code class="text-[#4be277]">llms.txt</code> 在 AI Guidance 维度得 <strong class="text-[#f59e0b]">0/12</strong>；<code class="text-[#4be277]">deepmind.google</code>（56 分）虽有有效的 <code class="text-[#4be277]">llms.txt</code>，却在结构化数据（0/14）和 Meta/Social（0/10）双双挂零；而 <code class="text-[#4be277]">aistudio.google.com</code>（35 分）则是典型的客户端渲染空壳，纯静态爬虫抓到的 SSR 正文只有 <strong class="text-[#f87171]">3 个词</strong>。
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-[#f87171] mb-1">垫底与不可达站点：poe.com (26)、4 个 WAF 403、1 个 HTTP 503</h3>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            <code class="text-[#4be277]">poe.com</code>（26 分）同时踩中薄弱 SSR（134 词）、拦截部分 AI 爬虫及 <code class="text-[#4be277]">/llms.txt</code> HTML 假回退。此外 <code class="text-[#4be277]">pollo.ai</code>、<code class="text-[#4be277]">ideogram.ai</code>、<code class="text-[#4be277]">civitai.com</code> 与 <code class="text-[#4be277]">toolify.ai</code> 返回 HTTP 403 WAF 拦截，<code class="text-[#4be277]">nanobanana.org</code> 返回 HTTP 503。如果你的生产站开启了 Cloudflare 防护，推荐使用 <a href="/zh/blog/geoscore-chrome-extension-launch/" class="text-[#4be277] hover:underline">GeoScore Chrome MV3 扩展</a> 直接在浏览器真实 DOM 侧边栏完成体检。
+          </p>
+        </div>
+      </div>
+
+      <h2 id="provenance-svg" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">6. 进阶实战：C2PA/SynthID 溯源保留与分层可编辑 SVG 检索</h2>
+      <div class="card p-6 sm:p-8 mb-6 space-y-5">
+        <p class="text-[#d4d4d8] text-sm leading-relaxed mb-0">
+          对于 AI 生图产品与技术内容站而言，拿到 70+ 基础分只是起点。在多模态检索管线中，决定“AI 生成图不被误伤降权”与“技术图解无需 OCR 即可被大模型准确引用”的两项核心工程实践，我们在英文深度指南 <a href="/blog/multimodal-geo-2026/" class="text-[#4be277] hover:underline">Multimodal GEO 2026</a> 中给出了完整源码，这里提炼最关键的中文工程要点：
+        </p>
+
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#4be277] mb-2 mt-0">要点 A：为什么 sharp 与 CDN 会洗掉 C2PA 与 SynthID 溯源？</h3>
+          <ul class="text-sm text-[#d4d4d8] space-y-2 list-disc list-inside mb-0">
+            <li><strong class="text-[#e2e2e6]">C2PA JUMBF 清单在重编码中被剥离：</strong>C2PA Content Credentials 存放在 JPEG <code class="text-[#4be277]">APP11</code>、PNG <code class="text-[#4be277]">caBX</code>、WebP RIFF <code class="text-[#4be277]">C2PA</code> 块或 AVIF/HEIF/MP4 的 ISOBMFF C2PA <code class="text-[#4be277]">uuid</code> 盒子中。Node.js 的 <code class="text-[#4be277]">sharp</code>/libvips 即使开启 <code class="text-[#4be277]">.keepMetadata()</code> 或 <code class="text-[#4be277]">.withMetadata()</code> 也仅保留 EXIF/ICC/XMP/IPTC，仍会丢弃 JUMBF/<code class="text-[#4be277]">APP11</code> 且重编码会破坏硬绑定哈希（派生图须用 <code class="text-[#4be277]">c2patool</code>/<code class="text-[#4be277]">c2pa-node</code> 重签）；CDN 自动转码 WebP/AVIF（如 Polish / <code class="text-[#4be277]">f_auto</code>）默认同样会丢弃 C2PA，除非显式开启如 Cloudflare Images 提供的 Content Credentials 保留选项。</li>
+            <li><strong class="text-[#e2e2e6]">SynthID 像素水印在激进降采样下衰减：</strong>Google SynthID 嵌入在像素与频域空间，虽能抗轻度压缩，但把大图激进缩放到低质量小图或多次有损转码会显著降低水印检测置信度。</li>
+            <li><strong class="text-[#e2e2e6]">正确工程落地方案：</strong>将未转码的签名原图保留在独立路径（供 <code class="text-[#4be277]">ImageObject.contentUrl</code> 指向），响应式缩略图保持 <code class="text-[#4be277]">quality &gt;= 82</code> 并保留元数据；同时在页面 JSON-LD 中为 <code class="text-[#4be277]">ImageObject</code> 补充 IPTC <code class="text-[#4be277]">digitalSourceType</code>（例如 <code class="text-[#4be277] break-all">http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia</code>），让纯文本爬虫无需解码二进制盒子也能读取生成式媒体声明。</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#4be277] mb-2 mt-0">要点 B：分层可编辑 SVG vs. 扁平光栅 PNG 检索差异</h3>
+          <ul class="text-sm text-[#d4d4d8] space-y-2 list-disc list-inside mb-0">
+            <li><strong class="text-[#e2e2e6]">内联分层 SVG 直接暴露 DOM 语义：</strong>使用 <code class="text-[#4be277]">role="img"</code> 搭配 <code class="text-[#4be277]">aria-labelledby</code> 关联 <code class="text-[#4be277]">&lt;title&gt;</code> 与 <code class="text-[#4be277]">&lt;desc&gt;</code>，并用原生 <code class="text-[#4be277]">&lt;text&gt;</code> 节点（切勿转为曲线路径）与分组 <code class="text-[#4be277]">&lt;g&gt;</code> 图层绘制图表文字。LLM 爬虫可直接按 XML 读取精确数值与关系，无需高成本且易产生识别幻觉的视觉 OCR。</li>
+            <li><strong class="text-[#e2e2e6]">内联 SVG 与外链 SVG 的取舍：</strong>独特架构图推荐内联 <code class="text-[#4be277]">&lt;svg&gt;</code> 以获得最佳 SSR DOM 可索引性（若处理外部 SVG 须清洗脚本以防 XSS/CSP 风险）；重复图标或 <a href="/zh/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-[#4be277] hover:underline">实时评分徽章</a> 使用 <code class="text-[#4be277]">&lt;img src="..."&gt;</code> 享受 CDN 缓存；<strong class="text-[#f87171]">严禁</strong>将动辄数百 KB 的 Base64 数据块内嵌进 HTML，避免挤占爬虫抓取预算。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="remediation" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">7. 上线自检清单与立即修复入口</h2>
+      <div class="card p-6 sm:p-8 mb-6 border-[#3d4a3d]">
+        <ol class="space-y-3 text-sm text-[#d4d4d8] list-decimal list-inside mb-6">
+          <li><strong class="text-[#e2e2e6]">核验 <code class="text-[#4be277]">/llms.txt</code> 的 MIME 与真实正文：</strong>确保返回纯文本 Markdown 而不是 SPA 首页 HTML；参考 <a href="/zh/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js</a>、<a href="/zh/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify</a> 与 <a href="/zh/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress</a> 中文部署指南。</li>
+          <li><strong class="text-[#e2e2e6]">补齐 <code class="text-[#4be277]">SoftwareApplication</code> / <code class="text-[#4be277]">ImageObject</code> 与发现端点：</strong>新增 <code class="text-[#4be277]">/ai/summary.json</code> 与 <code class="text-[#4be277]">/ai/faq.json</code>，立刻甩开同赛道 92.3%（39 个已评分站点中有 36 个停留在 0 分，仅 <code class="text-[#4be277]">runwayml.com</code>、<code class="text-[#4be277]">pika.art</code> 与 <code class="text-[#4be277]">nanobananaprompt.org</code> 3 站拿到 2/6）的竞品，并参考 <a href="/zh/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-[#4be277] hover:underline">国内企业 GEO 实战指南</a> 适配国产引擎。</li>
+        </ol>
+
+        <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730] mb-5">
+          <p class="text-xs font-mono text-[#a1a1aa] mb-2">使用 CLI 或 MCP Server 在本地零成本复现同款审计：</p>
+          <pre class="text-xs font-mono text-[#4be277] overflow-x-auto mb-0"><code>npx geoscore https://your-site.com
+npx -y geoscore-mcp</code></pre>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/zh/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+            立即免费在线体检 &rarr;
+          </a>
+          <a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener noreferrer" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-medium text-sm text-[#e2e2e6] bg-[#1a1c1f] hover:bg-[#282a2d] border border-[#222730] hover:border-[#3d4a3d]">
+            安装 Chrome 扩展
+          </a>
+          <a href="/zh/fixpack/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-medium text-sm text-[#e2e2e6] bg-[#1a1c1f] hover:bg-[#282a2d] border border-[#222730] hover:border-[#3d4a3d]">
+            获取 $49 人工修复包
+          </a>
+          <a href="/zh/pricing/" class="text-sm text-[#4be277] hover:underline ml-1">查看 Pro 方案</a>
+        </div>
+      </div>
+
+      <h2 id="faq" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">常见问题</h2>
+      <div class="space-y-4 mb-10">
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">本次 Nano Banana 3 生态 GEO 基准测试共审计了多少个站点？整体得分如何？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">我们在 2026-12-09 共筛选并去重扫描了 44 个候选域名（24 个官方与生态平台、20 个第三方独立站）。其中 39 个站点返回可评分的 HTTP 200 HTML（中位数 67、均值 64.4、最低 26、最高 83），另有 5 个站点不可达（4 个 HTTP 403 WAF 拦截、1 个 HTTP 503）。</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">为什么 Google AI Studio 仅得 35 分，而 OpenRouter 与独立站能达到 80 分以上？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0"><code class="text-[#4be277]">aistudio.google.com</code> 返回的是纯客户端渲染（CSR）空壳页面，原始 SSR HTML 仅包含 3 个可见词且零 JSON-LD 结构化数据，内容质量得 0/12、引文就绪度得 0/8。相反，OpenRouter（83 分）将 3,641 词完整服务端文案与有效 <code class="text-[#4be277]">llms.txt</code>、<code class="text-[#4be277]">SoftwareApplication</code>、<code class="text-[#4be277]">Organization</code> 和 <code class="text-[#4be277]">FAQPage</code> JSON-LD 结合，从而稳居榜首。</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">什么是 llms.txt 返回 200 HTML 假阳性回退？本次实测中有多少站点踩坑？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">当 SPA 路由把未命中的 <code class="text-[#4be277]">/llms.txt</code> 请求重写并返回站点 <code class="text-[#4be277]">index.html</code> 外壳时，状态码仍是 HTTP 200，但内容并非纯文本 Markdown。本次 39 个可评分站点中，32 个（82.1%）返回 HTTP 200，但其中 5 个属于 HTML 假阳性回退，实际有效的非 HTML <code class="text-[#4be277]">llms.txt</code> 为 27 个（69.2%）。</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">为什么必须同时关注 C2PA/SynthID 溯源保留与分层可编辑 SVG？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0"><code class="text-[#4be277]">sharp</code>/libvips 即使开启 <code class="text-[#4be277]">keepMetadata()</code> 或 <code class="text-[#4be277]">withMetadata()</code> 也仅保留 EXIF/ICC/XMP/IPTC，仍会丢弃 C2PA 的 JUMBF/<code class="text-[#4be277]">APP11</code> 清单，且任何重编码都会破坏硬绑定哈希（派生图需用 <code class="text-[#4be277]">c2patool</code>/<code class="text-[#4be277]">c2pa-node</code> 重签）；CDN 自动转码默认也会剥离 C2PA（除非显式开启溯源透传），过度有损降采样则会削弱 Google SynthID 水印；而分层可编辑 SVG 将 <code class="text-[#4be277]">&lt;title&gt;</code>、<code class="text-[#4be277]">&lt;desc&gt;</code> 与 <code class="text-[#4be277]">&lt;text&gt;</code> 节点直接暴露在 HTML DOM 中，无需视觉 OCR 即可被大模型确定性提取。</p>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">静态 GEO 审计能否直接观测 ChatGPT、Perplexity 或 Gemini 的真实引文占比？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">不能。GeoScore 静态技术审计测量的是爬虫可抓取性、<code class="text-[#4be277]">llms.txt</code> 引导、JSON-LD 结构化数据、元信息与 SSR HTML 内容质量，无法直接观测线上大模型的实时引文占比或因果引文效应。</p>
+        </div>
+      </div>
+
+      <div class="card p-6 sm:p-8 mb-6">
+        <h2 class="text-xl font-bold mb-3 text-[#e2e2e6]">延伸阅读与诊断工具</h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><a href="/zh/tools/ai-readiness-score/" class="text-[#4be277] hover:underline">AI 搜索就绪度在线评分工具</a> — 一键跑完 11 维 85 项检查</li>
+          <li><a href="/blog/multimodal-geo-2026/" class="text-[#4be277] hover:underline">Multimodal GEO 2026（英文原版深度指南）</a> — C2PA/SynthID 与分层 SVG 源码模板</li>
+          <li><a href="/zh/report/demo/" class="text-[#4be277] hover:underline">查看中文示例审计报告</a> — 了解完整 11 维雷达图与修复导出</li>
+          <li><a href="/zh/blog/geoscore-update-multi-page-security/" class="text-[#4be277] hover:underline">GeoScore 多页面扫描与 CJK 中文支持升级说明</a></li>
+          <li><a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">English Version: Nano Banana 3 GEO Benchmark</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+</LayoutZh>

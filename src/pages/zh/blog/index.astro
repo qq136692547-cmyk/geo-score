@@ -3,6 +3,14 @@ import LayoutZh from '../../../layouts/LayoutZh.astro';
 
 const posts = [
   {
+    zhUrl: '/zh/blog/nano-banana-3-geo-benchmark/',
+    category: 'analysis',
+    tag: '基准测试 · 12 分钟',
+    date: '2026-12-09',
+    title: 'Nano Banana 3 生态 GEO 基准测试：44 个官方与独立发版站点实测拆解',
+    excerpt: '实测 44 个去重 Nano Banana 3 站点（39 个可评分，中位数 67、均值 64.4，5 个不可达）：拆解 llms.txt 200 HTML 假阳性回退、CSR 空壳、ImageObject 缺口及 C2PA/SynthID 与分层 SVG 实战。'
+  },
+  {
     zhUrl: '/zh/blog/geoscore-chrome-extension-launch/',
     category: 'releases',
     tag: '发布 · 8 分钟',
@@ -35,9 +43,10 @@ const posts = [
     <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#222730]">
       <h1 class="font-[family-name:var(--font-display)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">GEO 指南与文章</h1>
       <div class="flex flex-wrap items-center gap-2" id="category-filters" role="group" aria-label="按分类筛选文章">
-        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">全部 (4)</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">全部 (5)</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="releases" type="button">版本发布</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="playbooks" type="button">实战指南</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="analysis" type="button">数据分析</button>
       </div>
     </section>
 

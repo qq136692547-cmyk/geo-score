@@ -1,0 +1,4558 @@
+{
+  "meta": {
+    "date": "2026-12-09",
+    "generatedAt": "2026-12-09T12:48:59.500Z",
+    "elapsedMs": 33291,
+    "engine": "GeoScore src/lib/node-scanner.js (11 dimensions, 85 checks)",
+    "scopeNote": "Static technical GEO audit measuring crawlability, AI guidance, structured data, metadata, and SSR HTML signals. Does not measure live ChatGPT/Perplexity/Gemini citation share or causal citation lift.",
+    "discoveryCriteria": {
+      "date": "2026-12-09",
+      "deduplicationRule": "Strict registrable host (eTLD+1) deduplication: at most 1 canonical URL per registrable domain (including multi-label public suffixes such as .co.uk and .org.uk, and at most 1 google.com surface while keeping distinct .google domains such as blog.google, deepmind.google, gemini.google, and antigravity.google separate).",
+      "queries": [
+        "\"nano banana 3\" site:blog.google OR site:deepmind.google OR site:ai.google.dev OR site:gemini.google.com",
+        "\"nano banana\" gemini image site:fal.ai OR site:replicate.com OR site:krea.ai OR site:higgsfield.ai OR site:freepik.com",
+        "\"nano banana\" gemini image site:openart.ai OR site:pollo.ai OR site:leonardo.ai OR site:ideogram.ai OR site:runwayml.com OR site:poe.com",
+        "\"nano banana 3\" wavespeed OR kie.ai OR aimlapi OR openrouter OR together.ai OR recraft OR bria",
+        "\"nano banana\" image generator site:fotor.com OR site:lovart.ai OR site:imagine.art OR site:easeus.com OR site:vidnoz.com OR site:myedit.online OR site:artguru.ai",
+        "\"nano banana\" site:leonardo.ai OR site:together.ai OR site:seaart.ai OR site:nightcafe.studio OR site:getimg.ai OR site:pika.art OR site:artlist.io",
+        "\"nano banana 3\" ai generator OR online OR app",
+        "\"nano banana 3\" free online image generator -site:google.com -site:deepmind.google -site:blog.google",
+        "\"nano-banana\" OR \"nanobanana\" ai image generator site:.ai OR site:.io OR site:.app OR site:.com -site:google.com",
+        "\"nano banana\" \"prompt\" OR \"prompts\" site:.ai OR site:.app OR site:.org OR site:.net -site:google.com",
+        "\"nanobanana3\" OR \"nanobanana.ai\" OR \"nanobanana.pro\" OR \"nanobanana.co\" OR \"nanobanana.art\" OR \"nanobanana.dev\"",
+        "site:theresanaiforthat.com OR site:futurepedia.io OR site:toolify.ai \"nano banana\""
+      ],
+      "inclusionRules": [
+        "Live HTTP/HTTPS landing, model card, API guide, or generator/prompt page specifically covering Nano Banana 3 or the Google Nano Banana Gemini image ecosystem as of 2026-12-09.",
+        "Non-parked domain verified via search discovery and HTTP probe.",
+        "Unique registrable domain (eTLD+1) across the entire 30-50 candidate cohort."
+      ],
+      "exclusionRules": [
+        "Social media profiles, forum/community threads, and news roundups without an interactive tool, API endpoint, model card, or prompt hub.",
+        "Raw GitHub repository URLs without a dedicated product landing domain.",
+        "Duplicate subdomains, localized mirrors, or secondary paths under an already-included registrable domain."
+      ],
+      "strataDefinition": {
+        "official_ecosystem": "Official Google/DeepMind Nano Banana 3 properties and major AI model API/creative platforms integrating Nano Banana / Gemini image generation.",
+        "third_party_indie": "Independent third-party Nano Banana 3 wrappers, online image generators, prompt libraries, workflow guides, and AI tool directories."
+      }
+    }
+  },
+  "summary": {
+    "totalCandidates": 44,
+    "scoredCount": 39,
+    "unreachableCount": 5,
+    "wafBlockedCount": 4,
+    "networkErrorCount": 1,
+    "medianScore": 67,
+    "meanScore": 64.4,
+    "minScore": 26,
+    "maxScore": 83,
+    "bands": {
+      "critical_0_35": 2,
+      "basic_36_67": 18,
+      "good_68_85": 19,
+      "excellent_86_100": 0
+    },
+    "cohortBreakdown": {
+      "official_ecosystem": {
+        "candidates": 24,
+        "scored": 21,
+        "unreachable": 3,
+        "wafBlocked": 3,
+        "networkError": 0,
+        "medianScore": 70,
+        "meanScore": 68,
+        "minScore": 26,
+        "maxScore": 83
+      },
+      "third_party_indie": {
+        "candidates": 20,
+        "scored": 18,
+        "unreachable": 2,
+        "wafBlocked": 1,
+        "networkError": 1,
+        "medianScore": 59,
+        "meanScore": 60.1,
+        "minScore": 38,
+        "maxScore": 81
+      }
+    },
+    "csrEmptyShellCount": 1,
+    "csrEmptyShellRatePct": 2.6,
+    "thinContentCount": 2,
+    "thinContentRatePct": 5.1,
+    "hasRobotsTxtCount": 39,
+    "noRobotsTxtCount": 0,
+    "robotsBlocksAnyAiCount": 2,
+    "robotsBlocksAnyAiRateOfScoredPct": 5.1,
+    "robotsBlocksAnyAiRateOfRobotsPct": 5.1,
+    "robotsBlocksGptbotCount": 0,
+    "hasLlmsTxtCount": 32,
+    "llmsTxtAdoptionPct": 82.1,
+    "llmsTxtHtmlFallbackCount": 5,
+    "validLlmsTxtCount": 27,
+    "validLlmsTxtAdoptionPct": 69.2,
+    "schemaCoverage": {
+      "softwareApplicationCount": 7,
+      "softwareApplicationPct": 17.9,
+      "webApplicationCount": 5,
+      "webApplicationPct": 12.8,
+      "imageObjectCount": 7,
+      "imageObjectPct": 17.9,
+      "anyAppOrImageCount": 17,
+      "anyAppOrImagePct": 43.6,
+      "organizationCount": 25,
+      "organizationPct": 64.1,
+      "faqPageCount": 18,
+      "faqPagePct": 46.2
+    },
+    "dimensionMeans": {
+      "aiCrawlability": {
+        "meanScore": 11.7,
+        "maxScore": 12,
+        "meanPercentage": 97.2
+      },
+      "aiGuidance": {
+        "meanScore": 7.7,
+        "maxScore": 12,
+        "meanPercentage": 63.9
+      },
+      "structuredData": {
+        "meanScore": 5.7,
+        "maxScore": 14,
+        "meanPercentage": 40.9
+      },
+      "metaSocial": {
+        "meanScore": 8.8,
+        "maxScore": 10,
+        "meanPercentage": 88.2
+      },
+      "contentQuality": {
+        "meanScore": 9.8,
+        "maxScore": 12,
+        "meanPercentage": 81.9
+      },
+      "eeat": {
+        "meanScore": 4.4,
+        "maxScore": 8,
+        "meanPercentage": 55.6
+      },
+      "brandEntity": {
+        "meanScore": 5,
+        "maxScore": 8,
+        "meanPercentage": 62.8
+      },
+      "citationReadiness": {
+        "meanScore": 7.7,
+        "maxScore": 8,
+        "meanPercentage": 96.2
+      },
+      "discoveryEndpoints": {
+        "meanScore": 0.2,
+        "maxScore": 6,
+        "meanPercentage": 2.5
+      },
+      "agentFriendliness": {
+        "meanScore": 2.9,
+        "maxScore": 4,
+        "meanPercentage": 73.1
+      },
+      "freshness": {
+        "meanScore": 2.7,
+        "maxScore": 4,
+        "meanPercentage": 68.3
+      }
+    }
+  },
+  "sites": [
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "finalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "registrableDomain": "blog.google",
+      "stratum": "official_ecosystem",
+      "label": "Google Keyword Blog (Nano Banana 3)",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 63,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 2056,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": false,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": true,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "ImageObject",
+        "NewsArticle",
+        "Organization",
+        "Person",
+        "SpeakableSpecification",
+        "VideoObject"
+      ],
+      "negativeSignalIds": [
+        "popups"
+      ],
+      "deductionTotal": 3,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 2918
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+      "finalUrl": "https://deepmind.google/models/model-cards/nano-banana-3/",
+      "registrableDomain": "deepmind.google",
+      "stratum": "official_ecosystem",
+      "label": "Google DeepMind Model Card",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 56,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 2258,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 0,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 0
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3095
+    },
+    {
+      "url": "https://aistudio.google.com/models/nano-banana",
+      "finalUrl": "https://aistudio.google.com/models/nano-banana",
+      "registrableDomain": "google.com",
+      "stratum": "official_ecosystem",
+      "label": "Google AI Studio",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 35,
+      "level": "Critical",
+      "band": "0-35",
+      "wordCount": 3,
+      "thinContent": true,
+      "csrEmptyShell": true,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "thin-content",
+        "missing-author"
+      ],
+      "deductionTotal": 6,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 11,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 92
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 6,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 60
+        },
+        "contentQuality": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 0,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 0
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 8194
+    },
+    {
+      "url": "https://gemini.google/overview/image-generation/",
+      "finalUrl": "https://gemini.google/overview/image-generation/",
+      "registrableDomain": "gemini.google",
+      "stratum": "official_ecosystem",
+      "label": "Google Gemini Image Generation",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 61,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 1484,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": false,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "FAQPage",
+        "Organization",
+        "Question"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 8,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 80
+        },
+        "contentQuality": {
+          "score": 8,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 67
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 1.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 38
+        }
+      },
+      "elapsedMs": 2939
+    },
+    {
+      "url": "https://antigravity.google/blog/nano-banana-3/",
+      "finalUrl": "https://antigravity.google/blog/nano-banana-3/",
+      "registrableDomain": "antigravity.google",
+      "stratum": "official_ecosystem",
+      "label": "Google Antigravity Blog",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 73,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 786,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "BlogPosting",
+        "Organization"
+      ],
+      "negativeSignalIds": [
+        "excessive-cta"
+      ],
+      "deductionTotal": 3,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 11,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 92
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 8,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 67
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 2435
+    },
+    {
+      "url": "https://fal.ai/models/google/nano-banana-3",
+      "finalUrl": "https://fal.ai/models/google/nano-banana-3",
+      "registrableDomain": "fal.ai",
+      "stratum": "official_ecosystem",
+      "label": "fal.ai",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 69,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 735,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "Organization",
+        "PostalAddress",
+        "WebAPI"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 3,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 21
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 2273
+    },
+    {
+      "url": "https://replicate.com/google/nano-banana-3",
+      "finalUrl": "https://replicate.com/google/nano-banana-3",
+      "registrableDomain": "replicate.com",
+      "stratum": "official_ecosystem",
+      "label": "Replicate",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 60,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 412,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 6,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 60
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 2933
+    },
+    {
+      "url": "https://www.krea.ai/models/nano-banana-3",
+      "finalUrl": "https://www.krea.ai/models/nano-banana-3",
+      "registrableDomain": "krea.ai",
+      "stratum": "official_ecosystem",
+      "label": "Krea AI",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 69,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 2629,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": true,
+      "hasWebApplication": false,
+      "hasImageObject": true,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "Offer",
+        "Organization",
+        "SoftwareApplication",
+        "WebPage",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 11,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 92
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 8,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 80
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3400
+    },
+    {
+      "url": "https://higgsfield.ai/nano-banana-3",
+      "finalUrl": "https://higgsfield.ai/nano-banana/3",
+      "registrableDomain": "higgsfield.ai",
+      "stratum": "official_ecosystem",
+      "label": "Higgsfield AI",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 82,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 1351,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": true,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "HowToStep",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "Question",
+        "WebPage"
+      ],
+      "negativeSignalIds": [],
+      "deductionTotal": 0,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 11,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 92
+        },
+        "structuredData": {
+          "score": 14,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 100
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3112
+    },
+    {
+      "url": "https://www.pixelcut.ai/ai-image-generator/models/nano-banana-3",
+      "finalUrl": "https://www.pixelcut.ai/ai-image-generator/models/nano-banana-3",
+      "registrableDomain": "pixelcut.ai",
+      "stratum": "official_ecosystem",
+      "label": "Pixelcut",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 73,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 1787,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": true,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "HowToDirection",
+        "HowToStep",
+        "ListItem",
+        "Question",
+        "WebApplication",
+        "WebPage",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 2,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 5,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 36
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 7313
+    },
+    {
+      "url": "https://kie.ai/nano-banana-3",
+      "finalUrl": "https://kie.ai/nano-banana-3",
+      "registrableDomain": "kie.ai",
+      "stratum": "official_ecosystem",
+      "label": "Kie.ai",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 79,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 3106,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": true,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "AggregateRating",
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "HowToStep",
+        "ListItem",
+        "Offer",
+        "Organization",
+        "Question",
+        "SoftwareApplication",
+        "SoftwareSourceCode",
+        "WebAPI"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 2,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 9,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 75
+        },
+        "structuredData": {
+          "score": 11,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 79
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 7,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 88
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3496
+    },
+    {
+      "url": "https://wavespeed.ai/models/google/nano-banana-3/edit",
+      "finalUrl": "https://wavespeed.ai/models/google/nano-banana-3/edit",
+      "registrableDomain": "wavespeed.ai",
+      "stratum": "official_ecosystem",
+      "label": "WaveSpeed AI",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 80,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 3056,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "Brand",
+        "BreadcrumbList",
+        "ContactPoint",
+        "EntryPoint",
+        "FAQPage",
+        "ListItem",
+        "Offer",
+        "Organization",
+        "Product",
+        "Question",
+        "SearchAction",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 1731
+    },
+    {
+      "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+      "finalUrl": "https://openrouter.ai/google/gemini-nano-banana-3",
+      "registrableDomain": "openrouter.ai",
+      "stratum": "official_ecosystem",
+      "label": "OpenRouter",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 83,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 3641,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": true,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "BreadcrumbList",
+        "ContactPoint",
+        "FAQPage",
+        "ListItem",
+        "Offer",
+        "Organization",
+        "PostalAddress",
+        "Question",
+        "SoftwareApplication",
+        "UnitPriceSpecification",
+        "WebSite"
+      ],
+      "negativeSignalIds": [],
+      "deductionTotal": 0,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 2264
+    },
+    {
+      "url": "https://vercel.com/ai-gateway/models/google/gemini-nano-banana-3",
+      "finalUrl": "https://vercel.com/ai-gateway/models/google/gemini-nano-banana-3",
+      "registrableDomain": "vercel.com",
+      "stratum": "official_ecosystem",
+      "label": "Vercel AI Gateway",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 74,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 2057,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": true,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Offer",
+        "Organization",
+        "SoftwareApplication",
+        "UnitPriceSpecification"
+      ],
+      "negativeSignalIds": [
+        "popups",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 4196
+    },
+    {
+      "url": "https://picsart.com/api-platform/models/gemini-nano-banana-3/playground",
+      "finalUrl": "https://picsart.com/api-platform/models/gemini-nano-banana-3",
+      "registrableDomain": "picsart.com",
+      "stratum": "official_ecosystem",
+      "label": "Picsart API Playground",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 69,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 2812,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": true,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Offer",
+        "Organization",
+        "SoftwareApplication",
+        "UnitPriceSpecification"
+      ],
+      "negativeSignalIds": [
+        "keyword-stuffing"
+      ],
+      "deductionTotal": 2,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 3,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 21
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 4008
+    },
+    {
+      "url": "https://www.recraft.ai/ai-models/nano-banana",
+      "finalUrl": "https://www.recraft.ai/ai-models/nano-banana",
+      "registrableDomain": "recraft.ai",
+      "stratum": "official_ecosystem",
+      "label": "Recraft",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 65,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 5829,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 3,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 3,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 21
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 2113
+    },
+    {
+      "url": "https://openart.ai/blog/nano-banana-2-1-overview",
+      "finalUrl": "https://openart.ai/blog/nano-banana-2-1-overview/",
+      "registrableDomain": "openart.ai",
+      "stratum": "official_ecosystem",
+      "label": "OpenArt",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 78,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 3068,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": true,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList",
+        "FAQPage",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Question",
+        "Thing",
+        "WebPage",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "broken-links"
+      ],
+      "deductionTotal": 2,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 11,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 92
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 8,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 80
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 2989
+    },
+    {
+      "url": "https://dev.runwayml.com/learn/nano-banana-2-api",
+      "finalUrl": "https://dev.runwayml.com/learn/nano-banana-2-api",
+      "registrableDomain": "runwayml.com",
+      "stratum": "official_ecosystem",
+      "label": "Runway Developer Docs",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 82,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 4439,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Question"
+      ],
+      "negativeSignalIds": [],
+      "deductionTotal": 0,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 2,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 33
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 3278
+    },
+    {
+      "url": "https://poe.com/nano-banana-pro",
+      "finalUrl": "https://poe.com/Nano-Banana-Pro",
+      "registrableDomain": "poe.com",
+      "stratum": "official_ecosystem",
+      "label": "Poe",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 26,
+      "level": "Critical",
+      "band": "0-35",
+      "wordCount": 134,
+      "thinContent": true,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": true,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": true,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "thin-content",
+        "missing-author"
+      ],
+      "deductionTotal": 6,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 2,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 17
+        },
+        "aiGuidance": {
+          "score": 1,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 8
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 6,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 60
+        },
+        "contentQuality": {
+          "score": 6,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 50
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 1,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 25
+        },
+        "freshness": {
+          "score": 1.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 38
+        }
+      },
+      "elapsedMs": 3425
+    },
+    {
+      "url": "https://getimg.ai/models/gemini-image-nano-banana",
+      "finalUrl": "https://getimg.ai/models/gemini-image-nano-banana",
+      "registrableDomain": "getimg.ai",
+      "stratum": "official_ecosystem",
+      "label": "getimg.ai",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 82,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 3497,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": true,
+      "hasImageObject": true,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "FAQPage",
+        "ImageObject",
+        "Offer",
+        "Organization",
+        "Question",
+        "UnitPriceSpecification",
+        "WebApplication",
+        "WebPage",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 12,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 86
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 2152
+    },
+    {
+      "url": "https://pika.art/apps/nano-banana",
+      "finalUrl": "https://pika.art/apps/nano-banana",
+      "registrableDomain": "pika.art",
+      "stratum": "official_ecosystem",
+      "label": "Pika",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 70,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 616,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": true,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question",
+        "WebApplication"
+      ],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "popups",
+        "missing-author"
+      ],
+      "deductionTotal": 7,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 2,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 33
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 4031
+    },
+    {
+      "url": "https://pollo.ai/hub/how-to-use-nano-banana-in-chatgpt-and-claude",
+      "finalUrl": "https://pollo.ai/hub/how-to-use-nano-banana-in-chatgpt-and-claude",
+      "registrableDomain": "pollo.ai",
+      "stratum": "official_ecosystem",
+      "label": "Pollo AI",
+      "ok": false,
+      "reachability": "waf_blocked",
+      "httpStatus": 403,
+      "error": "HTTP 403 WAF/bot block",
+      "score": null,
+      "level": null,
+      "band": null,
+      "wordCount": null,
+      "thinContent": null,
+      "csrEmptyShell": null,
+      "hasRobotsTxt": null,
+      "robotsBlocksAnyAi": null,
+      "robotsBlocksGptbot": null,
+      "hasLlmsTxt": null,
+      "llmsTxtIsHtmlFallback": null,
+      "hasSoftwareApplication": null,
+      "hasWebApplication": null,
+      "hasImageObject": null,
+      "hasOrganization": null,
+      "hasFaqPage": null,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [],
+      "deductionTotal": null,
+      "piFlagCount": null,
+      "dimensions": null,
+      "elapsedMs": 592
+    },
+    {
+      "url": "https://ideogram.ai/create",
+      "finalUrl": "https://ideogram.ai/create",
+      "registrableDomain": "ideogram.ai",
+      "stratum": "official_ecosystem",
+      "label": "Ideogram",
+      "ok": false,
+      "reachability": "waf_blocked",
+      "httpStatus": 403,
+      "error": "HTTP 403 WAF/bot block",
+      "score": null,
+      "level": null,
+      "band": null,
+      "wordCount": null,
+      "thinContent": null,
+      "csrEmptyShell": null,
+      "hasRobotsTxt": null,
+      "robotsBlocksAnyAi": null,
+      "robotsBlocksGptbot": null,
+      "hasLlmsTxt": null,
+      "llmsTxtIsHtmlFallback": null,
+      "hasSoftwareApplication": null,
+      "hasWebApplication": null,
+      "hasImageObject": null,
+      "hasOrganization": null,
+      "hasFaqPage": null,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [],
+      "deductionTotal": null,
+      "piFlagCount": null,
+      "dimensions": null,
+      "elapsedMs": 407
+    },
+    {
+      "url": "https://civitai.com/ecosystems/nano-banana",
+      "finalUrl": "https://civitai.com/ecosystems/nano-banana",
+      "registrableDomain": "civitai.com",
+      "stratum": "official_ecosystem",
+      "label": "Civitai",
+      "ok": false,
+      "reachability": "waf_blocked",
+      "httpStatus": 403,
+      "error": "HTTP 403 WAF/bot block",
+      "score": null,
+      "level": null,
+      "band": null,
+      "wordCount": null,
+      "thinContent": null,
+      "csrEmptyShell": null,
+      "hasRobotsTxt": null,
+      "robotsBlocksAnyAi": null,
+      "robotsBlocksGptbot": null,
+      "hasLlmsTxt": null,
+      "llmsTxtIsHtmlFallback": null,
+      "hasSoftwareApplication": null,
+      "hasWebApplication": null,
+      "hasImageObject": null,
+      "hasOrganization": null,
+      "hasFaqPage": null,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [],
+      "deductionTotal": null,
+      "piFlagCount": null,
+      "dimensions": null,
+      "elapsedMs": 403
+    },
+    {
+      "url": "https://nanobanana.io/nano-banana-3",
+      "finalUrl": "https://nanobanana.io/nano-banana-3",
+      "registrableDomain": "nanobanana.io",
+      "stratum": "third_party_indie",
+      "label": "NanoBanana.io",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 52,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 1193,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 9,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 75
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 4,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 40
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3621
+    },
+    {
+      "url": "https://www.nano-banana-3.org/tools/free-image-generator",
+      "finalUrl": "https://www.nano-banana-3.org/tools/free-image-generator",
+      "registrableDomain": "nano-banana-3.org",
+      "stratum": "third_party_indie",
+      "label": "Nano-Banana-3.org",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 60,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 584,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "ContactPoint",
+        "FAQPage",
+        "Language",
+        "Organization",
+        "PostalAddress",
+        "Question",
+        "Service",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 1,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 8
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 1.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 38
+        }
+      },
+      "elapsedMs": 2733
+    },
+    {
+      "url": "https://pixeldojo.ai/guides/nano-banana-3-prompting-guide",
+      "finalUrl": "https://pixeldojo.ai/guides/nano-banana-3-prompting-guide",
+      "registrableDomain": "pixeldojo.ai",
+      "stratum": "third_party_indie",
+      "label": "PixelDojo",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 71,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 4168,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Question",
+        "TechArticle"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 11,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 92
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 2591
+    },
+    {
+      "url": "https://www.nano-banana.ai/ai_generator",
+      "finalUrl": "https://www.nano-banana.ai/ai_generator",
+      "registrableDomain": "nano-banana.ai",
+      "stratum": "third_party_indie",
+      "label": "Nano-Banana.ai",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 55,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 609,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": true,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": true,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "EntryPoint",
+        "ImageObject",
+        "Organization",
+        "SearchAction",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 1,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 8
+        },
+        "structuredData": {
+          "score": 3,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 21
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3011
+    },
+    {
+      "url": "https://banananano.ai/",
+      "finalUrl": "https://banananano.ai/",
+      "registrableDomain": "banananano.ai",
+      "stratum": "third_party_indie",
+      "label": "BananaNano.ai",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 38,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 1995,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": false,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "broken-links",
+        "missing-author"
+      ],
+      "deductionTotal": 3,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 2,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 20
+        },
+        "contentQuality": {
+          "score": 8,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 67
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3648
+    },
+    {
+      "url": "https://nanobanana.org/",
+      "finalUrl": "https://nanobanana.org/",
+      "registrableDomain": "nanobanana.org",
+      "stratum": "third_party_indie",
+      "label": "NanoBanana.org",
+      "ok": false,
+      "reachability": "network_error",
+      "httpStatus": 503,
+      "error": "HTTP 503",
+      "score": null,
+      "level": null,
+      "band": null,
+      "wordCount": null,
+      "thinContent": null,
+      "csrEmptyShell": null,
+      "hasRobotsTxt": null,
+      "robotsBlocksAnyAi": null,
+      "robotsBlocksGptbot": null,
+      "hasLlmsTxt": null,
+      "llmsTxtIsHtmlFallback": null,
+      "hasSoftwareApplication": null,
+      "hasWebApplication": null,
+      "hasImageObject": null,
+      "hasOrganization": null,
+      "hasFaqPage": null,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [],
+      "deductionTotal": null,
+      "piFlagCount": null,
+      "dimensions": null,
+      "elapsedMs": 673
+    },
+    {
+      "url": "https://nanobananana.com/",
+      "finalUrl": "https://nanobananana.com/",
+      "registrableDomain": "nanobananana.com",
+      "stratum": "third_party_indie",
+      "label": "NanoBananana.com",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 59,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 1053,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "excessive-cta"
+      ],
+      "deductionTotal": 3,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 6,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 50
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 3432
+    },
+    {
+      "url": "https://www.nanobananai.ai/blog/nano-banana-google-ai-studio",
+      "finalUrl": "https://www.nanobananai.ai/blog/nano-banana-google-ai-studio",
+      "registrableDomain": "nanobananai.ai",
+      "stratum": "third_party_indie",
+      "label": "NanoBananAI.ai",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 67,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 1062,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": false,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": true,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "BlogPosting",
+        "BreadcrumbList",
+        "FAQPage",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "Question",
+        "WebPage"
+      ],
+      "negativeSignalIds": [],
+      "deductionTotal": 0,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 3403
+    },
+    {
+      "url": "https://bananaprompts.org/",
+      "finalUrl": "https://bananaprompts.org/",
+      "registrableDomain": "bananaprompts.org",
+      "stratum": "third_party_indie",
+      "label": "BananaPrompts.org",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 47,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 963,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": false,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "keyword-stuffing",
+        "missing-author"
+      ],
+      "deductionTotal": 6,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 6055
+    },
+    {
+      "url": "https://www.nanobana.net/prompts",
+      "finalUrl": "https://www.nanobana.net/prompts",
+      "registrableDomain": "nanobana.net",
+      "stratum": "third_party_indie",
+      "label": "NanoBana.net",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 52,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 3162,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": true,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "Organization",
+        "SearchAction",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "keyword-stuffing",
+        "missing-author"
+      ],
+      "deductionTotal": 3,
+      "piFlagCount": 2,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 1,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 8
+        },
+        "structuredData": {
+          "score": 3,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 21
+        },
+        "metaSocial": {
+          "score": 8,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 80
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 1.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 38
+        }
+      },
+      "elapsedMs": 3439
+    },
+    {
+      "url": "https://nanobananaprompt.org/",
+      "finalUrl": "https://nanobananaprompt.org/",
+      "registrableDomain": "nanobananaprompt.org",
+      "stratum": "third_party_indie",
+      "label": "NanoBananaPrompt.org",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 57,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 3324,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": true,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "Organization",
+        "SearchAction",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "broken-links",
+        "keyword-stuffing",
+        "missing-author"
+      ],
+      "deductionTotal": 5,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 1,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 8
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 2,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 33
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 1.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 38
+        }
+      },
+      "elapsedMs": 2207
+    },
+    {
+      "url": "https://editee.app/nano-banana-prompts",
+      "finalUrl": "https://editee.app/nano-banana-prompts",
+      "registrableDomain": "editee.app",
+      "stratum": "third_party_indie",
+      "label": "Editee.app",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 54,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 380,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 3,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 21
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 2,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 17
+        },
+        "eeat": {
+          "score": 1,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 13
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 1434
+    },
+    {
+      "url": "https://www.nanobananapro.org/prompts",
+      "finalUrl": "https://www.nanobananapro.org/prompts",
+      "registrableDomain": "nanobananapro.org",
+      "stratum": "third_party_indie",
+      "label": "NanoBananaPro.org",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 50,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 521,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": false,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "structuredData": {
+          "score": 0,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 0
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 8,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 67
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 2882
+    },
+    {
+      "url": "https://www.orcarouter.ai/blog/nano-banana-3-editing-workflow",
+      "finalUrl": "https://www.orcarouter.ai/blog/nano-banana-3-editing-workflow",
+      "registrableDomain": "orcarouter.ai",
+      "stratum": "third_party_indie",
+      "label": "OrcaRouter.ai",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 72,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 2725,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": true,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": false,
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "Person"
+      ],
+      "negativeSignalIds": [],
+      "deductionTotal": 0,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 9,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 75
+        },
+        "aiGuidance": {
+          "score": 11,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 92
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 5,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 63
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 2227
+    },
+    {
+      "url": "https://fooocus.one/",
+      "finalUrl": "https://fooocus.one/",
+      "registrableDomain": "fooocus.one",
+      "stratum": "third_party_indie",
+      "label": "Fooocus.one",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 72,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 1376,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": true,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "FAQPage",
+        "Offer",
+        "Organization",
+        "Question",
+        "WebApplication",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 1909
+    },
+    {
+      "url": "https://bananai.io/",
+      "finalUrl": "https://bananai.io/",
+      "registrableDomain": "bananai.io",
+      "stratum": "third_party_indie",
+      "label": "BananAI.io",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 63,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 2525,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": false,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": false,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [
+        "excessive-cta",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 0,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 0
+        },
+        "structuredData": {
+          "score": 12,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 86
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 10,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 83
+        },
+        "eeat": {
+          "score": 5,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 63
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 2,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 50
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 4291
+    },
+    {
+      "url": "https://nanabanana.pro/nano-banana-3",
+      "finalUrl": "https://nanabanana.pro/nano-banana-3",
+      "registrableDomain": "nanabanana.pro",
+      "stratum": "third_party_indie",
+      "label": "NanaBanana.pro",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 59,
+      "level": "Basic",
+      "band": "36-67",
+      "wordCount": 2084,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": true,
+      "hasSoftwareApplication": true,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": false,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Question",
+        "SoftwareApplication",
+        "WebPage"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 2,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 1,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 8
+        },
+        "structuredData": {
+          "score": 6,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 43
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 3,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 38
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 2856
+    },
+    {
+      "url": "https://nanobananao.com/",
+      "finalUrl": "https://nanobananao.com/",
+      "registrableDomain": "nanobananao.com",
+      "stratum": "third_party_indie",
+      "label": "NanoBananaO.com",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 73,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 2871,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": true,
+      "hasWebApplication": false,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "FAQPage",
+        "Offer",
+        "Organization",
+        "Question",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "popups",
+        "missing-author"
+      ],
+      "deductionTotal": 4,
+      "piFlagCount": 1,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 9,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 64
+        },
+        "metaSocial": {
+          "score": 8,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 80
+        },
+        "contentQuality": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 6,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 75
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 3,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 75
+        },
+        "freshness": {
+          "score": 2.5,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 63
+        }
+      },
+      "elapsedMs": 1893
+    },
+    {
+      "url": "https://nano-banana.art/",
+      "finalUrl": "https://nano-banana.art/",
+      "registrableDomain": "nano-banana.art",
+      "stratum": "third_party_indie",
+      "label": "Nano-Banana.art",
+      "ok": true,
+      "reachability": "scored",
+      "httpStatus": 200,
+      "error": null,
+      "score": 81,
+      "level": "Good",
+      "band": "68-85",
+      "wordCount": 3403,
+      "thinContent": false,
+      "csrEmptyShell": false,
+      "hasRobotsTxt": true,
+      "robotsBlocksAnyAi": false,
+      "robotsBlocksGptbot": false,
+      "hasLlmsTxt": true,
+      "llmsTxtIsHtmlFallback": false,
+      "hasSoftwareApplication": false,
+      "hasWebApplication": true,
+      "hasImageObject": false,
+      "hasOrganization": true,
+      "hasFaqPage": true,
+      "jsonLdTypes": [
+        "Answer",
+        "FAQPage",
+        "HowTo",
+        "HowToStep",
+        "Organization",
+        "Question",
+        "WebApplication",
+        "WebPage",
+        "WebSite"
+      ],
+      "negativeSignalIds": [
+        "missing-author"
+      ],
+      "deductionTotal": 1,
+      "piFlagCount": 0,
+      "dimensions": {
+        "aiCrawlability": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "aiGuidance": {
+          "score": 12,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 100
+        },
+        "structuredData": {
+          "score": 14,
+          "maxScore": 14,
+          "weight": 14,
+          "percentage": 100
+        },
+        "metaSocial": {
+          "score": 10,
+          "maxScore": 10,
+          "weight": 10,
+          "percentage": 100
+        },
+        "contentQuality": {
+          "score": 8,
+          "maxScore": 12,
+          "weight": 12,
+          "percentage": 67
+        },
+        "eeat": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "brandEntity": {
+          "score": 4,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 50
+        },
+        "citationReadiness": {
+          "score": 8,
+          "maxScore": 8,
+          "weight": 8,
+          "percentage": 100
+        },
+        "discoveryEndpoints": {
+          "score": 0,
+          "maxScore": 6,
+          "weight": 6,
+          "percentage": 0
+        },
+        "agentFriendliness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        },
+        "freshness": {
+          "score": 4,
+          "maxScore": 4,
+          "weight": 4,
+          "percentage": 100
+        }
+      },
+      "elapsedMs": 2485
+    },
+    {
+      "url": "https://www.toolify.ai/tool/banana-ai",
+      "finalUrl": "https://www.toolify.ai/tool/banana-ai",
+      "registrableDomain": "toolify.ai",
+      "stratum": "third_party_indie",
+      "label": "Toolify.ai",
+      "ok": false,
+      "reachability": "waf_blocked",
+      "httpStatus": 403,
+      "error": "HTTP 403 WAF/bot block",
+      "score": null,
+      "level": null,
+      "band": null,
+      "wordCount": null,
+      "thinContent": null,
+      "csrEmptyShell": null,
+      "hasRobotsTxt": null,
+      "robotsBlocksAnyAi": null,
+      "robotsBlocksGptbot": null,
+      "hasLlmsTxt": null,
+      "llmsTxtIsHtmlFallback": null,
+      "hasSoftwareApplication": null,
+      "hasWebApplication": null,
+      "hasImageObject": null,
+      "hasOrganization": null,
+      "hasFaqPage": null,
+      "jsonLdTypes": [],
+      "negativeSignalIds": [],
+      "deductionTotal": null,
+      "piFlagCount": null,
+      "dimensions": null,
+      "elapsedMs": 992
+    }
+  ]
+}

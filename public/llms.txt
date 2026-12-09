@@ -30,7 +30,7 @@
 - [Why Doesn't ChatGPT Cite My Website?](https://geoscore.help/blog/why-doesnt-chatgpt-cite-my-website/): 7 common reasons your site is invisible to AI search engines and how to fix each one
 - [JSON-LD Structured Data for AI Search](https://geoscore.help/blog/json-ld-structured-data-ai-search/): Complete guide to schema markup that helps ChatGPT, Perplexity, and Claude cite your content
 - [E-E-A-T Signals for AI Search](https://geoscore.help/blog/eeat-signals-ai-search/): How to build trust signals that get your content cited by AI search engines
-- [Multimodal GEO 2026](https://geoscore.help/blog/multimodal-geo-2026/): Optimizing images, video, and audio for AI search — alt text, transcripts, and schema that get non-text content cited.
+- [Multimodal GEO 2026](https://geoscore.help/blog/multimodal-geo-2026/): Preserve C2PA Content Credentials and SynthID provenance across sharp and CDNs, ship layered accessible SVGs instead of opaque PNGs, and structure ImageObject, VideoObject, and PodcastEpisode schema.
 - [GEO Tracking Guide 2026](https://geoscore.help/blog/geo-tracking-ai-visibility/): How to monitor your AI search visibility — citation rate, mention frequency, and sentiment tracking.
 - [GEO Metrics That Matter 2026](https://geoscore.help/blog/geo-metrics-2026/): The 5 core GEO metrics — citation rate, mention frequency, sentiment accuracy, share of voice, and zero-click reach — with measurement methods and targets.
 - [GEO Citation Optimization 2026](https://geoscore.help/blog/geo-citation-optimization/): How to get cited by ChatGPT, Perplexity, and Google AI Overviews — the 5 pillars of citation optimization, common mistakes, and a 10-step actionable checklist.
@@ -38,6 +38,7 @@
 
 ## Case Studies
 
+- [Nano Banana 3 GEO Benchmark](https://geoscore.help/blog/nano-banana-3-geo-benchmark/): Static GEO audit of 44 Nano Banana 3 sites (39 scored, median 67, mean 64.4, 5 unreachable) exposing llms.txt HTML catch-alls, CSR shells, and ImageObject schema gaps
 - [I Audited 343 Websites for AI Search Visibility](https://geoscore.help/blog/auditing-343-websites/): What 2 months of building a GEO audit tool taught me about how AI engines pick winners
 
 ## Reference
@@ -47,6 +48,7 @@
 
 ## 中文版 (Chinese)
 
+- [Nano Banana 3 生态 GEO 基准测试（中文）](https://geoscore.help/zh/blog/nano-banana-3-geo-benchmark/): 44 个官方与独立站点实测拆解（39 个可评分，中位数 67、均值 64.4），含 llms.txt 回退陷阱、CSR 空壳与 C2PA/SynthID 及分层 SVG 实践
 - [GeoScore v1.9 发布日志（中文）](https://geoscore.help/zh/blog/geoscore-v1-9-live-badges-stack-detection/): 实时动态 SVG 评分徽章、技术栈自动识别、3 大平台中文指南与腾讯 WorkBuddy 国内企业专家团
 - [国内企业官网 GEO 引文实战指南（中文）](https://geoscore.help/zh/blog/enterprise-geo-china-kimi-doubao-metaso/): 面向 Kimi、豆包、秘塔的 11 维 85 项国内企业官网 GEO 优化全攻略
 - [GeoScore Chrome 扩展发布公告（中文）](https://geoscore.help/zh/blog/geoscore-chrome-extension-launch/): 突破 WAF 限制、支持 Localhost 本地与 SSR/CSR DOM 对比的 Chrome MV3 扩展
