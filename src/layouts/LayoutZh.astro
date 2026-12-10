@@ -17,6 +17,7 @@ const path = Astro.url.pathname;
 const canonicalPath = path === '/' || path === '/404' || path === '/404/' || /\.[a-z0-9]+$/i.test(path) ? path : (path.endsWith('/') ? path : path + '/');
 const isBlog = path === '/zh/blog' || path.startsWith('/zh/blog/');
 const isTools = path.startsWith('/zh/tools/') || path.startsWith('/zh/geo-for/');
+const isIntegrations = path === '/zh/integrations' || path.startsWith('/zh/integrations/');
 const isMethodology = path === '/zh/methodology' || path.startsWith('/zh/methodology/');
 const isPricing = path === '/zh/pricing' || path.startsWith('/zh/pricing/');
 const isFixpack = path === '/zh/fixpack' || path.startsWith('/zh/fixpack/');
@@ -252,6 +253,7 @@ const enToggleHref = alt ? new URL(alt.en).pathname : '/';
         <input type="checkbox" id="zh-nav-toggle" class="peer sr-only" />
         <nav class="order-3 md:order-2 w-full hidden peer-checked:flex flex-col items-start gap-2.5 pt-3 pb-2 mt-2 border-t border-[#222730] md:mt-0 md:pt-0 md:pb-0 md:border-t-0 md:w-auto md:flex md:flex-row md:items-center md:gap-5 text-[13px] font-medium">
           <a href="/zh/tools/ai-readiness-score/" class={"nav-link-fx transition-colors " + (isTools ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>工具</a>
+          <a href="/zh/integrations/" class={"nav-link-fx transition-colors " + (isIntegrations ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>生态集成</a>
           <a href="/zh/methodology/" class={"nav-link-fx transition-colors " + (isMethodology ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>方法论</a>
           <a href="/zh/pricing/" class={"nav-link-fx transition-colors " + (isPricing ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>定价</a>
           <a href="/zh/fixpack/" class={"nav-link-fx transition-colors " + (isFixpack ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>Fix Pack</a>
@@ -281,6 +283,7 @@ const enToggleHref = alt ? new URL(alt.en).pathname : '/';
             <li><a href="/zh/geo-for/shopify/" class="hover:text-[#4be277] transition-colors">Shopify GEO 优化</a></li>
             <li><a href="/zh/geo-for/wordpress/" class="hover:text-[#4be277] transition-colors">WordPress GEO 优化</a></li>
             <li><a href="/zh/geo-for/nextjs/" class="hover:text-[#4be277] transition-colors">Next.js GEO 优化</a></li>
+            <li><a href="/zh/integrations/" class="hover:text-[#4be277] transition-colors">CLI / MCP / CI 集成</a></li>
             <li><a href="/zh/#chrome-extension" class="hover:text-[#4be277] transition-colors">Chrome 插件</a></li>
           </ul>
         </div>

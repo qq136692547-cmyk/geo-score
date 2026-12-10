@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 <Layout
-  title="Nano Banana 3 GEO Benchmark: Auditing 44 AI Image Sites | GeoScore"
+  title="Nano Banana 3 GEO Benchmark: 44 Sites Audited | GeoScore"
   description="Nano Banana 3 GEO benchmark: 44 sites scanned, 39 scored (median 67, mean 64.4), 5 unreachable, plus llms.txt catch-alls, CSR shells, and ImageObject gaps."
   schema={[
     {
@@ -56,7 +56,7 @@ import Layout from '../../layouts/Layout.astro';
           name: 'Can a static GeoScore audit tell if ChatGPT or Gemini cites my site?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No. A static technical GEO audit measures crawlability, AI guidance files, structured data, metadata, and SSR HTML content, and cannot observe live ChatGPT, Perplexity, or Gemini citation share or causal citation lift.'
+            text: 'No. A static technical GEO audit measures crawlability, AI guidance files, structured data, metadata, and SSR HTML content, and cannot observe live ChatGPT, Perplexity, or Gemini citation share or causal citation gains.'
           }
         }
       ]
@@ -86,7 +86,7 @@ import Layout from '../../layouts/Layout.astro';
         <div class="rounded-[8px] bg-[#1a1c1f] border border-[#f59e0b]/40 p-4 mt-4">
           <p class="text-[#f59e0b] text-sm mb-1"><strong>Static Audit Boundary (Scope &amp; Honest Limits)</strong></p>
           <p class="text-[#d4d4d8] text-xs leading-relaxed mb-0">
-            GeoScore is a deterministic <strong class="text-[#e2e2e6]">static technical GEO audit</strong>. It measures <code class="text-[#4be277]">robots.txt</code> crawlability, <code class="text-[#4be277]">llms.txt</code> guidance, JSON-LD structured data, meta/social headers, discovery endpoints, and SSR HTML content. It <strong class="text-[#e2e2e6]">cannot observe</strong> live ChatGPT, Perplexity, or Gemini citation share or causal citation lift, and it does not execute client-side JavaScript or bypass HTTP 403 bot walls.
+            GeoScore is a deterministic <strong class="text-[#e2e2e6]">static technical GEO audit</strong>. It measures <code class="text-[#4be277]">robots.txt</code> crawlability, <code class="text-[#4be277]">llms.txt</code> guidance, JSON-LD structured data, meta/social headers, discovery endpoints, and SSR HTML content. It <strong class="text-[#e2e2e6]">cannot observe</strong> live ChatGPT, Perplexity, or Gemini citation share or causal citation gains, and it does not execute client-side JavaScript or bypass HTTP 403 bot walls.
           </p>
         </div>
       </div>
@@ -328,7 +328,7 @@ import Layout from '../../layouts/Layout.astro';
         </ol>
 
         <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730] mb-5">
-          <p class="text-xs font-mono text-[#a1a1aa] mb-2">Run the exact same deterministic audit locally via CLI or MCP:</p>
+          <p class="text-xs font-mono text-[#a1a1aa] mb-2">Run the exact same deterministic audit locally via CLI or MCP (see all <a href="/integrations/" class="text-[#4be277] hover:underline">CLI, MCP &amp; CI integrations</a>):</p>
           <pre class="text-xs font-mono text-[#4be277] overflow-x-auto mb-0"><code>npx geoscore https://your-launch-site.com
 npx -y geoscore-mcp</code></pre>
         </div>
@@ -367,7 +367,7 @@ npx -y geoscore-mcp</code></pre>
         </div>
         <div class="p-4 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1 mt-0">Can a static GeoScore audit tell if ChatGPT or Gemini cites my site?</h3>
-          <p class="text-sm text-[#a1a1aa] mb-0">No. A static technical GEO audit measures crawlability, AI guidance files, structured data, metadata, and SSR HTML content, and cannot observe live ChatGPT, Perplexity, or Gemini citation share or causal citation lift.</p>
+          <p class="text-sm text-[#a1a1aa] mb-0">No. A static technical GEO audit measures crawlability, AI guidance files, structured data, metadata, and SSR HTML content, and cannot observe live ChatGPT, Perplexity, or Gemini citation share or causal citation gains.</p>
         </div>
       </div>
 
@@ -380,7 +380,7 @@ npx -y geoscore-mcp</code></pre>
           <li><a href="/blog/ai-crawler-robots-txt-templates/" class="text-[#4be277] hover:underline">AI Crawler robots.txt Templates</a> — verified directives for 20 AI bots</li>
           <li><a href="/blog/eeat-signals-ai-search/" class="text-[#4be277] hover:underline">E-E-A-T Signals for AI Search</a> — closing the 55.6% trust gap</li>
           <li><a href="/blog/what-is-geo/" class="text-[#4be277] hover:underline">What is GEO?</a> — complete primer on generative engine optimization</li>
-          <li><a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">中文版基准测试报告（Nano Banana 3 GEO Benchmark ZH）</a></li>
+          <li><a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Chinese Edition: Nano Banana 3 GEO Benchmark (ZH)</a></li>
         </ul>
       </div>
     </article>

@@ -1,0 +1,237 @@
+---
+import LayoutZh from '../../layouts/LayoutZh.astro';
+---
+<LayoutZh
+  title="GeoScore 生态集成：CLI、MCP Server、Chrome 扩展与 CI | GeoScore"
+  description="在任意开发工作流中运行 GeoScore 11 维 85 项确定性 GEO 审计：零依赖 npx geoscore 命令行、面向 AI 编程助手的本地 stdio MCP Server、突破 WAF 与 Localhost 的 Chrome MV3 侧边栏扩展、CI 门禁及实时动态 SVG 徽章。"
+  schema={[
+    {
+      '@type': 'SoftwareApplication',
+      name: 'GeoScore CLI、MCP Server 与 Chrome 扩展',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      url: 'https://geoscore.help/zh/integrations/',
+      license: 'https://opensource.org/licenses/MIT',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: '零依赖 npm CLI（geoscore）、提供 audit_url 与 generate_fixes 工具的本地 stdio MCP Server（geoscore-mcp）、Chrome MV3 侧边栏扩展、GitHub Actions CI 门禁与实时动态 SVG 评分徽章。',
+      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' }
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '使用 GeoScore CLI 或 MCP Server 需要注册账号或配置 API Key 吗？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '不需要。npx -y geoscore 与 npx -y geoscore-mcp 均为 MIT 开源的零依赖 Node.js 工具包，直接针对目标 URL 运行确定性扫描，无需 API Key、登录态或外部大模型调用。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'geoscore-mcp 向 AI 编程助手暴露了哪些 MCP 工具？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'geoscore-mcp 基于 stdio JSON-RPC 2.0 实现 MCP 2024-11-05 协议，提供两个标准工具：audit_url（接收 url 以及 json、summary 或 full 格式参数）和 generate_fixes（接收 url 并返回可直接部署的 llms.txt、robots.txt 与 JSON-LD 结构化数据）。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '如何审计 localhost 本地站点、测试环境或开启 Cloudflare WAF 防护的页面？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '推荐使用 GeoScore Chrome MV3 侧边栏扩展（v1.9.0）直接在浏览器中审计已渲染的真实 DOM，轻松绕开云端爬虫遇到的 403 防火墙与内网隔离；或在 CI 流水线中对可访问的预发布环境运行 npx -y geoscore。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '既然已有 CI 命令行门禁，为什么还需要每周自动巡检？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '单次发版之外，CDN 规则变更、CMS 插件升级或第三方脚本更新也可能在线上悄悄导致 /llms.txt 回退为 HTML 或丢弃 JSON-LD。将免费的 CI 命令行门禁与 GeoScore Pro 每周自动巡检及降分告警结合，可同时守住发版前与线上运行期的 AI 可见性。'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <div class="space-y-10 py-4">
+    <!-- Hero -->
+    <section class="card p-6 sm:p-8 border-[#3d4a3d]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+        MIT 开源 · 零大模型确定性引擎 · 11 维 85 项检查
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold text-[#e2e2e6] leading-tight mb-4">
+        GeoScore 生态集成：CLI、MCP Server、Chrome 扩展与 CI 门禁
+      </h1>
+      <p class="text-[#d4d4d8] text-base sm:text-lg max-w-3xl mb-6 leading-relaxed">
+        在终端命令行、AI 编程助手、浏览器侧边栏或 GitHub Actions 流水线中运行与 <a href="/zh/" class="text-[#4be277] hover:underline">GeoScore Web 主站</a> 完全一致的确定性技术审计。所有入口均覆盖 <strong class="text-[#e2e2e6]">11 个加权 GEO 维度、85 项工程检查、20 个 AI 爬虫、8 项负面信号与 6 项提示词注入检测</strong>，无需任何 API Key。
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="rounded-[8px] bg-[#0c0e11] border border-[#222730] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">终端 CLI (npx)</span>
+            <span class="font-mono text-[11px] text-[#a1a1aa]">零外部依赖</span>
+          </div>
+          <pre class="font-mono text-xs text-[#e2e2e6] overflow-x-auto mb-0"><code>npx -y geoscore https://example.com --fix</code></pre>
+        </div>
+        <div class="rounded-[8px] bg-[#0c0e11] border border-[#222730] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">MCP Server (stdio)</span>
+            <span class="font-mono text-[11px] text-[#a1a1aa]">MCP 2024-11-05</span>
+          </div>
+          <pre class="font-mono text-xs text-[#e2e2e6] overflow-x-auto mb-0"><code>npx -y geoscore-mcp</code></pre>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/zh/tools/ai-readiness-score/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+          立即免费在线审计 &rarr;
+        </a>
+        <a href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn" target="_blank" rel="noopener noreferrer" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-medium text-sm text-[#e2e2e6] bg-[#1a1c1f] hover:bg-[#282a2d] border border-[#222730] hover:border-[#3d4a3d]">
+          安装 Chrome 扩展
+        </a>
+        <a href="/zh/fixpack/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-medium text-sm text-[#e2e2e6] bg-[#1a1c1f] hover:bg-[#282a2d] border border-[#222730] hover:border-[#3d4a3d]">
+          获取 $49 人工修复包
+        </a>
+        <a href="/zh/pricing/" class="text-sm text-[#4be277] hover:underline ml-1">查看 Pro 监控方案</a>
+      </div>
+    </section>
+
+    <!-- CLI Section -->
+    <section id="cli" class="card p-6 sm:p-8 space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6] mt-0">1. 零依赖 npm CLI（<code class="text-[#4be277]">geoscore</code>）</h2>
+      <p class="text-sm text-[#d4d4d8] leading-relaxed">
+        命令行工具直接复用 <code class="text-[#4be277]">src/lib/node-scanner.js</code> 引擎，与我们在 <a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 44 站实证基准测试</a> 中使用的评分器完全同源。支持 JSON、HTML 离线报告、一键生成修复文件及 CI 静默评分输出：
+      </p>
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 font-mono text-xs text-[#e2e2e6] overflow-x-auto">
+<pre><code># 终端输出 11 维度完整报告
+npx -y geoscore https://example.com
+
+# 导出结构化 JSON 或自包含 HTML 报告
+npx -y geoscore https://example.com --json &gt; geo-report.json
+npx -y geoscore https://example.com --html &gt; geo-report.html
+
+# 一键生成 llms.txt、robots.txt 与 JSON-LD 到 ./geo-fixes/
+npx -y geoscore https://example.com --fix
+
+# 仅打印 0-100 整数分数（适用于 CI 阈值断言；退出码 0=成功 / 1=参数错误 / 2=抓取失败）
+npx -y geoscore https://example.com --quiet</code></pre>
+      </div>
+      <p class="text-xs text-[#a1a1aa] mb-0">
+        了解 11 维权重公式请查看 <a href="/zh/methodology/" class="text-[#4be277] hover:underline">评分方法论</a>，或先浏览一份 <a href="/zh/report/demo/" class="text-[#4be277] hover:underline">中文示例审计报告</a>。
+      </p>
+    </section>
+
+    <!-- MCP Section -->
+    <section id="mcp" class="card p-6 sm:p-8 space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6] mt-0">2. 本地 stdio MCP Server（<code class="text-[#4be277]">geoscore-mcp</code>）</h2>
+      <p class="text-sm text-[#d4d4d8] leading-relaxed">
+        将 GeoScore 接入 Claude Code、Claude Desktop、Cursor、Windsurf 或 Antigravity（基于 MCP <code class="text-[#4be277]">2024-11-05</code> stdio JSON-RPC 2.0），让 AI 编程助手在改代码与发版前直接调用 <code class="text-[#4be277]">audit_url</code> 与 <code class="text-[#4be277]">generate_fixes</code>：
+      </p>
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 font-mono text-xs text-[#e2e2e6] overflow-x-auto">
+<pre><code>{`{
+  "mcpServers": {
+    "geoscore": {
+      "command": "npx",
+      "args": ["-y", "geoscore-mcp"]
+    }
+  }
+}`}</code></pre>
+      </div>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730]">
+        <table class="w-full text-sm text-[#d4d4d8]">
+          <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+            <tr>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">MCP 工具名</th>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">参数定义</th>
+              <th scope="col" class="text-left p-3 font-semibold text-[#e2e2e6]">核心能力</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] bg-[#14171c]">
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">audit_url</td>
+              <td class="p-3 font-mono text-xs">{`{ url, format?: "json" | "summary" | "full" }`}</td>
+              <td class="p-3">返回 0–100 总分、11 维得分、20 个 AI 爬虫状态、负面信号、提示词注入风险与优先级修复建议。</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">generate_fixes</td>
+              <td class="p-3 font-mono text-xs">{`{ url }`}</td>
+              <td class="p-3">基于实时审计结果直接生成可落盘部署的 <code class="text-[#4be277]">llms.txt</code>、<code class="text-[#4be277]">robots.txt</code> 与 JSON-LD 代码。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-[#a1a1aa] mb-0">
+        仓库内置极简 <code class="text-[#4be277]">Dockerfile</code>（<code class="text-[#4be277]">node:22-alpine</code>，入口 <code class="text-[#4be277]">node bin/geoscore-mcp.mjs</code>）及标准发现清单 <a href="/.well-known/integrations.json" class="text-[#4be277] hover:underline">/.well-known/integrations.json</a>。
+      </p>
+    </section>
+
+    <!-- Chrome Extension + CI + Platform Guides -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card p-6 space-y-3">
+        <h2 class="font-[family-name:var(--font-display)] text-xl font-bold text-[#e2e2e6] mt-0">3. Chrome MV3 扩展与主流建站指南</h2>
+        <p class="text-sm text-[#d4d4d8] leading-relaxed">
+          针对 Cloudflare 403 防护与 <code class="text-[#4be277]">localhost</code> 开发预览，Chrome 扩展 v1.9.0 在浏览器侧边栏直接读取渲染后 DOM，并自动识别技术栈、匹配平台实战指南：
+        </p>
+        <ul class="space-y-1.5 text-xs text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><a href="/zh/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify 独立站 GEO 指南</a> · <a href="/zh/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress / WooCommerce 指南</a> · <a href="/zh/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js App Router 指南</a></li>
+          <li>专项检测工具：<a href="/zh/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt 检测器</a> · <a href="/zh/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">Robots.txt AI 检测器</a> · <a href="/zh/tools/ai-readiness-score/" class="text-[#4be277] hover:underline">AI 就绪评分</a></li>
+        </ul>
+      </div>
+
+      <div class="card p-6 space-y-3">
+        <h2 class="font-[family-name:var(--font-display)] text-xl font-bold text-[#e2e2e6] mt-0">4. CI 质量门禁与实时动态 SVG 徽章</h2>
+        <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-3 font-mono text-xs text-[#e2e2e6] overflow-x-auto">
+<pre><code>{`- name: Staging GEO Gate
+  run: |
+    SCORE=$(npx -y geoscore https://staging.example.com --quiet)
+    if [ "$SCORE" -lt 70 ]; then exit 1; fi`}</code></pre>
+        </div>
+        <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-3 font-mono text-xs text-[#4be277] overflow-x-auto">
+          <code>![GeoScore](https://geoscore.help/badge/example.com)</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Further Reading (ZH Hub) -->
+    <section class="card p-6 sm:p-8 space-y-3">
+      <h2 class="font-[family-name:var(--font-display)] text-xl font-bold text-[#e2e2e6] mt-0">5. 核心技术解读与中文深度实战</h2>
+      <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+        <li><a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 生态 GEO 基准测试（44 站实测）</a> — 拆解 llms.txt 200 HTML 回退、CSR 空壳与 C2PA/分层 SVG</li>
+        <li><a href="/zh/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-[#4be277] hover:underline">GeoScore v1.9 发布日志</a> — 实时动态 SVG 徽章、技术栈自动识别与国内专家团</li>
+        <li><a href="/zh/blog/geoscore-chrome-extension-launch/" class="text-[#4be277] hover:underline">GeoScore Chrome MV3 扩展上线说明</a> — 突破 Cloudflare WAF 与 Localhost 本地实测</li>
+        <li><a href="/zh/blog/geoscore-update-multi-page-security/" class="text-[#4be277] hover:underline">多页面扫描、HTTP 安全响应头与 CJK 中文支持升级</a></li>
+        <li><a href="/zh/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-[#4be277] hover:underline">2026 国内企业官网 GEO 实战指南</a> — 面向 Kimi、豆包与秘塔 AI 检索的合规与引文策略</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">常见问题</h2>
+      <div class="space-y-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">使用 GeoScore CLI 或 MCP Server 需要注册账号或配置 API Key 吗？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">不需要。<code class="text-[#4be277]">npx -y geoscore</code> 与 <code class="text-[#4be277]">npx -y geoscore-mcp</code> 均为 MIT 开源的零依赖 Node.js 工具包，直接针对目标 URL 运行确定性扫描，无需 API Key、登录态或外部大模型调用。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">geoscore-mcp 向 AI 编程助手暴露了哪些 MCP 工具？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0"><code class="text-[#4be277]">geoscore-mcp</code> 基于 stdio JSON-RPC 2.0 实现 MCP 2024-11-05 协议，提供两个标准工具：<code class="text-[#4be277]">audit_url</code>（接收 <code class="text-[#4be277]">url</code> 以及 <code class="text-[#4be277]">json</code>、<code class="text-[#4be277]">summary</code> 或 <code class="text-[#4be277]">full</code> 格式参数）和 <code class="text-[#4be277]">generate_fixes</code>（接收 <code class="text-[#4be277]">url</code> 并返回可直接部署的 <code class="text-[#4be277]">llms.txt</code>、<code class="text-[#4be277]">robots.txt</code> 与 JSON-LD 结构化数据）。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">如何审计 localhost 本地站点、测试环境或开启 Cloudflare WAF 防护的页面？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">推荐使用 GeoScore Chrome MV3 侧边栏扩展（v1.9.0）直接在浏览器中审计已渲染的真实 DOM，轻松绕开云端爬虫遇到的 403 防火墙与内网隔离；或在 CI 流水线中对可访问的预发布环境运行 <code class="text-[#4be277]">npx -y geoscore</code>。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">既然已有 CI 命令行门禁，为什么还需要每周自动巡检？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">单次发版之外，CDN 规则变更、CMS 插件升级或第三方脚本更新也可能在线上悄悄导致 <code class="text-[#4be277]">/llms.txt</code> 回退为 HTML 或丢弃 JSON-LD。将免费的 CI 命令行门禁与 GeoScore Pro 每周自动巡检及降分告警结合，可同时守住发版前与线上运行期的 AI 可见性。</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="text-xs text-[#869585] border-t border-[#222730] pt-4">
+      本地 CLI 与 stdio MCP Server 默认零遥测运行；关于在线审计与 Pro 账户的数据处理规范，请参阅 <a href="/zh/privacy/" class="text-[#a1a1aa] hover:text-[#4be277] underline">隐私政策</a> 与 <a href="/zh/terms/" class="text-[#a1a1aa] hover:text-[#4be277] underline">使用条款</a>。
+    </p>
+  </div>
+</LayoutZh>

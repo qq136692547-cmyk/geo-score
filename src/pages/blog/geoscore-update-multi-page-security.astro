@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 <Layout
-  title="GeoScore Engine Update: Multi-Page Scanning, Real HTTP Security Headers, and Global CJK Support | GeoScore"
+  title="GeoScore Engine Update: Multi-Page & CJK Audits | GeoScore"
   description="Latest GeoScore analyzer upgrades: multi-page crawling for schema completeness, real HTTP header verification for HSTS/CSP, and full CJK content scoring."
   schema={{
     '@context': 'https://schema.org',
@@ -71,8 +71,8 @@ import Layout from '../../layouts/Layout.astro';
         <ul class="space-y-2 text-[#d4d4d8] mb-0">
           <li><strong class="text-[#e2e2e6]">CJK Word Count:</strong> Calculates information density with CJK character weighting (~0.6 equivalent English words per character) instead of relying solely on whitespace splitting.</li>
           <li><strong class="text-[#e2e2e6]">Concise H1 Evaluation:</strong> Gives appropriate weight to compact, highly informative headings.</li>
-          <li><strong class="text-[#e2e2e6]">Localized Trust Signals:</strong> Accurately identifies author bylines (作者, 撰稿), trust pages (关于, 隐私, 协议), and testimonials (评价, 口碑, 反馈).</li>
-          <li><strong class="text-[#e2e2e6]">Localized Numerical Units:</strong> Recognizes stats cited with 万 and 亿 scales.</li>
+          <li><strong class="text-[#e2e2e6]">Localized Trust Signals:</strong> Accurately identifies localized Chinese author bylines, about/privacy/terms trust pages, and customer testimonial sections.</li>
+          <li><strong class="text-[#e2e2e6]">Localized Numerical Units:</strong> Recognizes stats cited with localized ten-thousand (10^4) and hundred-million (10^8) unit scales.</li>
         </ul>
       </div>
 

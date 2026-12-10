@@ -11,6 +11,7 @@ const path = Astro.url.pathname;
 const canonicalPath = path === '/' || path === '/404' || path === '/404/' || /\.[a-z0-9]+$/i.test(path) ? path : (path.endsWith('/') ? path : path + '/');
 const isBlog = path === '/blog' || path.startsWith('/blog/');
 const isTools = path.startsWith('/tools/') || path.startsWith('/geo-for/');
+const isIntegrations = path === '/integrations' || path.startsWith('/integrations/');
 const isMethodology = path === '/methodology' || path.startsWith('/methodology/');
 const isPricing = path === '/pricing' || path.startsWith('/pricing/');
 const isFixpack = path === '/fixpack' || path.startsWith('/fixpack/');
@@ -245,6 +246,7 @@ const zhToggleHref = alt ? new URL(alt.zh).pathname : '/zh/';
         <input type="checkbox" id="en-nav-toggle" class="peer sr-only" />
         <nav class="order-3 md:order-2 w-full hidden peer-checked:flex flex-col items-start gap-2.5 pt-3 pb-2 mt-2 border-t border-[#222730] md:mt-0 md:pt-0 md:pb-0 md:border-t-0 md:w-auto md:flex md:flex-row md:items-center md:gap-5 text-[13px] font-medium">
           <a href="/tools/ai-readiness-score/" class={"nav-link-fx transition-colors " + (isTools ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>Tools</a>
+          <a href="/integrations/" class={"nav-link-fx transition-colors " + (isIntegrations ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>Integrations</a>
           <a href="/methodology/" class={"nav-link-fx transition-colors " + (isMethodology ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>Methodology</a>
           <a href="/pricing/" class={"nav-link-fx transition-colors " + (isPricing ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>Pricing</a>
           <a href="/fixpack/" class={"nav-link-fx transition-colors " + (isFixpack ? "nav-active" : "text-[#a1a1aa] hover:text-[#e2e2e6]")}>Fix Pack</a>
@@ -274,6 +276,7 @@ const zhToggleHref = alt ? new URL(alt.zh).pathname : '/zh/';
             <li><a href="/geo-for/shopify/" class="hover:text-[#4be277] transition-colors">GEO for Shopify</a></li>
             <li><a href="/geo-for/wordpress/" class="hover:text-[#4be277] transition-colors">GEO for WordPress</a></li>
             <li><a href="/geo-for/nextjs/" class="hover:text-[#4be277] transition-colors">GEO for Next.js</a></li>
+            <li><a href="/integrations/" class="hover:text-[#4be277] transition-colors">CLI, MCP &amp; CI Integrations</a></li>
             <li><a href="/#chrome-extension" class="hover:text-[#4be277] transition-colors">Chrome Extension</a></li>
           </ul>
         </div>
