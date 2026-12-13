@@ -359,12 +359,12 @@ describe('Routing, hreflang, indexes, sitemap, and llms.txt registration', () =>
 
   it('registers updated counts and posts in EN and ZH blog indexes', () => {
     const enIndex = readFileSync(join(PAGES, 'blog', 'index.astro'), 'utf8');
-    expect(enIndex).toContain('All (19)');
+    expect(enIndex).toContain('All (20)');
     expect(enIndex).toContain("slug: 'nano-banana-3-geo-benchmark'");
     expect(enIndex).toContain("slug: 'multimodal-geo-2026'");
 
     const zhIndex = readFileSync(join(PAGES, 'zh', 'blog', 'index.astro'), 'utf8');
-    expect(zhIndex).toContain('全部 (5)');
+    expect(zhIndex).toContain('全部 (6)');
     expect(zhIndex).toContain('data-filter="analysis"');
     expect(zhIndex).toContain('/zh/blog/nano-banana-3-geo-benchmark/');
   });

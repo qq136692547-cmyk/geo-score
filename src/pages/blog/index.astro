@@ -3,6 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 
 const posts = [
   {
+    slug: 'best-geo-audit-tools-2027',
+    category: 'guides',
+    tag: 'Buyer Guide · 12 min',
+    date: '2026-12-13',
+    title: 'Best GEO Audit Tools 2027: Free, Open-Source & Monitoring Stack Comparison',
+    excerpt: 'Side-by-side comparison of free AI visibility audit tools, MIT open-source CLI/MCP scanners, commercial prompt trackers, and first-party telemetry workflows.'
+  },
+  {
     slug: 'nano-banana-3-geo-benchmark',
     category: 'analysis',
     tag: 'Benchmark · 12 min',
@@ -140,7 +148,7 @@ const posts = [
   }
 ];
 ---
-<Layout title="GEO Blog & Guides | GeoScore"
+<Layout title="GEO Guides, Research & Benchmarks — Blog"
   description="Generative Engine Optimization (GEO) guides, research studies, and tutorials on llms.txt, AI crawler robots.txt rules, JSON-LD schema, and E-E-A-T."
   schema={{
     '@context': 'https://schema.org',
@@ -155,7 +163,7 @@ const posts = [
     <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#222730]">
       <h1 class="font-[family-name:var(--font-display)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">GEO Guides &amp; Articles</h1>
       <div class="flex flex-wrap items-center gap-2" id="category-filters" role="group" aria-label="Filter articles by category">
-        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">All (19)</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">All (20)</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="releases" type="button">Releases</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="playbooks" type="button">Playbooks</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="checklists" type="button">Checklists</button>
@@ -163,6 +171,13 @@ const posts = [
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="analysis" type="button">Analysis</button>
       </div>
     </section>
+
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#a1a1aa]">
+      <span>
+        Looking to run an instant audit? Start with the <a href="/" class="text-[#4be277] hover:underline">GeoScore free GEO audit tool</a> or compare <a href="/pricing/" class="text-[#4be277] hover:underline">GeoScore plans</a>.
+      </span>
+      <a href="/blog/best-geo-audit-tools-2027/" class="font-mono text-[11px] text-[#4be277] hover:underline whitespace-nowrap">2027 Tool Comparison &rarr;</a>
+    </div>
 
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4" id="featured-grid">
       <article class="article-card surface-interactive lg:col-span-7 bg-[#1e2023] border border-[#222730] hover:bg-[#282a2d] hover:border-[#3d4a3d] rounded-[8px] p-6 flex flex-col justify-between gap-4" data-category="releases">

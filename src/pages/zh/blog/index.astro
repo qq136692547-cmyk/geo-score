@@ -3,6 +3,14 @@ import LayoutZh from '../../../layouts/LayoutZh.astro';
 
 const posts = [
   {
+    zhUrl: '/zh/blog/best-geo-audit-tools-2027/',
+    category: 'playbooks',
+    tag: '选型对比 · 12 分钟',
+    date: '2026-12-13',
+    title: '2027 最佳 GEO 审计工具对比：免费开源 CLI/MCP 与监控套件评测',
+    excerpt: '横向对比免费 AI 可见性审计工具、MIT 开源 CLI/MCP 扫描器、商业提示词监控套件与第一方遥测方案，附 324 站与 Nano Banana 3 实证数据及选型清单。'
+  },
+  {
     zhUrl: '/zh/blog/nano-banana-3-geo-benchmark/',
     category: 'analysis',
     tag: '基准测试 · 12 分钟',
@@ -43,7 +51,7 @@ const posts = [
     <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#222730]">
       <h1 class="font-[family-name:var(--font-display)] text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] font-semibold tracking-[-0.02em] text-[#e2e2e6]">GEO 指南与文章</h1>
       <div class="flex flex-wrap items-center gap-2" id="category-filters" role="group" aria-label="按分类筛选文章">
-        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">全部 (5)</button>
+        <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#4be277] bg-[#22c55e]/10 text-[#4be277]" data-filter="all" type="button">全部 (6)</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="releases" type="button">版本发布</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="playbooks" type="button">实战指南</button>
         <button class="filter-pill btn-tactile cursor-pointer font-mono text-[11px] font-medium px-3 py-1.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] text-[#a1a1aa] hover:text-[#e2e2e6] hover:border-[#3d4a3d]" data-filter="analysis" type="button">数据分析</button>
