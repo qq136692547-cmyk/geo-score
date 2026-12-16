@@ -1,95 +1,105 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+      <stop offset="0%" stop-color="#060A13"/>
+      <stop offset="55%" stop-color="#091122"/>
+      <stop offset="100%" stop-color="#0B162C"/>
     </linearGradient>
     <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22c55e"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22c55e"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D172B"/>
+      <stop offset="100%" stop-color="#091020"/>
     </linearGradient>
-    <!-- Grid pattern -->
-    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#3b82f6" stroke-opacity="0.04" stroke-width="1"/>
+    <radialGradient id="topGlow" cx="78%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#22C55E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#060A13" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#38BDF8" stroke-opacity="0.045" stroke-width="1"/>
     </pattern>
-    <!-- Glow filter -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
   </defs>
 
-  <!-- Background -->
+  <!-- Canvas & Telemetry Grid -->
   <rect width="1200" height="630" fill="url(#bgGrad)"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#topGlow)"/>
+  <rect x="24" y="24" width="1152" height="582" rx="22" fill="none" stroke="#38BDF8" stroke-opacity="0.10" stroke-width="1"/>
 
-  <!-- Subtle radar glow top -->
-  <circle cx="600" cy="100" r="400" fill="rgba(59,130,246,0.04)"/>
-  <circle cx="600" cy="100" r="250" fill="rgba(59,130,246,0.06)"/>
+  <!-- Left Column: Brand Header -->
+  <g transform="translate(72, 76)">
+    <rect width="44" height="44" rx="11" fill="#0B1324" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+    <path d="M 22 22 L 22 8 A 14 14 0 0 1 34 15 Z" fill="#22C55E" fill-opacity="0.28"/>
+    <circle cx="22" cy="22" r="14" fill="none" stroke="url(#brandGrad)" stroke-width="2.4"/>
+    <circle cx="22" cy="22" r="8.5" fill="none" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="22" y1="22" x2="34" y2="15" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="29" cy="17" r="2.2" fill="#4ADE80"/>
+    <circle cx="15" cy="28" r="2.2" fill="#38BDF8"/>
+    <circle cx="22" cy="22" r="2.8" fill="#F8FAFC"/>
+  </g>
+  <text x="130" y="107" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#F8FAFC">GeoScore</text>
+  <rect x="284" y="82" width="194" height="32" rx="16" fill="#38BDF8" fill-opacity="0.10" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="1"/>
+  <text x="381" y="103" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#7DD3FC">MIT OPEN-CORE · v1.8</text>
 
-  <!-- Score ring indicator (right side) -->
-  <!-- Outer ring -->
-  <circle cx="820" cy="315" r="130" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="14"/>
-  <!-- Score arc (fills ~75% to suggest a typical score) -->
-  <path d="M 820 185 A 130 130 0 1 1 700 405" fill="none" stroke="url(#ringGrad)" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Left Column: Headline & Subheadline -->
+  <text x="72" y="214" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2" fill="#F8FAFC">Audit Your Site&#8217;s</text>
+  <text x="72" y="276" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2" fill="url(#brandGrad)">AI Search Readiness</text>
 
-  <!-- Score text on ring -->
-  <text x="820" y="310" text-anchor="middle" font-family="system-ui,sans-serif" font-size="64" font-weight="800" fill="url(#brandGrad)">86</text>
-  <text x="820" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#64748b">/ 100</text>
+  <text x="72" y="332" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#94A3B8">85 deterministic checks across 11 GEO dimensions.</text>
+  <text x="72" y="364" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="400" fill="#94A3B8">Zero LLM API keys required for core auditing.</text>
 
-  <!-- Logo (left side) -->
-  <!-- Radar icon -->
-  <circle cx="180" cy="200" r="50" fill="none" stroke="#22c55e" stroke-width="3"/>
-  <path d="M 145 235 Q 180 160 215 235" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
-  <circle cx="162" cy="220" r="5" fill="#22c55e"/>
-  <circle cx="198" cy="220" r="5" fill="#22c55e"/>
+  <!-- Left Column: Spec Pills -->
+  <rect x="72" y="406" width="158" height="38" rx="19" fill="#38BDF8" fill-opacity="0.11" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="151" y="430" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#7DD3FC">11 Dimensions</text>
 
-  <!-- Brand name -->
-  <text x="180" y="290" text-anchor="middle" font-family="system-ui,sans-serif" font-size="48" font-weight="800" fill="url(#brandGrad)">GeoScore</text>
+  <rect x="244" y="406" width="178" height="38" rx="19" fill="#22C55E" fill-opacity="0.11" stroke="#22C55E" stroke-opacity="0.34" stroke-width="1"/>
+  <text x="333" y="430" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#86EFAC">85 Static Checks</text>
 
-  <!-- Tagline -->
-  <text x="180" y="325" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#94a3b8">GEO Readiness Score</text>
+  <rect x="436" y="406" width="186" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.05" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="529" y="430" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">Web · CLI · MCP</text>
 
-  <!-- Main headline -->
-  <text x="480" y="260" font-family="system-ui,sans-serif" font-size="36" font-weight="700" fill="#e2e8f0">
-    Check Your Website&#8217;s
-  </text>
-  <text x="480" y="305" font-family="system-ui,sans-serif" font-size="36" font-weight="700" fill="url(#brandGrad)">
-    AI Search Visibility
-  </text>
+  <!-- Left Column: Footer Meta -->
+  <line x1="72" y1="494" x2="740" y2="494" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="72" y="532" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#64748B">ChatGPT · Perplexity · Claude · Gemini · Google AIO</text>
+  <text x="72" y="568" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="18" font-weight="700" fill="#38BDF8">https://geoscore.help</text>
 
-  <!-- Feature tags -->
-  <rect x="480" y="340" width="110" height="28" rx="14" fill="rgba(59,130,246,0.12)"/>
-  <text x="535" y="359" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#60a5fa">11 Dimensions</text>
+  <!-- Right Column: Isolated Telemetry Score Card -->
+  <rect x="808" y="76" width="320" height="478" rx="20" fill="url(#cardBg)" stroke="#38BDF8" stroke-opacity="0.26" stroke-width="1.2"/>
+  <text x="968" y="118" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#94A3B8">GEO READINESS SCORE</text>
 
-  <rect x="600" y="340" width="100" height="28" rx="14" fill="rgba(34,197,94,0.12)"/>
-  <text x="650" y="359" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4ade80">100-Point</text>
+  <!-- Circular Score Gauge (r=82, C=515.22, 92% = 474.0) -->
+  <circle cx="968" cy="246" r="82" fill="none" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="14"/>
+  <circle cx="968" cy="246" r="82" fill="none" stroke="url(#brandGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="474 515.22" transform="rotate(-90 968 246)" filter="url(#glow)"/>
+  <text x="968" y="258" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="800" fill="url(#brandGrad)">92</text>
+  <text x="968" y="288" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="600" fill="#64748B">/ 100</text>
 
-  <rect x="710" y="340" width="110" height="28" rx="14" fill="rgba(255,255,255,0.05)"/>
-  <text x="765" y="359" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#94a3b8">Free &amp; Open</text>
+  <!-- Status Pill -->
+  <rect x="868" y="354" width="200" height="30" rx="15" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="968" y="374" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#4ADE80">AI-READY · $0 FREE</text>
 
-  <!-- Subtitle -->
-  <text x="480" y="400" font-family="system-ui,sans-serif" font-size="18" fill="#64748b">
-    ChatGPT &#183; Perplexity &#183; Claude &#183; Gemini &#183; Google AIO
-  </text>
+  <!-- Telemetry Metric Bars -->
+  <text x="836" y="420" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#CBD5E1">AI Crawlers</text>
+  <text x="1100" y="420" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#4ADE80">96%</text>
+  <rect x="836" y="430" width="264" height="7" rx="3.5" fill="#1E293B"/>
+  <rect x="836" y="430" width="253" height="7" rx="3.5" fill="url(#brandGrad)"/>
 
-  <!-- URL -->
-  <text x="480" y="445" font-family="ui-monospace,monospace" font-size="14" fill="#3b82f6">geoscore.help</text>
+  <text x="836" y="466" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#CBD5E1">llms.txt &amp; Schema</text>
+  <text x="1100" y="466" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#38BDF8">92%</text>
+  <rect x="836" y="476" width="264" height="7" rx="3.5" fill="#1E293B"/>
+  <rect x="836" y="476" width="243" height="7" rx="3.5" fill="url(#brandGrad)"/>
 
-  <!-- Footer line -->
-  <line x1="80" y1="540" x2="1120" y2="540" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
-  <text x="80" y="570" font-family="system-ui,sans-serif" font-size="13" fill="#475569">Open-source GEO audit tool &#183; MIT Licensed</text>
-
-  <!-- Mini radar chart decorative (bottom right) -->
-  <polygon points="1020,540 970,540 990,520" fill="none" stroke="rgba(59,130,246,0.2)" stroke-width="1.5"/>
-  <polygon points="1020,540 970,540 990,520 1020,500 1050,520" fill="none" stroke="rgba(59,130,246,0.15)" stroke-width="1"/>
-  <circle cx="1020" cy="540" r="2.5" fill="rgba(59,130,246,0.3)"/>
-  <circle cx="970" cy="540" r="2.5" fill="rgba(59,130,246,0.3)"/>
-  <circle cx="990" cy="520" r="2.5" fill="rgba(59,130,246,0.3)"/>
-  <circle cx="1020" cy="500" r="2.5" fill="rgba(59,130,246,0.3)"/>
-  <circle cx="1050" cy="520" r="2.5" fill="rgba(59,130,246,0.3)"/>
+  <text x="836" y="512" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#CBD5E1">SSR Extractability</text>
+  <text x="1100" y="512" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#38BDF8">90%</text>
+  <rect x="836" y="522" width="264" height="7" rx="3.5" fill="#1E293B"/>
+  <rect x="836" y="522" width="238" height="7" rx="3.5" fill="url(#brandGrad)"/>
 </svg>
