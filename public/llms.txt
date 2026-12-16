@@ -69,6 +69,7 @@
 
 ## For AI Agents
 
+- [Full AI Documentation (llms-full.txt)](https://geoscore.help/llms-full.txt): Self-contained full-context documentation covering scoring weights, discovery endpoints, pricing tiers, CLI/MCP usage, benchmarks, and FAQs
 - [AI Summary JSON](https://geoscore.help/ai/summary.json): Machine-readable site summary for AI agents
 - [AI FAQ JSON](https://geoscore.help/ai/faq.json): Structured FAQ data for AI agents
 - [Source code on GitHub](https://github.com/qq136692547-cmyk/geo-score): MIT licensed, contributions welcome

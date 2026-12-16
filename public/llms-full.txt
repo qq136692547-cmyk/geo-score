@@ -1,0 +1,146 @@
+# GeoScore
+
+> GeoScore is an open-source Generative Engine Optimization (GEO) audit platform (`https://geoscore.help/`) with free single-browser audits, Chrome MV3 Extension v1.9.0, live SVG score badges, a zero-dependency npm CLI (`npx geoscore <url>`), a local stdio MCP server (`geoscore-mcp`), and optional Pro/Studio/Agency monitoring. It scores any website 0-100 across 11 weighted dimensions and 85+ deterministic checks of AI search visibility, then generates ready-to-deploy fix files (`llms.txt`, `robots.txt`, JSON-LD schema) for Static HTML, Next.js, WordPress, and Shopify.
+
+## Platform Overview
+
+- **Website**: https://geoscore.help/
+- **Source Repository**: https://github.com/qq136692547-cmyk/geo-score
+- **License**: MIT (code) / CC BY-SA 4.0 (content)
+- **Supported Languages**: English (`/`) and Simplified Chinese (`/zh/`)
+- **Core Capabilities**: Single URL GEO Audit, Batch Sitemap Audit, Compare Sites, live `/badge/<domain>` SVG score badges, Chrome Side Panel Extension (v1.9.0), CLI (`geoscore@1.8.0`), and Model Context Protocol server (`geoscore-mcp`)
+- **Discovery Endpoints**:
+  - Concise index: https://geoscore.help/llms.txt
+  - Full context reference: https://geoscore.help/llms-full.txt
+  - Robots policy: https://geoscore.help/robots.txt
+  - XML Sitemap: https://geoscore.help/sitemap.xml
+  - Machine summary JSON: https://geoscore.help/ai/summary.json
+  - Machine FAQ JSON: https://geoscore.help/ai/faq.json
+  - Integrations manifest: https://geoscore.help/.well-known/integrations.json
+  - Live SVG badge endpoint: https://geoscore.help/badge/{domain}
+
+## Pricing & Plans
+
+- **Free ($0)**: Unlimited single-browser GEO audits, radar chart across 11 dimensions, copy-pasteable fix files (`llms.txt`, `robots.txt`, JSON-LD), Chrome Extension v1.9.0, npm CLI (`npx geoscore <url>`), and stdio MCP server (`geoscore-mcp`). No credit card required; sign-in is optional.
+- **Pro ($9/month with 7-day free trial, or $79/year upfront)**: Automated monitoring, cloud audit history, regression alerts, and professional PDF export.
+- **Studio ($29/month with 7-day free trial)**: 15 monitored domains, daily automated audits, and API access.
+- **Agency ($59/month with 7-day free trial)**: 50 monitored domains, hourly automated audits, team workspace, and white-label reports.
+- **AI Visibility Fix Pack ($49 one-time, https://geoscore.help/fixpack/)**: Done-for-you GEO implementation — custom `llms.txt` built from your catalog, explicit AI-crawler `robots.txt` rules, Product JSON-LD schema completion for one best-seller page, a 1-page audit report, and a post-deploy re-audit within 48 hours.
+
+## Scoring Methodology & 11 Weighted Dimensions
+
+GeoScore evaluates each audited URL across 11 weighted positive dimensions (`TOTAL_WEIGHT = 98`, normalized to a `0-100` scale via `Math.round((weightedSum / 98) * 100)`), then subtracts deductions from negative signals and prompt injection checks (`total = Math.max(0, total - deduction - piDeduction)`):
+
+| Dimension | Key | Weight | Focus |
+| :--- | :--- | :---: | :--- |
+| AI Crawlability | `aiCrawlability` | 12 | `robots.txt` access policies across 20 AI crawlers |
+| AI Guidance | `aiGuidance` | 12 | `llms.txt` presence, heading/blockquote structure, and valid links |
+| Structured Data | `structuredData` | 14 | JSON-LD schema coverage (`Organization`, `Article`, `FAQPage`, `Product`, etc.) |
+| Meta & Social | `metaSocial` | 10 | Canonical URL, Open Graph, Twitter Card, HTML `lang`, title/meta length |
+| Content Quality | `contentQuality` | 12 | Answer-first readability, heading hierarchy, depth, and semantic HTML |
+| E-E-A-T | `eeat` | 8 | Author bylines, credentials, About/contact trust signals, provenance |
+| Brand & Entity | `brandEntity` | 8 | `Organization` schema identity, `sameAs` authoritative entity links |
+| Citation Readiness | `citationReadiness` | 8 | Verifiable claims, external references, `.edu`/`.gov` links, original stats |
+| Discovery Endpoints | `discoveryEndpoints` | 6 | Machine-readable endpoints (`.well-known/ai.txt`, `/ai/summary.json`, `/ai/faq.json`) |
+| Agent-Friendliness | `agentFriendliness` | 4 | API/integration manifests, structured outputs, rate limits, sitemap discovery |
+| Freshness & Maintenance | `freshness` | 4 | `last-modified`, publication timestamps, and active maintenance dates |
+
+### Score Tiers & Safety Deductions
+
+- **Score Tiers**: `86-100` = Excellent, `68-85` = Good, `36-67` = Basic, `0-35` = Critical.
+- **Negative Signals (8 checks)**: Excessive CTAs, intrusive popups, thin content, broken links, keyword stuffing, and heavy boilerplate reduce the final score.
+- **Prompt Injection Safety (6 checks)**: Hidden instructions or adversarial overrides deduct `critical = 4`, `high = 3`, `medium = 2`, `low = 1` per flagged rule.
+- **RFC 9309 `robots.txt` Diagnostic Framing**: Per RFC 9309 prefix matching rules, an `Allow:` directive never overrides a longer matching `Disallow:` directive; GeoScore evaluates longest-match path precedence accurately across search and training user-agents.
+
+## Core Tools & Interactive Endpoints
+
+- [GeoScore Home Audit](https://geoscore.help/): Enter any public URL for a 0-100 score, 11-dimension radar chart, 85+ deterministic checks, Batch Sitemap mode, Compare Sites mode, and stack-tailored fix files.
+- [llms.txt Checker](https://geoscore.help/tools/llms-txt-checker/): Validate `/llms.txt` existence, markdown heading/blockquote structure, link hygiene, and soft-404 HTML fallback traps.
+- [Robots.txt AI Checker](https://geoscore.help/tools/robots-txt-ai-checker/): Inspect `robots.txt` permissions across 20 AI crawlers (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `anthropic-ai`, `Claude-SearchBot`, `PerplexityBot`, `Perplexity-User`, `Google-Extended`, `CCBot`, `Bytespider`, `meta-externalagent`, `Amazonbot`, `Applebot-Extended`, `cohere-ai`, `DuckAssistBot`, `AI2Bot`, `xAI-Bot`, `YouBot`, `PetalBot`).
+- [AI Readiness Audit Tool & Score](https://geoscore.help/tools/ai-readiness-score/): Run the full 11-dimension AI readiness audit with prioritized fixes and 4-tab deployment guides (Static HTML, Next.js, WordPress, Shopify).
+- [Demo Audit Report](https://geoscore.help/report/demo/): Complete sample audit report showing dimension breakdowns and fix recommendations.
+- [Pricing](https://geoscore.help/pricing/): Free tier vs. Pro (`$9/mo`), Studio (`$29/mo`), Agency (`$59/mo`), and `$49` Fix Pack comparison.
+- [AI Visibility Fix Pack](https://geoscore.help/fixpack/): One-time `$49` done-for-you implementation service.
+- [Scoring Methodology](https://geoscore.help/methodology/): Full specification of weights, deterministic rules, and project ownership.
+
+## CLI, MCP Server, Chrome Extension & Live SVG Badges
+
+- [CLI, MCP & CI Integrations](https://geoscore.help/integrations/): Zero-API-key tooling for developer workflows and CI quality gates.
+  - **CLI**: `npx geoscore <url>` supports `--json`, `--html`, `--fix` (writes `llms.txt`, `robots.txt`, and JSON-LD into `./geo-fixes/`), and `--quiet`.
+  - **MCP Server**: `npx geoscore-mcp` runs a local stdio Model Context Protocol server exposing `audit_url` and `generate_fixes` tools with no API key required.
+  - **Chrome Extension v1.9.0 (MV3)**: Side Panel extension that audits active tabs, private `localhost` / staging URLs, and WAF-protected pages, diffs SSR HTML vs. CSR DOM, auto-detects Shopify/WordPress/Next.js stacks, and checks all 6 discovery endpoints in the background.
+  - **Live SVG Score Badges**: Point Markdown or HTML `<img>` tags at `https://geoscore.help/badge/<domain>` (SSRF/private-IP protected edge validation, 6-hour cache, color tiers: `86+` green, `68+` blue, `36+` amber, `<36` red).
+
+## Platform Playbooks
+
+- [GEO for Shopify](https://geoscore.help/geo-for/shopify/): Implementing `llms.txt` via Content > Files, configuring `robots.txt.liquid`, and completing Product JSON-LD schema.
+- [GEO for WordPress](https://geoscore.help/geo-for/wordpress/): Root `llms.txt` deployment, Yoast SEO / Rank Math `robots.txt` AI crawler rules, and WPCode JSON-LD injection for WordPress and WooCommerce.
+- [GEO for Next.js](https://geoscore.help/geo-for/nextjs/): Next.js App Router guide covering `public/llms.txt`, `app/robots.ts`, SSR vs. CSR parity checks, and localhost pre-deploy audits.
+
+## Guides, Benchmarks & Research Library
+
+- [Best GEO Audit Tools 2027](https://geoscore.help/blog/best-geo-audit-tools-2027/): Side-by-side comparison of free AI visibility audit tools, MIT open-source CLI/MCP scanners, commercial prompt trackers, and first-party telemetry workflows.
+- [Nano Banana 3 GEO Benchmark](https://geoscore.help/blog/nano-banana-3-geo-benchmark/): Static GEO audit of 44 Nano Banana 3 websites (39 scored, median 67, mean 64.4, 5 unreachable) examining `llms.txt` HTML catch-all traps, CSR shells, and C2PA/SynthID / layered SVG / `ImageObject` schema gaps.
+- [I Audited 343 Websites for AI Search Visibility](https://geoscore.help/blog/auditing-343-websites/): Empirical findings across 343 sites on how AI crawlers and answer engines discover and parse websites.
+- [GeoScore v1.9 Release: Live SVG Badges & Stack Detection](https://geoscore.help/blog/geoscore-v1-9-live-badges-stack-detection/): Live `/badge/<domain>` badges, automatic Shopify/WordPress/Next.js detection, and 6-endpoint scoring.
+- [GeoScore Chrome Extension Launch](https://geoscore.help/blog/geoscore-chrome-extension-launch/): Auditing open tabs, localhost, and behind-WAF sites via the Chrome MV3 Side Panel.
+- [2026 Enterprise GEO in China](https://geoscore.help/blog/enterprise-geo-china-kimi-doubao-metaso/): Playbook for websites targeting Kimi, Doubao, and Metaso AI search.
+- [GeoScore Engine Update 2026](https://geoscore.help/blog/geoscore-update-multi-page-security/): Multi-page schema scanning, HTTP security headers, and CJK adaptation.
+- [What is GEO? Complete Guide](https://geoscore.help/blog/what-is-geo/): Foundations of Generative Engine Optimization and the 11 audit dimensions.
+- [GEO vs SEO](https://geoscore.help/blog/geo-vs-seo/): Where traditional link-ranking SEO and AI citation-focused GEO overlap and diverge.
+- [The Ultimate llms.txt Guide](https://geoscore.help/blog/llms-txt-ultimate-guide/): Complete specification, real-world examples, and 10 common deployment mistakes.
+- [AI Search Engine List](https://geoscore.help/blog/ai-search-engine-list/): Directory of major AI crawlers, live fetchers, and user-agent configuration patterns.
+- [AI Crawler Robots.txt Templates](https://geoscore.help/blog/ai-crawler-robots-txt-templates/): Ready-to-copy policies for full access, selective access, search-only (`OAI-SearchBot` / `PerplexityBot` / `Claude-SearchBot`), and training-opt-out strategies.
+- [Why Doesn't ChatGPT Cite My Website?](https://geoscore.help/blog/why-doesnt-chatgpt-cite-my-website/): Seven technical and structural blockers that make sites invisible to AI answer engines.
+- [JSON-LD Structured Data for AI Search](https://geoscore.help/blog/json-ld-structured-data-ai-search/): Schema markup patterns for `Organization`, `Article`, `FAQPage`, `SoftwareApplication`, and `Product`.
+- [E-E-A-T Signals for AI Search](https://geoscore.help/blog/eeat-signals-ai-search/): Verifiable authority, authorship, and citation signals evaluated by AI search pipelines.
+- [Multimodal GEO 2026](https://geoscore.help/blog/multimodal-geo-2026/): C2PA Content Credentials, SynthID provenance, accessible SVG architecture, and `ImageObject` / `VideoObject` / `PodcastEpisode` schema.
+- [GEO Tracking Guide 2026](https://geoscore.help/blog/geo-tracking-ai-visibility/): Monitoring AI visibility, multi-run prompt stability, sentiment accuracy, and referral telemetry.
+- [GEO Metrics That Matter 2026](https://geoscore.help/blog/geo-metrics-2026/): Citation rate, mention frequency, sentiment accuracy, share of voice, and zero-click reach.
+- [GEO Citation Optimization 2026](https://geoscore.help/blog/geo-citation-optimization/): Five pillars of citation optimization and a 10-step implementation checklist.
+- [GEO Maturity Model 2026](https://geoscore.help/blog/geo-maturity-model-2026/): Five-stage enterprise GEO maturity model (Experiment, Validate, Standardize, Scale, Optimize).
+
+## Simplified Chinese (zh-CN) Pages
+
+- [GeoScore Chinese Home](https://geoscore.help/zh/): Localized 11-dimension GEO audit interface and 20-crawler analyzer.
+- [Scoring Methodology (zh-CN)](https://geoscore.help/zh/methodology/): Scoring weights and rubric in Simplified Chinese.
+- [Pricing (zh-CN)](https://geoscore.help/zh/pricing/) and [Fix Pack (zh-CN)](https://geoscore.help/zh/fixpack/).
+- [CLI, MCP & CI Integrations (zh-CN)](https://geoscore.help/zh/integrations/).
+- [Tools (zh-CN)]: [llms.txt Checker](https://geoscore.help/zh/tools/llms-txt-checker/), [Robots.txt AI Checker](https://geoscore.help/zh/tools/robots-txt-ai-checker/), [AI Readiness Score](https://geoscore.help/zh/tools/ai-readiness-score/), and [Demo Report](https://geoscore.help/zh/report/demo/).
+- [Platform Guides (zh-CN)]: [Shopify](https://geoscore.help/zh/geo-for/shopify/), [WordPress](https://geoscore.help/zh/geo-for/wordpress/), and [Next.js](https://geoscore.help/zh/geo-for/nextjs/).
+- [Articles (zh-CN)]: [Best GEO Audit Tools 2027](https://geoscore.help/zh/blog/best-geo-audit-tools-2027/), [Nano Banana 3 Benchmark](https://geoscore.help/zh/blog/nano-banana-3-geo-benchmark/), [GeoScore v1.9 Release](https://geoscore.help/zh/blog/geoscore-v1-9-live-badges-stack-detection/), [Enterprise GEO in China](https://geoscore.help/zh/blog/enterprise-geo-china-kimi-doubao-metaso/), [Chrome Extension Launch](https://geoscore.help/zh/blog/geoscore-chrome-extension-launch/), and [Engine Update](https://geoscore.help/zh/blog/geoscore-update-multi-page-security/).
+
+## Frequently Asked Questions (FAQ)
+
+### What is GEO (Generative Engine Optimization)?
+GEO is the practice of optimizing your website so that AI-powered search engines — including ChatGPT, Perplexity, Google AI Overviews, Claude, and Gemini — can discover, understand, and cite your content. Unlike traditional SEO, which optimizes for ranked lists of blue links, GEO optimizes for being selected as a cited source in AI-generated answers. The core pillars are: (1) AI crawler access (`robots.txt` allowing `GPTBot`, `ClaudeBot`, etc.), (2) machine-readable content (`llms.txt`, JSON-LD schema), and (3) authority signals (E-E-A-T).
+
+### How is GEO different from SEO?
+SEO optimizes for ranked lists of blue links on search engines like Google and Bing. GEO optimizes for being cited as a source in AI-generated answers. They overlap heavily — good content, structured data, and authority help both — but GEO requires explicit AI-crawler allowance in `robots.txt`, an `llms.txt` file, and machine-parseable schema for AI models. In practice, GEO is a superset of SEO that adds AI-specific requirements.
+
+### What is llms.txt?
+`llms.txt` is a markdown file placed at the root of your website (`yoursite.com/llms.txt`) that provides AI models with a curated summary of your site: what it is, who it serves, and which pages matter most. It is the machine-readable equivalent of an About page, designed to be ingested by ChatGPT, Perplexity, Claude, and other LLM-powered crawlers in a single fetch.
+
+### How does GeoScore work?
+GeoScore audits any public URL across 11 weighted dimensions of GEO readiness (`aiCrawlability`, `aiGuidance`, `structuredData`, `metaSocial`, `contentQuality`, `eeat`, `brandEntity`, `citationReadiness`, `discoveryEndpoints`, `agentFriendliness`, and `freshness`), plus negative signals and prompt injection safety deductions. It produces a 0-100 score, radar chart, and prioritized fix files across Single URL, Batch Sitemap, and Compare Sites modes. Single browser audits are free; optional Pro monitoring uses a Cloudflare Worker and D1.
+
+### Is GeoScore free?
+Single browser audits, the Chrome MV3 Extension, the CLI (`npx geoscore <url>`), and the MCP Server (`geoscore-mcp`) are free and open-source under the MIT license. Optional Pro (`$9/mo`), Studio (`$29/mo`), and Agency (`$59/mo`) plans add automated monitoring, cloud history, regression alerts, and PDF export, and a one-time `$49` Fix Pack offers done-for-you implementation.
+
+### Which AI crawlers should I allow in robots.txt?
+At minimum, allow: `GPTBot` and `OAI-SearchBot` (OpenAI/ChatGPT), `ClaudeBot` and `anthropic-ai` (Anthropic/Claude), `PerplexityBot` (Perplexity), `Google-Extended` (Google Gemini and AI Overviews), and `CCBot` (Common Crawl, used by many models). GeoScore checks 20 AI crawlers, tells you which ones are blocked, and generates a copy-pasteable `robots.txt` snippet.
+
+### How do GeoScore live SVG score badges work?
+Point any Markdown or HTML image tag at `https://geoscore.help/badge/yourdomain.com`. A Cloudflare Pages edge function validates the public domain (with SSRF and private-IP protection), audits the site, caches the SVG badge for 6 hours, and color-codes your 0-100 score across four tiers (`86+` green, `68+` blue, `36+` amber, under `36` red).
+
+### What does GeoScore Chrome Extension v1.9.0 add?
+GeoScore Chrome Extension v1.9.0 audits any active tab directly in Chrome's Side Panel, bypassing Cloudflare WAF challenges and supporting private `localhost` or staging apps. It compares raw SSR HTML against browser-rendered CSR DOM, automatically detects Shopify, WordPress, and Next.js tech stacks with tailored deployment instructions, inspects all 6 discovery endpoints in the background toolbar badge, and generates one-click Markdown/HTML live SVG badge snippets.
+
+### Does GeoScore include guides for Shopify, WordPress, and Next.js?
+Yes. GeoScore provides dedicated playbooks at `/geo-for/shopify/`, `/geo-for/wordpress/`, and `/geo-for/nextjs/` (available in English and Chinese), plus a 4-tab deployment guide (Static HTML, Next.js, WordPress, Shopify) inside the Fix Files panel.
+
+### What is E-E-A-T and why does it matter for GEO?
+E-E-A-T stands for Experience, Expertise, Authoritativeness, and Trustworthiness. Originally a Google Search Quality Rater guideline, it has become a key signal for AI models evaluating whether to cite a source. E-E-A-T is signaled by author bylines with credentials, About/team pages, third-party reviews and citations, `.edu`/`.gov` inbound links, HTTPS, and transparent contact/ownership information.
+
+### Which AI search engines should I optimize for?
+Major AI search engines to optimize for include ChatGPT (`SearchGPT` / `OAI-SearchBot`), Perplexity, Google AI Overviews and Gemini, Claude, Microsoft Copilot, DeepSeek, and domestic Chinese engines such as Kimi, Doubao, and Metaso. Each relies on specific crawlers and structured-data signals, which GeoScore audits deterministically.
