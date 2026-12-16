@@ -7,6 +7,7 @@
   <url><loc>https://geoscore.help/pricing/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://geoscore.help/fixpack/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://geoscore.help/integrations/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://geoscore.help/use-cases/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://geoscore.help/report/demo/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://geoscore.help/tools/llms-txt-checker/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://geoscore.help/tools/robots-txt-ai-checker/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -43,6 +44,7 @@
   <url><loc>https://geoscore.help/zh/pricing/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://geoscore.help/zh/fixpack/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://geoscore.help/zh/integrations/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://geoscore.help/zh/use-cases/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://geoscore.help/zh/report/demo/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geoscore.help/zh/tools/llms-txt-checker/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://geoscore.help/zh/tools/robots-txt-ai-checker/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>

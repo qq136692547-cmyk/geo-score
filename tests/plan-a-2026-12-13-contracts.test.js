@@ -123,7 +123,7 @@ describe('Plan A 2026-12-13 edge cache, GSC surgery & Best 2027 BOFU contracts',
     const sitemap = readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain('<loc>https://geoscore.help/blog/best-geo-audit-tools-2027/</loc>');
     expect(sitemap).toContain('<loc>https://geoscore.help/zh/blog/best-geo-audit-tools-2027/</loc>');
-    expect((sitemap.match(/<loc>/g) || []).length).toBe(56);
+    expect((sitemap.match(/<loc>/g) || []).length).toBe(58);
 
     const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
     expect(llms).toContain('https://geoscore.help/blog/best-geo-audit-tools-2027/');

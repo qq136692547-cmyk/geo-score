@@ -60,6 +60,7 @@ GeoScore evaluates each audited URL across 11 weighted positive dimensions (`TOT
 - [AI Readiness Audit Tool & Score](https://geoscore.help/tools/ai-readiness-score/): Run the full 11-dimension AI readiness audit with prioritized fixes and 4-tab deployment guides (Static HTML, Next.js, WordPress, Shopify).
 - [Demo Audit Report](https://geoscore.help/report/demo/): Complete sample audit report showing dimension breakdowns and fix recommendations.
 - [Pricing](https://geoscore.help/pricing/): Free tier vs. Pro (`$9/mo`), Studio (`$29/mo`), Agency (`$59/mo`), and `$49` Fix Pack comparison.
+- [GEO Use Cases by Team & Stack](https://geoscore.help/use-cases/): Six deployment playbooks matching SaaS, Shopify, WordPress, Next.js, agencies, and enterprise portals to CLI/MCP, Chrome Extension, or Fix Pack workflows.
 - [AI Visibility Fix Pack](https://geoscore.help/fixpack/): One-time `$49` done-for-you implementation service.
 - [Scoring Methodology](https://geoscore.help/methodology/): Full specification of weights, deterministic rules, and project ownership.
 
@@ -106,6 +107,7 @@ GeoScore evaluates each audited URL across 11 weighted positive dimensions (`TOT
 - [Scoring Methodology (zh-CN)](https://geoscore.help/zh/methodology/): Scoring weights and rubric in Simplified Chinese.
 - [Pricing (zh-CN)](https://geoscore.help/zh/pricing/) and [Fix Pack (zh-CN)](https://geoscore.help/zh/fixpack/).
 - [CLI, MCP & CI Integrations (zh-CN)](https://geoscore.help/zh/integrations/).
+- [Use Cases by Team & Stack (zh-CN)](https://geoscore.help/zh/use-cases/).
 - [Tools (zh-CN)]: [llms.txt Checker](https://geoscore.help/zh/tools/llms-txt-checker/), [Robots.txt AI Checker](https://geoscore.help/zh/tools/robots-txt-ai-checker/), [AI Readiness Score](https://geoscore.help/zh/tools/ai-readiness-score/), and [Demo Report](https://geoscore.help/zh/report/demo/).
 - [Platform Guides (zh-CN)]: [Shopify](https://geoscore.help/zh/geo-for/shopify/), [WordPress](https://geoscore.help/zh/geo-for/wordpress/), and [Next.js](https://geoscore.help/zh/geo-for/nextjs/).
 - [Articles (zh-CN)]: [Best GEO Audit Tools 2027](https://geoscore.help/zh/blog/best-geo-audit-tools-2027/), [Nano Banana 3 Benchmark](https://geoscore.help/zh/blog/nano-banana-3-geo-benchmark/), [GeoScore v1.9 Release](https://geoscore.help/zh/blog/geoscore-v1-9-live-badges-stack-detection/), [Enterprise GEO in China](https://geoscore.help/zh/blog/enterprise-geo-china-kimi-doubao-metaso/), [Chrome Extension Launch](https://geoscore.help/zh/blog/geoscore-chrome-extension-launch/), and [Engine Update](https://geoscore.help/zh/blog/geoscore-update-multi-page-security/).

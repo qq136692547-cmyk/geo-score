@@ -1,0 +1,237 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="GeoScore Use Cases: AI Search Audits by Team and Stack"
+  description="Explore six GeoScore use cases across SaaS, Shopify, WordPress, Next.js, and agencies. Match free CLI/MCP audits, AI monitoring, or Fix Packs to your stack."
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'GeoScore Use Cases: AI Search Audits by Team and Stack',
+      url: 'https://geoscore.help/use-cases/',
+      description: 'Six concrete GeoScore deployment playbooks across SaaS, Shopify, WordPress, Next.js, agencies, and Chinese enterprise portals.',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/' },
+      datePublished: '2026-12-16',
+      dateModified: '2026-12-16'
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Which GeoScore workflow fits SaaS and developer teams shipping from Git?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Run npx -y geoscore https://your-staging-url --quiet in GitHub Actions to catch soft-404 /llms.txt fallbacks, dropped JSON-LD blocks, or RFC 9309 robots.txt blocks before merge, and attach npx -y geoscore-mcp to AI coding agents for pre-release checks.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Should ecommerce teams start with the free browser audit or the $49 Fix Pack?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Run a free GEO audit first to inspect all 11 dimensions and 20 AI crawlers. If your store has gaps in variant Product JSON-LD, robots.txt.liquid, or curated llms.txt catalog entries, the one-time $49 AI Visibility Fix Pack delivers validated drop-in files and a 48-hour post-deploy re-audit.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'How do Next.js and SPA teams audit pages behind Cloudflare WAF or on localhost?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Use the GeoScore Chrome MV3 Extension (v1.9.0) directly in the Side Panel to inspect localhost and authenticated tabs behind WAF challenges, comparing raw SSR HTML against the hydrated client DOM.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'How should agencies pair deterministic GeoScore audits with AI GEO monitoring?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Use Batch Sitemap audits, live /badge/<domain> score cards, and the Agency plan ($59/mo for 50 domains) to prevent structural regressions, then combine technical checks with 3x-run AI GEO monitoring across ChatGPT, Perplexity, and Google AI Overviews.'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <div class="space-y-10 py-4">
+    <!-- Hero / Answer-First BLUF -->
+    <section class="card p-6 sm:p-8 border-[#3d4a3d]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+        BOFU PLAYBOOK · 6 BUYER USE CASES · 11 DIMENSIONS / 85+ CHECKS
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold text-[#e2e2e6] leading-tight mb-4">
+        GeoScore Use Cases: AI Search Audits by Team &amp; Stack
+      </h1>
+      <p class="text-[#d4d4d8] text-base sm:text-lg max-w-3xl mb-6 leading-relaxed">
+        Every team fails AI search for a different engineering reason: client-side SPAs serve empty shells to crawlers, Shopify stores expose generic <code class="font-mono text-[#4be277]">/agents.md</code> templates without catalog details, and CI deploys silently drop JSON-LD. Start with a <a href="/" class="text-[#4be277] hover:underline font-medium">free GEO audit</a> or run the <a href="/tools/ai-readiness-score/" class="text-[#4be277] hover:underline font-medium">AI readiness checker</a>, then pick the workflow built for your stack below.
+      </p>
+
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 mb-6 text-sm text-[#d4d4d8]">
+        <strong class="text-[#e2e2e6]">Direct Answer:</strong> Use the MIT open-source CLI (<code class="font-mono text-[#4be277]">npx -y geoscore</code>) and stdio MCP server (<code class="font-mono text-[#4be277]">geoscore-mcp</code>) at $0 for CI gates and developer workflows, the Chrome MV3 Extension (v1.9.0) for localhost and WAF-protected tabs, the <a href="/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a> for done-for-you store remediation, and Pro/Studio/Agency ($9/$29/$59/mo) for scheduled domain regression tracking.
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+          Run Free GEO Audit &rarr;
+        </a>
+        <a href="/tools/ai-readiness-score/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          Open AI Readiness Checker
+        </a>
+        <a href="/pricing/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          Compare Plans ($0–$59/mo)
+        </a>
+      </div>
+    </section>
+
+    <!-- 6 Use-Case Comparison Matrix -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          6 Core Use Cases at a Glance
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">SOURCE-VERIFIED MATRIX · DEC 2026</span>
+      </div>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">Team / Use Case</th>
+              <th scope="col" class="p-3">Primary Blocker Caught</th>
+              <th scope="col" class="p-3">Recommended Surface</th>
+              <th scope="col" class="p-3">Cost &amp; Next Step</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">1. SaaS &amp; DevTools Teams</td>
+              <td class="p-3">Missing <code class="text-[#4be277]">llms.txt</code>, stripped JSON-LD, or <code class="text-[#4be277]">robots.txt</code> regressions during deploys</td>
+              <td class="p-3"><code class="text-[#4be277]">npx -y geoscore</code> CLI + <code class="text-[#4be277]">geoscore-mcp</code></td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0 (MIT)</span> · <a href="/integrations/" class="text-[#4be277] hover:underline">Integrations &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">2. Shopify &amp; Ecommerce Stores</td>
+              <td class="p-3">Missing variant <code class="text-[#4be277]">sku/gtin</code> Product schema &amp; generic <code class="text-[#4be277]">/agents.md</code> templates</td>
+              <td class="p-3">Web Audit + $49 Fix Pack</td>
+              <td class="p-3"><span class="font-mono text-[#e2e2e6]">$49 one-time</span> · <a href="/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify Guide &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">3. WordPress &amp; Publishers</td>
+              <td class="p-3">Security/CDN WAF blocking crawlers (403), missing <code class="text-[#4be277]">llms.txt</code>, weak E-E-A-T</td>
+              <td class="p-3">Web Audit + WP Playbook + Pro</td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0 / $9 mo</span> · <a href="/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress Guide &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">4. Next.js &amp; SPA Engineers</td>
+              <td class="p-3">Empty <code class="text-[#4be277]">'use client'</code> HTML shells vs. hydrated DOM &amp; pre-launch localhost QA</td>
+              <td class="p-3">Chrome MV3 Extension v1.9.0</td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0</span> · <a href="/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js Guide &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">5. SEO &amp; GEO Agencies</td>
+              <td class="p-3">Manual multi-client audits, baseline drift, and white-label reporting overhead</td>
+              <td class="p-3">Batch Sitemap + <code class="text-[#4be277]">/badge/</code> + Agency</td>
+              <td class="p-3"><span class="font-mono text-[#e2e2e6]">$29–$59/mo</span> · <a href="/pricing/" class="text-[#4be277] hover:underline">Agency Plan &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">6. Chinese Enterprise Portals</td>
+              <td class="p-3">Kimi, Doubao &amp; Metaso crawler coverage, ICP/compliance trust signals, CJK parity</td>
+              <td class="p-3">11-Dim Bilingual Engine</td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0</span> · <a href="/zh/use-cases/" class="text-[#4be277] hover:underline">ZH Edition &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Playbook Cards -->
+    <section class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        How Each Team Deploys GeoScore
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">USE CASE 01 · SAAS &amp; DEVTOOLS</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            Block AI Search Regressions in GitHub Actions &amp; Coding Agents
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            New releases routinely ship HTML soft-404 catch-alls on <code class="text-[#e2e2e6]">/llms.txt</code> or accidentally revert <code class="text-[#e2e2e6]">robots.txt</code>. In our <a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">44-site Nano Banana 3 benchmark</a> (39 scored, median 67, mean 64.4), static catch-all endpoints and client-rendered shells were among the top score killers.
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            Gate staging previews with <code class="text-[#4be277]">npx -y geoscore https://staging.example.com --json</code>, generate starter fix files via <code class="text-[#4be277]">geoscore-mcp</code>, or embed <code class="text-[#4be277]">/badge/yourdomain.com</code> in your GitHub README. Review the <a href="/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 GEO audit tool comparison</a> for CI vs. monitoring fit.
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">USE CASE 02 · SHOPIFY &amp; ECOMMERCE</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            Fix Catalog Schema &amp; Crawler Access Without Hand-Coding Templates
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            Ecommerce themes frequently omit variant-level <code class="text-[#e2e2e6]">sku</code>, <code class="text-[#e2e2e6]">gtin</code>, or <code class="text-[#e2e2e6]">mpn</code> fields in Product JSON-LD, or publish generic agent endpoints without store inventory facts. Per RFC 9309 prefix matching rules, remember that an <code class="text-[#e2e2e6]">Allow:</code> directive never overrides a longer matching <code class="text-[#e2e2e6]">Disallow:</code> directive in <code class="text-[#e2e2e6]">robots.txt</code>.
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            Audit your product URL with the <a href="/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">Robots.txt AI Checker</a> and <a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt Checker</a>, follow our <a href="/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify playbook</a>, or book the one-time <a href="/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a> for 48-hour delivery.
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">USE CASE 03 · WORDPRESS &amp; PUBLISHERS</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            Stop Silent 403 WAF Blocks &amp; Strengthen Citation Signals
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            Content teams install SEO plugins assuming AI bots can read everything, yet security plugins or aggressive edge bot rules quietly return HTTP 403 to <code class="text-[#e2e2e6]">OAI-SearchBot</code> or <code class="text-[#e2e2e6]">PerplexityBot</code>. If you are new to the discipline, start with <a href="/blog/what-is-geo/" class="text-[#4be277] hover:underline">What is GEO</a>, then validate your WordPress root <code class="text-[#e2e2e6]">/llms.txt</code> and schema.
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            Use the <a href="/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress &amp; WooCommerce guide</a> to configure Yoast/Rank Math and WPCode snippets cleanly, and inspect our <a href="/methodology/" class="text-[#4be277] hover:underline">11-dimension methodology</a> for exact weights.
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">USE CASE 04 · NEXT.JS &amp; AGENCIES</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            Pair SSR/CSR Diff Audits With Repeatable AI GEO Monitoring
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            For Next.js apps, follow our <a href="/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js App Router guide</a> and run Chrome Extension v1.9.0 on <code class="text-[#e2e2e6]">localhost:3000</code> to catch SSR vs. CSR gaps before deployment. For client retainers, agencies combine GeoScore Pro/Studio/Agency monitoring with live <code class="text-[#e2e2e6]">/badge/&lt;domain&gt;</code> reporting.
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            Because generative answers fluctuate between runs, pair deterministic technical scores with structured <a href="/blog/geo-tracking-ai-visibility/" class="text-[#4be277] hover:underline">AI GEO monitoring</a> — running fixed buyer queries three times per engine in fresh sessions alongside Google Search Console telemetry.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        Use-Case Selection FAQ
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Which GeoScore workflow fits SaaS and developer teams shipping from Git?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">Run <code class="text-[#4be277]">npx -y geoscore https://your-staging-url --quiet</code> in GitHub Actions to catch soft-404 <code class="text-[#4be277]">/llms.txt</code> fallbacks, dropped JSON-LD blocks, or RFC 9309 <code class="text-[#4be277]">robots.txt</code> blocks before merge, and attach <code class="text-[#4be277]">npx -y geoscore-mcp</code> to AI coding agents for pre-release checks.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Should ecommerce teams start with the free browser audit or the $49 Fix Pack?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">Run a <a href="/" class="text-[#4be277] hover:underline">free GEO audit</a> first to inspect all 11 dimensions and 20 AI crawlers. If your store has gaps in variant Product JSON-LD, <code class="text-[#4be277]">robots.txt.liquid</code>, or curated <code class="text-[#4be277]">llms.txt</code> catalog entries, the one-time $49 AI Visibility Fix Pack delivers validated drop-in files and a 48-hour post-deploy re-audit.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How do Next.js and SPA teams audit pages behind Cloudflare WAF or on localhost?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">Use the GeoScore Chrome MV3 Extension (v1.9.0) directly in the Side Panel to inspect localhost and authenticated tabs behind WAF challenges, comparing raw SSR HTML against the hydrated client DOM.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How should agencies pair deterministic GeoScore audits with AI GEO monitoring?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">Use Batch Sitemap audits, live <code class="text-[#4be277]">/badge/&lt;domain&gt;</code> score cards, and the Agency plan ($59/mo for 50 domains) to prevent structural regressions, then combine technical checks with 3x-run <a href="/blog/geo-tracking-ai-visibility/" class="text-[#4be277] hover:underline">AI GEO monitoring</a> across ChatGPT, Perplexity, and Google AI Overviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="text-xs text-[#869585] border-t border-[#222730] pt-4">
+      All single browser audits, CLI scans, and MCP tool calls run locally with zero API keys required. See our <a href="/report/demo/" class="text-[#4be277] hover:underline">Sample Audit Report</a>, <a href="/privacy/" class="text-[#a1a1aa] hover:text-[#4be277] underline">Privacy Policy</a>, and <a href="/terms/" class="text-[#a1a1aa] hover:text-[#4be277] underline">Terms of Service</a>.
+    </p>
+  </div>
+</Layout>

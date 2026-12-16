@@ -1,0 +1,237 @@
+---
+import LayoutZh from '../../layouts/LayoutZh.astro';
+---
+<LayoutZh
+  title="GeoScore 应用场景：按团队与技术栈的 GEO 审计方案 | GeoScore"
+  description="按团队与技术栈匹配 GeoScore 实战场景：覆盖 SaaS、Shopify、WordPress、Next.js、代运营机构与国内企业官网，集成免费 CLI、MCP Server、Chrome MV3 扩展（v1.9.0）与 $49 Fix Pack，一页完成 11 维 85 项 AI 可见性审计落地。"
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'GeoScore 应用场景：按团队与技术栈的 GEO 审计方案',
+      url: 'https://geoscore.help/zh/use-cases/',
+      description: '覆盖 SaaS、Shopify、WordPress、Next.js、代运营机构与国内企业官网的 GeoScore 11 维 GEO 审计与修复落地方案。',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/zh/' },
+      datePublished: '2026-12-16',
+      dateModified: '2026-12-16'
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'SaaS 与研发团队如何把 GeoScore 接入 Git CI 流水线？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '在 GitHub Actions 中运行 npx -y geoscore https://your-staging-url --quiet，可在合并上线前拦截 /llms.txt HTML 软 404 回退、JSON-LD 丢失或遵循 RFC 9309 的 robots.txt 误封；同时可将 npx -y geoscore-mcp 接入 AI 编程助手完成发版前自检。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '电商独立站应该先跑免费审计还是直接买 $49 Fix Pack？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '建议先运行免费在线 GEO 审计排查 11 个维度与 20 个 AI 爬虫放行情况。若确认存在变体 Product JSON-LD 缺失、robots.txt.liquid 配置偏差或目录化 llms.txt 缺口，可选择一次性 $49 AI 可见度 Fix Pack，48 小时内交付并附带上线后复检。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Next.js 与纯前端应用如何在 localhost 或 WAF 防护下运行审计？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '使用 GeoScore Chrome MV3 侧边栏扩展（v1.9.0）直接在浏览器中审计当前标签页，支持 localhost:3000 与受 Cloudflare WAF 保护的页面，并可实时对比原始 SSR HTML 与水合后 CSR DOM。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '代运营机构如何兼顾技术体检与 AI 引擎引用追踪？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '使用站点批量 Sitemap 审计、实时 /badge/<domain> 评分徽章与 Agency 方案（$59/月监控 50 个域名）守住技术基线，同时在退出登录的新会话中对核心问题执行每引擎 3 轮固定提示词追踪。'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <div class="space-y-10 py-4">
+    <!-- Hero / Answer-First BLUF -->
+    <section class="card p-6 sm:p-8 border-[#3d4a3d]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+        BOFU 场景矩阵 · 6 类买家角色 · 11 维 85+ 确定性检查
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold text-[#e2e2e6] leading-tight mb-4">
+        GeoScore 应用场景：按团队与技术栈的 GEO 审计方案
+      </h1>
+      <p class="text-[#d4d4d8] text-base sm:text-lg max-w-3xl mb-6 leading-relaxed">
+        不同团队在 AI 搜索中丢分的技术根因各不相同：SPA/Next.js 应用常向爬虫输出空壳 HTML，Shopify 店铺默认返回的 <code class="font-mono text-[#4be277]">/agents.md</code> 缺少真实商品目录，而持续部署可能悄然抹掉 JSON-LD。先从 <a href="/zh/" class="text-[#4be277] hover:underline font-medium">免费 GEO 在线审计</a> 或 <a href="/zh/tools/ai-readiness-score/" class="text-[#4be277] hover:underline font-medium">AI 就绪评分工具</a> 起步，再按下方 6 类典型场景选择对应工具链。
+      </p>
+
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 mb-6 text-sm text-[#d4d4d8]">
+        <strong class="text-[#e2e2e6]">结论速览：</strong>MIT 开源 CLI（<code class="font-mono text-[#4be277]">npx -y geoscore</code>）与本地 stdio MCP Server（<code class="font-mono text-[#4be277]">geoscore-mcp</code>）完全免费（$0），适合 CI 门禁与 AI 编程助手；Chrome MV3 扩展（v1.9.0）专治 localhost 与 Cloudflare WAF 页面；<a href="/zh/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a> 面向电商与独立站提供 48 小时代做交付；Pro/Studio/Agency（$9/$29/$59 月付）负责线上持续回归告警。
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/zh/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+          立即免费在线审计 &rarr;
+        </a>
+        <a href="/zh/tools/ai-readiness-score/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          打开 AI 就绪评分器
+        </a>
+        <a href="/zh/pricing/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          对比方案与定价（$0–$59/月）
+        </a>
+      </div>
+    </section>
+
+    <!-- 6 Use-Case Comparison Matrix -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          6 大核心应用场景速查对比表
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">场景对照矩阵 · 2026-12</span>
+      </div>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">团队 / 场景</th>
+              <th scope="col" class="p-3">核心排查卡点</th>
+              <th scope="col" class="p-3">推荐入口组合</th>
+              <th scope="col" class="p-3">费用与指南</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">1. SaaS 与开发工具团队</td>
+              <td class="p-3"><code class="text-[#4be277]">llms.txt</code> 缺失、JSON-LD 意外丢弃或上线引入爬虫拦截</td>
+              <td class="p-3"><code class="text-[#4be277]">npx -y geoscore</code> CLI + <code class="text-[#4be277]">geoscore-mcp</code></td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0 (MIT)</span> · <a href="/zh/integrations/" class="text-[#4be277] hover:underline">生态集成 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">2. Shopify 与出海电商站</td>
+              <td class="p-3">缺少变体 <code class="text-[#4be277]">sku/gtin</code> 商品结构化数据与泛化 <code class="text-[#4be277]">/agents.md</code></td>
+              <td class="p-3">在线审计 + $49 Fix Pack</td>
+              <td class="p-3"><span class="font-mono text-[#e2e2e6]">$49 一次性</span> · <a href="/zh/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify 指南 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">3. WordPress 与内容媒体</td>
+              <td class="p-3">安全插件/CDN 返回 403 拦爬虫、缺少根目录 <code class="text-[#4be277]">llms.txt</code></td>
+              <td class="p-3">在线审计 + WP 实战 + Pro</td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0 / $9 月</span> · <a href="/zh/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress 指南 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">4. Next.js 与 SPA 工程团队</td>
+              <td class="p-3"><code class="text-[#4be277]">'use client'</code> 首屏空壳对比水合 DOM 及本地预览预检</td>
+              <td class="p-3">Chrome MV3 扩展 v1.9.0</td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0</span> · <a href="/zh/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js 指南 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">5. SEO / GEO 代运营机构</td>
+              <td class="p-3">多客户批量体检、基线漂移监控与实时评分徽章展示</td>
+              <td class="p-3">批量 Sitemap + <code class="text-[#4be277]">/badge/</code> + Agency</td>
+              <td class="p-3"><span class="font-mono text-[#e2e2e6]">$29–$59/月</span> · <a href="/zh/pricing/" class="text-[#4be277] hover:underline">机构方案 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">6. 国内企业官网与出海双语站</td>
+              <td class="p-3">Kimi、豆包、秘塔爬虫放行策略、ICP/可信信号与 CJK 适配</td>
+              <td class="p-3">11 维中文全量审计引擎</td>
+              <td class="p-3"><span class="font-mono text-[#4be277]">$0</span> · <a href="/zh/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-[#4be277] hover:underline">国内实战 &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Playbook Cards -->
+    <section class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        各场景标准落地工作流
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">场景 01 · SAAS 与开发者</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            在 GitHub Actions 与编码助手中拦截 AI 可见性回退
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            发版过程中最常见的隐患是 SPA 路由回退导致 <code class="text-[#e2e2e6]">/llms.txt</code> 返回 HTML、或覆盖掉结构化数据。在我们的 <a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">44 站 Nano Banana 3 基准实测</a>（39 站可评分，中位数 67、均值 64.4）中，此类端点数占高发失分项主力。
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            在 CI 中运行 <code class="text-[#4be277]">npx -y geoscore https://staging.example.com --json</code> 设定门槛，或查看 <a href="/zh/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 最佳 GEO 审计工具对比</a> 完成工具选型。
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">场景 02 · SHOPIFY 与电商</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            补齐商品 Schema 与爬虫放行规则，48 小时落地
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            电商独立站常见失分在于商品页缺少 <code class="text-[#e2e2e6]">sku</code>、<code class="text-[#e2e2e6]">gtin</code> 标识符或变体报价；同时按 RFC 9309 规范，<code class="text-[#e2e2e6]">robots.txt</code> 中较短的 <code class="text-[#e2e2e6]">Allow:</code> 规则永远无法覆盖更长的 <code class="text-[#e2e2e6]">Disallow:</code> 规则。
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            先使用 <a href="/zh/tools/robots-txt-ai-checker/" class="text-[#4be277] hover:underline">Robots.txt AI 检测器</a> 与 <a href="/zh/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt 检测器</a> 定位问题，参照 <a href="/zh/geo-for/shopify/" class="text-[#4be277] hover:underline">Shopify 指南</a> 调整，或直接选择 <a href="/zh/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a>。
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">场景 03 · WORDPRESS 与国内官网</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            排查 CDN/WAF 403 误杀与国内外双轨爬虫适配
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            内容站即使装了 SEO 插件，也可能因安全插件或边缘防护对 <code class="text-[#e2e2e6]">OAI-SearchBot</code>、<code class="text-[#e2e2e6]">PerplexityBot</code> 或国内引擎爬虫返回 403。
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            参考 <a href="/zh/geo-for/wordpress/" class="text-[#4be277] hover:underline">WordPress GEO 实战指南</a> 与 <a href="/zh/blog/enterprise-geo-china-kimi-doubao-metaso/" class="text-[#4be277] hover:underline">国内企业官网 GEO 引文指南</a> 完成配置，并通过 <a href="/zh/methodology/" class="text-[#4be277] hover:underline">评分方法论</a> 核对 11 维权重。
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">场景 04 · NEXT.JS 与机构代运营</div>
+          <h3 class="font-[family-name:var(--font-display)] text-lg font-semibold text-[#e2e2e6] mt-0">
+            本地 SSR/CSR 对比自检与多域名自动化回归巡检
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            Next.js 团队可对照 <a href="/zh/geo-for/nextjs/" class="text-[#4be277] hover:underline">Next.js App Router 指南</a> 在 <code class="text-[#e2e2e6]">localhost:3000</code> 运行扩展端审计；机构团队可通过 Studio（$29/月）或 Agency（$59/月）方案结合 <code class="text-[#e2e2e6]">/badge/&lt;domain&gt;</code> 实时跟踪客户域名。
+          </p>
+          <p class="text-sm text-[#d4d4d8] mb-0">
+            想体验完整输出格式？可先查看 <a href="/zh/report/demo/" class="text-[#4be277] hover:underline">示例审计报告</a> 或直接切换至 <a href="/use-cases/" class="text-[#4be277] hover:underline">English Use Cases</a>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        应用场景选型常见问题
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">SaaS 与研发团队如何把 GeoScore 接入 Git CI 流水线？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">在 GitHub Actions 中运行 <code class="text-[#4be277]">npx -y geoscore https://your-staging-url --quiet</code>，可在合并上线前拦截 <code class="text-[#4be277]">/llms.txt</code> HTML 软 404 回退、JSON-LD 丢失或遵循 RFC 9309 的 <code class="text-[#4be277]">robots.txt</code> 误封；同时可将 <code class="text-[#4be277]">npx -y geoscore-mcp</code> 接入 AI 编程助手完成发版前自检。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">电商独立站应该先跑免费审计还是直接买 $49 Fix Pack？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">建议先运行 <a href="/zh/" class="text-[#4be277] hover:underline">免费在线 GEO 审计</a> 排查 11 个维度与 20 个 AI 爬虫放行情况。若确认存在变体 Product JSON-LD 缺失、<code class="text-[#4be277]">robots.txt.liquid</code> 配置偏差或目录化 <code class="text-[#4be277]">llms.txt</code> 缺口，可选择一次性 $49 AI 可见度 Fix Pack，48 小时内交付并附带上线后复检。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Next.js 与纯前端应用如何在 localhost 或 WAF 防护下运行审计？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">使用 GeoScore Chrome MV3 侧边栏扩展（v1.9.0）直接在浏览器中审计当前标签页，支持 <code class="text-[#4be277]">localhost:3000</code> 与受 Cloudflare WAF 保护的页面，并可实时对比原始 SSR HTML 与水合后 CSR DOM。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">代运营机构如何兼顾技术体检与 AI 引擎引用追踪？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">使用站点批量 Sitemap 审计、实时 <code class="text-[#4be277]">/badge/&lt;domain&gt;</code> 评分徽章与 Agency 方案（$59/月监控 50 个域名）守住技术基线，同时在退出登录的新会话中对核心问题执行每引擎 3 轮固定提示词追踪。</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="text-xs text-[#869585] border-t border-[#222730] pt-4">
+      单次浏览器审计、CLI 扫描与 MCP 工具调用均无需 API Key；数据合规说明请参阅 <a href="/zh/privacy/" class="text-[#a1a1aa] hover:text-[#4be277] underline">隐私政策</a> 与 <a href="/zh/terms/" class="text-[#a1a1aa] hover:text-[#4be277] underline">使用条款</a>。
+    </p>
+  </div>
+</LayoutZh>
