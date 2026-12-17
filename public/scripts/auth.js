@@ -395,7 +395,8 @@ const API_BASE = 'https://api.geoscore.help';
               ${safeEmail}
             </div>
             ${isPro
-              ? `<a href="${t('/#pro-monitor-root', '/zh/#pro-monitor-root')}" class="block px-3 py-2 text-[13px] text-[#e2e2e6] hover:bg-[#282a2d] rounded-[4px] transition-colors">${t('Pro dashboard', 'Pro 控制台')}</a>`
+              ? `<a href="${t('/#pro-monitor-root', '/zh/#pro-monitor-root')}" class="block px-3 py-2 text-[13px] text-[#e2e2e6] hover:bg-[#282a2d] rounded-[4px] transition-colors">${t('Pro dashboard', 'Pro 控制台')}</a>
+                 <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-[13px] text-[#e2e2e6] hover:bg-[#282a2d] rounded-[4px] transition-colors">${t('Manage Billing', '管理订阅')}</a>`
               : `<a href="${t('/pricing/', '/zh/pricing/')}" class="block px-3 py-2 text-[13px] text-[#e2e2e6] hover:bg-[#282a2d] rounded-[4px] transition-colors">${t('Upgrade Plan', '升级方案')}</a>`}
             <button id="logout-btn" type="button" class="w-full text-left px-3 py-2 text-[13px] text-[#ffb4ab] hover:bg-[#282a2d] rounded-[4px] transition-colors cursor-pointer">${t('Sign Out', '退出登录')}</button>
           </div>
@@ -417,8 +418,35 @@ const API_BASE = 'https://api.geoscore.help';
     }
   }
 
+  async function refreshUser() {
+    const token = localStorage.getItem('geoscore_token');
+    if (!token) {
+      currentUser = null;
+      updateUI();
+      notifyAuth();
+      return null;
+    }
+    try {
+      const resp = await fetchWithTimeout(`${API_BASE}/auth/me`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        currentUser = data.user;
+      } else if (resp.status === 401) {
+        localStorage.removeItem('geoscore_token');
+        currentUser = null;
+      }
+      updateUI();
+      notifyAuth();
+      return currentUser;
+    } catch (e) {
+      return currentUser;
+    }
+  }
+
   // Expose for inline buttons
-  window.geoscoreAuth = { openAuthModal, logout, getCurrentUser: () => currentUser, api, onAuthChange: (fn) => { authListeners.push(fn); fn(currentUser); } };
+  window.geoscoreAuth = { openAuthModal, logout, getCurrentUser: () => currentUser, refreshUser, api, onAuthChange: (fn) => { authListeners.push(fn); fn(currentUser); } };
 
   function escapeHtml(str) {
     const div = document.createElement('div');

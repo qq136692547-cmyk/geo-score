@@ -30,7 +30,7 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
       {
         '@type': 'Question',
         name: '如何下单和付款？',
-        acceptedAnswer: { '@type': 'Answer', text: '把店铺网址邮件发送至 hello@geoscore.help，先免费获取一段诊断结论。若诊断确认确有缺口且你认可方案，我们将在 48 小时内完成文件制作与交付，部署后复检。' }
+        acceptedAnswer: { '@type': 'Answer', text: '可在 Gumroad 直接在线下单（单款畅销品 $49 / 10 款商品扩展包 $129），或先把店铺网址发送至 hello@geoscore.help 免费获取 1 段现状诊断。下单后请将店铺网址与 Gumroad 收据发至 hello@geoscore.help，48 小时内完成制作交付并提供部署后复检。' }
       },
       {
         '@type': 'Question',
@@ -59,16 +59,26 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <a
+              id="fixpack-gumroad-cta"
+              data-fixpack-cta="gumroad_49"
+              href="https://dengli.gumroad.com/l/geoscore-fixpack?wanted=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold"
+            >
+              <span>立即在线下单 Fix Pack ($49) →</span>
+            </a>
+            <a
               id="fixpack-email-cta"
               data-fixpack-cta="hero"
               href="mailto:hello@geoscore.help?subject=Fix%20Pack%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E8%AF%8A%E6%96%AD%20%E2%80%94%20%E6%88%91%E7%9A%84%E5%BA%97%E9%93%BA%E7%BD%91%E5%9D%80"
-              class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold"
+              class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#3d4a3d] bg-[#1a1c1f] hover:bg-[#282a2d] text-[#e2e2e6] font-mono text-[13px] font-medium"
             >
-              <span>发送邮件至 hello@geoscore.help 获取免费诊断 →</span>
+              <span>先发邮件获取免费诊断</span>
             </a>
           </div>
           <p class="font-mono text-[11px] text-[#a1a1aa] tabular-nums">
-            无需后台权限 · 10 款商品扩展包 $129 · <a href="/zh/" class="text-[#4be277] hover:underline">先运行免费 GeoScore 审计</a> · <a href="/zh/pricing/" class="text-[#4be277] hover:underline">对比监控方案</a>
+            无需后台权限 · <a href="https://dengli.gumroad.com/l/geoscore-fixpack-extended?wanted=true" target="_blank" rel="noopener noreferrer" data-fixpack-cta="gumroad_129" class="text-[#4be277] hover:underline">10 款商品扩展包 $129 →</a> · <a href="/zh/" class="text-[#4be277] hover:underline">先运行免费 GeoScore 审计</a> · <a href="/zh/pricing/" class="text-[#4be277] hover:underline">对比监控方案</a>
           </p>
         </div>
       </div>
@@ -305,8 +315,8 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
         </div>
         <div class="p-6 space-y-2">
           <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 02</div>
-          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">确认与 $49 付款</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">确认存在真实缺口再付款，全程不索取店铺后台权限或密码。</p>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Gumroad 在线付款 ($49)</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">确认需求后通过 Gumroad 付款，全程不索取店铺后台权限或密码。</p>
         </div>
         <div class="p-6 space-y-2">
           <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 03</div>
@@ -323,13 +333,24 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
         <p class="font-mono text-[11px] text-[#869585]">
           由 GeoScore 开发者 Deng Li 本人制作交付——同一引擎给本站的自审分数是 94/100。
         </p>
-        <a
-          data-fixpack-cta="process"
-          href="mailto:hello@geoscore.help?subject=Fix%20Pack%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E8%AF%8A%E6%96%AD%20%E2%80%94%20%E6%88%91%E7%9A%84%E5%BA%97%E9%93%BA%E7%BD%91%E5%9D%80"
-          class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap"
-        >
-          联系 hello@geoscore.help →
-        </a>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            data-fixpack-cta="gumroad_49_process"
+            href="https://dengli.gumroad.com/l/geoscore-fixpack?wanted=true"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap"
+          >
+            立即下单 Fix Pack ($49) →
+          </a>
+          <a
+            data-fixpack-cta="process"
+            href="mailto:hello@geoscore.help?subject=Fix%20Pack%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E8%AF%8A%E6%96%AD%20%E2%80%94%20%E6%88%91%E7%9A%84%E5%BA%97%E9%93%BA%E7%BD%91%E5%9D%80"
+            class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] border border-[#3d4a3d] bg-[#1a1c1f] hover:bg-[#282a2d] text-[#e2e2e6] font-mono text-[12px] font-medium whitespace-nowrap"
+          >
+            联系 hello@geoscore.help
+          </a>
+        </div>
       </div>
     </section>
 
@@ -355,7 +376,7 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">如何下单和付款？</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">把店铺网址邮件发送至 <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>，先免费获取一段诊断结论。若诊断确认确有缺口且你认可方案，我们将在 48 小时内完成文件制作与交付，部署后复检。</p>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">可在 <a href="https://dengli.gumroad.com/l/geoscore-fixpack?wanted=true" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">Gumroad</a> 直接在线下单（单款畅销品 $49 / <a href="https://dengli.gumroad.com/l/geoscore-fixpack-extended?wanted=true" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">10 款商品扩展包 $129</a>），或先把店铺网址邮件发送至 <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a> 免费获取 1 段现状诊断。下单后请将店铺网址与 Gumroad 收据发至 <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>，48 小时内完成制作交付并提供部署后复检。</p>
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">需要我提供什么？</h3>
@@ -376,7 +397,10 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
     serviceType: 'GEO（生成式引擎优化）修复代做',
     provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
     description: 'GEO 修复代做包：畅销商品的 Product JSON-LD 补全与校验、robots.txt 诊断、人工整理的 llms.txt、一页纸审计与部署后复检。',
-    offers: { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI 可见度 Fix Pack（一次性）', availability: 'https://schema.org/InStock', url: 'https://geoscore.help/zh/fixpack/' }
+    offers: [
+      { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI 可见度 Fix Pack（一次性）', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-fixpack' },
+      { '@type': 'Offer', price: '129', priceCurrency: 'USD', name: 'AI 可见度 Fix Pack — 10 款商品扩展包（一次性）', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-fixpack-extended' }
+    ]
   })} />
 </LayoutZh>
 

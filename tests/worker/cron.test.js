@@ -37,12 +37,22 @@ function site(overrides = {}) {
 }
 
 function makeEnv(sites, extra = {}) {
+  const future = Math.floor(Date.now() / 1000) + 30 * 86400;
   const db = createMockDb({
-    users: [{ id: 'u_1', email: 'owner@example.com', plan: 'pro' }],
+    users: extra.users || [{ id: 'u_1', email: 'owner@example.com', plan: 'pro' }],
+    subscriptions: extra.subscriptions !== undefined ? extra.subscriptions : [
+      { email: 'owner@example.com', plan: 'pro', status: 'active', current_period_end: future },
+    ],
     sites,
     audits: extra.audits || [],
+    llm_counters: extra.llm_counters || [],
   });
-  return { DB: db, RESEND_API_KEY: 'test-key', JWT_SECRET: 'x' };
+  return {
+    DB: db,
+    RESEND_API_KEY: 'test-key',
+    JWT_SECRET: 'x',
+    ...(extra.env || {}),
+  };
 }
 
 function okResult(score) {
@@ -130,5 +140,49 @@ describe('weekly scheduled audits', () => {
     })));
     const summary = await runScheduledAudits(env);
     expect(summary).toEqual({ sites: 5, success: 0, failed: 5, alerts: 0, visibility: null });
+  });
+
+  it('skips sites whose owner has no active subscription (expired/canceled/free)', async () => {
+    vi.mocked(auditUrl).mockResolvedValue(okResult(80));
+    const now = Math.floor(Date.now() / 1000);
+    const env = makeEnv(
+      [
+        site({ id: 's_paid', user_id: 'u_paid', email: 'paid@example.com', host: 'paid.example.com', url: 'https://paid.example.com' }),
+        site({ id: 's_exp', user_id: 'u_exp', email: 'expired@example.com', host: 'exp.example.com', url: 'https://exp.example.com' }),
+        site({ id: 's_canc', user_id: 'u_canc', email: 'canc@example.com', host: 'canc.example.com', url: 'https://canc.example.com' }),
+        site({ id: 's_free', user_id: 'u_free', email: 'free@example.com', host: 'free.example.com', url: 'https://free.example.com' }),
+      ],
+      {
+        users: [
+          { id: 'u_paid', email: 'paid@example.com', plan: 'pro' },
+          { id: 'u_exp', email: 'expired@example.com', plan: 'pro' },
+          { id: 'u_canc', email: 'canc@example.com', plan: 'pro' },
+          { id: 'u_free', email: 'free@example.com', plan: 'free' },
+        ],
+        subscriptions: [
+          { email: 'paid@example.com', plan: 'pro', status: 'canceling', current_period_end: now + 86400 },
+          { email: 'expired@example.com', plan: 'pro', status: 'active', current_period_end: now - 10 },
+          { email: 'canc@example.com', plan: 'pro', status: 'canceled', current_period_end: now + 86400 },
+        ],
+      }
+    );
+    const summary = await runScheduledAudits(env);
+    expect(summary).toEqual({ sites: 1, success: 1, failed: 0, alerts: 0, visibility: null });
+    expect(auditUrl).toHaveBeenCalledTimes(1);
+    expect(auditUrl).toHaveBeenCalledWith('https://paid.example.com');
+  });
+
+  it('stops cron AI visibility checks when LLM_MONTHLY_CALL_BUDGET is exhausted', async () => {
+    vi.mocked(auditUrl).mockResolvedValue(okResult(75));
+    const d = new Date();
+    const month = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    const env = makeEnv([site()], {
+      llm_counters: [{ month, calls: 12000 }],
+      env: { TOKENRHYTHM_API_KEY: 'tr-test', LLM_MONTHLY_CALL_BUDGET: '100' },
+    });
+    const summary = await runScheduledAudits(env);
+    expect(summary.sites).toBe(1);
+    expect(summary.success).toBe(1);
+    expect(summary.visibility).toBe(null);
   });
 });

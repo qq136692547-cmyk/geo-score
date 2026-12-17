@@ -107,6 +107,14 @@ describe('sites CRUD', () => {
     const data = await resp.json();
     expect(data.sites).toHaveLength(1);
     expect(data.sites[0].host).toBe('alpha.example.com');
+    expect(data.max_sites).toBe(5);
+  });
+
+  it('reports max_sites=15 for Studio and max_sites=50 for Agency', async () => {
+    const studioData = await (await call('GET', '/api/sites', makeEnv('studio'))).json();
+    expect(studioData.max_sites).toBe(15);
+    const agencyData = await (await call('GET', '/api/sites', makeEnv('agency'))).json();
+    expect(agencyData.max_sites).toBe(50);
   });
 
   it('deletes a site and cascades its cloud audits', async () => {
@@ -194,25 +202,18 @@ describe('cloud audit history and PDF', () => {
 describe('checkout session', () => {
   afterEach(() => { vi.unstubAllGlobals(); });
 
-  it('creates a Creem checkout bound to the signed-in user email', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({
-        id: 'ch_1',
-        checkout_url: 'https://checkout.creem.io/ch_1',
-        product_id: 'prod_x',
-        status: 'pending',
-      }), { status: 200 });
-    }));
+  it('builds a Gumroad checkout URL bound to the signed-in user email and id', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
     const resp = await call('POST', '/api/checkout', e, {});
     expect(resp.status).toBe(200);
     const data = await resp.json();
-    expect(data.checkout_url).toBe('https://checkout.creem.io/ch_1');
-    expect(sentBody.product_id).toBe('prod_3hLh24EkJOL0jS0Jrf9zq5');
-    expect(sentBody.customer.email).toBe('pro@example.com');
+    expect(data.provider).toBe('gumroad');
+    const u = new URL(data.checkout_url);
+    expect(u.origin + u.pathname).toBe('https://dengli.gumroad.com/l/geoscore-pro-monthly');
+    expect(u.searchParams.get('wanted')).toBe('true');
+    expect(u.searchParams.get('email')).toBe('pro@example.com');
+    expect(u.searchParams.get('geoscore_uid')).toBe('u_1');
+    expect(u.searchParams.get('geoscore_email')).toBe('pro@example.com');
   });
 
   it('rejects checkout without a token (401)', async () => {
@@ -222,138 +223,64 @@ describe('checkout session', () => {
     expect(resp.status).toBe(401);
   });
 
-  it('sells the configured annual product when billing_period=annual', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_annual' }), { status: 200 });
-    }));
+  it('returns Pro annual Gumroad URL when billing_period=annual', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
-    e.env.CREEM_PRODUCT_ID_ANNUAL = 'prod_annual_test';
     const resp = await call('POST', '/api/checkout', e, { billing_period: 'annual' });
     expect(resp.status).toBe(200);
-    expect((await resp.json()).checkout_url).toBe('https://checkout.creem.io/ch_annual');
-    expect(sentBody.product_id).toBe('prod_annual_test');
-    expect(sentBody.customer.email).toBe('pro@example.com');
-  });
-
-  it('degrades explicitly instead of charging monthly when annual is unconfigured (503)', async () => {
-    const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
-    const resp = await call('POST', '/api/checkout', e, { billing_period: 'annual' });
-    expect(resp.status).toBe(503);
-    expect((await resp.json()).code).toBe('annual_unavailable');
+    const u = new URL((await resp.json()).checkout_url);
+    expect(u.origin + u.pathname).toBe('https://dengli.gumroad.com/l/geoscore-pro-annual');
+    expect(u.searchParams.get('wanted')).toBe('true');
+    expect(u.searchParams.get('email')).toBe('pro@example.com');
   });
 
   it('rejects an unknown billing period instead of defaulting (400)', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
     const resp = await call('POST', '/api/checkout', e, { billing_period: 'lifetime' });
     expect(resp.status).toBe(400);
     expect((await resp.json()).code).toBe('invalid_billing_period');
   });
 
   it('ignores a client-supplied product_id', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_1' }), { status: 200 });
-    }));
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
     const resp = await call('POST', '/api/checkout', e, { product_id: 'prod_attacker' });
     expect(resp.status).toBe(200);
-    expect(sentBody.product_id).toBe('prod_3hLh24EkJOL0jS0Jrf9zq5');
+    const u = new URL((await resp.json()).checkout_url);
+    expect(u.pathname).toBe('/l/geoscore-pro-monthly');
   });
 
-  it('honours a monthly product override from the environment', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_1' }), { status: 200 });
-    }));
+  it('honours GUMROAD_URL_* overrides from the environment', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
-    e.env.CREEM_PRODUCT_ID_MONTHLY = 'prod_monthly_test';
-    const resp = await call('POST', '/api/checkout', e, {});
-    expect(resp.status).toBe(200);
-    expect(sentBody.product_id).toBe('prod_monthly_test');
+    e.env.GUMROAD_URL_PRO_MONTHLY = 'https://dengli.gumroad.com/l/custom-pro';
+    e.env.GUMROAD_URL_PRO_ANNUAL = 'https://dengli.gumroad.com/l/custom-annual';
+    e.env.GUMROAD_URL_STUDIO = 'https://dengli.gumroad.com/l/custom-studio';
+    e.env.GUMROAD_URL_AGENCY = 'https://dengli.gumroad.com/l/custom-agency';
+
+    expect(new URL((await (await call('POST', '/api/checkout', e, {})).json()).checkout_url).pathname).toBe('/l/custom-pro');
+    expect(new URL((await (await call('POST', '/api/checkout', e, { billing_period: 'annual' })).json()).checkout_url).pathname).toBe('/l/custom-annual');
+    expect(new URL((await (await call('POST', '/api/checkout', e, { plan: 'studio' })).json()).checkout_url).pathname).toBe('/l/custom-studio');
+    expect(new URL((await (await call('POST', '/api/checkout', e, { plan: 'agency' })).json()).checkout_url).pathname).toBe('/l/custom-agency');
   });
 
-  it('keeps the buyer on our own pricing pages and rejects an off-site success_url', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_1' }), { status: 200 });
-    }));
+  it('returns Studio Gumroad URL when plan=studio', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
-    await call('POST', '/api/checkout', e, { success_url: 'https://evil.example/phish' });
-    expect(sentBody.success_url).toBe('https://geoscore.help/pricing/?checkout=success');
-
-    await call('POST', '/api/checkout', e, { success_url: 'https://geoscore.help/zh/pricing/?checkout=success' });
-    expect(sentBody.success_url).toBe('https://geoscore.help/zh/pricing/?checkout=success');
-  });
-
-  it('sells Studio product when plan=studio (defaults to prod_yvmQsDZnoKHNXtDpJt51x)', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_studio' }), { status: 200 });
-    }));
-    const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
     const resp = await call('POST', '/api/checkout', e, { plan: 'studio' });
     expect(resp.status).toBe(200);
-    expect(sentBody.product_id).toBe('prod_yvmQsDZnoKHNXtDpJt51x');
+    const u = new URL((await resp.json()).checkout_url);
+    expect(u.origin + u.pathname).toBe('https://dengli.gumroad.com/l/geoscore-studio');
+    expect(u.searchParams.get('geoscore_uid')).toBe('u_1');
   });
 
-  it('sells Studio product when plan=studio and honours secret override', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_studio_custom' }), { status: 200 });
-    }));
+  it('returns Agency Gumroad URL when plan=agency', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
-    e.env.CREEM_PRODUCT_ID_STUDIO = 'prod_studio_override';
-    const resp = await call('POST', '/api/checkout', e, { plan: 'studio' });
-    expect(resp.status).toBe(200);
-    expect(sentBody.product_id).toBe('prod_studio_override');
-  });
-
-  it('sells Agency product when plan=agency (defaults to prod_7Itt3xoxDKLaItFqjfhv7x)', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_agency' }), { status: 200 });
-    }));
-    const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
     const resp = await call('POST', '/api/checkout', e, { plan: 'agency' });
     expect(resp.status).toBe(200);
-    expect(sentBody.product_id).toBe('prod_7Itt3xoxDKLaItFqjfhv7x');
-  });
-
-  it('sells Agency product when plan=agency and honours secret override', async () => {
-    let sentBody = null;
-    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
-      sentBody = JSON.parse(init.body);
-      return new Response(JSON.stringify({ checkout_url: 'https://checkout.creem.io/ch_agency' }), { status: 200 });
-    }));
-    const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
-    e.env.CREEM_PRODUCT_ID_AGENCY = 'prod_agency_custom';
-    const resp = await call('POST', '/api/checkout', e, { plan: 'agency' });
-    expect(resp.status).toBe(200);
-    expect(sentBody.product_id).toBe('prod_agency_custom');
+    const u = new URL((await resp.json()).checkout_url);
+    expect(u.origin + u.pathname).toBe('https://dengli.gumroad.com/l/geoscore-agency');
+    expect(u.searchParams.get('geoscore_uid')).toBe('u_1');
   });
 
   it('rejects annual billing for studio and agency (503 annual_unavailable)', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
-    e.env.CREEM_PRODUCT_ID_ANNUAL = 'prod_pro_annual';
     const respStudio = await call('POST', '/api/checkout', e, { plan: 'studio', billing_period: 'annual' });
     expect(respStudio.status).toBe(503);
     expect((await respStudio.json()).code).toBe('annual_unavailable');
@@ -365,7 +292,6 @@ describe('checkout session', () => {
 
   it('rejects an invalid plan (400)', async () => {
     const e = makeEnv('free');
-    e.env.CREEM_API_KEY = 'test-creem-key';
     const resp = await call('POST', '/api/checkout', e, { plan: 'enterprise_ultra' });
     expect(resp.status).toBe(400);
     expect((await resp.json()).code).toBe('invalid_plan');

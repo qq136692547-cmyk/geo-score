@@ -30,7 +30,7 @@ import Layout from '../layouts/Layout.astro';
       {
         '@type': 'Question',
         name: 'How do I order and pay?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Email us your store URL at hello@geoscore.help first and get a free 1-paragraph diagnosis. If the diagnosis shows real gaps and you want to proceed, we complete and deliver the fix files within 48 hours, followed by a post-deployment re-audit.' }
+        acceptedAnswer: { '@type': 'Answer', text: 'Order directly via Gumroad ($49 for 1 best-seller or $129 for 10 products), or email your store URL to hello@geoscore.help first for a free 1-paragraph diagnosis. Once ordered, send your store URL and Gumroad receipt to hello@geoscore.help and we deliver within 48 hours plus a post-deploy re-audit.' }
       },
       {
         '@type': 'Question',
@@ -60,16 +60,26 @@ import Layout from '../layouts/Layout.astro';
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <a
+              id="fixpack-gumroad-cta"
+              data-fixpack-cta="gumroad_49"
+              href="https://dengli.gumroad.com/l/geoscore-fixpack?wanted=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold"
+            >
+              <span>Order Fix Pack ($49) →</span>
+            </a>
+            <a
               id="fixpack-email-cta"
               data-fixpack-cta="hero"
               href="mailto:hello@geoscore.help?subject=Fix%20Pack%20Consultation%20%26%20Diagnosis%20%E2%80%94%20My%20Store%20URL"
-              class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[13px] font-semibold"
+              class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#3d4a3d] bg-[#1a1c1f] hover:bg-[#282a2d] text-[#e2e2e6] font-mono text-[13px] font-medium"
             >
-              <span>Email hello@geoscore.help for free diagnosis →</span>
+              <span>Free diagnosis via email</span>
             </a>
           </div>
           <p class="font-mono text-[11px] text-[#a1a1aa] tabular-nums">
-            No admin access · Extended 10-product pack $129 · <a href="/" class="text-[#4be277] hover:underline">Run free GeoScore audit first</a> · <a href="/pricing/" class="text-[#4be277] hover:underline">Compare monitoring plans</a>
+            No admin access · <a href="https://dengli.gumroad.com/l/geoscore-fixpack-extended?wanted=true" target="_blank" rel="noopener noreferrer" data-fixpack-cta="gumroad_129" class="text-[#4be277] hover:underline">Extended 10-product pack $129 →</a> · <a href="/" class="text-[#4be277] hover:underline">Run free GeoScore audit first</a> · <a href="/pricing/" class="text-[#4be277] hover:underline">Compare monitoring plans</a>
           </p>
         </div>
       </div>
@@ -310,8 +320,8 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
         </div>
         <div class="p-6 space-y-2">
           <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 02</div>
-          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Confirm &amp; $49</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Proceed only if gaps exist. No admin passwords or collaborator access requested.</p>
+          <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Order via Gumroad ($49)</h3>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Pay securely on Gumroad when ready. No admin passwords or collaborator access requested.</p>
         </div>
         <div class="p-6 space-y-2">
           <div class="font-mono text-[11px] font-medium text-[#4be277]">STEP 03</div>
@@ -328,13 +338,24 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
         <p class="font-mono text-[11px] text-[#869585]">
           Built and delivered by Deng Li, developer of GeoScore — the same engine that scores this site 94/100.
         </p>
-        <a
-          data-fixpack-cta="process"
-          href="mailto:hello@geoscore.help?subject=Fix%20Pack%20Consultation%20%26%20Diagnosis%20%E2%80%94%20My%20Store%20URL"
-          class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap"
-        >
-          Email hello@geoscore.help →
-        </a>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            data-fixpack-cta="gumroad_49_process"
+            href="https://dengli.gumroad.com/l/geoscore-fixpack?wanted=true"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-[12px] font-semibold whitespace-nowrap"
+          >
+            Order Fix Pack ($49) →
+          </a>
+          <a
+            data-fixpack-cta="process"
+            href="mailto:hello@geoscore.help?subject=Fix%20Pack%20Consultation%20%26%20Diagnosis%20%E2%80%94%20My%20Store%20URL"
+            class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] border border-[#3d4a3d] bg-[#1a1c1f] hover:bg-[#282a2d] text-[#e2e2e6] font-mono text-[12px] font-medium whitespace-nowrap"
+          >
+            Email hello@geoscore.help
+          </a>
+        </div>
       </div>
     </section>
 
@@ -360,7 +381,7 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How do I order and pay?</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Email us your store URL at <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a> first and get a free 1-paragraph diagnosis. If the diagnosis shows real gaps and you want to proceed, we complete and deliver the fix files within 48 hours, followed by a post-deployment re-audit.</p>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Order directly via <a href="https://dengli.gumroad.com/l/geoscore-fixpack?wanted=true" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">Gumroad</a> ($49 for 1 best-seller or <a href="https://dengli.gumroad.com/l/geoscore-fixpack-extended?wanted=true" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">$129</a> for 10 products), or email your store URL to <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a> first for a free 1-paragraph diagnosis. Once ordered, send your store URL and Gumroad receipt to <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a> and we deliver within 48 hours plus a post-deploy re-audit.</p>
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">What do you need from me?</h3>
@@ -381,7 +402,10 @@ Sitemap: https://northline.example/sitemap.xml`}</code></pre>
     serviceType: 'GEO (Generative Engine Optimization) remediation',
     provider: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
     description: 'Done-for-you GEO fix package: Product JSON-LD completed and validated for your best-seller, a robots.txt diagnosis, a curated llms.txt, a 1-page audit, and a post-deploy re-audit.',
-    offers: { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI Visibility Fix Pack (one-time)', availability: 'https://schema.org/InStock', url: 'https://geoscore.help/fixpack/' }
+    offers: [
+      { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI Visibility Fix Pack (one-time)', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-fixpack' },
+      { '@type': 'Offer', price: '129', priceCurrency: 'USD', name: 'AI Visibility Fix Pack — Extended 10 Products (one-time)', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-fixpack-extended' }
+    ]
   })} />
 </Layout>
 

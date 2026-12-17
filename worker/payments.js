@@ -2,7 +2,8 @@
  * GeoScore Payment + Auth Worker
  * 
  * Features:
- *  - Creem webhook receiver (subscription lifecycle)
+ *  - Gumroad Ping webhook receiver (primary subscription lifecycle)
+ *  - Creem webhook receiver (legacy subscription lifecycle)
  *  - Email verification code login (via Resend)
  *  - Google OAuth login (ID token verification via Google JWKS)
  *  - JWT session token signing/verification
@@ -12,17 +13,36 @@
  * Deploy: wrangler deploy
  * 
  * Secrets (wrangler secret put):
- *   CREEM_WEBHOOK_SECRET  - webhook signing secret from Creem
- *   CREEM_API_KEY         - Creem API key
- *   GEOSCORE_API_TOKEN    - token for protecting legacy status API
- *   RESEND_API_KEY        - Resend API key for sending verification emails
- *   JWT_SECRET            - HMAC secret for signing JWTs
- *   GOOGLE_CLIENT_ID      - Google OAuth Client ID
+ *   GUMROAD_WEBHOOK_SECRET - webhook secret token for /webhook/gumroad
+ *   GUMROAD_SELLER_ID      - Gumroad seller id (default 2751296696604)
+ *   GUMROAD_ACCESS_TOKEN   - optional OAuth token for /v2/sales verification
+ *   CREEM_WEBHOOK_SECRET   - legacy webhook signing secret from Creem
+ *   CREEM_API_KEY          - legacy Creem API key
+ *   GEOSCORE_API_TOKEN     - token for protecting legacy status API
+ *   RESEND_API_KEY         - Resend API key for sending verification emails
+ *   JWT_SECRET             - HMAC secret for signing JWTs
+ *   GOOGLE_CLIENT_ID       - Google OAuth Client ID
  */
 import { verifyJWT, resolvePlan, hmacSha256, base64Url, constantTimeEqual, handleProRoutes, runScheduledAudits } from './pro.js';
 import { freeVisibilityAllowance } from './visibilityQuota.js';
 
-// Plan mapping: Creem product ID -> plan name
+// Plan mapping: Gumroad product ID / permalink -> plan & period buffer
+const GUMROAD_PRODUCT_MAP = {
+  'cOjb-JSWJHmxduzUh0iceg==': { plan: 'pro', periodDays: 32 },
+  'kztoie': { plan: 'pro', periodDays: 32 },
+  'geoscore-pro-monthly': { plan: 'pro', periodDays: 32 },
+  'LqDTm_MDB655f1Z4j4ppaA==': { plan: 'pro', periodDays: 366 },
+  'ybqxlc': { plan: 'pro', periodDays: 366 },
+  'geoscore-pro-annual': { plan: 'pro', periodDays: 366 },
+  'cR6_dqNDQD2r5brs4dni4A==': { plan: 'studio', periodDays: 32 },
+  'kklzbl': { plan: 'studio', periodDays: 32 },
+  'geoscore-studio': { plan: 'studio', periodDays: 32 },
+  'dxclcK_dnMRGcOGbi8iD-Q==': { plan: 'agency', periodDays: 32 },
+  'rjxcwq': { plan: 'agency', periodDays: 32 },
+  'geoscore-agency': { plan: 'agency', periodDays: 32 },
+};
+
+// Legacy plan mapping: Creem product ID -> plan name
 const PLAN_MAP = {
   'prod_3hLh24EkJOL0jS0Jrf9zq5': 'pro',
   'prod_2OZLydXjeAKD3HyVY20eEN': 'pro',
@@ -43,10 +63,14 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    const reqOrigin = request.headers.get('Origin') || '';
+    const allowedOrigins = ['https://geoscore.help', 'https://www.geoscore.help'];
+    const allowOrigin = allowedOrigins.includes(reqOrigin) ? reqOrigin : 'https://geoscore.help';
     const corsHeaders = {
-      'Access-Control-Allow-Origin': 'https://geoscore.help',
+      'Access-Control-Allow-Origin': allowOrigin,
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Vary': 'Origin',
     };
 
     if (request.method === 'OPTIONS') {
@@ -67,7 +91,10 @@ export default {
       return handleMe(request, env, corsHeaders);
     }
 
-    // --- Payment webhook ---
+    // --- Payment webhooks ---
+    if (path === '/webhook/gumroad' && request.method === 'POST') {
+      return handleGumroadWebhook(request, env, corsHeaders, url);
+    }
     if (path === '/webhook' && request.method === 'POST') {
       return handleWebhook(request, env, corsHeaders);
     }
@@ -112,7 +139,8 @@ export default {
  */
 async function handleSendCode(request, env, corsHeaders) {
   try {
-    const { email } = await request.json();
+    const body = await request.json();
+    const email = normalizeEmail(body?.email);
     if (!email || !isValidEmail(email)) {
       return json({ error: 'Invalid email' }, 400, corsHeaders);
     }
@@ -185,7 +213,9 @@ async function handleSendCode(request, env, corsHeaders) {
  */
 async function handleVerifyCode(request, env, corsHeaders) {
   try {
-    const { email, code } = await request.json();
+    const body = await request.json();
+    const email = normalizeEmail(body?.email);
+    const code = String(body?.code || '').trim();
     if (!email || !code) {
       return json({ error: 'Missing email or code' }, 400, corsHeaders);
     }
@@ -288,7 +318,11 @@ async function handleGoogleLogin(request, env, corsHeaders) {
       return json({ error: 'Token audience mismatch' }, 401, corsHeaders);
     }
 
-    const email = payload.email;
+    if (payload.email_verified !== true && payload.email_verified !== 'true') {
+      return json({ error: 'Google email not verified' }, 401, corsHeaders);
+    }
+
+    const email = normalizeEmail(payload.email);
     const name = payload.name || '';
     const avatar = payload.picture || '';
 
@@ -443,7 +477,7 @@ async function handleWebhook(request, env, corsHeaders) {
     switch (eventType) {
       case 'checkout.completed': {
         const customer = object?.customer;
-        const email = customer?.email;
+        const email = normalizeEmail(customer?.email);
         const plan = resolvePlanFromPayload(object, env);
         // Creem checkout payload nests the subscription object; legacy mocks use subscription_id
         const subId = object?.subscription?.id || object?.subscription_id || '';
@@ -451,19 +485,22 @@ async function handleWebhook(request, env, corsHeaders) {
         // A completed checkout with no subscription id is not a subscription
         // purchase (one-off, $0, sandbox) - never activate Pro on it.
         if (!subId) { console.warn('checkout.completed without subscription id, ignored'); break; }
-        // An explicitly zero amount means nothing was charged.
-        if (chargedAmount(object) === 0) { console.warn('checkout.completed with zero amount, ignored'); break; }
+        const isTrialCheckout = object?.subscription?.status === 'trialing' || object?.status === 'trialing';
+        // An explicitly zero amount means nothing was charged; allow only when trial is explicitly active.
+        if (!isTrialCheckout && chargedAmount(object) === 0) { console.warn('checkout.completed with zero amount, ignored'); break; }
         const now = Math.floor(Date.now() / 1000);
+        const subStatus = isTrialCheckout ? 'trialing' : 'active';
+        const fallbackPeriod = isTrialCheckout ? (now + 7 * 86400) : (now + 30 * 86400);
 
         await env.DB.prepare(
           `INSERT INTO subscriptions (email, plan, status, customer_id, subscription_id, current_period_end, updated_at)
-           VALUES (?, ?, 'active', ?, ?, ?, ?)
+           VALUES (?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(email) DO UPDATE SET
              plan=excluded.plan, status=excluded.status, customer_id=excluded.customer_id,
              subscription_id=excluded.subscription_id, current_period_end=excluded.current_period_end,
              updated_at=excluded.updated_at`
-        ).bind(email, plan, customer?.id || '', subId,
-          periodEndSeconds(object, now + 30 * 86400), now).run();
+        ).bind(email, plan, subStatus, customer?.id || '', subId,
+          periodEndSeconds(object, fallbackPeriod), now).run();
 
         // Also update users table plan
         await env.DB.prepare(
@@ -475,7 +512,7 @@ async function handleWebhook(request, env, corsHeaders) {
       case 'subscription.active':
       case 'subscription.paid':
       case 'subscription.update': {
-        const email = object?.customer?.email;
+        const email = normalizeEmail(object?.customer?.email);
         const plan = resolvePlanFromPayload(object, env);
         // No fallback to 'pro': an unknown product id used to be upgraded to the
         // paid tier here, which is how a $0/sandbox subscription became "active".
@@ -502,21 +539,28 @@ async function handleWebhook(request, env, corsHeaders) {
 
       case 'subscription.canceled':
       case 'subscription.expired': {
-        const email = object?.customer?.email;
+        const email = normalizeEmail(object?.customer?.email);
         if (!email) break;
         const now = Math.floor(Date.now() / 1000);
-        await env.DB.prepare(
-          `UPDATE subscriptions SET status='canceled', updated_at=? WHERE email=?`
-        ).bind(now, email).run();
-        // Clear plan and subscription_id on users table
-        await env.DB.prepare(
-          `UPDATE users SET plan='free', subscription_id=null, updated_at=? WHERE email=?`
-        ).bind(now, email).run();
+        const futurePeriodEnd = periodEndSeconds(object, 0);
+        if (eventType === 'subscription.canceled' && futurePeriodEnd > now) {
+          await env.DB.prepare(
+            `UPDATE subscriptions SET status='canceling', current_period_end=?, updated_at=? WHERE email=?`
+          ).bind(futurePeriodEnd, now, email).run();
+        } else {
+          await env.DB.prepare(
+            `UPDATE subscriptions SET status='canceled', updated_at=? WHERE email=?`
+          ).bind(now, email).run();
+          // Clear plan and subscription_id on users table
+          await env.DB.prepare(
+            `UPDATE users SET plan='free', subscription_id=null, updated_at=? WHERE email=?`
+          ).bind(now, email).run();
+        }
         break;
       }
 
       case 'subscription.past_due': {
-        const email = object?.customer?.email;
+        const email = normalizeEmail(object?.customer?.email);
         if (!email) break;
         await env.DB.prepare(
           `UPDATE subscriptions SET status='past_due', updated_at=? WHERE email=?`
@@ -525,18 +569,26 @@ async function handleWebhook(request, env, corsHeaders) {
       }
 
       case 'subscription.trialing': {
-        const email = object?.customer?.email;
+        const email = normalizeEmail(object?.customer?.email);
         const plan = resolvePlanFromPayload(object, env);
         if (!email || !plan) break;
+        const now = Math.floor(Date.now() / 1000);
+        const subId = object?.id || '';
 
         await env.DB.prepare(
           `INSERT INTO subscriptions (email, plan, status, customer_id, subscription_id, current_period_end, updated_at)
            VALUES (?, ?, 'trialing', ?, ?, ?, ?)
            ON CONFLICT(email) DO UPDATE SET
-             plan=excluded.plan, status=excluded.status, updated_at=excluded.updated_at`
-        ).bind(email, plan, object?.customer?.id || '', object?.id || '',
-          periodEndSeconds(object, Math.floor(Date.now() / 1000) + 7 * 86400),
-          Math.floor(Date.now() / 1000)).run();
+             plan=excluded.plan, status=excluded.status, customer_id=excluded.customer_id,
+             subscription_id=excluded.subscription_id, current_period_end=excluded.current_period_end,
+             updated_at=excluded.updated_at`
+        ).bind(email, plan, object?.customer?.id || '', subId,
+          periodEndSeconds(object, now + 7 * 86400),
+          now).run();
+
+        await env.DB.prepare(
+          `UPDATE users SET plan=?, subscription_id=?, updated_at=? WHERE email=?`
+        ).bind(plan, subId, now, email).run();
         break;
       }
 
@@ -557,15 +609,303 @@ async function handleWebhook(request, env, corsHeaders) {
   }
 }
 
+// ============ GUMROAD WEBHOOK ============
+
+function parseGumroadPayload(rawBody, contentType) {
+  const ct = String(contentType || '').toLowerCase();
+  const trimmed = String(rawBody || '').trim();
+  if (ct.includes('application/json') || trimmed.startsWith('{')) {
+    return JSON.parse(trimmed || '{}');
+  }
+  const params = new URLSearchParams(rawBody || '');
+  const payload = { url_params: {} };
+  for (const [k, v] of params.entries()) {
+    const nested = k.match(/^url_params\[([^\]]+)\]$/);
+    if (nested) {
+      payload.url_params[nested[1]] = v;
+    } else {
+      payload[k] = v;
+    }
+  }
+  return payload;
+}
+
+function extractGumroadSlug(rawPermalink) {
+  if (!rawPermalink) return '';
+  const s = String(rawPermalink).trim();
+  const m = s.match(/\/l\/([^/?#]+)/i);
+  return m ? m[1] : s;
+}
+
+function resolveGumroadPlan(payload, env) {
+  const candidates = [
+    payload?.product_id,
+    payload?.product_permalink,
+    payload?.short_product_id,
+    extractGumroadSlug(payload?.permalink),
+    extractGumroadSlug(payload?.product_url),
+  ].filter(Boolean);
+
+  for (const id of candidates) {
+    if (GUMROAD_PRODUCT_MAP[id]) return GUMROAD_PRODUCT_MAP[id];
+    if (env?.GUMROAD_PRODUCT_ID_PRO_MONTHLY && id === env.GUMROAD_PRODUCT_ID_PRO_MONTHLY) return { plan: 'pro', periodDays: 32 };
+    if (env?.GUMROAD_PRODUCT_ID_PRO_ANNUAL && id === env.GUMROAD_PRODUCT_ID_PRO_ANNUAL) return { plan: 'pro', periodDays: 366 };
+    if (env?.GUMROAD_PRODUCT_ID_STUDIO && id === env.GUMROAD_PRODUCT_ID_STUDIO) return { plan: 'studio', periodDays: 32 };
+    if (env?.GUMROAD_PRODUCT_ID_AGENCY && id === env.GUMROAD_PRODUCT_ID_AGENCY) return { plan: 'agency', periodDays: 32 };
+  }
+  return null;
+}
+
+function parseTimestampSeconds(raw, fallback) {
+  if (typeof raw === 'number' && Number.isFinite(raw)) return Math.floor(raw);
+  if (typeof raw === 'string' && raw.trim()) {
+    if (/^\d+$/.test(raw.trim())) return Math.floor(Number(raw.trim()));
+    const ms = Date.parse(raw);
+    if (!Number.isNaN(ms)) return Math.floor(ms / 1000);
+  }
+  return fallback;
+}
+
+async function verifyGumroadRequest(request, url, rawBody, env) {
+  if (!env.GUMROAD_WEBHOOK_SECRET) return { status: 503, error: 'Webhook secret not configured' };
+
+  const queryToken = url.searchParams.get('token') || '';
+  if (queryToken && constantTimeEqual(queryToken, String(env.GUMROAD_WEBHOOK_SECRET))) {
+    return { ok: true };
+  }
+
+  const sigHeader = request.headers.get('x-gumroad-signature') || '';
+  if (sigHeader) {
+    let ts = '';
+    let v1 = sigHeader.trim();
+    if (sigHeader.includes('v1=')) {
+      const parts = sigHeader.split(',').map(p => p.trim());
+      for (const p of parts) {
+        if (p.startsWith('t=')) ts = p.slice(2);
+        else if (p.startsWith('v1=')) v1 = p.slice(3);
+      }
+    }
+    const directSig = await hmacSha256(rawBody, String(env.GUMROAD_WEBHOOK_SECRET));
+    if (constantTimeEqual(v1, directSig)) return { ok: true };
+    if (ts) {
+      const tsSig = await hmacSha256(`${ts}.${rawBody}`, String(env.GUMROAD_WEBHOOK_SECRET));
+      if (constantTimeEqual(v1, tsSig)) return { ok: true };
+    }
+  }
+
+  return { status: 401, error: 'Unauthorized' };
+}
+
+async function handleGumroadWebhook(request, env, corsHeaders, url) {
+  let eventId = '';
+  try {
+    const rawBody = await request.text();
+    const authCheck = await verifyGumroadRequest(request, url, rawBody, env);
+    if (!authCheck.ok) {
+      return new Response(authCheck.error, { status: authCheck.status, headers: corsHeaders });
+    }
+
+    const payload = parseGumroadPayload(rawBody, request.headers.get('Content-Type'));
+    const expectedSeller = String(env.GUMROAD_SELLER_ID || '2751296696604');
+    if (!payload.seller_id || !constantTimeEqual(String(payload.seller_id), expectedSeller)) {
+      return new Response('Forbidden', { status: 403, headers: corsHeaders });
+    }
+
+    if (String(payload.test || '').toLowerCase() === 'true' && env.ALLOW_TEST_WEBHOOK !== 'true') {
+      return new Response('OK', { status: 200, headers: corsHeaders });
+    }
+
+    const resourceName = String(payload.resource_name || 'sale').toLowerCase();
+    const saleId = String(payload.sale_id || '');
+    const subId = String(payload.subscription_id || '');
+    const eventTs = String(
+      payload.sale_timestamp || payload.ended_at || payload.cancelled_at ||
+      payload.restarted_at || payload.refunded_at || ''
+    );
+    eventId = (saleId || subId)
+      ? `gr:${resourceName}:${saleId || subId}${eventTs ? ':' + eventTs : ''}`
+      : '';
+
+    const now = Math.floor(Date.now() / 1000);
+    if (eventId) {
+      const dedup = await env.DB.prepare(
+        `INSERT INTO webhook_events (event_id, event_type, received_at, processed_at)
+         VALUES (?, ?, ?, ?)
+         ON CONFLICT(event_id) DO NOTHING`
+      ).bind(eventId, 'gumroad.' + resourceName, now, now).run();
+      if (dedup.meta && dedup.meta.changes === 0) {
+        return new Response('OK', { status: 200, headers: corsHeaders });
+      }
+    }
+
+    const planSpec = resolveGumroadPlan(payload, env);
+    const uid = String(payload.url_params?.geoscore_uid || payload.geoscore_uid || '').trim();
+    let email = '';
+    if (uid) {
+      const byUid = await env.DB.prepare(`SELECT email FROM users WHERE id=? LIMIT 1`).bind(uid).first();
+      if (byUid?.email) email = normalizeEmail(byUid.email);
+    }
+    if (!email) {
+      email = normalizeEmail(
+        payload.url_params?.geoscore_email || payload.geoscore_email || payload.email || payload.purchaser_email
+      );
+    }
+    if (!email && subId) {
+      const bySub = await env.DB.prepare(
+        `SELECT email FROM subscriptions WHERE subscription_id=? LIMIT 1`
+      ).bind(subId).first();
+      if (bySub?.email) email = normalizeEmail(bySub.email);
+    }
+
+    if (!planSpec && resourceName !== 'refund' && resourceName !== 'dispute' && resourceName !== 'subscription_ended') {
+      // Unrelated dengli.gumroad.com product or one-time Fix Pack ($49/$129)
+      return new Response('OK', { status: 200, headers: corsHeaders });
+    }
+
+    const isActivationEvent = resourceName === 'sale' || resourceName === 'subscription_updated' || resourceName === 'subscription_restarted';
+    if (isActivationEvent && env.GUMROAD_ACCESS_TOKEN && saleId) {
+      const verifyResp = await fetch(
+        `https://api.gumroad.com/v2/sales/${encodeURIComponent(saleId)}?access_token=${encodeURIComponent(env.GUMROAD_ACCESS_TOKEN)}`
+      );
+      if (!verifyResp.ok) {
+        console.error('gumroad sale verify failed:', verifyResp.status);
+        return new Response('OK', { status: 200, headers: corsHeaders });
+      }
+      const verifyData = await verifyResp.json().catch(() => null);
+      const sale = verifyData?.sale;
+      if (!verifyData?.success || !sale || sale.refunded || sale.chargebacked || sale.disputed) {
+        console.warn('gumroad sale verify rejected invalid/refunded sale:', saleId);
+        return new Response('OK', { status: 200, headers: corsHeaders });
+      }
+    }
+
+    if (resourceName === 'sale') {
+      if (!email || !planSpec || !subId) return new Response('OK', { status: 200, headers: corsHeaders });
+      if (String(payload.refunded || '').toLowerCase() === 'true' || String(payload.disputed || '').toLowerCase() === 'true') {
+        await env.DB.prepare(`UPDATE subscriptions SET status='canceled', updated_at=? WHERE email=?`).bind(now, email).run();
+        await env.DB.prepare(`UPDATE users SET plan='free', subscription_id=null, updated_at=? WHERE email=?`).bind(now, email).run();
+        return new Response('OK', { status: 200, headers: corsHeaders });
+      }
+      const isTrial = String(payload.is_free_trial || '').toLowerCase() === 'true'
+        || Boolean(payload.free_trial_ends_at || payload.free_trial_ends_on);
+      const priceCents = payload.price !== undefined && payload.price !== null && payload.price !== ''
+        ? parseInt(String(payload.price), 10)
+        : null;
+      if (!isTrial && Number.isFinite(priceCents) && priceCents === 0) {
+        console.warn('gumroad sale with zero price and no trial flag, ignored');
+        return new Response('OK', { status: 200, headers: corsHeaders });
+      }
+
+      const periodDays = String(payload.recurrence || '').toLowerCase() === 'yearly' ? 366 : planSpec.periodDays;
+      const periodEnd = isTrial
+        ? parseTimestampSeconds(payload.free_trial_ends_at || payload.free_trial_ends_on, now + 7 * 86400)
+        : now + periodDays * 86400;
+      const subStatus = isTrial ? 'trialing' : 'active';
+      const customerId = String(payload.purchaser_id || payload.email || email);
+
+      await env.DB.prepare(
+        `INSERT INTO subscriptions (email, plan, status, customer_id, subscription_id, current_period_end, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(email) DO UPDATE SET
+           plan=excluded.plan, status=excluded.status, customer_id=excluded.customer_id,
+           subscription_id=excluded.subscription_id, current_period_end=excluded.current_period_end,
+           updated_at=excluded.updated_at`
+      ).bind(email, planSpec.plan, subStatus, customerId, subId, periodEnd, now).run();
+
+      await env.DB.prepare(
+        `UPDATE users SET plan=?, subscription_id=?, updated_at=? WHERE email=?`
+      ).bind(planSpec.plan, subId, now, email).run();
+    } else if (resourceName === 'cancellation') {
+      if (!email) return new Response('OK', { status: 200, headers: corsHeaders });
+      const existing = await env.DB.prepare(
+        `SELECT current_period_end FROM subscriptions WHERE email=?`
+      ).bind(email).first();
+      const candidateEnd = parseTimestampSeconds(payload.ended_at, existing?.current_period_end || 0);
+      if (candidateEnd > now) {
+        await env.DB.prepare(
+          `UPDATE subscriptions SET status='canceling', current_period_end=?, updated_at=? WHERE email=?`
+        ).bind(candidateEnd, now, email).run();
+      } else {
+        await env.DB.prepare(
+          `UPDATE subscriptions SET status='canceled', updated_at=? WHERE email=?`
+        ).bind(now, email).run();
+        await env.DB.prepare(
+          `UPDATE users SET plan='free', subscription_id=null, updated_at=? WHERE email=?`
+        ).bind(now, email).run();
+      }
+    } else if (resourceName === 'subscription_updated') {
+      if (!email || !planSpec) return new Response('OK', { status: 200, headers: corsHeaders });
+      const periodDays = String(payload.recurrence || '').toLowerCase() === 'yearly' ? 366 : planSpec.periodDays;
+      const existing = await env.DB.prepare(
+        `SELECT current_period_end FROM subscriptions WHERE email=?`
+      ).bind(email).first();
+      const periodEnd = existing?.current_period_end && existing.current_period_end > now
+        ? existing.current_period_end
+        : now + periodDays * 86400;
+      await env.DB.prepare(
+        `INSERT INTO subscriptions (email, plan, status, customer_id, subscription_id, current_period_end, updated_at)
+         VALUES (?, ?, 'active', ?, ?, ?, ?)
+         ON CONFLICT(email) DO UPDATE SET
+           plan=excluded.plan, status='active', subscription_id=excluded.subscription_id,
+           current_period_end=excluded.current_period_end, updated_at=excluded.updated_at`
+      ).bind(email, planSpec.plan, String(payload.purchaser_id || email), subId, periodEnd, now).run();
+      await env.DB.prepare(
+        `UPDATE users SET plan=?, subscription_id=?, updated_at=? WHERE email=?`
+      ).bind(planSpec.plan, subId, now, email).run();
+    } else if (resourceName === 'subscription_restarted') {
+      if (!email || !planSpec) return new Response('OK', { status: 200, headers: corsHeaders });
+      const existing = await env.DB.prepare(
+        `SELECT current_period_end FROM subscriptions WHERE email=?`
+      ).bind(email).first();
+      const periodEnd = existing?.current_period_end && existing.current_period_end > now
+        ? existing.current_period_end
+        : now + planSpec.periodDays * 86400;
+      await env.DB.prepare(
+        `INSERT INTO subscriptions (email, plan, status, customer_id, subscription_id, current_period_end, updated_at)
+         VALUES (?, ?, 'active', ?, ?, ?, ?)
+         ON CONFLICT(email) DO UPDATE SET
+           plan=excluded.plan, status='active', subscription_id=excluded.subscription_id,
+           current_period_end=excluded.current_period_end, updated_at=excluded.updated_at`
+      ).bind(email, planSpec.plan, String(payload.purchaser_id || email), subId, periodEnd, now).run();
+      await env.DB.prepare(
+        `UPDATE users SET plan=?, subscription_id=?, updated_at=? WHERE email=?`
+      ).bind(planSpec.plan, subId, now, email).run();
+    } else if (resourceName === 'subscription_ended' || resourceName === 'refund' || resourceName === 'dispute') {
+      if (resourceName === 'refund' || resourceName === 'dispute') {
+        if (!planSpec) return new Response('OK', { status: 200, headers: corsHeaders });
+      }
+      if (!email) return new Response('OK', { status: 200, headers: corsHeaders });
+      await env.DB.prepare(
+        `UPDATE subscriptions SET status='canceled', updated_at=? WHERE email=?`
+      ).bind(now, email).run();
+      await env.DB.prepare(
+        `UPDATE users SET plan='free', subscription_id=null, updated_at=? WHERE email=?`
+      ).bind(now, email).run();
+    }
+
+    return new Response('OK', { status: 200, headers: corsHeaders });
+  } catch (err) {
+    console.error('Gumroad webhook error:', err);
+    if (eventId && env && env.DB) {
+      try {
+        await env.DB.prepare('DELETE FROM webhook_events WHERE event_id=?').bind(eventId).run();
+      } catch (_) { /* best-effort */ }
+    }
+    return new Response('Internal Error', { status: 500, headers: corsHeaders });
+  }
+}
+
 // ============ SUBSCRIPTION CHECK ============
 
 async function handleSubscriptionCheck(request, env, corsHeaders, url) {
-  const token = url.searchParams.get('token');
-  if (!env.GEOSCORE_API_TOKEN || token !== env.GEOSCORE_API_TOKEN) {
+  const authHeader = request.headers.get('Authorization') || '';
+  const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const token = bearerToken || url.searchParams.get('token') || '';
+  if (!env.GEOSCORE_API_TOKEN || !constantTimeEqual(String(token), String(env.GEOSCORE_API_TOKEN))) {
     return new Response('Unauthorized', { status: 401, headers: corsHeaders });
   }
 
-  const email = url.searchParams.get('email');
+  const email = normalizeEmail(url.searchParams.get('email'));
   if (!email) {
     return new Response('Missing email', { status: 400, headers: corsHeaders });
   }
@@ -580,10 +920,8 @@ async function handleSubscriptionCheck(request, env, corsHeaders, url) {
 
   const now = Math.floor(Date.now() / 1000);
   // Kept consistent with resolvePlan() in pro.js: a missing period end means
-  // expired, not "never expires". Before 2026-11-01 this endpoint reported
-  // plan=pro for a NULL period end while resolvePlan() had already downgraded
-  // the same row, so the two authorisation paths disagreed.
-  const activeStatus = result.status === 'active' || result.status === 'trialing';
+  // expired, not "never expires".
+  const activeStatus = result.status === 'active' || result.status === 'trialing' || result.status === 'canceling';
   const periodValid = !!result.current_period_end && result.current_period_end >= now;
   if (activeStatus && !periodValid) {
     await env.DB.prepare(
@@ -591,8 +929,6 @@ async function handleSubscriptionCheck(request, env, corsHeaders, url) {
     ).bind(now, email).run();
     result.status = 'expired';
   }
-  // Computed from the pre-update status on purpose: `activeStatus` must not be
-  // re-read after the downgrade, or the response would still say pro.
   const effectivePro = activeStatus && periodValid;
 
   return json({
@@ -603,6 +939,10 @@ async function handleSubscriptionCheck(request, env, corsHeaders, url) {
 }
 
 // ============ UTILITIES ============
+
+function normalizeEmail(raw) {
+  return String(raw || '').trim().toLowerCase();
+}
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

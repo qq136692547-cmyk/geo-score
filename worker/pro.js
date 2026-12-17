@@ -73,11 +73,12 @@ export async function verifyJWT(token, secret) {
  * Downgrades expired subscriptions so stale webhook state cannot leak Pro access.
  */
 export async function resolvePlan(user, env) {
-  if (!user || !user.email) return 'free';
+  const email = String(user?.email || '').trim().toLowerCase();
+  if (!email) return 'free';
   const sub = await env.DB.prepare(
     `SELECT plan, status, current_period_end FROM subscriptions WHERE email=?`
-  ).bind(user.email).first();
-  if (sub && (sub.status === 'active' || sub.status === 'trialing')) {
+  ).bind(email).first();
+  if (sub && (sub.status === 'active' || sub.status === 'trialing' || sub.status === 'canceling')) {
     const now = Math.floor(Date.now() / 1000);
     // A missing period end is treated as expired, not as "never expires":
     // before 2026-11-01 a NULL value granted Pro forever.
@@ -87,10 +88,10 @@ export async function resolvePlan(user, env) {
     // Period ended: downgrade
     await env.DB.prepare(
       `UPDATE subscriptions SET status='expired', updated_at=? WHERE email=?`
-    ).bind(now, user.email).run();
+    ).bind(now, email).run();
     await env.DB.prepare(
       `UPDATE users SET plan='free', subscription_id=null, updated_at=? WHERE email=?`
-    ).bind(now, user.email).run();
+    ).bind(now, email).run();
   }
   return 'free';
 }
@@ -211,7 +212,8 @@ async function handleListSites(request, env, corsHeaders) {
     `SELECT id, host, url, status, last_audit_at, last_score, last_success_at, consecutive_failures, created_at
      FROM sites WHERE user_id=? AND status='active' ORDER BY created_at ASC`
   ).bind(user.id).all();
-  return json({ sites: rows.results }, 200, corsHeaders);
+  const maxSites = user.plan === 'agency' ? 50 : (user.plan === 'studio' ? 15 : MAX_SITES);
+  return json({ sites: rows.results, max_sites: maxSites }, 200, corsHeaders);
 }
 
 async function handleAddSite(request, env, corsHeaders) {
@@ -455,66 +457,42 @@ async function handleListVisibility(request, env, corsHeaders, url) {
   return json(result, 200, corsHeaders);
 }
 
-const CREEM_CHECKOUT_API = env => (env.CREEM_API_BASE || 'https://api.creem.io') + '/v1/checkouts';
-const CREEM_CHECKOUT_KEY = env => (env.CREEM_API_BASE || '').includes('test-api') ? (env.CREEM_API_KEY_TEST || env.CREEM_API_KEY) : env.CREEM_API_KEY;
-// R-06: the product id is configuration, not code (PRD §15). Set
-// CREEM_PRODUCT_ID_MONTHLY / CREEM_PRODUCT_ID_ANNUAL as Worker secrets.
-// The monthly default keeps the pre-existing live product working; there is
-// deliberately no annual default, because falling back to the monthly product
-// would charge $9/mo for a page that advertises $79/yr.
-const CREEM_PRODUCT_MONTHLY_DEFAULT = 'prod_3hLh24EkJOL0jS0Jrf9zq5';
-const CREEM_PRODUCT_STUDIO_DEFAULT = 'prod_yvmQsDZnoKHNXtDpJt51x';
-const CREEM_PRODUCT_AGENCY_DEFAULT = 'prod_7Itt3xoxDKLaItFqjfhv7x';
+const GUMROAD_URL_DEFAULTS = {
+  pro: {
+    monthly: 'https://dengli.gumroad.com/l/geoscore-pro-monthly',
+    annual: 'https://dengli.gumroad.com/l/geoscore-pro-annual',
+  },
+  studio: {
+    monthly: 'https://dengli.gumroad.com/l/geoscore-studio',
+  },
+  agency: {
+    monthly: 'https://dengli.gumroad.com/l/geoscore-agency',
+  },
+};
 const BILLING_PERIODS = ['monthly', 'annual'];
 const VALID_PLANS = ['pro', 'studio', 'agency'];
 
-function creemProductId(env, plan = 'pro', period = 'monthly') {
+function gumroadCheckoutBaseUrl(env, plan = 'pro', period = 'monthly') {
   if (period === 'annual') {
     if (plan !== 'pro') return null;
-    return env.CREEM_PRODUCT_ID_ANNUAL || null;
+    return env.GUMROAD_URL_PRO_ANNUAL || GUMROAD_URL_DEFAULTS.pro.annual;
   }
-  if (plan === 'studio') {
-    return env.CREEM_PRODUCT_ID_STUDIO || CREEM_PRODUCT_STUDIO_DEFAULT;
-  }
-  if (plan === 'agency') {
-    return env.CREEM_PRODUCT_ID_AGENCY || CREEM_PRODUCT_AGENCY_DEFAULT;
-  }
-  return env.CREEM_PRODUCT_ID_MONTHLY || CREEM_PRODUCT_MONTHLY_DEFAULT;
-}
-
-const CREEM_SUCCESS_URL = 'https://geoscore.help/pricing/?checkout=success';
-const CREEM_SUCCESS_ORIGIN = 'https://geoscore.help';
-const CREEM_SUCCESS_PATHS = ['/pricing/', '/zh/pricing/'];
-
-/**
- * Only our own pricing pages may be used as the post-payment redirect: an
- * unvalidated success_url would bounce a paying buyer to an arbitrary site.
- * Anything else silently falls back to the default rather than failing the
- * checkout.
- */
-function resolveSuccessUrl(raw) {
-  if (raw) {
-    try {
-      const u = new URL(String(raw));
-      if (u.origin === CREEM_SUCCESS_ORIGIN && CREEM_SUCCESS_PATHS.indexOf(u.pathname) !== -1) {
-        return u.toString();
-      }
-    } catch (e) { /* fall through to the default */ }
-  }
-  return CREEM_SUCCESS_URL;
+  if (plan === 'studio') return env.GUMROAD_URL_STUDIO || GUMROAD_URL_DEFAULTS.studio.monthly;
+  if (plan === 'agency') return env.GUMROAD_URL_AGENCY || GUMROAD_URL_DEFAULTS.agency.monthly;
+  return env.GUMROAD_URL_PRO_MONTHLY || GUMROAD_URL_DEFAULTS.pro.monthly;
 }
 
 /**
  * POST /api/checkout
  * Body: { plan?: 'pro' | 'studio' | 'agency', billing_period?: 'monthly' | 'annual' } - defaults to pro monthly.
- * Creates a Creem checkout session bound to the signed-in user's email so the
- * checkout.completed webhook can activate the correct account.
+ * Builds a Gumroad checkout URL carrying the signed-in user's email and id
+ * (geoscore_uid / geoscore_email) so the Gumroad Ping webhook can activate the
+ * matching GeoScore account.
  * The client picks a plan and period, never a product id.
  */
 export async function handleCreateCheckout(request, env, corsHeaders) {
   const user = await requireAuth(request, env);
   if (!user) return json({ error: 'Unauthorized' }, 401, corsHeaders);
-  if (!env.CREEM_API_KEY) return json({ error: 'Checkout unavailable' }, 503, corsHeaders);
   let body = {};
   try { body = await request.json(); } catch (e) {}
   const plan = String(body.plan || 'pro').toLowerCase();
@@ -525,35 +503,19 @@ export async function handleCreateCheckout(request, env, corsHeaders) {
   if (BILLING_PERIODS.indexOf(period) === -1) {
     return json({ error: 'Invalid billing_period', code: 'invalid_billing_period' }, 400, corsHeaders);
   }
-  const productId = creemProductId(env, plan, period);
-  if (!productId) {
-    // Explicit degradation (PRD §15): never sell a different product than the one
-    // the page shows.
+  const baseUrl = gumroadCheckoutBaseUrl(env, plan, period);
+  if (!baseUrl) {
     if (period === 'annual') {
       return json({ error: 'Annual billing is not configured for this plan', code: 'annual_unavailable' }, 503, corsHeaders);
     }
     return json({ error: 'Checkout for this plan is not configured', code: 'plan_unavailable' }, 503, corsHeaders);
   }
-  const successUrl = resolveSuccessUrl(body.success_url);
-  const checkoutRes = await fetch(CREEM_CHECKOUT_API(env), {
-    method: 'POST',
-    headers: {
-      'x-api-key': CREEM_CHECKOUT_KEY(env),
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      product_id: productId,
-      success_url: successUrl,
-      customer: { email: user.email },
-    }),
-  });
-  let data = null;
-  try { data = await checkoutRes.json(); } catch (e) {}
-  if (!checkoutRes.ok || !data || !data.checkout_url) {
-    console.error('Creem checkout session creation failed:', checkoutRes.status, JSON.stringify(data));
-    return json({ error: 'Failed to create checkout' }, 502, corsHeaders);
-  }
-  return json({ checkout_url: data.checkout_url }, 200, corsHeaders);
+  const checkoutUrl = new URL(baseUrl);
+  checkoutUrl.searchParams.set('wanted', 'true');
+  checkoutUrl.searchParams.set('email', user.email);
+  checkoutUrl.searchParams.set('geoscore_uid', user.id);
+  checkoutUrl.searchParams.set('geoscore_email', user.email);
+  return json({ checkout_url: checkoutUrl.toString(), provider: 'gumroad' }, 200, corsHeaders);
 }
 // ============ EMAIL (Resend) ============
 
@@ -687,10 +649,27 @@ export async function runScheduledAudits(env) {
     cursor = rows.results[rows.results.length - 1].id;
   }
 
+  // 2.5) Filter to sites whose owner holds an active paid subscription
+  const eligibleSites = [];
+  const planCache = new Map();
+  for (const site of sites) {
+    const email = String(site.email || '').trim().toLowerCase();
+    if (!email) continue;
+    let effectivePlan = planCache.get(email);
+    if (effectivePlan === undefined) {
+      effectivePlan = await resolvePlan({ email }, env);
+      planCache.set(email, effectivePlan);
+    }
+    if (effectivePlan === 'pro' || effectivePlan === 'studio' || effectivePlan === 'agency') {
+      eligibleSites.push(site);
+    }
+  }
+  const skippedInactive = sites.length - eligibleSites.length;
+
   // 3) Bounded-concurrency batches
   let success = 0, failed = 0, alerts = 0;
-  for (let i = 0; i < sites.length; i += SITE_CONCURRENCY) {
-    const batch = sites.slice(i, i + SITE_CONCURRENCY);
+  for (let i = 0; i < eligibleSites.length; i += SITE_CONCURRENCY) {
+    const batch = eligibleSites.slice(i, i + SITE_CONCURRENCY);
     const results = await Promise.allSettled(batch.map(site => auditSite(site, env)));
     results.forEach(r => {
       if (r.status === 'fulfilled') {
@@ -702,14 +681,24 @@ export async function runScheduledAudits(env) {
     });
   }
 
-  // 4) AI visibility simulation for each active site (best-effort, isolated)
+  // 4) AI visibility simulation for each active site (best-effort, budget-gated)
   let visSuccess = 0, visFailed = 0, visSkipped = false;
   if (!env.TOKENRHYTHM_API_KEY) {
     visSkipped = true;
     console.log('cron: visibility skipped (TOKENRHYTHM_API_KEY missing)');
   } else {
-    for (let i = 0; i < sites.length; i += SITE_CONCURRENCY) {
-      const batch = sites.slice(i, i + SITE_CONCURRENCY);
+    for (let i = 0; i < eligibleSites.length; i += SITE_CONCURRENCY) {
+      const budget = evaluateLlmBudget(
+        await readLlmCalls(env, Math.floor(Date.now() / 1000)),
+        llmMonthlyCallBudget(env),
+        true
+      );
+      if (!budget.ok) {
+        console.log('cron: visibility stopped (llm budget exhausted): ' + JSON.stringify(budget));
+        visSkipped = visSuccess === 0 && visFailed === 0;
+        break;
+      }
+      const batch = eligibleSites.slice(i, i + SITE_CONCURRENCY);
       const visResults = await Promise.allSettled(batch.map(site => runVisibilityCheck(env, site)));
       visResults.forEach(r => {
         if (r.status === 'fulfilled' && r.value && r.value.ok) visSuccess++;
@@ -720,14 +709,15 @@ export async function runScheduledAudits(env) {
 
   console.log(JSON.stringify({
     cron: 'geo-score-pro',
-    sites: sites.length,
+    sites: eligibleSites.length,
+    skippedInactive,
     success,
     failed,
     alerts,
     visibility: visSkipped ? 'skipped' : { success: visSuccess, failed: visFailed },
     at: now,
   }));
-  return { sites: sites.length, success, failed, alerts, visibility: visSkipped ? null : { success: visSuccess, failed: visFailed } };
+  return { sites: eligibleSites.length, success, failed, alerts, visibility: visSkipped ? null : { success: visSuccess, failed: visFailed } };
 }
 
 

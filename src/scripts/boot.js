@@ -1157,7 +1157,7 @@ function initProMonitor() {
   auth.onAuthChange(function(user) {
     var teaser = document.getElementById('pro-upgrade-teaser');
     var panel = document.getElementById('pro-monitor-panel');
-    if (user && user.plan === 'pro') {
+    if (user && user.plan && user.plan !== 'free') {
       monitorRoot.classList.remove('hidden');
       if (teaser) teaser.classList.add('hidden');
       if (panel) {
@@ -1183,7 +1183,7 @@ function maybeShowSaveCloud(result) {
   var auth = window.geoscoreAuth;
   if (!root || !auth || !auth.getCurrentUser || !auth.api) return;
   var user = auth.getCurrentUser();
-  if (!user || user.plan !== 'pro') return;
+  if (!user || !user.plan || user.plan === 'free') return;
   var zh = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0;
   root.innerHTML = '<div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-4 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">' +
     '<div><div class="text-sm font-semibold text-[#e2e2e6] mb-1">' + (zh ? '保存到云端' : 'Save to cloud') + '</div>' +

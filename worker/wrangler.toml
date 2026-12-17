@@ -16,6 +16,13 @@ database_name = "geoscore-db"
 database_id = "372d4f13-35da-4878-b9d2-916b90fc11ad"
 
 # Secrets (set via `wrangler secret put`):
+# GUMROAD_WEBHOOK_SECRET - webhook secret token for /webhook/gumroad?token=...
+# GUMROAD_SELLER_ID      - optional Gumroad seller id override (default 2751296696604)
+# GUMROAD_ACCESS_TOKEN   - optional OAuth token for server-side /v2/sales verification
+# GUMROAD_URL_PRO_MONTHLY / GUMROAD_URL_PRO_ANNUAL / GUMROAD_URL_STUDIO / GUMROAD_URL_AGENCY - optional URL overrides
+# GUMROAD_PRODUCT_ID_PRO_MONTHLY / GUMROAD_PRODUCT_ID_PRO_ANNUAL / GUMROAD_PRODUCT_ID_STUDIO / GUMROAD_PRODUCT_ID_AGENCY - optional ID overrides
+#
+# Legacy Creem secrets (kept for backward compatibility on /webhook):
 # CREEM_WEBHOOK_SECRET  - webhook signing secret from Creem dashboard
 # CREEM_WEBHOOK_SECRET_TEST - optional test-mode webhook secret (sandbox E2E)
 # CREEM_API_BASE       - optional API base override, e.g. https://test-api.creem.io (sandbox E2E)
@@ -26,15 +33,10 @@ database_id = "372d4f13-35da-4878-b9d2-916b90fc11ad"
 # JWT_SECRET            - HMAC secret for signing JWT session tokens
 # TOKENRHYTHM_API_KEY    - LLM API key for AI visibility simulation (v1.8)
 # GOOGLE_CLIENT_ID      - Google OAuth Client ID
-# CREEM_PRODUCT_ID_MONTHLY - Creem product id for Pro monthly; falls back to the
-#                           existing live product when unset.
-# CREEM_PRODUCT_ID_ANNUAL  - Creem product id for Pro annual; no fallback on
-#                           purpose (see worker/pro.js), so an unset value
-#                           returns 503 instead of charging the monthly price.
-# CREEM_PRODUCT_ID_STUDIO  - Creem product id for Studio ($29/mo); falls back to
-#                           prod_yvmQsDZnoKHNXtDpJt51x when unset.
-# CREEM_PRODUCT_ID_AGENCY  - Creem product id for Agency ($59/mo); falls back to
-#                           prod_7Itt3xoxDKLaItFqjfhv7x when unset.
+# CREEM_PRODUCT_ID_MONTHLY - Legacy Creem product id for Pro monthly
+# CREEM_PRODUCT_ID_ANNUAL  - Legacy Creem product id for Pro annual
+# CREEM_PRODUCT_ID_STUDIO  - Legacy Creem product id for Studio ($29/mo)
+# CREEM_PRODUCT_ID_AGENCY  - Legacy Creem product id for Agency ($59/mo)
 
 # Optional non-secret vars for the cost guardrails (worker/guardrails.js):
 # LLM_MONTHLY_CALL_BUDGET - monthly LLM call ceiling for the circuit breaker;
@@ -49,7 +51,9 @@ database_id = "372d4f13-35da-4878-b9d2-916b90fc11ad"
 # Routes: bound above via custom_domain = true (api.geoscore.help)
 # Legacy endpoint: https://geoscore-payments.geo-score.workers.dev
 
-# Webhook URL to register in Creem dashboard:
+# Webhook URL to register in Gumroad Settings > Advanced > Ping:
+# https://api.geoscore.help/webhook/gumroad?token=<GUMROAD_WEBHOOK_SECRET>
+# Legacy Creem webhook URL:
 # https://geoscore-payments.<your-subdomain>.workers.dev/webhook
 
 # Weekly Pro monitoring audits (Monday 03:00 UTC)

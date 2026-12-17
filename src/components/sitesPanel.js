@@ -13,6 +13,14 @@ function t(en, zh) { return IS_ZH ? zh : en; }
 
 var MAX_SITES = 5;
 
+function getPlanMaxSites(auth) {
+  var user = auth && auth.getCurrentUser ? auth.getCurrentUser() : null;
+  var plan = user && user.plan;
+  if (plan === 'agency') return 50;
+  if (plan === 'studio') return 15;
+  return MAX_SITES;
+}
+
 // Bands match scoring.js (86/68/36), keeping Excellent vs Good visually distinct.
 function scoreClass(score) {
   if (score >= 86) return 'text-[#4be277]';
@@ -95,7 +103,8 @@ async function refreshSites(auth, list, count) {
   }
   if (!res.ok) { list.innerHTML = ''; return; }
   var sites = (res.data && res.data.sites) || [];
-  if (count) count.textContent = sites.length + '/' + MAX_SITES + ' ' + t('domains', '个域名');
+  var maxSites = (res.data && res.data.max_sites) || getPlanMaxSites(auth);
+  if (count) count.textContent = sites.length + '/' + maxSites + ' ' + t('domains', '个域名');
   if (sites.length === 0) {
     list.innerHTML = '<div class="text-[#a1a1aa] text-xs py-2">' + t('No monitored domains yet. Add your first domain above.', '还没有监控域名，请在上面添加第一个域名。') + '</div>';
     return;

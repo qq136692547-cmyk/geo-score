@@ -20,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
     {
       '@type': 'Question',
       name: 'Can I cancel anytime?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Cancel anytime from the customer portal. You keep access until the end of your billing period.' }
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Cancel anytime from your Gumroad Library or receipt link. You keep access until the end of your current billing period.' }
     },
     {
       '@type': 'Question',
@@ -30,17 +30,17 @@ import Layout from '../layouts/Layout.astro';
     {
       '@type': 'Question',
       name: 'Do you handle VAT and taxes?',
-      acceptedAnswer: { '@type': 'Answer', text: "Yes. As a Merchant of Record, our payment partner Creem handles VAT, GST, and sales tax compliance in 190+ countries. You don't need to worry about tax forms." }
+      acceptedAnswer: { '@type': 'Answer', text: "Yes. As a Merchant of Record, our payment partner Gumroad handles VAT, GST, and sales tax compliance automatically. You don't need to worry about tax forms." }
     },
     {
       '@type': 'Question',
       name: 'Can you just do the fixes for me?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes. The AI Visibility Fix Pack is a one-time $49 done-for-you service: a custom llms.txt built from your catalog, explicit AI-crawler rules for robots.txt, Product schema for one best-seller, a 1-page audit, and a re-audit after you deploy. Communicate directly via email (hello@geoscore.help) with a free diagnosis first, delivered in 48 hours.' }
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. The AI Visibility Fix Pack is a one-time $49 done-for-you service (or $129 for up to 10 products): a custom llms.txt built from your catalog, explicit AI-crawler rules for robots.txt, Product schema for your best-seller, a 1-page audit, and a re-audit after you deploy. Order directly on Gumroad or email hello@geoscore.help for a free diagnosis first, delivered in 48 hours.' }
     },
     {
       '@type': 'Question',
       name: 'Are Studio and Agency plans available?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Studio ($29/mo) and Agency ($59/mo) plans are available with 7-day free trials. They include higher audit frequencies, more domains, and team features.' }
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Studio ($29/mo, up to 15 domains) and Agency ($59/mo, up to 50 domains) plans include 7-day free trials, weekly automated monitoring, 30-day cloud audit history, regression alerts, PDF exports, and AI Citation Simulator.' }
     }
   ]
 }}>
@@ -141,7 +141,7 @@ import Layout from '../layouts/Layout.astro';
             type="button"
             data-plan="pro"
             data-billing="monthly"
-            data-checkout="https://www.creem.io/payment/prod_3hLh24EkJOL0jS0Jrf9zq5"
+            data-checkout="https://dengli.gumroad.com/l/geoscore-pro-monthly?wanted=true"
             class="btn-tactile w-full inline-flex justify-center items-center px-4 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[13px] font-semibold text-[#003915] cursor-pointer"
           >
             Start 7-Day Trial
@@ -195,7 +195,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-[family-name:var(--font-display)] text-[18px] leading-[26px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Studio &amp; Agency Plans</h3>
         </div>
         <p class="text-[14px] leading-[20px] text-[#a1a1aa]">
-          Studio ($29/mo, 15 domains, daily audits, API access) and Agency ($59/mo, 50 domains, hourly audits, team workspace, white-label reports).
+          Studio ($29/mo, up to 15 domains) and Agency ($59/mo, up to 50 domains) include weekly automated monitoring, 30-day cloud history, regression alerts, PDF exports, AI Citation Simulator, and priority support.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -207,7 +207,7 @@ import Layout from '../layouts/Layout.astro';
           type="button"
           data-plan="studio"
           data-billing="monthly"
-          data-checkout="https://www.creem.io/payment/prod_yvmQsDZnoKHNXtDpJt51x"
+          data-checkout="https://dengli.gumroad.com/l/geoscore-studio?wanted=true"
           class="btn-tactile px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[12px] font-semibold text-[#003915] cursor-pointer whitespace-nowrap"
         >
           Start Studio Trial
@@ -239,14 +239,12 @@ import Layout from '../layouts/Layout.astro';
                 ['11 dimensions, 85 checks', true, true, true, true],
                 ['Fix file generator', true, true, true, true],
                 ['CLI & MCP Server', true, true, true, true],
-                ['Automated audits', '—', 'Weekly', 'Daily', 'Hourly'],
-                ['Audit history', '—', '30 days', '12 months', 'Unlimited'],
+                ['Automated audits', '—', 'Weekly', 'Weekly', 'Weekly'],
+                ['Cloud audit history', '—', '30 days', '30 days', '30 days'],
                 ['Regression alerts', '—', true, true, true],
                 ['PDF export', '—', true, true, true],
-                ['Competitor comparison', '—', '—', true, true],
-                ['API access', '—', '—', true, true],
-                ['Team workspace', '—', '—', '—', true],
-                ['White-label reports', '—', '—', '—', true],
+                ['AI Citation Simulator', '1 free/mo', '30 runs/mo', '30 runs/mo', '30 runs/mo'],
+                ['Priority support', 'Community', 'Email', 'Priority email', 'Founder direct'],
               ].map((row) => (
                 <tr class="hover:bg-[#282a2d]/50 transition-colors">
                   <td class="py-3 px-4 text-[#e2e2e6]">{row[0]}</td>
@@ -287,7 +285,7 @@ import Layout from '../layouts/Layout.astro';
             type="button"
             data-plan="agency"
             data-billing="monthly"
-            data-checkout="https://www.creem.io/payment/prod_7Itt3xoxDKLaItFqjfhv7x"
+            data-checkout="https://dengli.gumroad.com/l/geoscore-agency?wanted=true"
             class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[12px] font-semibold text-[#003915] cursor-pointer"
           >
             Start Agency Trial ($59/mo) →
@@ -310,7 +308,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Can I cancel anytime?</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. Cancel anytime from the customer portal. You keep access until the end of your billing period.</p>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. Cancel anytime from your <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">Gumroad Library</a> or receipt link. You keep access until the end of your current billing period.</p>
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">How is GeoScore different from closed-source GEO monitoring tools?</h3>
@@ -318,15 +316,15 @@ import Layout from '../layouts/Layout.astro';
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Do you handle VAT and taxes?</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. As a Merchant of Record, our payment partner Creem handles VAT, GST, and sales tax compliance in 190+ countries. You don't need to worry about tax forms.</p>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. As a Merchant of Record, our payment partner Gumroad handles VAT, GST, and sales tax compliance automatically. You don't need to worry about tax forms.</p>
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Can you just do the fixes for me?</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. The <a href="/fixpack/" class="text-[#4be277] hover:underline">AI Visibility Fix Pack</a> is a one-time $49 done-for-you service: a custom llms.txt built from your catalog, explicit AI-crawler rules for robots.txt, Product schema for one best-seller, a 1-page audit, and a re-audit after you deploy. Communicate directly via email (<a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a>) with a free diagnosis first, delivered in 48 hours.</p>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. The <a href="/fixpack/" class="text-[#4be277] hover:underline">AI Visibility Fix Pack</a> is a one-time $49 done-for-you service (or $129 for up to 10 products): a custom llms.txt built from your catalog, explicit AI-crawler rules for robots.txt, Product schema for your best-seller, a 1-page audit, and a re-audit after you deploy. Order directly on Gumroad or email <a href="mailto:hello@geoscore.help" class="text-[#4be277] hover:underline">hello@geoscore.help</a> for a free diagnosis first, delivered in 48 hours.</p>
         </div>
         <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-5 space-y-2 md:col-span-2">
           <h3 class="font-[family-name:var(--font-display)] text-[15px] leading-[22px] font-semibold text-[#e2e2e6]">Are Studio and Agency plans available?</h3>
-          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. Studio ($29/mo) and Agency ($59/mo) plans are available with 7-day free trials. They include higher audit frequencies, more domains, and team features.</p>
+          <p class="text-[13px] leading-[20px] text-[#a1a1aa]">Yes. Studio ($29/mo, up to 15 domains) and Agency ($59/mo, up to 50 domains) plans include 7-day free trials, weekly automated monitoring, 30-day cloud audit history, regression alerts, PDF exports, and AI Citation Simulator.</p>
         </div>
       </div>
     </section>
@@ -345,11 +343,11 @@ import Layout from '../layouts/Layout.astro';
     description: 'GEO audit tool with automated monitoring, regression alerts, and PDF export',
     offers: [
       { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free', availability: 'https://schema.org/InStock' },
-      { '@type': 'Offer', price: '9', priceCurrency: 'USD', name: 'Pro monthly', availability: 'https://schema.org/InStock', url: 'https://www.creem.io/payment/prod_3hLh24EkJOL0jS0Jrf9zq5' },
-      { '@type': 'Offer', price: '79', priceCurrency: 'USD', name: 'Pro annual', availability: 'https://schema.org/InStock', url: 'https://www.creem.io/payment/prod_2OZLydXjeAKD3HyVY20eEN' },
-      { '@type': 'Offer', price: '29', priceCurrency: 'USD', name: 'Studio monthly', availability: 'https://schema.org/InStock', url: 'https://www.creem.io/payment/prod_yvmQsDZnoKHNXtDpJt51x' },
-      { '@type': 'Offer', price: '59', priceCurrency: 'USD', name: 'Agency monthly', availability: 'https://schema.org/InStock', url: 'https://www.creem.io/payment/prod_7Itt3xoxDKLaItFqjfhv7x' },
-      { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI Visibility Fix Pack (one-time service)', availability: 'https://schema.org/InStock', url: 'https://geoscore.help/fixpack/' }
+      { '@type': 'Offer', price: '9', priceCurrency: 'USD', name: 'Pro monthly', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-pro-monthly' },
+      { '@type': 'Offer', price: '79', priceCurrency: 'USD', name: 'Pro annual', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-pro-annual' },
+      { '@type': 'Offer', price: '29', priceCurrency: 'USD', name: 'Studio monthly', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-studio' },
+      { '@type': 'Offer', price: '59', priceCurrency: 'USD', name: 'Agency monthly', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-agency' },
+      { '@type': 'Offer', price: '49', priceCurrency: 'USD', name: 'AI Visibility Fix Pack (one-time service)', availability: 'https://schema.org/InStock', url: 'https://dengli.gumroad.com/l/geoscore-fixpack' }
     ]
   })} />
 </Layout>
@@ -375,7 +373,7 @@ import Layout from '../layouts/Layout.astro';
     }
   }
 
-  // Pro / Studio / Agency checkout: each plan/period starts its Creem checkout.
+  // Pro / Studio / Agency checkout: each plan/period starts its Gumroad checkout.
   async function startCheckout(btn) {
     const period = btn.getAttribute('data-billing') || 'monthly';
     const plan = btn.getAttribute('data-plan') || 'pro';
@@ -423,7 +421,20 @@ import Layout from '../layouts/Layout.astro';
       btn.disabled = false;
       btn.innerHTML = original;
     }
-    if (fallbackUrl) leave(fallbackUrl);
+    if (fallbackUrl) {
+      try {
+        const u = new URL(fallbackUrl);
+        const curUser = window.geoscoreAuth && window.geoscoreAuth.getCurrentUser ? window.geoscoreAuth.getCurrentUser() : null;
+        if (curUser && curUser.email) {
+          u.searchParams.set('email', curUser.email);
+          u.searchParams.set('geoscore_email', curUser.email);
+          if (curUser.id) u.searchParams.set('geoscore_uid', curUser.id);
+        }
+        leave(u.toString());
+        return;
+      } catch (e) {}
+      leave(fallbackUrl);
+    }
   }
 
   const planButtons = document.querySelectorAll('[data-billing]');
@@ -451,14 +462,14 @@ import Layout from '../layouts/Layout.astro';
       if (proPeriodUnit) proPeriodUnit.textContent = '/ yr';
       if (proBillingNote) proBillingNote.textContent = 'Annual $79 · Save $29';
       proBtn.setAttribute('data-billing', 'annual');
-      proBtn.setAttribute('data-checkout', 'https://www.creem.io/payment/prod_2OZLydXjeAKD3HyVY20eEN');
+      proBtn.setAttribute('data-checkout', 'https://dengli.gumroad.com/l/geoscore-pro-annual?wanted=true');
       proBtn.textContent = 'Subscribe Now';
     } else {
       proPriceVal.textContent = '$9';
       if (proPeriodUnit) proPeriodUnit.textContent = '/ mo';
       if (proBillingNote) proBillingNote.textContent = '7-day free trial · Cancel anytime';
       proBtn.setAttribute('data-billing', 'monthly');
-      proBtn.setAttribute('data-checkout', 'https://www.creem.io/payment/prod_3hLh24EkJOL0jS0Jrf9zq5');
+      proBtn.setAttribute('data-checkout', 'https://dengli.gumroad.com/l/geoscore-pro-monthly?wanted=true');
       proBtn.textContent = 'Start 7-Day Trial';
     }
     if (!instant && typeof window.geoAnimateSwap === 'function') {
@@ -519,10 +530,31 @@ import Layout from '../layouts/Layout.astro';
     box.setAttribute('role', 'status');
     box.className = 'bg-[#1a1c1f] border border-[#3d4a3d] rounded-[8px] p-6 mb-8';
     box.innerHTML =
-      '<h2 class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6] mb-2">Payment received — your subscription is active</h2>' +
-      '<p class="text-[14px] text-[#a1a1aa] mb-4">Your account is upgraded. The monitoring panel lives on the home page — run one audit and monitoring, history and AI visibility open up.</p>' +
+      '<h2 id="checkout-status-title" class="font-[family-name:var(--font-display)] text-[18px] font-semibold text-[#e2e2e6] mb-2">Confirming your subscription...</h2>' +
+      '<p id="checkout-status-desc" class="text-[14px] text-[#a1a1aa] mb-4">Syncing your Gumroad receipt with GeoScore. Sign in with the same checkout email if needed, or contact hello@geoscore.help if you paid with another email.</p>' +
       '<a href="/#pro-monitor-root" class="btn-tactile inline-flex items-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[12px] font-semibold text-[#003915]">Open the monitoring panel →</a>';
     host.insertBefore(box, host.firstChild);
+
+    if (window.geoscoreAuth && typeof window.geoscoreAuth.refreshUser === 'function') {
+      let attempts = 0;
+      const poll = async function () {
+        attempts++;
+        const user = await window.geoscoreAuth.refreshUser();
+        const titleEl = document.getElementById('checkout-status-title');
+        const descEl = document.getElementById('checkout-status-desc');
+        if (user && user.plan && user.plan !== 'free') {
+          if (titleEl) titleEl.textContent = 'Payment received — your ' + user.plan.toUpperCase() + ' subscription is active';
+          if (descEl) descEl.textContent = 'Your account is upgraded. Open the monitoring panel on the home page to add domains, view history, and run AI visibility checks.';
+          return;
+        }
+        if (attempts < 6) {
+          setTimeout(poll, 2500);
+        } else if (titleEl) {
+          titleEl.textContent = 'Checkout completed — waiting for activation';
+        }
+      };
+      setTimeout(poll, 1000);
+    }
   }
 
   (function resumePendingCheckout() {
