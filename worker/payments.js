@@ -26,6 +26,9 @@
 import { verifyJWT, resolvePlan, hmacSha256, base64Url, constantTimeEqual, handleProRoutes, runScheduledAudits } from './pro.js';
 import { freeVisibilityAllowance } from './visibilityQuota.js';
 
+// QuickNote Pro shared Gumroad Ping pass-through product ID
+const QUICKNOTE_GUMROAD_PRODUCT_ID = 'ChYX-v_6-5MxcVT1TPJn7A==';
+
 // Plan mapping: Gumroad product ID / permalink -> plan & period buffer
 const GUMROAD_PRODUCT_MAP = {
   'cOjb-JSWJHmxduzUh0iceg==': { plan: 'pro', periodDays: 32 },
@@ -712,6 +715,29 @@ async function handleGumroadWebhook(request, env, corsHeaders, url) {
     const actualSeller = String(payload.seller_id || '');
     if (!actualSeller || !allowedSellers.some((id) => constantTimeEqual(actualSeller, id))) {
       return new Response('Forbidden', { status: 403, headers: corsHeaders });
+    }
+
+    if (String(payload.product_id || '') === QUICKNOTE_GUMROAD_PRODUCT_ID && env.QUICKNOTE_GUMROAD_PING_URL) {
+      try {
+        const forwardHeaders = {
+          'Content-Type': request.headers.get('Content-Type') || 'application/x-www-form-urlencoded',
+        };
+        const gumroadSig = request.headers.get('x-gumroad-signature');
+        if (gumroadSig) forwardHeaders['x-gumroad-signature'] = gumroadSig;
+        const fwdResp = await fetch(env.QUICKNOTE_GUMROAD_PING_URL, {
+          method: 'POST',
+          headers: forwardHeaders,
+          body: rawBody,
+        });
+        if (fwdResp.ok) {
+          return new Response('OK', { status: 200, headers: corsHeaders });
+        }
+        console.error('QuickNote ping forward upstream error:', fwdResp.status);
+        return new Response('Bad Gateway', { status: 502, headers: corsHeaders });
+      } catch (fwdErr) {
+        console.error('QuickNote ping forward fetch error:', fwdErr);
+        return new Response('Bad Gateway', { status: 502, headers: corsHeaders });
+      }
     }
 
     if (String(payload.test || '').toLowerCase() === 'true' && env.ALLOW_TEST_WEBHOOK !== 'true') {

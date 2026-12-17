@@ -348,4 +348,116 @@ describe('Gumroad webhook (/webhook/gumroad)', () => {
     expect(resp.status).toBe(401);
     expect(db._tables.users).toHaveLength(0);
   });
+
+  it('passes through QuickNote Pro pings verbatim to QUICKNOTE_GUMROAD_PING_URL without touching GeoScore D1', async () => {
+    let forwarded = null;
+    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+      forwarded = { url, method: init.method, headers: init.headers, body: init.body };
+      return new Response('OK', { status: 200 });
+    }));
+    const db = createMockDb();
+    const rawBody = new URLSearchParams({
+      seller_id: SELLER_ID,
+      resource_name: 'sale',
+      sale_id: 'qn_sale_1',
+      product_id: 'ChYX-v_6-5MxcVT1TPJn7A==',
+      product_permalink: 'quicknote-pro',
+      email: 'qn-buyer@example.com',
+      price: '2900',
+    }).toString();
+    const resp = await handler.fetch(
+      new Request(`https://worker.test/webhook/gumroad?token=${encodeURIComponent(SECRET)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'x-gumroad-signature': 'sig-abc' },
+        body: rawBody,
+      }),
+      {
+        DB: db,
+        GUMROAD_WEBHOOK_SECRET: SECRET,
+        QUICKNOTE_GUMROAD_PING_URL: 'https://quicknote.example/gumroad-ping?token=qn-secret',
+      }
+    );
+    expect(resp.status).toBe(200);
+    expect(forwarded).toEqual({
+      url: 'https://quicknote.example/gumroad-ping?token=qn-secret',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'x-gumroad-signature': 'sig-abc',
+      },
+      body: rawBody,
+    });
+    expect(db._tables.webhook_events).toHaveLength(0);
+    expect(db._tables.subscriptions).toHaveLength(0);
+    expect(db._tables.users).toHaveLength(0);
+  });
+
+  it('passes through QuickNote Pro pings even when test=true without D1 writes', async () => {
+    let forwardedBody = null;
+    vi.stubGlobal('fetch', vi.fn(async (_url, init) => {
+      forwardedBody = init.body;
+      return new Response('OK', { status: 200 });
+    }));
+    const db = createMockDb();
+    const resp = await handler.fetch(
+      formReq({
+        seller_id: SELLER_ID,
+        test: 'true',
+        resource_name: 'sale',
+        sale_id: 'qn_test_1',
+        product_id: 'ChYX-v_6-5MxcVT1TPJn7A==',
+        email: 'test@example.com',
+      }),
+      {
+        DB: db,
+        GUMROAD_WEBHOOK_SECRET: SECRET,
+        QUICKNOTE_GUMROAD_PING_URL: 'https://quicknote.example/gumroad-ping',
+      }
+    );
+    expect(resp.status).toBe(200);
+    expect(forwardedBody).toContain('test=true');
+    expect(db._tables.webhook_events).toHaveLength(0);
+    expect(db._tables.subscriptions).toHaveLength(0);
+  });
+
+  it('returns 502 when QuickNote Pro upstream fails or throws without touching D1', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('upstream err', { status: 500 })));
+    const db = createMockDb();
+    const env = {
+      DB: db,
+      GUMROAD_WEBHOOK_SECRET: SECRET,
+      QUICKNOTE_GUMROAD_PING_URL: 'https://quicknote.example/gumroad-ping',
+    };
+    const r500 = await handler.fetch(
+      formReq({ seller_id: SELLER_ID, product_id: 'ChYX-v_6-5MxcVT1TPJn7A==', sale_id: 'qn_err_1' }),
+      env
+    );
+    expect(r500.status).toBe(502);
+    expect(db._tables.webhook_events).toHaveLength(0);
+
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('network down'); }));
+    const rThrow = await handler.fetch(
+      formReq({ seller_id: SELLER_ID, product_id: 'ChYX-v_6-5MxcVT1TPJn7A==', sale_id: 'qn_err_2' }),
+      env
+    );
+    expect(rThrow.status).toBe(502);
+    expect(db._tables.webhook_events).toHaveLength(0);
+  });
+
+  it('ignores QuickNote Pro safely when QUICKNOTE_GUMROAD_PING_URL is unset', async () => {
+    const db = createMockDb();
+    const resp = await handler.fetch(
+      formReq({
+        seller_id: SELLER_ID,
+        resource_name: 'sale',
+        sale_id: 'qn_unset_1',
+        product_id: 'ChYX-v_6-5MxcVT1TPJn7A==',
+        email: 'buyer@example.com',
+        price: '2900',
+      }),
+      { DB: db, GUMROAD_WEBHOOK_SECRET: SECRET }
+    );
+    expect(resp.status).toBe(200);
+    expect(db._tables.subscriptions).toHaveLength(0);
+  });
 });
