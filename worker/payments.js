@@ -706,8 +706,11 @@ async function handleGumroadWebhook(request, env, corsHeaders, url) {
     }
 
     const payload = parseGumroadPayload(rawBody, request.headers.get('Content-Type'));
-    const expectedSeller = String(env.GUMROAD_SELLER_ID || '2751296696604');
-    if (!payload.seller_id || !constantTimeEqual(String(payload.seller_id), expectedSeller)) {
+    const allowedSellers = env.GUMROAD_SELLER_ID
+      ? [String(env.GUMROAD_SELLER_ID)]
+      : ['mNM4hF5PwxPsXG7nXtb4wA==', '2751296696604'];
+    const actualSeller = String(payload.seller_id || '');
+    if (!actualSeller || !allowedSellers.some((id) => constantTimeEqual(actualSeller, id))) {
       return new Response('Forbidden', { status: 403, headers: corsHeaders });
     }
 

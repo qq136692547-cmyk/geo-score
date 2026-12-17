@@ -4,7 +4,7 @@ import { hmacSha256, resolvePlan } from '../../worker/pro.js';
 import { createMockDb } from './mock-db.js';
 
 const SECRET = 'gumroad-webhook-secret';
-const SELLER_ID = '2751296696604';
+const SELLER_ID = 'mNM4hF5PwxPsXG7nXtb4wA==';
 
 function formReq(params, { token = SECRET, headers = {} } = {}) {
   const qs = token !== null ? `?token=${encodeURIComponent(token)}` : '';
