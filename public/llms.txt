@@ -16,6 +16,8 @@
 - [CLI, MCP & CI Integrations](https://geoscore.help/integrations/): Zero-dependency npx geoscore CLI, local stdio geoscore-mcp server (audit_url, generate_fixes), Chrome MV3 extension, GitHub Actions CI gates, and live SVG badges.
 - [GEO Use Cases by Team & Stack](https://geoscore.help/use-cases/): Six BOFU playbooks for SaaS, Shopify, WordPress, Next.js, SEO/GEO agencies, and enterprise teams.
 - [GEO Statistics 2026 Benchmarks](https://geoscore.help/geo-statistics-2026/): Dated 2026 primary data from 324 scored production sites and 44 Nano Banana 3 candidates (39 scored), including llms.txt and robots.txt adoption, schema gaps, and arXiv preprint context.
+- [GeoScore MCP Use Cases](https://geoscore.help/mcp-use-cases/): Practical geoscore-mcp workflows for AI coding agents: staging audits, in-session llms.txt/robots.txt/JSON-LD fix generation, CI gates, and RFC 9309 crawler diagnostics.
+- [GeoScore vs Profound](https://geoscore.help/vs/profound/): Honest comparison of GeoScore's MIT open-source 11-dimension GEO audit platform and Profound's enterprise AI search visibility platform, with limitations and public footprint notes.
 - CLI: `npx geoscore <url>` — zero-dependency command-line tool (--json, --html, --fix, --quiet)
 - MCP Server: `geoscore-mcp` — Model Context Protocol server for AI agent integration (audit_url, generate_fixes tools)
 

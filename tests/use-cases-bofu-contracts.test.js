@@ -71,7 +71,7 @@ describe('Use-Cases BOFU commercial pages (/use-cases/ + /zh/use-cases/)', () =>
     const sitemap = readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain('<loc>https://geoscore.help/use-cases/</loc>');
     expect(sitemap).toContain('<loc>https://geoscore.help/zh/use-cases/</loc>');
-    expect((sitemap.match(/<loc>/g) || []).length).toBe(60);
+    expect((sitemap.match(/<loc>/g) || []).length).toBe(62);
 
     const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
     expect(llms).toContain('https://geoscore.help/use-cases/');

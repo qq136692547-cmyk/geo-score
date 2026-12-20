@@ -72,6 +72,8 @@ GeoScore evaluates each audited URL across 11 weighted positive dimensions (`TOT
   - **MCP Server**: `npx geoscore-mcp` runs a local stdio Model Context Protocol server exposing `audit_url` and `generate_fixes` tools with no API key required.
   - **Chrome Extension v1.9.0 (MV3)**: Side Panel extension that audits active tabs, private `localhost` / staging URLs, and WAF-protected pages, diffs SSR HTML vs. CSR DOM, auto-detects Shopify/WordPress/Next.js stacks, and checks all 6 discovery endpoints in the background.
   - **Live SVG Score Badges**: Point Markdown or HTML `<img>` tags at `https://geoscore.help/badge/<domain>` (SSRF/private-IP protected edge validation, 6-hour cache, color tiers: `86+` green, `68+` blue, `36+` amber, `<36` red).
+- [GeoScore MCP Use Cases](https://geoscore.help/mcp-use-cases/): Six practical geoscore-mcp workflows for AI coding agents, MCP setup for Claude Code/Cursor/Windsurf/Antigravity, surface comparison (MCP vs CLI vs Chrome Extension vs Web Audit), and honest limitations.
+- [GeoScore vs Profound](https://geoscore.help/vs/profound/): Honest comparison of GeoScore (MIT open-source, deterministic 11-dimension GEO audit, $0 CLI/MCP/Extension, $49 Fix Pack, $9/$29/$59 monthly plans) and Profound (enterprise AI search visibility platform), with limitations and public footprint notes.
 
 ## Platform Playbooks
 
