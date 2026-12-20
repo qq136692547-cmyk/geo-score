@@ -1,19 +1,47 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 ---
-<Layout title="llms.txt Ultimate Guide: Spec & Examples | GeoScore"
-  description="The ultimate llms.txt guide for 2026: learn the official llmstxt.org spec, inspect real-world examples, avoid 10 common mistakes, and generate a compliant file."
-  schema={{
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'The Ultimate llms.txt Guide: Standard, Examples & 2026 Best Practices',
-    description: 'The most complete llms.txt guide on the web. Learn the official spec, see real-world examples from top sites, and follow 2026 best practices to get cited by ChatGPT, Perplexity, and Claude.',
-    url: 'https://geoscore.help/blog/llms-txt-ultimate-guide/',
-    datePublished: '2026-07-21',
-    dateModified: '2026-09-18',
-    author: { '@type': 'Organization', name: 'GeoScore' },
-    publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' }
-  }}
+<Layout title="llms.txt Guide & Best Practices (2026 Spec) | GeoScore"
+  description="Complete 2026 llms.txt guide and best practices: official llmstxt.org spec, real-world examples, 10 common mistakes, and a free instant llms.txt checker."
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'llms.txt Guide & Best Practices (2026): Spec, Examples & Validator',
+      description: 'Complete 2026 llms.txt guide and best practices: official llmstxt.org spec, real-world examples, 10 common mistakes, and a free instant llms.txt checker.',
+      url: 'https://geoscore.help/blog/llms-txt-ultimate-guide/',
+      datePublished: '2026-07-21',
+      dateModified: '2026-12-20',
+      author: { '@type': 'Organization', name: 'GeoScore' },
+      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' }
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is llms.txt and how is it different from robots.txt?',
+          acceptedAnswer: { '@type': 'Answer', text: 'robots.txt controls crawler access rules (Allow and Disallow), while llms.txt is a curated Markdown index at /llms.txt that gives AI models a clean summary and prioritized links to your most important pages.' }
+        },
+        {
+          '@type': 'Question',
+          name: 'What are the most important llms.txt best practices in 2026?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Serve /llms.txt at the domain root as plain text or Markdown (never an HTML catch-all), start with a single # H1 title and a > blockquote summary, group absolute https:// links under at least 2 ## sections, and keep the file concise (under 200 lines to pass all 5 GeoScore checker criteria).' }
+        },
+        {
+          '@type': 'Question',
+          name: 'Should I publish both llms.txt and llms-full.txt?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Start with a concise /llms.txt index under 200 lines so AI tools can scan your site structure quickly. Add /llms-full.txt as an optional companion if you maintain technical documentation that agents benefit from ingesting in a single fetch.' }
+        },
+        {
+          '@type': 'Question',
+          name: 'How do I verify my llms.txt is not returning an HTML soft-404?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Run curl -I https://yourdomain.com/llms.txt (or inspect it directly in your browser) to confirm HTTP 200 and a text/plain or text/markdown Content-Type, then run GeoScore\'s free llms.txt checker to validate Markdown structure, 2+ ## sections, absolute https:// links, and <= 200 lines (an HTML catch-all fails the structure checks and scores only 1/12). In our 44-site Nano Banana 3 benchmark (39 scored), 5 of 32 HTTP 200 /llms.txt responses were actually SPA HTML catch-all pages.' }
+        }
+      ]
+    }
+  ]}
 >
   <section class="max-w-3xl mx-auto py-8">
     <article class="prose prose-invert max-w-none">
@@ -21,8 +49,8 @@ import Layout from '../../layouts/Layout.astro';
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
           Ultimate Guide
         </div>
-        <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mb-3 text-[#e2e2e6]">The Ultimate llms.txt Guide</h1>
-        <p class="font-mono text-xs text-[#a1a1aa]">Published July 21, 2026 · 18 min read · Updated for 2026</p>
+        <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mb-3 text-[#e2e2e6]">llms.txt Guide &amp; Best Practices (2026)</h1>
+        <p class="font-mono text-xs text-[#a1a1aa]">Published July 21, 2026 · Updated December 20, 2026 · 18 min read</p>
       </div>
 
       <div class="card p-6 sm:p-8 mb-6">
@@ -37,6 +65,15 @@ import Layout from '../../layouts/Layout.astro';
         </p>
       </div>
 
+      <div class="card p-5 mb-6 border-[#3d4a3d] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="text-sm text-[#d4d4d8]">
+          <strong class="text-[#e2e2e6]">Already shipped <code class="text-[#4be277]">/llms.txt</code>?</strong> Validate your Markdown structure, absolute links, and line count in seconds with our free checker &mdash; or check your full <a href="/" class="text-[#4be277] hover:underline">GeoScore GEO score</a>.
+        </div>
+        <a href="/tools/llms-txt-checker/" class="btn-tactile inline-flex items-center justify-center px-4 py-2 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] text-[#003915] font-mono text-xs font-semibold whitespace-nowrap shrink-0">
+          Validate llms.txt Free &rarr;
+        </a>
+      </div>
+
       <!-- TABLE OF CONTENTS -->
       <div class="card p-6 mb-6 border-[#3d4a3d]">
         <h2 class="text-lg font-bold mb-3 text-[#e2e2e6]">In this guide</h2>
@@ -44,10 +81,11 @@ import Layout from '../../layouts/Layout.astro';
           <li><a href="#what" class="text-[#4be277] hover:underline">What is llms.txt and why it matters in 2026</a></li>
           <li><a href="#spec" class="text-[#4be277] hover:underline">The official spec (and what it doesn't cover)</a></li>
           <li><a href="#examples" class="text-[#4be277] hover:underline">5 real-world examples from sites that rank in AI</a></li>
-          <li><a href="#how" class="text-[#4be277] hover:underline">How to write one (step-by-step workflow)</a></li>
+          <li><a href="#how" class="text-[#4be277] hover:underline">llms.txt best practices &amp; step-by-step workflow</a></li>
           <li><a href="#mistakes" class="text-[#4be277] hover:underline">10 common mistakes that get you ignored</a></li>
           <li><a href="#verify" class="text-[#4be277] hover:underline">How to verify AI engines are actually reading yours</a></li>
           <li><a href="#checker" class="text-[#4be277] hover:underline">Free checker: audit your llms.txt in 30 seconds</a></li>
+          <li><a href="#faq" class="text-[#4be277] hover:underline">FAQ: llms.txt spec, best practices &amp; validation</a></li>
         </ol>
       </div>
 
@@ -73,7 +111,7 @@ import Layout from '../../layouts/Layout.astro';
 
       <div class="card p-6 mb-6 border-[#f59e0b]/40">
         <p class="text-sm text-[#d4d4d8]">
-          <strong class="text-[#f59e0b]"><span class="font-mono">[DATA]</span> Data point (updated October 2026):</strong> In our <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">audit of 343 real sites</a>, the 78 that publish an llms.txt average <strong class="text-[#e2e2e6]">60.3</strong> on GeoScore's 0-100 scale, against <strong class="text-[#e2e2e6]">38.0</strong> for those without — a 22.3-point gap. That is an <em>association</em>, not a proven effect: sites that publish an llms.txt may simply differ in other ways, and a static audit cannot observe whether an AI engine actually cited anything. An earlier version of this page quoted a withdrawn multiplier figure for llms.txt sites (documented verbatim in our <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">343-site study correction notice</a>); that figure had no source and has been withdrawn.
+          <strong class="text-[#f59e0b]"><span class="font-mono">[DATA]</span> Data point (updated October 2026):</strong> In the v2 re-run of our <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">343-site study</a> (324 scored sites), the 78 (24.1%) that publish an llms.txt average <strong class="text-[#e2e2e6]">60.3</strong> on GeoScore's 0-100 scale, against <strong class="text-[#e2e2e6]">38.0</strong> across the 246 without — a 22.3-point gap. That is an <em>association</em>, not a proven effect: sites that publish an llms.txt may simply differ in other ways, and a static audit cannot observe whether an AI engine actually cited anything. An earlier version of this page quoted a withdrawn multiplier figure for llms.txt sites (documented verbatim in our <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">343-site study correction notice</a>); that figure had no source and has been withdrawn.
         </p>
       </div>
 
@@ -192,8 +230,29 @@ import Layout from '../../layouts/Layout.astro';
       </div>
 
       <!-- SECTION 4 -->
-      <h2 id="how" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">4. How to write one (step-by-step)</h2>
+      <h2 id="how" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">4. llms.txt Best Practices &amp; Step-by-Step Workflow</h2>
       <div class="card p-6 sm:p-8 mb-6">
+        <p class="text-[#d4d4d8] mb-4">
+          Follow these <strong class="text-[#e2e2e6]">llms.txt best practices</strong> to satisfy both the <a href="https://llmstxt.org" class="text-[#4be277] hover:underline">llmstxt.org</a> specification and all 5 automated checks (12/12 points) in GeoScore's <a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt checker</a>:
+        </p>
+        <div class="overflow-x-auto mb-6">
+          <table class="w-full text-sm text-[#d4d4d8] bg-[#0c0e11] border border-[#222730] rounded-[8px] overflow-hidden">
+            <thead class="bg-[#1a1c1f] border-b border-[#222730]">
+              <tr>
+                <th scope="col" class="text-left p-3 font-mono text-xs uppercase text-[#e2e2e6]">Best Practice</th>
+                <th scope="col" class="text-left p-3 font-mono text-xs uppercase text-[#e2e2e6]">Spec &amp; Checker Target</th>
+                <th scope="col" class="text-left p-3 font-mono text-xs uppercase text-[#e2e2e6]">Common Failure Avoided</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#222730]">
+              <tr><td class="p-3 font-medium text-[#e2e2e6]">Serve plain text at root</td><td class="p-3">HTTP 200 at <code class="text-[#4be277]">/llms.txt</code> as <code class="text-[#4be277]">text/plain</code> or <code class="text-[#4be277]">text/markdown</code></td><td class="p-3">SPA HTML catch-alls (5 of 32 HTTP 200 files across 39 scored / 44 candidate sites in our <a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 benchmark</a>; 27 of 39 / 69.2% valid Markdown)</td></tr>
+              <tr><td class="p-3 font-medium text-[#e2e2e6]">H1 + blockquote summary</td><td class="p-3">Single <code class="text-[#4be277]"># Brand</code> line + 1&ndash;3 sentence <code class="text-[#4be277]">&gt; summary</code></td><td class="p-3">Blank lead or marketing fluff (4/12 checker points)</td></tr>
+              <tr><td class="p-3 font-medium text-[#e2e2e6]">Grouped H2 sections</td><td class="p-3">At least 2 <code class="text-[#4be277]">## Section</code> headings (plus optional <code class="text-[#4be277]">## Optional</code>)</td><td class="p-3">Flat link dumps or <code class="text-[#4be277]">###</code> headings that fail Check 03</td></tr>
+              <tr><td class="p-3 font-medium text-[#e2e2e6]">Absolute HTTPS links</td><td class="p-3"><code class="text-[#4be277]">- [Title](https://...): concise note</code></td><td class="p-3">Relative paths like <code class="text-[#4be277]">/docs</code> fail Check 04</td></tr>
+              <tr><td class="p-3 font-medium text-[#e2e2e6]">Keep index concise</td><td class="p-3"><strong class="text-[#e2e2e6]">&lt;= 200 lines</strong> (curate top pages; put full copy in <code class="text-[#4be277]">/llms-full.txt</code>)</td><td class="p-3">Bloated sitemap dumps that exceed 200 lines and fail Check 05</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p class="text-[#d4d4d8] mb-4">
           You can finish this in under an hour. Here's the exact workflow we use for clients:
         </p>
@@ -226,7 +285,7 @@ import Layout from '../../layouts/Layout.astro';
       <h2 id="mistakes" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">5. 10 common mistakes</h2>
       <div class="card p-6 sm:p-8 mb-6">
         <p class="text-[#d4d4d8] mb-4">
-          After reviewing the 84 llms.txt files we found across 343 audited sites, here are the mistakes we see over and over:
+          After reviewing the 78 llms.txt files we found across 324 scored sites in our 343-site study, here are the mistakes we see over and over:
         </p>
         <ol class="space-y-3 text-[#d4d4d8] list-decimal list-inside">
           <li><strong class="text-[#e2e2e6]">Empty or placeholder file.</strong> Just a "# My Site" with no links. Useless.</li>
@@ -275,11 +334,31 @@ import Layout from '../../layouts/Layout.astro';
         </a>
       </div>
 
+      <h2 id="faq" class="text-2xl font-bold mt-12 mb-4 text-[#e2e2e6]">8. FAQ: llms.txt Spec &amp; Best Practices</h2>
+      <div class="space-y-4 mb-6">
+        <div class="card p-5">
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mb-2 mt-0">What is llms.txt and how is it different from robots.txt?</h3>
+          <p class="text-[#a1a1aa] text-sm leading-relaxed mb-0">robots.txt controls crawler access rules (Allow and Disallow), while llms.txt is a curated Markdown index at /llms.txt that gives AI models a clean summary and prioritized links to your most important pages.</p>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mb-2 mt-0">What are the most important llms.txt best practices in 2026?</h3>
+          <p class="text-[#a1a1aa] text-sm leading-relaxed mb-0">Serve /llms.txt at the domain root as plain text or Markdown (never an HTML catch-all), start with a single # H1 title and a &gt; blockquote summary, group absolute https:// links under at least 2 ## sections, and keep the file concise (under 200 lines to pass all 5 GeoScore checker criteria).</p>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mb-2 mt-0">Should I publish both llms.txt and llms-full.txt?</h3>
+          <p class="text-[#a1a1aa] text-sm leading-relaxed mb-0">Start with a concise /llms.txt index under 200 lines so AI tools can scan your site structure quickly. Add /llms-full.txt as an optional companion if you maintain technical documentation that agents benefit from ingesting in a single fetch.</p>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mb-2 mt-0">How do I verify my llms.txt is not returning an HTML soft-404?</h3>
+          <p class="text-[#a1a1aa] text-sm leading-relaxed mb-0">Run <code class="text-[#4be277]">curl -I https://yourdomain.com/llms.txt</code> (or inspect it directly in your browser) to confirm HTTP 200 and a <code class="text-[#4be277]">text/plain</code> or <code class="text-[#4be277]">text/markdown</code> Content-Type, then run GeoScore's <a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">free llms.txt checker</a> to validate Markdown structure, 2+ <code class="text-[#4be277]">##</code> sections, absolute <code class="text-[#4be277]">https://</code> links, and &lt;= 200 lines (an HTML catch-all fails the structure checks and scores only 1/12). In our <a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">44-site Nano Banana 3 benchmark</a> (39 scored), 5 of 32 HTTP 200 /llms.txt responses were actually SPA HTML catch-all pages.</p>
+        </div>
+      </div>
+
       <!-- CLOSING -->
       <div class="card p-6 sm:p-8 mb-6">
         <h2 class="text-xl font-bold mb-3 text-[#e2e2e6]">Next steps</h2>
         <ul class="space-y-2 text-[#d4d4d8] list-disc list-inside">
-          <li>Run your site through <a href="https://geoscore.help/" class="text-[#4be277] hover:underline">GeoScore</a> to see your full GEO score</li>
+          <li>Run your site through <a href="/" class="text-[#4be277] hover:underline">GeoScore</a> to see your full GEO score</li>
           <li>Need recurring multi-domain audits and regression alerts? Compare <a href="/pricing/" class="text-[#4be277] hover:underline">GeoScore pricing and Free vs. Pro plans</a></li>
           <li>Read the <a href="https://llmstxt.org" class="text-[#4be277] hover:underline">official spec</a> (it's only 5 minutes)</li>
           <li>Read next: <a href="/blog/ai-crawler-robots-txt-templates/" class="text-[#4be277] hover:underline">robots.txt templates for AI crawlers</a> — the other file every AI agent reads first</li>
