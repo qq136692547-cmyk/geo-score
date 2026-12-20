@@ -1,0 +1,326 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="GEO Statistics 2026: AI Search Visibility Data | GeoScore"
+  description="2026 GEO statistics from 324 scored sites and 44 Nano Banana 3 audit candidates: 0-100 scores, llms.txt and robots.txt adoption, schema gaps, and AI spam data."
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'GEO Statistics 2026: AI Search Visibility Benchmarks',
+      url: 'https://geoscore.help/geo-statistics-2026/',
+      description: 'Dated, source-verified 2026 GEO benchmark statistics from 324 scored production sites and 44 Nano Banana 3 AI ecosystem candidates.',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/' },
+      datePublished: '2026-12-20',
+      dateModified: '2026-12-20'
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: 'GeoScore 2026 GEO Statistics & AI Search Visibility Benchmark',
+      description: 'Aggregated deterministic static-audit statistics across 324 scored production sites (from 457 unique candidates) and 44 Nano Banana 3 AI ecosystem candidates (39 scored), measured with GeoScore 11 dimensions and 85 positive checks.',
+      url: 'https://geoscore.help/geo-statistics-2026/',
+      datePublished: '2026-12-20',
+      dateModified: '2026-12-20',
+      creator: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
+      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
+      license: 'https://opensource.org/licenses/MIT',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/' },
+      measurementTechnique: 'Deterministic static HTML and discovery endpoint audit: 11 weighted GEO dimensions (85 positive checks), 8 negative signal checks, and 6 prompt injection safety checks.',
+      variableMeasured: [
+        '0-100 GEO readiness score',
+        'robots.txt AI crawler block rate',
+        'llms.txt publication rate',
+        'llms.txt HTML catch-all rate',
+        'SoftwareApplication JSON-LD adoption',
+        'ImageObject JSON-LD adoption'
+      ],
+      sameAs: [
+        'https://geoscore.help/blog/auditing-343-websites/',
+        'https://geoscore.help/blog/nano-banana-3-geo-benchmark/',
+        'https://geoscore.help/methodology/'
+      ]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is the median GEO score across 324 scored websites in 2026?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Across 324 scored production sites (from 457 unique candidates; 133 unreachable), the median GeoScore was 41/100, the mean was 43.4, scores ranged from 8 to 80, and 107 of 324 sites (33.0%) landed in the Critical band (0-35).'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'What share of audited websites publish llms.txt in 2026?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'In the 324-scored-site study (2026-10-04), 78 of 324 sites (24.1%) returned an llms.txt file. Sites with llms.txt averaged 60.3 versus 38.0 without — a correlation in a convenience sample, not a causal citation gain.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'How common are llms.txt HTML catch-all failures on SPA websites?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'In the 2026-12-09 Nano Banana 3 benchmark, 32 of 39 scored sites (82.1%) returned HTTP 200 at /llms.txt, but 5 were HTML SPA catch-all shells, leaving 27 of 39 (69.2%) valid non-HTML Markdown files.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'How does GeoScore handle RFC 9309 robots.txt rules and prompt injection safety?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore checks 20 AI crawlers across 3 priority tiers using RFC 9309 longest-match precedence (an Allow: directive never overrides a longer Disallow: directive), and runs 6 prompt injection safety checks alongside 8 negative signal checks.'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <div class="space-y-10 py-4">
+    <!-- Hero / Answer-First BLUF -->
+    <section class="card p-6 sm:p-8 border-[#3d4a3d]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+        DATED STATS HUB · 2026 PRIMARY BENCHMARKS · SOURCE-VERIFIED
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold text-[#e2e2e6] leading-tight mb-4">
+        GEO Statistics 2026: AI Search Visibility &amp; Technical Benchmarks
+      </h1>
+      <p class="text-[#d4d4d8] text-base sm:text-lg max-w-3xl mb-6 leading-relaxed">
+        Every figure on this hub comes from deterministic static audits of live websites using the open-source <a href="/" class="text-[#4be277] hover:underline font-medium">GeoScore GEO audit tool</a> and clearly labeled arXiv preprints. No unverifiable claims, no causal overreach, and no placeholder estimates.
+      </p>
+
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 mb-6 text-sm text-[#d4d4d8]">
+        <strong class="text-[#e2e2e6]">Direct Answer:</strong> Across 324 scored production websites (2026-10-04), median GeoScore is <strong class="text-[#4be277]">41/100</strong> (mean 43.4), <strong class="text-[#e2e2e6]">107/324 (33.0%)</strong> are Critical, <strong class="text-[#e2e2e6]">78/324 (24.1%)</strong> publish <code class="font-mono text-[#4be277]">llms.txt</code>, and only <strong class="text-[#e2e2e6]">8/225 (3.6%)</strong> of sites with <code class="font-mono text-[#4be277]">robots.txt</code> block an AI crawler. In the 2026-12-09 Nano Banana 3 benchmark (39 scored), median score rises to <strong class="text-[#4be277]">67/100</strong> (mean 64.4), yet 0/39 reach Excellent and 5 sites serve HTML SPA catch-alls at <code class="font-mono text-[#4be277]">/llms.txt</code>.
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+          Run Free GEO Audit &rarr;
+        </a>
+        <a href="/tools/ai-readiness-score/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          Open AI Readiness Score
+        </a>
+        <a href="/methodology/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          Scoring Methodology
+        </a>
+      </div>
+    </section>
+
+    <!-- Module 1: 324-Site Production Benchmark -->
+    <section id="production-study" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          1. 324-Scored Production Website Study (2026-10-04)
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">OCTOBER 2026 WEIGHTS · N = 457 CANDIDATES / 324 SCORED</span>
+      </div>
+      <p class="text-sm text-[#a1a1aa] leading-relaxed">
+        Full method and raw methodology context: <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">Auditing 343 Websites for AI Search Visibility (324 scored sites)</a>. Scores reflect October 2026 GeoScore weights; unreachable hosts (WAF blocks, timeouts) are excluded rather than mis-scored.
+      </p>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">Metric (2026-10-04)</th>
+              <th scope="col" class="p-3">Measured Value</th>
+              <th scope="col" class="p-3">Takeaway</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Candidate funnel</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">457 unique / 133 unreachable (29.1%) / 324 scored</td>
+              <td class="p-3 text-[#a1a1aa]">Nearly 3 in 10 hosts could not be statically audited</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Score distribution</td>
+              <td class="p-3 font-mono tabular-nums text-[#4be277]">Median 41/100 · Mean 43.4 · Range 8–80</td>
+              <td class="p-3 text-[#a1a1aa]">Most sites land in Critical or Basic readiness</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Critical band (0–35)</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">107 of 324 (33.0%)</td>
+              <td class="p-3 text-[#a1a1aa]">One third fail core machine-readability foundations</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">No robots.txt published</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">99 of 324 (30.6%)</td>
+              <td class="p-3 text-[#a1a1aa]">Not a block — RFC 9309 defaults to allow</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">robots.txt blocks an AI crawler</td>
+              <td class="p-3 font-mono tabular-nums text-[#4be277]">8 of 225 (3.6%)</td>
+              <td class="p-3 text-[#a1a1aa]">Deliberate AI blocks are rare on public sites</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">llms.txt published</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">78 of 324 (24.1%)</td>
+              <td class="p-3 text-[#a1a1aa]">Mean 60.3 with vs. 38.0 without (correlation, not causation)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Module 2: Nano Banana 3 Benchmark -->
+    <section id="nano-banana-3-benchmark" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          2. Nano Banana 3 AI Ecosystem &amp; Indie Launch Benchmark (2026-12-09)
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">N = 44 CANDIDATES · 39 SCORED · 5 UNREACHABLE</span>
+      </div>
+      <p class="text-sm text-[#a1a1aa] leading-relaxed">
+        Reproducible cohort of 44 deduplicated Nano Banana 3 websites (24 official ecosystem platforms and 20 third-party indie wrappers/directories). Read the full breakdown in the <a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 GEO Benchmark</a>.
+      </p>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">Metric (2026-12-09)</th>
+              <th scope="col" class="p-3">Measured Value</th>
+              <th scope="col" class="p-3">Diagnostic Note</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Scored cohort</td>
+              <td class="p-3 font-mono tabular-nums text-[#4be277]">39 scored · Median 67 · Mean 64.4 · Range 26–83</td>
+              <td class="p-3 text-[#a1a1aa]">0 of 39 reach Excellent (86–100); official median 70 vs. indie 59</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Unreachable hosts</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">5 total: 4 HTTP 403 WAF-blocked · 1 HTTP 503</td>
+              <td class="p-3 text-[#a1a1aa]">Recorded as unreachable rather than mis-scoring error pages</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">/llms.txt HTTP 200 vs. valid Markdown</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">32/39 (82.1%) HTTP 200 · 5 HTML SPA catch-alls · 27/39 (69.2%) valid</td>
+              <td class="p-3 text-[#a1a1aa]">Verify headers and body with the <a href="/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt Checker</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Schema coverage</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">SoftwareApplication 7/39 (17.9%) · WebApplication 5/39 (12.8%) · ImageObject 7/39 (17.9%)</td>
+              <td class="p-3 text-[#a1a1aa]">Most AI product pages omit machine-readable app or image entities</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Module 3: GeoScore Engine & Crawler Matrix -->
+    <section id="engine-matrix" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          3. Open-Source Engine &amp; 20-Crawler Matrix
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">11 DIMENSIONS · 85 POSITIVE CHECKS · 8 NEGATIVE · 6 INJECTION</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730] space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">WEIGHTED SCORE · 100 POINTS</div>
+          <h3 class="text-base font-semibold text-[#e2e2e6] mt-0">11 Dimensions / 85 Positive Checks</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">
+            AI Crawlability (12%, 20 checks), AI Guidance (12%, 5), Structured Data (14%, 5), Meta &amp; Social (10%, 5), Content Quality (12%, 6), E-E-A-T (8%, 5), Brand &amp; Entity (8%, 4), Citation Readiness (8%, 25), Discovery Endpoints (6%, 3), Agent-Friendliness (4%, 4), Freshness (4%, 3).
+          </p>
+          <a href="/methodology/" class="inline-block text-xs font-mono text-[#4be277] hover:underline">Read full weights &rarr;</a>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730] space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#f59e0b]">SEPARATE DEDUCTION PASSES</div>
+          <h3 class="text-base font-semibold text-[#e2e2e6] mt-0">8 Negative Signals &amp; 6 Prompt Injection Checks</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">
+            Negative signals deduct for intrusive interstitials, thin pages, broken links, and keyword stuffing. Prompt Injection Safety checks system/role tags, ignore-previous patterns, inline hidden text, excessive zero-width characters, hidden exfiltration URLs, and mixed-script homoglyphs.
+          </p>
+          <p class="text-xs font-mono text-[#869585] mb-0">Scales stay distinct: sub-score 0–6 (3/2/1/0.5) vs. overall 0–100 (4/3/2/1).</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730] space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">RFC 9309 ROBOTS.TXT MATRIX</div>
+          <h3 class="text-base font-semibold text-[#e2e2e6] mt-0">20 AI Crawlers Across 3 Tiers</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">
+            Tier 1 (6): GPTBot, OAI-SearchBot, ClaudeBot, anthropic-ai, PerplexityBot, Google-Extended. Tier 2 (7): CCBot, Bytespider, meta-externalagent, Amazonbot, Applebot-Extended, ChatGPT-User, Claude-SearchBot. Tier 3 (7): cohere-ai, DuckAssistBot, AI2Bot, xAI-Bot, Perplexity-User, YouBot, PetalBot.
+          </p>
+          <p class="text-xs text-[#d4d4d8] mb-0">Accurate RFC 9309 framing: <code class="text-[#4be277]">Allow:</code> never overrides a longer matching <code class="text-[#4be277]">Disallow:</code>.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/tools/robots-txt-ai-checker/" class="text-sm font-mono text-[#4be277] hover:underline">Test 20 AI crawlers in robots.txt &rarr;</a>
+        <a href="/tools/llms-txt-checker/" class="text-sm font-mono text-[#4be277] hover:underline">Validate llms.txt structure &rarr;</a>
+        <a href="/integrations/" class="text-sm font-mono text-[#4be277] hover:underline">Run via CLI, MCP &amp; CI &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Module 4: External Academic / arXiv Preprint Context -->
+    <section id="preprints" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          4. External Academic &amp; arXiv Preprint Context
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">PREPRINTS · EXPLICIT LAB &amp; CAUSAL BOUNDARIES</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-6 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">arXiv:2603.09296 · AGENTGEO PREPRINT</div>
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mt-0">
+            Hyperlocal Diagnostic Edits vs. Broad Rewrites
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            Submitted March 10, 2026 and revised November 23, 2026. In controlled lab settings, editing roughly 5% of targeted diagnostic spans yielded a 15–40% relative improvement in citation rates compared with a generic ~25% rewrite baseline. The paper warns that blanket optimization can hurt long-tail content.
+          </p>
+          <a href="/blog/geo-citation-optimization/#diagnostic-fixes" class="text-xs font-mono text-[#4be277] hover:underline">See our AgentGEO diagnostic breakdown &rarr;</a>
+        </div>
+        <div class="card p-6 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">arXiv:2611.02643 · SEARCHINJECT PREPRINT</div>
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mt-0">
+            Retrieval Exposure Control for Indirect Prompt Injection
+          </h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            Submitted November 2, 2026 (Zhou et al.). Across 300 held-out SciFact queries (1,200 query-family outcomes per retriever), SearchInject reduced top-10 target exposure by 83.2–83.7%: BM25 0.9408 to 0.1583, normalized hybrid 0.9158 to 0.1508, and LSA 0.8450 to 0.1375. Clean false-quarantine rate was 0.59–0.65% and max clean NDCG@10 drop was 0.0018. The authors note their separate 104-case generation follow-up cannot estimate end-to-end attack-success reduction.
+          </p>
+          <a href="/methodology/#searchinject-note" class="text-xs font-mono text-[#4be277] hover:underline">See how GeoScore audits prompt-injection signals &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        GEO Statistics 2026 FAQ
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">What is the median GEO score across 324 scored websites in 2026?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">Across 324 scored production sites (from 457 unique candidates; 133 unreachable), the median GeoScore was 41/100, the mean was 43.4, scores ranged from 8 to 80, and 107 of 324 sites (33.0%) landed in the Critical band (0-35).</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">What share of audited websites publish llms.txt in 2026?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">In the <a href="/blog/auditing-343-websites/" class="text-[#4be277] hover:underline">324-scored-site study</a> (2026-10-04), 78 of 324 sites (24.1%) returned an <code class="text-[#4be277]">llms.txt</code> file. Sites with <code class="text-[#4be277]">llms.txt</code> averaged 60.3 versus 38.0 without — a correlation in a convenience sample, not a causal citation gain.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How common are llms.txt HTML catch-all failures on SPA websites?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">In the 2026-12-09 <a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 benchmark</a>, 32 of 39 scored sites (82.1%) returned HTTP 200 at <code class="text-[#4be277]">/llms.txt</code>, but 5 were HTML SPA catch-all shells, leaving 27 of 39 (69.2%) valid non-HTML Markdown files.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How does GeoScore handle RFC 9309 robots.txt rules and prompt injection safety?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore checks 20 AI crawlers across 3 priority tiers using RFC 9309 longest-match precedence (an <code class="text-[#4be277]">Allow:</code> directive never overrides a longer <code class="text-[#4be277]">Disallow:</code> directive), and runs 6 prompt injection safety checks alongside 8 negative signal checks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outbound Conversion Bar -->
+    <section class="p-6 rounded-[8px] bg-[#1a1c1f] border border-[#3d4a3d] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-lg font-semibold text-[#e2e2e6] mt-0">Audit Your Own Site Against These 2026 Benchmarks</h2>
+        <p class="text-sm text-[#a1a1aa] mb-0">Run the exact 11-dimension scanner used for both cohorts, or explore <a href="/pricing/" class="text-[#4be277] hover:underline">Free, Pro, Studio &amp; Agency plans</a> and the <a href="/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a>.</p>
+      </div>
+      <a href="/" class="btn-tactile inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[13px] font-semibold text-[#003915] whitespace-nowrap">
+        Run Free GEO Audit &rarr;
+      </a>
+    </section>
+  </div>
+</Layout>

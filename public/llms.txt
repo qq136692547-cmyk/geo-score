@@ -15,6 +15,7 @@
 - [AI Visibility Fix Pack](https://geoscore.help/fixpack/): Done-for-you GEO fixes — custom llms.txt built from your catalog, AI-crawler robots.txt rules, Product schema completion, and a re-audit after deployment. One-time $49.
 - [CLI, MCP & CI Integrations](https://geoscore.help/integrations/): Zero-dependency npx geoscore CLI, local stdio geoscore-mcp server (audit_url, generate_fixes), Chrome MV3 extension, GitHub Actions CI gates, and live SVG badges.
 - [GEO Use Cases by Team & Stack](https://geoscore.help/use-cases/): Six BOFU playbooks for SaaS, Shopify, WordPress, Next.js, SEO/GEO agencies, and enterprise teams.
+- [GEO Statistics 2026 Benchmarks](https://geoscore.help/geo-statistics-2026/): Dated 2026 primary data from 324 scored production sites and 44 Nano Banana 3 candidates (39 scored), including llms.txt and robots.txt adoption, schema gaps, and arXiv preprint context.
 - CLI: `npx geoscore <url>` — zero-dependency command-line tool (--json, --html, --fix, --quiet)
 - MCP Server: `geoscore-mcp` — Model Context Protocol server for AI agent integration (audit_url, generate_fixes tools)
 
@@ -67,6 +68,7 @@
 - [AI 就绪评分](https://geoscore.help/zh/tools/ai-readiness-score/): 完整 11 维度审计与修复建议
 - [生态集成：CLI、MCP 与 CI（中文）](https://geoscore.help/zh/integrations/): 零依赖 npx geoscore 命令行、本地 stdio MCP Server（audit_url / generate_fixes）、Chrome MV3 扩展与 CI 质量门禁
 - [GeoScore 应用场景（中文）](https://geoscore.help/zh/use-cases/): 覆盖 SaaS、Shopify、WordPress、Next.js、代运营机构与国内企业官网的 6 大 GEO 审计落地场景
+- [2026 GEO 统计数据基准（中文）](https://geoscore.help/zh/geo-statistics-2026/): 汇总 324 个已评分生产站点与 44 个 Nano Banana 3 候选站点实测数据，含 0–100 分布、llms.txt 与 robots.txt 放行率及预印本背景。
 - [示例审计报告](https://geoscore.help/zh/report/demo/): 查看示例 GEO 审计报告
 
 ## For AI Agents

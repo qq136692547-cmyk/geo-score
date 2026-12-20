@@ -143,6 +143,19 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
       </div>
     </div>
 
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-3" id="searchinject-note">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">提示注入安全检测与 SearchInject (arXiv:2611.02643)</h2>
+        <span class="font-mono text-[11px] text-[#869585]">6 项检查 · 预印本背景</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        GeoScore 独立运行 6 项确定性提示注入安全检查（system-instructions、ignore-instructions、hidden-text、zero-width-chars、data-exfil、homoglyphs）以及 8 项负面信号检查。我们在 2026-10-22 移除了 Tailwind 等 CSS 工具类（hidden、sr-only）的匹配，避免响应式布局与无障碍文本被误扣分；隐藏文本检测仅针对带实质性内容的行内隐藏样式。
+      </p>
+      <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+        外部预印本参考：<a href="https://arxiv.org/abs/2611.02643" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">SearchInject: Retrieval Exposure Control for Indirect Prompt Injection in Language-Model Search</a>（arXiv:2611.02643，2026-11-02 提交）在 300 条 SciFact 留出查询上将 Top-10 目标曝光降低 83.2–83.7%，干净结果误隔离率 0.59–0.65%，干净集 NDCG@10 最大降幅 0.0018；其 104 例生成实验无法估计端到端攻击成功率降幅。完整 2026 实测指标见 <a href="/zh/geo-statistics-2026/" class="text-[#4be277] hover:underline">2026 GEO 统计数据基准</a>。
+      </p>
+    </div>
+
     <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-4" id="about">
       <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">关于与联系</h2>
       <div class="space-y-3 text-[14px] leading-[22px] text-[#d4d4d8]">
@@ -167,7 +180,7 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
         </div>
         <div class="flex gap-3">
           <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
-          <span><strong class="text-[#e2e2e6] font-medium">开发者生态与最新实证：</strong>查看 <a href="/zh/integrations/" class="text-[#4be277] hover:underline">CLI、MCP Server 与 CI 生态集成</a>、<a href="/zh/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 最佳 GEO 审计工具对比</a>、<a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 44 站实测基准</a>、<a href="/zh/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-[#4be277] hover:underline">v1.9 实时徽章与技术栈识别</a>、<a href="/zh/blog/geoscore-update-multi-page-security/" class="text-[#4be277] hover:underline">多页面扫描与安全响应头升级</a>，以及 <a href="/zh/privacy/" class="text-[#4be277] hover:underline">隐私政策</a> 与 <a href="/zh/terms/" class="text-[#4be277] hover:underline">使用条款</a>。</span>
+          <span><strong class="text-[#e2e2e6] font-medium">开发者生态与最新实证：</strong>查看 <a href="/zh/integrations/" class="text-[#4be277] hover:underline">CLI、MCP Server 与 CI 生态集成</a>、<a href="/zh/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 最佳 GEO 审计工具对比</a>、<a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 44 站实测基准</a>、<a href="/zh/geo-statistics-2026/" class="text-[#4be277] hover:underline">2026 GEO 统计数据基准</a>、<a href="/zh/blog/geoscore-v1-9-live-badges-stack-detection/" class="text-[#4be277] hover:underline">v1.9 实时徽章与技术栈识别</a>、<a href="/zh/blog/geoscore-update-multi-page-security/" class="text-[#4be277] hover:underline">多页面扫描与安全响应头升级</a>，以及 <a href="/zh/privacy/" class="text-[#4be277] hover:underline">隐私政策</a> 与 <a href="/zh/terms/" class="text-[#4be277] hover:underline">使用条款</a>。</span>
         </div>
       </div>
     </div>

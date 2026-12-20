@@ -63,6 +63,7 @@ GeoScore evaluates each audited URL across 11 weighted positive dimensions (`TOT
 - [GEO Use Cases by Team & Stack](https://geoscore.help/use-cases/): Six deployment playbooks matching SaaS, Shopify, WordPress, Next.js, agencies, and enterprise portals to CLI/MCP, Chrome Extension, or Fix Pack workflows.
 - [AI Visibility Fix Pack](https://geoscore.help/fixpack/): One-time `$49` done-for-you implementation service.
 - [Scoring Methodology](https://geoscore.help/methodology/): Full specification of weights, deterministic rules, and project ownership.
+- [GEO Statistics 2026 Benchmarks](https://geoscore.help/geo-statistics-2026/): Dated 2026 benchmarks from 324 scored production sites (median 41/100, mean 43.4) and 44 Nano Banana 3 candidates (39 scored, median 67, mean 64.4), with robots.txt, llms.txt, schema, and arXiv preprint context.
 
 ## CLI, MCP Server, Chrome Extension & Live SVG Badges
 
@@ -111,6 +112,7 @@ GeoScore evaluates each audited URL across 11 weighted positive dimensions (`TOT
 - [Tools (zh-CN)]: [llms.txt Checker](https://geoscore.help/zh/tools/llms-txt-checker/), [Robots.txt AI Checker](https://geoscore.help/zh/tools/robots-txt-ai-checker/), [AI Readiness Score](https://geoscore.help/zh/tools/ai-readiness-score/), and [Demo Report](https://geoscore.help/zh/report/demo/).
 - [Platform Guides (zh-CN)]: [Shopify](https://geoscore.help/zh/geo-for/shopify/), [WordPress](https://geoscore.help/zh/geo-for/wordpress/), and [Next.js](https://geoscore.help/zh/geo-for/nextjs/).
 - [Articles (zh-CN)]: [Best GEO Audit Tools 2027](https://geoscore.help/zh/blog/best-geo-audit-tools-2027/), [Nano Banana 3 Benchmark](https://geoscore.help/zh/blog/nano-banana-3-geo-benchmark/), [GeoScore v1.9 Release](https://geoscore.help/zh/blog/geoscore-v1-9-live-badges-stack-detection/), [Enterprise GEO in China](https://geoscore.help/zh/blog/enterprise-geo-china-kimi-doubao-metaso/), [Chrome Extension Launch](https://geoscore.help/zh/blog/geoscore-chrome-extension-launch/), and [Engine Update](https://geoscore.help/zh/blog/geoscore-update-multi-page-security/).
+- [GEO Statistics 2026 Benchmarks (zh-CN)](https://geoscore.help/zh/geo-statistics-2026/): Localized Chinese edition of the 2026 GEO benchmark hub covering 324 scored production sites and 39 scored Nano Banana 3 candidates.
 
 ## Frequently Asked Questions (FAQ)
 

@@ -1,0 +1,322 @@
+---
+import LayoutZh from '../../layouts/LayoutZh.astro';
+---
+<LayoutZh
+  title="2026 GEO 统计数据基准：AI 搜索可见性实测全景 | GeoScore"
+  description="汇总 324 个已评分生产站点（中位分 41/100、均值 43.4）与 44 个 Nano Banana 3 候选站点（39 已评分、中位分 67）的 2026 GEO 实测数据，涵盖 llms.txt 发布率、robots.txt 放行率、schema 覆盖缺口、RFC 9309 诊断及预印本背景。"
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: '2026 GEO 统计数据基准：AI 搜索可见性实测全景',
+      url: 'https://geoscore.help/zh/geo-statistics-2026/',
+      description: '日期明确、可溯源的 2026 GEO 实测基准数据，覆盖 324 个已评分生产站点与 44 个 Nano Banana 3 生态候选站点。',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/zh/' },
+      datePublished: '2026-12-20',
+      dateModified: '2026-12-20'
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: 'GeoScore 2026 GEO 统计数据与 AI 搜索可见性基准集',
+      description: '基于 GeoScore 11 维 85 项确定性静态审计，汇总 324 个已评分生产站点（来自 457 个候选域名）与 44 个 Nano Banana 3 候选站点（39 个已评分）的实测指标。',
+      url: 'https://geoscore.help/zh/geo-statistics-2026/',
+      datePublished: '2026-12-20',
+      dateModified: '2026-12-20',
+      creator: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
+      publisher: { '@type': 'Organization', name: 'GeoScore', url: 'https://geoscore.help/' },
+      license: 'https://opensource.org/licenses/MIT',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/zh/' },
+      measurementTechnique: '确定性静态 HTML 与发现端点审计：11 个权重维度（85 项正向检查）、8 项负面信号检查与 6 项提示注入安全检查。',
+      variableMeasured: [
+        '0–100 GEO 评分',
+        'robots.txt AI 爬虫拦截率',
+        'llms.txt 发布率',
+        'llms.txt HTML 兜底陷阱率',
+        'SoftwareApplication JSON-LD 覆盖率',
+        'ImageObject JSON-LD 覆盖率'
+      ],
+      sameAs: [
+        'https://geoscore.help/zh/blog/nano-banana-3-geo-benchmark/',
+        'https://geoscore.help/zh/blog/best-geo-audit-tools-2027/',
+        'https://geoscore.help/zh/methodology/'
+      ]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '2026 年 324 个已评分网站的中位 GEO 分数是多少？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '在 2026-10-04 的 324 个已评分生产站点（457 个唯一候选网站中 133 个不可达）中，中位数为 41/100、均值 43.4、区间 8–80，107/324（33.0%）落入 Critical（0–35）区间。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: '2026 年有多少比例的审计网站发布 llms.txt？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '在 324 站样本中，78/324（24.1%）返回 llms.txt；发布站点均值 60.3，未发布站点均值 38.0。该数据为便利样本中的相关性，而非因果提升。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'SPA 网站的 llms.txt HTML 兜底陷阱有多常见？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '在 2026-12-09 的 Nano Banana 3 基准测试中，39 个已评分站点有 32/39（82.1%）在 /llms.txt 返回 HTTP 200，但其中 5 个是 HTML SPA 兜底壳，真正有效的非 HTML Markdown 文件仅 27/39（69.2%）。'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'GeoScore 如何判定 RFC 9309 robots.txt 与提示注入风险？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore 按 3 个优先级检查 20 个 AI 爬虫并遵循 RFC 9309 最长路径匹配规则（Allow: 永不覆盖更长的 Disallow:），同时独立运行 6 项提示注入安全检查与 8 项负面信号扣分。'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <div class="space-y-10 py-4">
+    <!-- Hero / BLUF -->
+    <section class="card p-6 sm:p-8 border-[#3d4a3d]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+        2026 GEO 统计数据基准 · 实测数据 · 零占位符
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold text-[#e2e2e6] leading-tight mb-4">
+        2026 GEO 统计数据基准：AI 搜索可见性实测全景
+      </h1>
+      <p class="text-[#d4d4d8] text-base sm:text-lg max-w-3xl mb-6 leading-relaxed">
+        本页所有数字均来自使用开源 MIT 工具 <a href="/zh/" class="text-[#4be277] hover:underline font-medium">GeoScore 在线 GEO 审计</a> 对真实网站的确定性静态扫描，或明确标注的 arXiv 预印本摘要。不做无依据推断，不混淆相关性与因果。
+      </p>
+
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 mb-6 text-sm text-[#d4d4d8]">
+        <strong class="text-[#e2e2e6]">结论速览：</strong>2026-10-04 的 324 站样本中位分 <strong class="text-[#4be277]">41/100</strong>（均值 43.4），<strong class="text-[#e2e2e6]">107/324（33.0%）</strong> 属 Critical，仅 <strong class="text-[#e2e2e6]">78/324（24.1%）</strong> 发布 <code class="font-mono text-[#4be277]">llms.txt</code>，有 <code class="font-mono text-[#4be277]">robots.txt</code> 的网站中仅 <strong class="text-[#e2e2e6]">8/225（3.6%）</strong> 拦截了 AI 爬虫。2026-12-09 的 Nano Banana 3 基准测试（39 个已评分）中位分升至 <strong class="text-[#4be277]">67/100</strong>（均值 64.4），但 0/39 达到 Excellent，且有 5 站 <code class="font-mono text-[#4be277]">/llms.txt</code> 返回 HTML SPA 兜底壳。
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/zh/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+          立即免费在线 GEO 审计 &rarr;
+        </a>
+        <a href="/zh/tools/ai-readiness-score/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          打开 AI 就绪评分器
+        </a>
+        <a href="/zh/methodology/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          查看评分方法论
+        </a>
+      </div>
+    </section>
+
+    <!-- Module 1 -->
+    <section id="production-study" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          1. 324 站生产网站实测样本（2026-10-04）
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">2026 年 10 月权重 · 457 候选 / 324 已评分</span>
+      </div>
+      <p class="text-sm text-[#a1a1aa] leading-relaxed">
+        英文原版完整方法与撤稿校正说明见 <a href="/zh/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 最佳 GEO 审计工具对比</a> 及英文实测报告。不可达域名（WAF 拦截、超时）单独剔除，不以错误页误算分数。
+      </p>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">2026-10-04 指标</th>
+              <th scope="col" class="p-3">实测结果</th>
+              <th scope="col" class="p-3">诊断含义</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">候选样本漏斗</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">457 唯一候选 / 133 不可达（29.1%）/ 324 已评分</td>
+              <td class="p-3 text-[#a1a1aa]">近三成站点因 WAF 或响应异常无法静态评分</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">评分分布</td>
+              <td class="p-3 font-mono tabular-nums text-[#4be277]">中位数 41/100 · 均值 43.4 · 区间 8–80</td>
+              <td class="p-3 text-[#a1a1aa]">绝大多数网站停留在 Critical 或 Basic 区间</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Critical 区间（0–35）</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">107 / 324（33.0%）</td>
+              <td class="p-3 text-[#a1a1aa]">三分之一站点基础机器可读性严重缺失</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">未发布 robots.txt</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">99 / 324（30.6%）</td>
+              <td class="p-3 text-[#a1a1aa]">默认允许，符合 RFC 9309 放行语义</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">robots.txt 拦截 AI 爬虫</td>
+              <td class="p-3 font-mono tabular-nums text-[#4be277]">8 / 225（3.6%）</td>
+              <td class="p-3 text-[#a1a1aa]">公开站点主动屏蔽 AI 爬虫极少见</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">发布 llms.txt</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">78 / 324（24.1%）</td>
+              <td class="p-3 text-[#a1a1aa]">有文件均值 60.3 vs 无文件 38.0（相关性，非因果）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Module 2 -->
+    <section id="nano-banana-3-benchmark" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          2. Nano Banana 3 生态与独立站实测基准（2026-12-09）
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">44 候选 · 39 已评分 · 5 不可达</span>
+      </div>
+      <p class="text-sm text-[#a1a1aa] leading-relaxed">
+        完整拆解见 <a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 生态 GEO 基准测试</a>（24 个官方生态站 + 20 个第三方独立站）。
+      </p>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">2026-12-09 指标</th>
+              <th scope="col" class="p-3">实测结果</th>
+              <th scope="col" class="p-3">诊断说明</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">评分样本</td>
+              <td class="p-3 font-mono tabular-nums text-[#4be277]">39 已评分 · 中位数 67 · 均值 64.4 · 区间 26–83</td>
+              <td class="p-3 text-[#a1a1aa]">0/39 达 Excellent（86–100）；官方中位数 70 vs 独立站 59</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">不可达站点</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">5 个：4 个 HTTP 403 WAF 拦截 · 1 个 HTTP 503</td>
+              <td class="p-3 text-[#a1a1aa]">如实标注为不可达，不用报错页打分</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">/llms.txt HTTP 200 与有效 Markdown</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">32/39（82.1%）HTTP 200 · 5 个 HTML SPA 兜底 · 27/39（69.2%）有效</td>
+              <td class="p-3 text-[#a1a1aa]">可配合 <a href="/zh/tools/llms-txt-checker/" class="text-[#4be277] hover:underline">llms.txt 检测器</a> 验证结构与回退</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">结构化数据覆盖</td>
+              <td class="p-3 font-mono tabular-nums text-[#e2e2e6]">SoftwareApplication 7/39（17.9%）· WebApplication 5/39（12.8%）· ImageObject 7/39（17.9%）</td>
+              <td class="p-3 text-[#a1a1aa]">多数 AI 产品页缺失机器可读实体声明</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Module 3 -->
+    <section id="engine-matrix" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          3. 开源引擎权重与 20 爬虫矩阵
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">11 维度 · 85 正向 · 8 负面 · 6 提示注入</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730] space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">100 分加权模型</div>
+          <h3 class="text-base font-semibold text-[#e2e2e6] mt-0">11 维度 / 85 项正向检查</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">
+            AI Crawlability（12%）、AI Guidance（12%）、Structured Data（14%）、Meta &amp; Social（10%）、Content Quality（12%）、E-E-A-T（8%）、Brand &amp; Entity（8%）、Citation Readiness（8%）、Discovery Endpoints（6%）、Agent-Friendliness（4%）、Freshness（4%）。
+          </p>
+          <a href="/zh/methodology/" class="inline-block text-xs font-mono text-[#4be277] hover:underline">查看完整权重 &rarr;</a>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730] space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#f59e0b]">独立扣分通道</div>
+          <h3 class="text-base font-semibold text-[#e2e2e6] mt-0">8 项负面信号 + 6 项提示注入检查</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">
+            负面信号检测弹窗遮挡、薄内容、死链与关键词堆砌；提示注入安全检测系统指令、忽略前文指令、行内隐藏文本、过度零宽字符、隐藏外链与混合文字形同形字。
+          </p>
+          <p class="text-xs font-mono text-[#869585] mb-0">两套扣分独立：子项 0–6（3/2/1/0.5）vs 总分 0–100（4/3/2/1）。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730] space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">RFC 9309 诊断口径</div>
+          <h3 class="text-base font-semibold text-[#e2e2e6] mt-0">3 层级 20 个 AI 爬虫</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">
+            一级（6）：GPTBot、OAI-SearchBot、ClaudeBot、anthropic-ai、PerplexityBot、Google-Extended；二级（7）：CCBot、Bytespider、meta-externalagent、Amazonbot、Applebot-Extended、ChatGPT-User、Claude-SearchBot；三级（7）：cohere-ai、DuckAssistBot、AI2Bot、xAI-Bot、Perplexity-User、YouBot、PetalBot。
+          </p>
+          <p class="text-xs text-[#d4d4d8] mb-0">严格遵循 RFC 9309：<code class="text-[#4be277]">Allow:</code> 永不覆盖更长的 <code class="text-[#4be277]">Disallow:</code>。</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/zh/tools/robots-txt-ai-checker/" class="text-sm font-mono text-[#4be277] hover:underline">检查 20 个 AI 爬虫放行 &rarr;</a>
+        <a href="/zh/tools/llms-txt-checker/" class="text-sm font-mono text-[#4be277] hover:underline">检测 llms.txt 结构 &rarr;</a>
+        <a href="/zh/integrations/" class="text-sm font-mono text-[#4be277] hover:underline">CLI / MCP / CI 集成 &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Module 4 -->
+    <section id="preprints" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          4. 外部学术与 arXiv 预印本背景
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">预印本 · 明确界定实验室与因果边界</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-6 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">arXiv:2603.09296 · AGENTGEO 预印本</div>
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mt-0">超局部诊断改写 vs 大范围泛改</h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            提交于 2026-03-10、修订于 2026-11-23。在受控实验中，仅修改约 5% 的诊断片段相对通用约 25% 改写基线，可将引用率相对提升 15–40%；论文同时提醒大范围套改可能损伤长尾内容。
+          </p>
+          <a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-xs font-mono text-[#4be277] hover:underline">查看对照基准实测 &rarr;</a>
+        </div>
+        <div class="card p-6 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">arXiv:2611.02643 · SEARCHINJECT 预印本</div>
+          <h3 class="text-lg font-semibold text-[#e2e2e6] mt-0">面向间接提示注入的检索期暴露控制</h3>
+          <p class="text-sm text-[#a1a1aa] leading-relaxed">
+            提交于 2026-11-02（Zhou 等）。在 300 条 SciFact 留出查询（每检索器 1,200 组）中，SearchInject 将 Top-10 目标曝光降低 83.2–83.7%：BM25 从 0.9408 降至 0.1583，归一化混合检索 0.9158 至 0.1508，LSA 0.8450 至 0.1375；冻结阈值下干净结果误隔离率为 0.59–0.65%，干净集 NDCG@10 最大降幅 0.0018。摘要同时指出其 104 例生成实验无法估计端到端攻击成功率降幅。
+          </p>
+          <a href="/zh/methodology/#searchinject-note" class="text-xs font-mono text-[#4be277] hover:underline">查看 GeoScore 提示注入检测机制 &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        2026 GEO 统计数据常见问题
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">2026 年 324 个已评分网站的中位 GEO 分数是多少？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">在 2026-10-04 的 324 个已评分生产站点（457 个唯一候选网站中 133 个不可达）中，中位数为 41/100、均值 43.4、区间 8–80，107/324（33.0%）落入 Critical（0–35）区间。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">2026 年有多少比例的审计网站发布 llms.txt？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">在 324 站样本中，78/324（24.1%）返回 <code class="text-[#4be277]">llms.txt</code>；发布站点均值 60.3，未发布站点均值 38.0。该数据为便利样本中的相关性，而非因果提升。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">SPA 网站的 llms.txt HTML 兜底陷阱有多常见？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">在 2026-12-09 的 <a href="/zh/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">Nano Banana 3 基准测试</a>中，39 个已评分站点有 32/39（82.1%）在 <code class="text-[#4be277]">/llms.txt</code> 返回 HTTP 200，但其中 5 个是 HTML SPA 兜底壳，真正有效的非 HTML Markdown 文件仅 27/39（69.2%）。</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">GeoScore 如何判定 RFC 9309 robots.txt 与提示注入风险？</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore 按 3 个优先级检查 20 个 AI 爬虫并遵循 RFC 9309 最长路径匹配规则（<code class="text-[#4be277]">Allow:</code> 永不覆盖更长的 <code class="text-[#4be277]">Disallow:</code>），同时独立运行 6 项提示注入安全检查与 8 项负面信号扣分。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversion Bar -->
+    <section class="p-6 rounded-[8px] bg-[#1a1c1f] border border-[#3d4a3d] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-lg font-semibold text-[#e2e2e6] mt-0">用 2026 实测基准检验你的站点</h2>
+        <p class="text-sm text-[#a1a1aa] mb-0">使用同一套 11 维开源扫描器自检，或查看 <a href="/zh/pricing/" class="text-[#4be277] hover:underline">免费与 Pro 方案</a> 及 <a href="/zh/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a>。</p>
+      </div>
+      <a href="/zh/" class="btn-tactile inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#22c55e] hover:bg-[#4be277] font-mono text-[13px] font-semibold text-[#003915] whitespace-nowrap">
+        立即免费在线审计 &rarr;
+      </a>
+    </section>
+  </div>
+</LayoutZh>

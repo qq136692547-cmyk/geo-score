@@ -118,6 +118,19 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
 
+    <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-3" id="searchinject-note">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Prompt Injection Safety &amp; SearchInject (arXiv:2611.02643)</h2>
+        <span class="font-mono text-[11px] text-[#869585]">6 CHECKS · PREPRINT CONTEXT</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[#d4d4d8]">
+        GeoScore runs 6 deterministic Prompt Injection Safety checks (<code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">system-instructions</code>, <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">ignore-instructions</code>, <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">hidden-text</code>, <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">zero-width-chars</code>, <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">data-exfil</code>, <code class="font-mono text-[12px] text-[#4be277] bg-[#0c0e11] border border-[#222730] px-1.5 py-0.5 rounded-[2px]">homoglyphs</code>) alongside 8 negative signal checks. On 2026-10-22 we removed CSS utility class matching (<code>hidden</code>, <code>sr-only</code>) so responsive Tailwind layouts and accessibility labels do not trigger false deductions; hidden-text detection targets inline hiding styles with substantive hidden copy.
+      </p>
+      <p class="text-[14px] leading-[22px] text-[#a1a1aa]">
+        External preprint context: <a href="https://arxiv.org/abs/2611.02643" target="_blank" rel="noopener" class="text-[#4be277] hover:underline">SearchInject: Retrieval Exposure Control for Indirect Prompt Injection in Language-Model Search</a> (arXiv:2611.02643, submitted Nov 2, 2026) reduced top-10 target exposure by 83.2–83.7% across BM25, normalized hybrid, and LSA retrievers on 300 held-out SciFact queries, with a 0.59–0.65% clean false-quarantine rate and 0.0018 max clean NDCG@10 drop; its separate 104-case generation follow-up cannot estimate end-to-end attack-success reduction. See all 2026 production and ecosystem metrics in the <a href="/geo-statistics-2026/" class="text-[#4be277] hover:underline">GEO Statistics 2026 hub</a>.
+      </p>
+    </div>
+
     <div class="bg-[#1a1c1f] border border-[#222730] rounded-[8px] p-6 space-y-4">
       <h2 class="font-[family-name:var(--font-display)] text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-[#e2e2e6]">Technical Notes</h2>
       <div class="space-y-3 text-[14px] leading-[22px] text-[#d4d4d8]">
@@ -172,7 +185,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
         <div class="flex gap-3">
           <span class="w-1.5 h-1.5 rounded-full bg-[#4be277] mt-2 shrink-0"></span>
-          <span><strong class="text-[#e2e2e6] font-medium">Developer surfaces &amp; engine updates:</strong> Run the same 11-dimension engine via <a href="/integrations/" class="text-[#4be277] hover:underline">CLI, MCP Server &amp; CI integrations</a>, review our <a href="/blog/geoscore-update-multi-page-security/" class="text-[#4be277] hover:underline">multi-page schema &amp; security header update</a>, compare stacks in our <a href="/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 GEO audit tools comparison</a>, review <a href="/pricing/" class="text-[#4be277] hover:underline">GeoScore pricing plans</a>, and inspect our <a href="/privacy/" class="text-[#4be277] hover:underline">Privacy Policy</a> and <a href="/terms/" class="text-[#4be277] hover:underline">Terms of Service</a>.</span>
+          <span><strong class="text-[#e2e2e6] font-medium">Developer surfaces &amp; engine updates:</strong> Run the same 11-dimension engine via <a href="/integrations/" class="text-[#4be277] hover:underline">CLI, MCP Server &amp; CI integrations</a>, review our <a href="/blog/geoscore-update-multi-page-security/" class="text-[#4be277] hover:underline">multi-page schema &amp; security header update</a>, compare stacks in our <a href="/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 GEO audit tools comparison</a>, benchmark <a href="/geo-statistics-2026/" class="text-[#4be277] hover:underline">2026 GEO statistics</a>, review <a href="/pricing/" class="text-[#4be277] hover:underline">GeoScore pricing plans</a>, and inspect our <a href="/privacy/" class="text-[#4be277] hover:underline">Privacy Policy</a> and <a href="/terms/" class="text-[#4be277] hover:underline">Terms of Service</a>.</span>
         </div>
       </div>
     </div>
