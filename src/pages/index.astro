@@ -33,7 +33,7 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       name: 'How is GEO different from SEO?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'SEO optimizes for ranked lists of blue links on search engines like Google and Bing. GEO optimizes for being cited as a source in AI-generated answers. They overlap heavily — good content, structured data, and authority help both — but GEO requires explicit AI-crawler allowance in robots.txt, an llms.txt file, and machine-parseable schema for AI models.'
+        text: 'SEO helps people find your pages in search results. GEO focuses on making those pages useful as sources for AI answers. Both benefit from accessible pages and helpful content. Google AI Overviews and AI Mode do not require llms.txt or special structured data.'
       }
     },
     {
@@ -41,7 +41,7 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       name: 'What is llms.txt?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'llms.txt is a markdown file placed at the root of your website (yoursite.com/llms.txt) that provides AI models with a curated summary of your site: what it is, who it serves, and which pages matter most. It is the machine-readable equivalent of an About page, designed to be ingested by ChatGPT, Perplexity, Claude, and other LLM-powered crawlers in a single fetch.'
+        text: 'llms.txt is a proposed Markdown file at the root of a website that describes the site and links to key pages. Support varies by service. Google Search, including AI Overviews and AI Mode, does not use it.'
       }
     },
     {
@@ -65,7 +65,7 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       name: 'Which AI crawlers should I allow in robots.txt?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'At minimum, allow: GPTBot and OAI-SearchBot (OpenAI/ChatGPT), ClaudeBot and anthropic-ai (Anthropic/Claude), PerplexityBot (Perplexity), Google-Extended (Google Gemini and AI Overviews), and CCBot (Common Crawl, used by many models). GeoScore will tell you exactly which crawlers you are currently blocking.'
+        text: 'Choose crawlers based on how you want your content used. Allow OAI-SearchBot for ChatGPT Search; GPTBot is for model training and can be blocked separately. For Google AI Overviews and AI Mode, check Googlebot access and the generative AI setting in Search Console. Google-Extended is a separate control and does not govern inclusion in Google Search.'
       }
     },
     {
@@ -73,7 +73,7 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       name: 'How do I appear in AI search results?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Three things have to line up. The crawler must be allowed to fetch the page, the content must be readable without JavaScript, and the page must state its answer plainly under a heading that matches the question. AI engines assemble answers from passages they can quote, so a page that answers one question well beats a page that mentions the topic ten times.'
+        text: 'Start by checking the search crawler and indexing rules for the service you care about. Make your important content easy to find and write clear answers backed by sources where useful. These steps can help discovery, but they do not guarantee inclusion or citations.'
       }
     },
     {
@@ -81,7 +81,7 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       name: 'How do I get my website cited by ChatGPT?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'ChatGPT cites pages it can fetch and corroborate. In practice that means allowing OAI-SearchBot and GPTBot in robots.txt, publishing content with named authors and dates, and making sure other sites reference you. Original data and specific numbers get quoted; general advice usually does not.'
+        text: 'Allow OAI-SearchBot in robots.txt so your pages can be considered for ChatGPT Search. You do not need to allow GPTBot for this. Publish clear, useful material, ideally with original information and verifiable sources. Crawler access does not guarantee a citation.'
       }
     },
     {
@@ -89,7 +89,7 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       name: 'How do I make my website AI ready?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Allow the AI crawlers, ship an llms.txt file, add Organization and WebSite JSON-LD, and put a direct answer in the first sentence under each major heading. GeoScore audits all of this in one pass and produces the fix files you need to deploy.'
+        text: 'Start with crawlable pages and clear, useful answers. GeoScore checks crawler access, llms.txt, and structured data so you can decide which changes are relevant to your site. Start with the website AI readiness score.'
       }
     }
   ]
@@ -681,11 +681,11 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       </div>
       <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
         <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">How is GEO different from SEO?</h3>
-        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">SEO optimizes for ranked lists of blue links on search engines like Google and Bing. GEO optimizes for being cited as a source in AI-generated answers. They overlap heavily &mdash; good content, structured data, and authority help both &mdash; but GEO requires explicit AI-crawler allowance in robots.txt, an llms.txt file, and machine-parseable schema for AI models.</p>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">SEO helps people find your pages in search results. GEO focuses on making those pages useful as sources for AI answers. Both benefit from accessible pages and helpful content. Google AI Overviews and AI Mode do not require llms.txt or special structured data.</p>
       </div>
       <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
         <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">What is llms.txt?</h3>
-        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">llms.txt is a markdown file placed at the root of your website (yoursite.com/llms.txt) that provides AI models with a curated summary of your site: what it is, who it serves, and which pages matter most. It is the machine-readable equivalent of an About page, designed to be ingested by ChatGPT, Perplexity, Claude, and other LLM-powered crawlers in a single fetch.</p>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">llms.txt is a proposed Markdown file at the root of a website that describes the site and links to key pages. Support varies by service. Google Search, including AI Overviews and AI Mode, does not use it.</p>
       </div>
       <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
         <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">How does GeoScore work?</h3>
@@ -697,19 +697,19 @@ const heroBots = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']
       </div>
       <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
         <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">Which AI crawlers should I allow in robots.txt?</h3>
-        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">At minimum, allow: GPTBot and OAI-SearchBot (OpenAI/ChatGPT), ClaudeBot and anthropic-ai (Anthropic/Claude), PerplexityBot (Perplexity), Google-Extended (Google Gemini and AI Overviews), and CCBot (Common Crawl, used by many models). GeoScore will tell you exactly which crawlers you are currently blocking.</p>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">Choose crawlers based on how you want your content used. Allow OAI-SearchBot for ChatGPT Search; GPTBot is for model training and can be blocked separately. For Google AI Overviews and AI Mode, check Googlebot access and the generative AI setting in Search Console. Google-Extended is a separate control and does not govern inclusion in Google Search.</p>
       </div>
       <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
         <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">How do I appear in AI search results?</h3>
-        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">Three things have to line up. The crawler must be allowed to fetch the page, the content must be readable without JavaScript, and the page must state its answer plainly under a heading that matches the question. AI engines assemble answers from passages they can quote, so a page that answers one question well beats a page that mentions the topic ten times.</p>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">Start by checking the search crawler and indexing rules for the service you care about. Make your important content easy to find and write clear answers backed by sources where useful. These steps can help discovery, but they do not guarantee inclusion or citations.</p>
       </div>
       <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
         <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">How do I get my website cited by ChatGPT?</h3>
-        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">ChatGPT cites pages it can fetch and corroborate. In practice that means allowing OAI-SearchBot and GPTBot in robots.txt, publishing content with named authors and dates, and making sure other sites reference you. Original data and specific numbers get quoted; general advice usually does not.</p>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">Allow OAI-SearchBot in robots.txt so your pages can be considered for ChatGPT Search. You do not need to allow GPTBot for this. Publish clear, useful material, ideally with original information and verifiable sources. Crawler access does not guarantee a citation.</p>
       </div>
       <div class="bg-[#1e2023] border border-[#222730] rounded-[8px] p-5 flex flex-col gap-2">
         <h3 class="font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#e2e2e6]">How do I make my website AI ready?</h3>
-        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">Allow the AI crawlers, ship an llms.txt file, add Organization and WebSite JSON-LD, and put a direct answer in the first sentence under each major heading. GeoScore audits all of this in one pass and produces the fix files you need to deploy. Start with the <a href="/tools/ai-readiness-score/" class="text-[#4be277] hover:underline">website AI readiness score</a>.</p>
+        <p class="text-[13px] text-[#a1a1aa] leading-relaxed">Start with crawlable pages and clear, useful answers. GeoScore checks crawler access, llms.txt, and structured data so you can decide which changes are relevant to your site. Start with the <a href="/tools/ai-readiness-score/" class="text-[#4be277] hover:underline">website AI readiness score</a>.</p>
       </div>
     </div>
     <p class="mt-4 text-xs text-[#a1a1aa]">
