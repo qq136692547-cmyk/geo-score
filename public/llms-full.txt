@@ -22,9 +22,9 @@
 ## Pricing & Plans
 
 - **Free ($0)**: Unlimited single-browser GEO audits, radar chart across 11 dimensions, copy-pasteable fix files (`llms.txt`, `robots.txt`, JSON-LD), Chrome Extension v1.9.0, npm CLI (`npx geoscore <url>`), and stdio MCP server (`geoscore-mcp`). No credit card required; sign-in is optional.
-- **Pro ($9/month with 7-day free trial, or $79/year upfront)**: Automated monitoring, cloud audit history, regression alerts, and professional PDF export.
-- **Studio ($29/month with 7-day free trial)**: 15 monitored domains, daily automated audits, and API access.
-- **Agency ($59/month with 7-day free trial)**: 50 monitored domains, hourly automated audits, team workspace, and white-label reports.
+- **Pro ($9/month with 7-day free trial, or $79/year upfront)**: 5 monitored domains, weekly automated audits, 30-day cloud audit history, regression alerts, PDF export, and 30 AI Citation Simulator runs/month.
+- **Studio ($29/month with 7-day free trial)**: 15 monitored domains, weekly automated audits, 30-day cloud audit history, regression alerts, PDF export, 30 AI Citation Simulator runs/month, and priority email support.
+- **Agency ($59/month with 7-day free trial)**: 50 monitored domains, weekly automated audits, 30-day cloud audit history, regression alerts, PDF export, 30 AI Citation Simulator runs/month, and founder direct support.
 - **AI Visibility Fix Pack ($49 one-time, https://geoscore.help/fixpack/)**: Done-for-you GEO implementation — custom `llms.txt` built from your catalog, explicit AI-crawler `robots.txt` rules, Product JSON-LD schema completion for one best-seller page, a 1-page audit report, and a post-deploy re-audit within 48 hours.
 
 ## Scoring Methodology & 11 Weighted Dimensions
