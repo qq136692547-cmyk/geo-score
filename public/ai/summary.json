@@ -61,8 +61,8 @@
     },
     {
       "name": "CLI & MCP Server",
-      "description": "Zero-dependency CLI (npx geoscore <url> with --json, --html, --fix, --quiet) and Model Context Protocol server (geoscore-mcp) for AI agent workflows",
-      "url": "https://geoscore.help/methodology/"
+      "description": "Zero-dependency CLI (npx geoscore <url> with --json, --html, --fix, --quiet) and Model Context Protocol server (npx -y -p geoscore geoscore-mcp) for AI agent workflows",
+      "url": "https://geoscore.help/integrations/"
     }
   ],
   "geo_dimensions": [
@@ -146,6 +146,41 @@
       "url": "https://geoscore.help/fixpack/"
     },
     {
+      "priority": 0.9,
+      "title": "GEO Statistics 2026 Benchmarks",
+      "url": "https://geoscore.help/geo-statistics-2026/"
+    },
+    {
+      "priority": 0.85,
+      "title": "CLI, MCP & CI Integrations",
+      "url": "https://geoscore.help/integrations/"
+    },
+    {
+      "priority": 0.85,
+      "title": "GeoScore MCP Use Cases",
+      "url": "https://geoscore.help/mcp-use-cases/"
+    },
+    {
+      "priority": 0.85,
+      "title": "GEO Use Cases by Team & Stack",
+      "url": "https://geoscore.help/use-cases/"
+    },
+    {
+      "priority": 0.85,
+      "title": "GeoScore vs Profound",
+      "url": "https://geoscore.help/vs/profound/"
+    },
+    {
+      "priority": 0.85,
+      "title": "GeoScore vs OtterlyAI",
+      "url": "https://geoscore.help/vs/otterly/"
+    },
+    {
+      "priority": 0.85,
+      "title": "GeoScore vs Peec AI",
+      "url": "https://geoscore.help/vs/peec/"
+    },
+    {
       "priority": 0.8,
       "title": "Blog Index",
       "url": "https://geoscore.help/blog/"
@@ -162,6 +197,14 @@
     }
   ],
   "blog_topics": [
+    {
+      "url": "https://geoscore.help/blog/nano-banana-3-geo-benchmark/",
+      "title": "Nano Banana 3 GEO Benchmark: 44 Sites Audited"
+    },
+    {
+      "url": "https://geoscore.help/blog/best-geo-audit-tools-2027/",
+      "title": "Best GEO Audit Tools (2026-2027)"
+    },
     {
       "url": "https://geoscore.help/blog/geoscore-v1-9-live-badges-stack-detection/",
       "title": "GeoScore v1.9: Live GEO Score SVG Badges, Stack Auto-Detection & Platform Playbooks"
@@ -235,9 +278,11 @@
       "title": "GEO Maturity Model 2026"
     }
   ],
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-12-26",
   "endpoints": {
     "llms_txt": "https://geoscore.help/llms.txt",
+    "llms_full_txt": "https://geoscore.help/llms-full.txt",
+    "integrations_json": "https://geoscore.help/.well-known/integrations.json",
     "ai_plugin_json": "https://geoscore.help/.well-known/ai-plugin.json",
     "ai_txt": "https://geoscore.help/.well-known/ai.txt",
     "summary_json": "https://geoscore.help/ai/summary.json",

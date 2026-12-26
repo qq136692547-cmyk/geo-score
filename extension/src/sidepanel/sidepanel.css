@@ -1183,7 +1183,37 @@ input:checked + .slider:before {
   flex-direction: column;
   gap: 8px;
   margin-top: 4px;
-  padding-bottom: 24px;
+  padding-bottom: 10px;
+}
+
+.store-review-footer {
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.store-review-link {
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.store-review-link:hover {
+  color: var(--text-secondary);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.store-review-star {
+  color: #eab308;
+  font-size: 12px;
+  line-height: 1;
 }
 
 .funnel-card {

@@ -541,7 +541,7 @@ function templateScreenshot1() {
           <div style="display: flex; align-items: center; gap: 8px;">
             <div style="width: 22px; height: 22px; background: linear-gradient(135deg, #22c55e, #3b82f6); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: white;">G</div>
             <span style="font-weight: 700; font-size: 13px; color: #f8fafc;">GeoScore Auditor</span>
-            <span style="background: rgba(34, 197, 94, 0.15); color: #22c55e; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">v1.8.0</span>
+            <span style="background: rgba(34, 197, 94, 0.15); color: #22c55e; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">v1.9.1</span>
           </div>
           <div style="font-size: 11px; color: #94a3b8; display: flex; align-items: center; gap: 6px;">
             <span style="width: 6px; height: 6px; border-radius: 9999px; background: #22c55e;"></span>
@@ -1824,7 +1824,12 @@ async function generateStoreAssets() {
     console.log(`Created store-assets directory at ${storeAssetsDir}`);
   }
 
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'geoscore-store-'));
+  const sysTmp = os.tmpdir();
+  const fallbackBaseDir = path.resolve(__dirname, '../.tmp-store-assets');
+  const isSystemDriveC = /^[cC]:[\\/]/.test(sysTmp);
+  const baseTempDir = process.env.GEOSCORE_STORE_TMPDIR || (isSystemDriveC ? fallbackBaseDir : sysTmp);
+  fs.mkdirSync(baseTempDir, { recursive: true });
+  const tempDir = fs.mkdtempSync(path.join(baseTempDir, 'geoscore-store-'));
   console.log(`Using temporary render workspace: ${tempDir}`);
 
   try {
@@ -1833,7 +1838,7 @@ async function generateStoreAssets() {
 
       // Verify Chinese characters rule for foreign store assets
       if (asset.requiresNoChinese) {
-        const chineseMatch = asset.html.match(/[\u4e00-\u9fa5]/);
+        const chineseMatch = asset.html.match(/[\p{Script=Han}\u3000-\u303f\uff01-\uff60\uffe0-\uffe6]/u);
         if (chineseMatch) {
           throw new Error(`Localization violation: Found unexpected Chinese character '${chineseMatch[0]}' in foreign asset ${asset.filename}`);
         }
@@ -1843,6 +1848,13 @@ async function generateStoreAssets() {
       const tempPngPath = path.join(tempDir, `${asset.filename}.raw.png`);
       const finalOutputPath = path.join(storeAssetsDir, asset.filename);
 
+      const profileDir = path.join(tempDir, 'chrome-profile');
+      const cacheDir = path.join(tempDir, 'chrome-cache');
+      const crashDir = path.join(tempDir, 'chrome-crash');
+      fs.mkdirSync(profileDir, { recursive: true });
+      fs.mkdirSync(cacheDir, { recursive: true });
+      fs.mkdirSync(crashDir, { recursive: true });
+
       fs.writeFileSync(tempHtmlPath, asset.html, 'utf-8');
 
       const fileUrl = 'file:///' + tempHtmlPath.replace(/\\/g, '/');
@@ -1850,6 +1862,11 @@ async function generateStoreAssets() {
         '--headless=new',
         '--disable-gpu',
         '--hide-scrollbars',
+        '--no-first-run',
+        '--no-default-browser-check',
+        `--user-data-dir=${profileDir}`,
+        `--disk-cache-dir=${cacheDir}`,
+        `--crash-dumps-dir=${crashDir}`,
         '--force-device-scale-factor=1',
         '--default-background-color=0f172a',
         `--window-size=${asset.width},${asset.height}`,
@@ -1857,7 +1874,16 @@ async function generateStoreAssets() {
         fileUrl,
       ];
 
-      const renderRes = spawnSync(browserPath, chromeArgs, { stdio: 'pipe' });
+      const renderEnv = {
+        ...process.env,
+        LOCALAPPDATA: tempDir,
+        APPDATA: tempDir,
+        USERPROFILE: tempDir,
+        TEMP: tempDir,
+        TMP: tempDir,
+      };
+
+      const renderRes = spawnSync(browserPath, chromeArgs, { stdio: 'pipe', env: renderEnv });
       if (renderRes.status !== 0) {
         throw new Error(`Browser failed to render ${asset.filename}: ${renderRes.stderr?.toString() || 'Unknown error'}`);
       }
@@ -1931,6 +1957,9 @@ async function generateStoreAssets() {
     try {
       if (fs.existsSync(tempDir)) {
         fs.rmSync(tempDir, { recursive: true, force: true });
+      }
+      if (baseTempDir === fallbackBaseDir && fs.existsSync(fallbackBaseDir) && fs.readdirSync(fallbackBaseDir).length === 0) {
+        fs.rmdirSync(fallbackBaseDir);
       }
     } catch (e) {
       // Ignore cleanup error

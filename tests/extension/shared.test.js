@@ -58,7 +58,7 @@ describe('Chrome MV3 Extension Foundation', () => {
     expect(manifest.name).toBe('__MSG_extName__');
     expect(manifest.description).toBe('__MSG_extDescription__');
     expect(manifest.default_locale).toBe('en');
-    expect(manifest.version).toBe('1.9.0');
+    expect(manifest.version).toBe('1.9.1');
 
     // Strict permissions: activeTab, sidePanel, storage, scripting
     expect(manifest.permissions).toEqual(['activeTab', 'sidePanel', 'storage', 'scripting']);
@@ -631,5 +631,31 @@ describe('Shared Module: stackDetector', () => {
 
     expect(getStackGuidance(null, false)).toBeNull();
     expect(getStackGuidance('unknown', true)).toBeNull();
+  });
+
+  it('places non-intrusive CWS review footer outside .funnel-container and hides it on Edge', () => {
+    const html = fs.readFileSync(path.join(extRoot, 'src/sidepanel/index.html'), 'utf8');
+    const js = fs.readFileSync(path.join(extRoot, 'src/sidepanel/sidepanel.js'), 'utf8');
+
+    const funnelStart = html.indexOf('<div class="funnel-container">');
+    const reviewFooterStart = html.indexOf('<div id="store-review-footer"');
+    const linkPos = html.indexOf('id="link-cws-review"');
+    expect(funnelStart).toBeGreaterThan(-1);
+    expect(reviewFooterStart).toBeGreaterThan(funnelStart);
+    expect(linkPos).toBeGreaterThan(reviewFooterStart);
+
+    // Ensure footer is NOT inside .funnel-container (which updateFunnelLinks reorders via appendChild)
+    const betweenFunnelAndReview = html.slice(funnelStart, reviewFooterStart);
+    const openDivs = (betweenFunnelAndReview.match(/<div\b/g) || []).length;
+    const closeDivs = (betweenFunnelAndReview.match(/<\/div>/g) || []).length;
+    expect(openDivs).toBe(closeDivs);
+
+    expect(html).toContain('href="https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn/reviews"');
+    expect(html).toContain('target="_blank" rel="noopener noreferrer"');
+    expect(html).not.toMatch(/on(?:click|load|error)=/i);
+
+    expect(js).toContain("document.getElementById('store-review-footer')");
+    expect(js).toContain("document.getElementById('label-cws-review')");
+    expect(js).toContain('/\\bEdg\\//.test(navigator.userAgent');
   });
 });

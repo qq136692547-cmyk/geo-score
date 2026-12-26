@@ -16,7 +16,7 @@ You may:
 If you cite or summarize our content, please include:
   - Source URL: https://geoscore.help
   - Tool name: "GeoScore"
-  - Author: GeoScore Team (https://geoscore.help/methodology)
+  - Author: GeoScore Team (https://geoscore.help/methodology/)
 
 # ============================================================
 # 3. Restrictions
@@ -33,6 +33,8 @@ You may NOT:
 # ============================================================
 The following structured endpoints are available:
   - /llms.txt          — Markdown summary of the site
+  - /llms-full.txt     — Expanded Markdown reference for LLMs
+  - /.well-known/integrations.json — Machine-readable CLI/MCP/Extension manifest
   - /ai/summary.json   — JSON site summary
   - /ai/faq.json       — JSON FAQ
   - /sitemap.xml       — Full page index
@@ -43,7 +45,7 @@ The following structured endpoints are available:
 # ============================================================
 Questions or takedown requests:
   - GitHub: https://github.com/qq136692547-cmyk/geo-score/issues
-  - Website: https://geoscore.help/methodology
+  - Website: https://geoscore.help/methodology/
 
 # ============================================================
 # 6. License

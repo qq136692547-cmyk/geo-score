@@ -11,7 +11,7 @@ GeoScore ships with a zero-dependency MCP (Model Context Protocol) server for AI
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["geoscore-mcp"]
+      "args": ["-y", "-p", "geoscore", "geoscore-mcp"]
     }
   }
 }

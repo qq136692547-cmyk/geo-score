@@ -70,7 +70,7 @@ describe('Chrome Web Store Publish API v2 script', () => {
         if (url.endsWith(':upload')) {
           expect(opts.headers.Authorization).toBe('Bearer tok-live-123');
           expect(opts.headers['Content-Type']).toBe('application/zip');
-          return { ok: true, status: 200, json: async () => ({ uploadState: 'SUCCEEDED', crxVersion: '1.9.0' }) };
+          return { ok: true, status: 200, json: async () => ({ uploadState: 'SUCCEEDED', crxVersion: '1.9.1' }) };
         }
         if (url.endsWith(':publish')) {
           return { ok: true, status: 200, json: async () => ({ state: 'PENDING_REVIEW' }) };

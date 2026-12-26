@@ -3,7 +3,7 @@
   "site": "GeoScore",
   "url": "https://geoscore.help",
   "version": "1.9.0",
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-12-26",
   "faqs": [
     {
       "id": "what-is-geo",
@@ -32,7 +32,7 @@
     {
       "id": "is-geoscore-free",
       "question": "Is GeoScore free?",
-      "answer": "Single browser audits, the Chrome MV3 Extension, the CLI (npx geoscore <url>), and the MCP Server (geoscore-mcp) are free and open-source under the MIT license. Optional Pro, Studio, and Agency plans starting at $9/month add automated monitoring, cloud history, regression alerts, and PDF export, and a one-time $49 Fix Pack offers done-for-you implementation.",
+      "answer": "Single browser audits, the Chrome MV3 Extension, the CLI (npx geoscore <url>), and the MCP Server (npx -y -p geoscore geoscore-mcp) are free and open-source under the MIT license. Optional Pro, Studio, and Agency plans starting at $9/month add automated monitoring, cloud history, regression alerts, and PDF export, and a one-time $49 Fix Pack offers done-for-you implementation.",
       "category": "tool"
     },
     {
@@ -70,6 +70,18 @@
       "question": "Which AI search engines should I optimize for?",
       "answer": "As of 2026, the major AI search engines to optimize for are: ChatGPT (SearchGPT), Perplexity, Google AI Overviews and Gemini, Claude, Microsoft Copilot, DeepSeek, and domestic engines such as Kimi, Doubao, and Metaso. Each uses specific crawlers (GPTBot, OAI-SearchBot, PerplexityBot, Google-Extended, ClaudeBot, DeepSeekBot, Bytespider, etc.) and structured-data signals. GeoScore audits across all of them.",
       "category": "fundamentals"
+    },
+    {
+      "id": "geoscore-vs-otterly-peec-profound",
+      "question": "How does GeoScore compare to OtterlyAI, Peec AI, and Profound?",
+      "answer": "GeoScore is an open-source (MIT) pre-publication deterministic technical GEO auditor: free single browser audits, Chrome MV3 extension, CLI (npx geoscore), and MCP server (npx -y -p geoscore geoscore-mcp), plus optional weekly technical regression monitoring ($9/mo Pro, $29/mo Studio, $59/mo Agency) and a one-time $49 done-for-you Fix Pack. OtterlyAI, Peec AI, and Profound are commercial prompt and brand-mention monitoring platforms. GeoScore does not run ongoing automated live-prompt queries across ChatGPT, Perplexity, or Google AI Overviews; teams often use GeoScore first to resolve technical crawl, schema, and llms.txt blockers before investing in commercial monitoring. Detailed comparisons live at https://geoscore.help/vs/otterly/, https://geoscore.help/vs/peec/, and https://geoscore.help/vs/profound/.",
+      "category": "comparison"
+    },
+    {
+      "id": "geoscore-2026-benchmarks",
+      "question": "What do GeoScore's 2026 production website benchmarks show?",
+      "answer": "In the 2026-10-04 study (457 unique candidates, 133 unreachable, 324 scored), the median GeoScore was 41/100 (mean 43.4, range 8-80), 107/324 (33.0%) scored Critical (0-35), 78/324 (24.1%) published /llms.txt (correlational mean 60.3 vs 38.0 without, not a causal citation claim), and 8/225 (3.6%) of sites with robots.txt blocked an AI crawler. In the 2026-12-09 Nano Banana 3 study (44 candidates, 5 unreachable, 39 scored), the median was 67/100 (mean 64.4, range 26-83), 0/39 reached Excellent (86-100), and 32/39 (82.1%) returned HTTP 200 at /llms.txt while 5 were HTML SPA soft-404 catch-all shells (leaving 27/39, 69.2%, valid Markdown). Full methodology and tables: https://geoscore.help/geo-statistics-2026/.",
+      "category": "research"
     }
   ]
 }

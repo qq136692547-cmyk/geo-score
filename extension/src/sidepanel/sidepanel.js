@@ -1212,6 +1212,19 @@ function updateStaticLabels() {
   const scanCurrentLabel = document.getElementById('label-scan-current');
   if (scanCurrentLabel) scanCurrentLabel.textContent = isZh ? '开始扫描当前页面' : 'Scan Current Page';
 
+  // Non-intrusive Chrome Web Store review footer (hidden on Edge until Edge Add-ons listing is live)
+  const reviewFooter = document.getElementById('store-review-footer');
+  const reviewLabel = document.getElementById('label-cws-review');
+  const isEdge = typeof navigator !== 'undefined' && /\bEdg\//.test(navigator.userAgent || '');
+  if (reviewFooter) {
+    reviewFooter.style.display = isEdge ? 'none' : 'flex';
+  }
+  if (reviewLabel) {
+    reviewLabel.textContent = isZh
+      ? '觉得 GeoScore 好用？去 Chrome 应用商店给个评价 ↗'
+      : 'Find GeoScore helpful? Leave a quick rating on Chrome Web Store ↗';
+  }
+
   updateStandbyCard();
   updateLockedTabBanner();
 }

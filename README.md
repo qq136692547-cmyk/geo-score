@@ -1,7 +1,7 @@
 ﻿# GeoScore 🌐 — GEO Audit Tool for AI Search Visibility
 
 **Check your website's visibility to ChatGPT, Perplexity, Claude, Gemini, and Google AI Overviews.**  
-*Audit locally via Chrome Extension or Terminal CLI; Generate 1-Click Code Fix Packs on [geoscore.help](https://geoscore.help/).*
+*Audit locally via Chrome Extension or Terminal CLI; order a 48h Done-For-You Fix Pack or weekly Pro monitoring on [geoscore.help](https://geoscore.help/).*
 
 [![GeoScore AI Readiness](https://geoscore.help/badge/geoscore.help.svg)](https://geoscore.help/?audit=https%3A%2F%2Fgeoscore.help%2F)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -21,14 +21,14 @@
 
 ## 🚀 Try It & Ecosystem Quickstart
 
-- **Web Audit & Remediation Hub**: [geoscore.help](https://geoscore.help) — Full instant audit, radar charts, and 1-click **$49 Fix Pack** download.
+- **Web Audit & Remediation Hub**: [geoscore.help](https://geoscore.help) — Full instant audit, radar charts, a **$49 Done-For-You AI Visibility Fix Pack** (48h manual delivery), and optional weekly monitoring.
 - **Official Chrome Extension**: [Chrome Web Store](https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn) — Audit open tabs, debug localhost, and inspect live DOM differences.
 - **Terminal CLI (Zero Install)**: `npx geoscore https://example.com` — Fast 11-dimension scan with JSON/CI gate support.
-- **MCP Server for AI Agents**: `npx geoscore-mcp` — Real-time GEO context and automatic remediation for Claude Desktop & Cursor.
+- **MCP Server for AI Agents**: `npx -y -p geoscore geoscore-mcp` — Real-time GEO context and fix-file generation for Claude Desktop & Cursor (standalone `geoscore-mcp` npm package is queued for publication; this command runs directly from `geoscore`).
 
 > 💡 **Open-Core Model**:
 > - **Free & Open-Source (MIT)**: Core 11-dimension 85-signal audit engine, CLI scanner (`npx geoscore`), Chrome Side Panel extension, and MCP Server.
-> - **Commercial Services on [geoscore.help](https://geoscore.help/)**: 1-Click **$49 Automated Code Fix Pack** (`llms.txt`, `robots.txt`, JSON-LD schemas), weekly automated AI search citation monitoring, and bespoke enterprise consulting.
+> - **Commercial Services on [geoscore.help](https://geoscore.help/)**: **Pro ($9/mo or $79/yr, 5 domains)**, **Studio ($29/mo, 15 domains)**, and **Agency ($59/mo, 50 domains)** (weekly technical regression monitoring, 30-day cloud audit history, regression alerts, PDF export, and AI Citation Simulator), plus the one-time **$49 Done-For-You AI Visibility Fix Pack** (48h manual delivery; $129 for up to 10 products).
 
 ### Glama MCP Directory & Online Inspector
 
@@ -138,8 +138,8 @@ GeoScore operates under an **Open-Core** philosophy: standard audit algorithms a
 | Tier | Capability | Deliverables | Pricing & Access |
 | :--- | :--- | :--- | :--- |
 | **Core Open-Source**<br/>*(MIT License)* | • 11-Dimension / 85-Check Engine<br/>• Terminal CLI Scanner<br/>• Chrome Extension MV3<br/>• MCP Server for AI Agents | Full diagnostic breakdown, 0–100 score, negative signal analysis, and prompt injection detection | **100% Free**<br/>(`npx geoscore` / GitHub) |
-| **Automated Fix Pack**<br/>*(Commercial SaaS)* | • 1-Click Code Generation<br/>• Deploy-Ready Config Bundles<br/>• Schema Syntax Guarantee | Tailored `llms.txt`, hardened `robots.txt`, and validated JSON-LD schema snippets to paste directly | **$49 / site**<br/>([geoscore.help](https://geoscore.help/)) |
-| **Enterprise Cloud**<br/>*(Commercial SaaS)* | • Multi-Engine Citation Tracking<br/>• AI Search Answer Share Alerts<br/>• Bespoke Consulting | Weekly automated queries on ChatGPT, Perplexity, Claude, Gemini & Google AI Overviews with trend history | **Custom / Retainer**<br/>([geoscore.help](https://geoscore.help/)) |
+| **Pro / Studio / Agency**<br/>*(Commercial SaaS)* | • Weekly technical regression monitoring<br/>• 30-day cloud audit history & alerts<br/>• PDF exports & AI Citation Simulator | Scheduled 11-dimension checks across domains, regression alerts, client-ready PDF exports, and 30 monthly simulator runs | **$9/mo** (5 domains) · **$29/mo** (15 domains) · **$59/mo** (50 domains)<br/>7-day free trial ([Pricing](https://geoscore.help/pricing/)) |
+| **AI Visibility Fix Pack**<br/>*(Done-For-You Service)* | • Custom `llms.txt` from your real catalog<br/>• Explicit AI-crawler `robots.txt` diagnosis<br/>• Product JSON-LD schema & re-audit | Hand-crafted catalog-specific files, 1-page audit summary, and post-deploy before/after re-audit delivered within 48h | **$49 one-time** (`$129` for up to 10 products)<br/>([Fix Pack](https://geoscore.help/fixpack/)) |
 
 ### 🔬 Visual Diagnostics: In-Page X-Ray & SSR vs CSR Reality Check
 
@@ -264,7 +264,7 @@ Integrate GeoScore directly into Claude Desktop, Cursor, or any MCP-compatible a
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["geoscore-mcp"]
+      "args": ["-y", "-p", "geoscore", "geoscore-mcp"]
     }
   }
 }
@@ -354,9 +354,9 @@ GeoScore synthesizes methodologies from these **30+ open-source GEO/AEO projects
 
 ## 🔮 Roadmap
 
-- [ ] Batch audit via sitemap.xml
-- [ ] Multi-site comparison
-- [ ] Trend tracking (scheduled audits)
+- [x] Batch audit via sitemap.xml
+- [x] Multi-site comparison
+- [x] Trend tracking (scheduled audits)
 - [ ] AI-powered fix suggestions
 - [ ] Deep SEO supplement (Core Web Vitals)
 - [ ] WordPress plugin version
