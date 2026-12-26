@@ -1,0 +1,14 @@
+# Local stdio compatibility manifest for Smithery-compatible MCP clients.
+# Note: Smithery's hosted MCP proxy shut down on Oct 31; GeoScore MCP is a local zero-LLM stdio server.
+startCommand:
+  type: "stdio"
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    () => ({
+      command: "npx",
+      args: ["-y", "geoscore-mcp"]
+    })
+  exampleConfig: {}

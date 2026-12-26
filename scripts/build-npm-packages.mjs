@@ -34,6 +34,7 @@ export const CLI_ONLY_FILES = ['cli.js'];
 
 const REPO_URL = 'https://github.com/qq136692547-cmyk/geo-score';
 const HOMEPAGE_URL = 'https://geoscore.help/';
+const MCP_REGISTRY_NAME = 'io.github.qq136692547-cmyk/geo-score';
 
 function buildCliReadme() {
   return `# GeoScore CLI & MCP Server
@@ -278,6 +279,7 @@ export function buildNpmPackages(outDir = resolve(REPO_ROOT, '.npm-dist')) {
       description: def.description,
       type: 'module',
       license: 'MIT',
+      mcpName: MCP_REGISTRY_NAME,
       homepage: HOMEPAGE_URL,
       repository: {
         type: 'git',

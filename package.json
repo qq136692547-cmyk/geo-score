@@ -4,6 +4,7 @@
   "description": "GEO Audit Tool - Check your website visibility to AI search engines",
   "type": "module",
   "license": "MIT",
+  "mcpName": "io.github.qq136692547-cmyk/geo-score",
   "homepage": "https://geoscore.help/",
   "repository": {
     "type": "git",

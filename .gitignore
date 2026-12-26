@@ -9,6 +9,7 @@ dist.bak-*/
 dist-verify/
 .npm-dist/
 .npm-dist-test/
+.npm-dist-registry-test/
 
 # Temp scripts
 _*.py
