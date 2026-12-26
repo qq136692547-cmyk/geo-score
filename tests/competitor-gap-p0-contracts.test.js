@@ -101,7 +101,7 @@ describe('Competitor-gap P0 pages (/mcp-use-cases/ and /vs/profound/)', () => {
     const sitemap = readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain('<loc>https://geoscore.help/mcp-use-cases/</loc>');
     expect(sitemap).toContain('<loc>https://geoscore.help/vs/profound/</loc>');
-    expect((sitemap.match(/<loc>/g) || []).length).toBe(62);
+    expect((sitemap.match(/<loc>/g) || []).length).toBe(64);
 
     const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
     expect(llms).toContain('https://geoscore.help/mcp-use-cases/');

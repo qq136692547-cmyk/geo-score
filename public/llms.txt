@@ -18,6 +18,8 @@
 - [GEO Statistics 2026 Benchmarks](https://geoscore.help/geo-statistics-2026/): Dated 2026 primary data from 324 scored production sites and 44 Nano Banana 3 candidates (39 scored), including llms.txt and robots.txt adoption, schema gaps, and arXiv preprint context.
 - [GeoScore MCP Use Cases](https://geoscore.help/mcp-use-cases/): Practical geoscore-mcp workflows for AI coding agents: staging audits, in-session llms.txt/robots.txt/JSON-LD fix generation, CI gates, and RFC 9309 crawler diagnostics.
 - [GeoScore vs Profound](https://geoscore.help/vs/profound/): Honest comparison of GeoScore's MIT open-source 11-dimension GEO audit platform and Profound's enterprise AI search visibility platform, with limitations and public footprint notes.
+- [GeoScore vs OtterlyAI](https://geoscore.help/vs/otterly/): Honest comparison of GeoScore's MIT open-source 11-dimension technical GEO audit platform and OtterlyAI's commercial AI search monitoring and prompt research platform, with limitations and public footprint notes.
+- [GeoScore vs Peec AI](https://geoscore.help/vs/peec/): Honest comparison of GeoScore's MIT open-source 11-dimension technical GEO audit platform and Peec AI's commercial AI search analytics and brand tracking platform, with limitations and public footprint notes.
 - CLI: `npx geoscore <url>` — zero-dependency command-line tool (--json, --html, --fix, --quiet)
 - MCP Server: `geoscore-mcp` — Model Context Protocol server for AI agent integration (audit_url, generate_fixes tools)
 

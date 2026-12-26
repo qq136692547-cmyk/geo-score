@@ -1,0 +1,297 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout
+  title="GeoScore vs Peec AI: Open-Source GEO Audit Alternative"
+  description="Compare GeoScore and Peec AI: MIT open-source 11-dimension technical GEO audits vs commercial AI search analytics and brand tracking, with honest limits."
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'GeoScore vs Peec AI: Open-Source GEO Audit Alternative',
+      url: 'https://geoscore.help/vs/peec/',
+      description: 'Comparison of GeoScore (MIT open-source deterministic GEO audit platform) and Peec AI (commercial AI search analytics and brand tracking platform), including limitations and trade-offs.',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/' },
+      datePublished: '2026-12-26',
+      dateModified: '2026-12-26'
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Is GeoScore a free open-source alternative to Peec AI?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore is an MIT-licensed GEO audit platform with a $0 free tier covering web audits, the npx geoscore CLI, the stdio geoscore-mcp server, and the Chrome MV3 extension v1.9.0. Peec AI is a commercial AI search analytics and visibility tracking platform, so GeoScore is a free open-source alternative for deterministic technical readiness audits while prompt-level Share of Voice analytics remains a separate scope.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'What is the main difference between GeoScore and Peec AI?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore runs a deterministic static technical audit across 11 weighted dimensions, 85+ checks, and 20 AI crawlers under RFC 9309, with scoring weights published openly on the methodology page. Peec AI focuses on commercial AI search analytics for marketing teams and agencies, including dedicated agency pricing and MCP use-case pages.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Does GeoScore track live brand mentions or Share of Voice in ChatGPT and Perplexity?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. GeoScore web, CLI, and MCP audits inspect deterministic technical readiness (crawlability, llms.txt, JSON-LD, metadata, E-E-A-T signals, discovery endpoints, and freshness); they do not run daily brand-mention or Share of Voice tracking across ChatGPT or Perplexity. Paid GeoScore plans ($9/$29/$59 per month) add scheduled weekly technical regression monitoring and alerts.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Can engineering teams run GeoScore in CI and with AI coding agents?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Run npx -y geoscore https://staging.example.com --quiet in GitHub Actions to enforce a deterministic 0-100 threshold, and connect npx -y -p geoscore geoscore-mcp to Claude Code, Cursor, Windsurf, or Antigravity to call audit_url and generate_fixes in-session without API keys.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'How much does GeoScore cost?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (npx -y geoscore), the stdio MCP server (npx -y -p geoscore geoscore-mcp), and the Chrome MV3 extension v1.9.0. Paid options include the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month (5 domains), Studio at $29/month (15 domains), and Agency at $59/month (50 domains).'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <div class="space-y-10 py-4">
+    <!-- Hero / Direct Answer -->
+    <section class="card p-6 sm:p-8 border-[#3d4a3d]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+        HONEST COMPARISON · MIT OPEN-SOURCE VS AI SEARCH ANALYTICS · DEC 2026
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold text-[#e2e2e6] leading-tight mb-4">
+        GeoScore vs Peec AI: Open-Source GEO Audit Alternative
+      </h1>
+      <p class="text-[#d4d4d8] text-base sm:text-lg max-w-3xl mb-4 leading-relaxed">
+        GeoScore and Peec AI solve different halves of AI search optimization. GeoScore is an MIT-licensed, deterministic GEO audit platform that scores any public URL across 11 weighted dimensions, 85+ checks, and 20 AI crawlers for $0, with a CLI, stdio MCP server, Chrome MV3 extension v1.9.0, and $49 Fix Pack. Peec AI is a commercial AI search analytics platform whose public site features brand and agency pricing tracks, MCP integration pages, GEO statistics, and an agency directory.
+      </p>
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 mb-6 text-sm text-[#d4d4d8]">
+        <strong class="text-[#e2e2e6]">Direct Answer:</strong> Choose <strong class="text-[#e2e2e6]">GeoScore</strong> if you want a transparent, MIT open-source, deterministic technical GEO audit with $0 local CLI/MCP tooling, reproducible CI gates, and published weights. Choose <strong class="text-[#e2e2e6]">Peec AI</strong> if you need a managed AI search analytics platform built for marketing and agency visibility tracking across prompts and brands. Updated <time datetime="2026-12-26">December 26, 2026</time>.
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+          Run Free GeoScore Audit &rarr;
+        </a>
+        <a href="/mcp-use-cases/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          Explore MCP Use Cases
+        </a>
+        <a href="/fixpack/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          $49 AI Visibility Fix Pack
+        </a>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          GeoScore vs Peec AI at a Glance
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">PUBLIC PAGE SNAPSHOT · 2026-12-26</span>
+      </div>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">Dimension</th>
+              <th scope="col" class="p-3">GeoScore</th>
+              <th scope="col" class="p-3">Peec AI (public site, Dec 26, 2026)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Positioning</td>
+              <td class="p-3">Open-source MIT AI Search &amp; GEO technical audit platform: web audit, CLI, MCP server, Chrome extension, and Fix Pack</td>
+              <td class="p-3">Commercial AI search analytics platform for marketing teams and agencies (<a href="https://peec.ai/pricing-agencies" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">agency plans</a>)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">License &amp; engine transparency</td>
+              <td class="p-3">MIT-licensed scanner; deterministic 11-dimension rules and weights published on <a href="/methodology/" class="text-[#4be277] hover:underline">/methodology/</a></td>
+              <td class="p-3">Commercial SaaS platform; publishes research and statistics (<a href="https://peec.ai/ai-search-geo-statistics" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">statistics page</a>), while internal analytics code is proprietary</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Free entry floor</td>
+              <td class="p-3">$0: unlimited single-browser audits, MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), stdio MCP server (<code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code>), and Chrome MV3 extension, no API key</td>
+              <td class="p-3">Publishes a GEO report entry page (<a href="https://peec.ai/geo-report" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">geo-report</a>); paid brand and agency tiers are listed on <a href="https://peec.ai/pricing" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">Peec AI pricing</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Data model</td>
+              <td class="p-3">Deterministic static audit of HTML, <code class="text-[#4be277]">robots.txt</code>, <code class="text-[#4be277]">llms.txt</code>, JSON-LD, meta/social tags, E-E-A-T signals, discovery endpoints, and freshness; zero external LLM calls for local audits</td>
+              <td class="p-3">AI search visibility analytics and reporting focused on brand performance in AI answers; confirm exact tracked engines and sampling cadence directly with Peec AI</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Technical coverage</td>
+              <td class="p-3">11 weighted dimensions, 85+ checks, 20 AI crawlers in 3 tiers (6 + 7 + 7), 8 negative signals, 6 prompt-injection checks; RFC 9309 longest-match diagnosis</td>
+              <td class="p-3">Public sitemap lists 215 URLs on Dec 26, 2026, spanning blog (64), mcp-use-cases (45), events (21), agency-directory (15), customers (9), and product (8) (<a href="https://peec.ai/sitemap.xml" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">sitemap.xml</a>)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Remediation outputs</td>
+              <td class="p-3">Draft <code class="text-[#4be277]">llms.txt</code>, <code class="text-[#4be277]">robots.txt</code>, and JSON-LD via CLI <code class="text-[#4be277]">--fix</code> or MCP <code class="text-[#4be277]">generate_fixes</code>; done-for-you <a href="/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a> (48-hour delivery + post-deploy re-audit)</td>
+              <td class="p-3">Analytics platform plus partner ecosystem and agency directory; confirm technical remediation workflows directly with Peec AI</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Developer surfaces</td>
+              <td class="p-3">Web audit, Batch Sitemap, Compare Sites, npx CLI, local stdio MCP (<code class="text-[#4be277]">audit_url</code>, <code class="text-[#4be277]">generate_fixes</code>), Chrome MV3 extension v1.9.0 (localhost/WAF), GitHub Actions, live SVG <code class="text-[#4be277]">/badge/&lt;domain&gt;</code></td>
+              <td class="p-3">SaaS web platform with dedicated MCP hub (<a href="https://peec.ai/mcp" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">peec.ai/mcp</a>) and 45 MCP use-case pages (<a href="https://peec.ai/mcp-use-cases" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">mcp-use-cases</a>)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Pricing model</td>
+              <td class="p-3">$0 free tier; $49 one-time Fix Pack; Pro $9/mo (5 domains), Studio $29/mo (15 domains), Agency $59/mo (50 domains). Details at <a href="/pricing/" class="text-[#4be277] hover:underline">Pricing</a></td>
+              <td class="p-3">Commercial brand and agency subscriptions; see <a href="https://peec.ai/pricing" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">peec.ai/pricing</a> and <a href="https://peec.ai/pricing-agencies" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">pricing-agencies</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Best fit</td>
+              <td class="p-3">Engineering, DevTools, and technical SEO teams wanting a $0 auditable baseline, CI gates, local MCP/CLI diagnostics, and transparent weights</td>
+              <td class="p-3">Marketing teams and agencies needing managed AI search analytics, multi-brand client tracking, and executive visibility dashboards</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Where each wins / honest boundaries -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-6 space-y-3">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">WHERE GEOSCORE WINS</div>
+        <h2 class="font-[family-name:var(--font-display)] text-xl font-bold text-[#e2e2e6] mt-0">
+          Open, Deterministic, and Built for Fast Technical Fixes
+        </h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><strong class="text-[#e2e2e6]">MIT license and $0 floor:</strong> audit any public URL via browser, CLI, or stdio MCP with no credit card and no API key; verify all 11 dimension weights on <a href="/methodology/" class="text-[#4be277] hover:underline">/methodology/</a>.</li>
+          <li><strong class="text-[#e2e2e6]">Reproducible CI gates:</strong> run <code class="text-[#4be277]">npx -y geoscore &lt;url&gt; --quiet</code> in GitHub Actions to catch crawlability, schema, or <code class="text-[#4be277]">llms.txt</code> regressions before deploy.</li>
+          <li><strong class="text-[#e2e2e6]">Local-first agent diagnostics:</strong> connect <code class="text-[#4be277]">geoscore-mcp</code> (<code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code>) to Claude Code, Cursor, Windsurf, or Antigravity to run <code class="text-[#4be277]">audit_url</code> and <code class="text-[#4be277]">generate_fixes</code> locally; see <a href="/mcp-use-cases/" class="text-[#4be277] hover:underline">MCP use cases</a>.</li>
+          <li><strong class="text-[#e2e2e6]">Verifiable public benchmarks:</strong> inspect the <a href="/geo-statistics-2026/" class="text-[#4be277] hover:underline">2026 GEO statistics hub</a> (324 scored production sites: median 41/100, mean 43.4) and the <a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">44-site Nano Banana 3 benchmark</a> (39 scored, median 67, mean 64.4).</li>
+        </ul>
+      </div>
+
+      <div class="card p-6 space-y-3 border-[#3d4a3d]">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[#f59e0b]">WHEN PEEC AI WINS · GEOSCORE LIMITATIONS</div>
+        <h2 class="font-[family-name:var(--font-display)] text-xl font-bold text-[#e2e2e6] mt-0">
+          When Peec AI Wins and GeoScore Is Not Ideal For
+        </h2>
+        <p class="text-sm text-[#a1a1aa] leading-relaxed">
+          GeoScore is not ideal for marketing teams or agencies whose main job is measuring brand Share of Voice, sentiment, and cited third-party sources inside live AI answers. In those workflows, Peec AI is the stronger fit. Key GeoScore limitations and trade-offs:
+        </p>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><strong class="text-[#e2e2e6]">No live Share of Voice or sentiment tracking:</strong> GeoScore audits static technical signals (crawlability, <code class="text-[#4be277]">llms.txt</code>, schema, metadata, E-E-A-T, discovery endpoints, freshness); it does not run recurring live prompts across ChatGPT, Perplexity, Gemini, or Claude.</li>
+          <li><strong class="text-[#e2e2e6]">No multi-client agency analytics portal:</strong> GeoScore Agency ($59/mo) monitors up to 50 domains on a weekly deterministic schedule with 30-day history; it does not provide an agency directory or client Share of Voice dashboards.</li>
+          <li><strong class="text-[#e2e2e6]">Static public fetch only:</strong> cloud scans cannot read pages behind Cloudflare WAF challenges or <code class="text-[#4be277]">localhost</code>; use the <a href="/integrations/" class="text-[#4be277] hover:underline">Chrome MV3 extension v1.9.0</a> for those environments.</li>
+          <li><strong class="text-[#e2e2e6]">No citation guarantees:</strong> no static audit can promise citations from an AI assistant; review honest scope limits and academic preprint notes on <a href="/geo-statistics-2026/" class="text-[#4be277] hover:underline">GEO statistics 2026</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Coverage and source notes -->
+    <section class="card p-6 sm:p-8 space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6] mt-0">
+        Coverage and Public Footprint Snapshot (December 2026)
+      </h2>
+      <p class="text-sm text-[#d4d4d8] leading-relaxed">
+        The notes below cover only publicly visible pages verified on December 26, 2026. We do not estimate private metrics, revenue, or unverified features for either platform.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-2 mt-0">GeoScore (public docs and benchmarks)</h3>
+          <ul class="space-y-1.5 text-xs text-[#d4d4d8] list-disc list-inside mb-0">
+            <li>11 weighted dimensions, 85+ checks, 8 negative signals, 6 prompt-injection checks (<a href="/integrations/" class="text-[#4be277] hover:underline">integrations</a>).</li>
+            <li>20 AI crawlers across 3 tiers (6 + 7 + 7) with accurate RFC 9309 framing: an <code class="text-[#4be277]">Allow:</code> directive never overrides a longer matching <code class="text-[#4be277]">Disallow:</code> directive.</li>
+            <li>324 scored production sites (median 41/100, mean 43.4; 107/324 Critical) and 39 scored Nano Banana 3 candidates of 44 (median 67, mean 64.4).</li>
+            <li>MIT CLI/MCP, Chrome MV3 extension v1.9.0, live SVG <code class="text-[#4be277]">/badge/&lt;domain&gt;</code> endpoint, and $49 Fix Pack with 48-hour delivery.</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-2 mt-0">Peec AI (public sitemap and pages)</h3>
+          <ul class="space-y-1.5 text-xs text-[#d4d4d8] list-disc list-inside mb-0">
+            <li>215 URLs in its public sitemap on December 26, 2026, including 64 blog URLs, 45 MCP use-case URLs, 21 event URLs, 15 agency-directory URLs, 9 customer pages, and 8 product URLs (<a href="https://peec.ai/sitemap.xml" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">peec.ai/sitemap.xml</a>).</li>
+            <li>Public <a href="https://peec.ai/mcp" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">MCP hub</a> and <a href="https://peec.ai/mcp-use-cases" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">MCP use-case library</a> for connecting AI search analytics data to agent workflows.</li>
+            <li>Public <a href="https://peec.ai/ai-search-geo-statistics" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">AI search GEO statistics</a> and <a href="https://peec.ai/geo-report" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">GEO report</a> pages.</li>
+            <li>Current brand and agency subscription terms are published at <a href="https://peec.ai/pricing" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">peec.ai/pricing</a> and <a href="https://peec.ai/pricing-agencies" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">peec.ai/pricing-agencies</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation checklist -->
+    <section class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        How to Evaluate Both Before You Commit
+      </h2>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">Step</th>
+              <th scope="col" class="p-3">Action</th>
+              <th scope="col" class="p-3">What You Verify</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">01</td>
+              <td class="p-3">Run a free <a href="/" class="text-[#4be277] hover:underline">GeoScore audit</a> and inspect the <a href="/report/demo/" class="text-[#4be277] hover:underline">sample report</a></td>
+              <td class="p-3">Whether crawlability, <code class="text-[#4be277]">llms.txt</code>, JSON-LD, or discovery endpoints currently block AI parsers</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">02</td>
+              <td class="p-3">Run <code class="text-[#4be277]">npx -y geoscore https://your-domain.com --json</code> in CI</td>
+              <td class="p-3">A deterministic technical baseline you can track across releases without per-scan fees</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">03</td>
+              <td class="p-3">Review Peec AI's brand/agency plans and prompt coverage on its official pricing pages</td>
+              <td class="p-3">Whether you need managed multi-engine Share of Voice and brand-tracking analytics</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">04</td>
+              <td class="p-3">Fix technical blockers first via GeoScore (<a href="/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a> or <a href="/pricing/" class="text-[#4be277] hover:underline">Pro $9/mo</a>), then layer analytics if needed</td>
+              <td class="p-3">Clean budget allocation across technical readiness and ongoing visibility monitoring</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        GeoScore vs Peec AI FAQ
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Is GeoScore a free open-source alternative to Peec AI?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore is an MIT-licensed GEO audit platform with a $0 free tier covering web audits, the <code class="text-[#4be277]">npx geoscore</code> CLI, the stdio <code class="text-[#4be277]">geoscore-mcp</code> server, and the Chrome MV3 extension v1.9.0. Peec AI is a commercial AI search analytics and visibility tracking platform, so GeoScore is a free open-source alternative for deterministic technical readiness audits while prompt-level Share of Voice analytics remains a separate scope.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">What is the main difference between GeoScore and Peec AI?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore runs a deterministic static technical audit across 11 weighted dimensions, 85+ checks, and 20 AI crawlers under RFC 9309, with scoring weights published openly on the <a href="/methodology/" class="text-[#4be277] hover:underline">methodology page</a>. Peec AI focuses on commercial AI search analytics for marketing teams and agencies, including dedicated agency pricing and MCP use-case pages.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Does GeoScore track live brand mentions or Share of Voice in ChatGPT and Perplexity?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">No. GeoScore web, CLI, and MCP audits inspect deterministic technical readiness (crawlability, <code class="text-[#4be277]">llms.txt</code>, JSON-LD, metadata, E-E-A-T signals, discovery endpoints, and freshness); they do not run daily brand-mention or Share of Voice tracking across ChatGPT or Perplexity. Paid GeoScore plans ($9/$29/$59 per month) add scheduled weekly technical regression monitoring and alerts.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Can engineering teams run GeoScore in CI and with AI coding agents?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">Yes. Run <code class="text-[#4be277]">npx -y geoscore https://staging.example.com --quiet</code> in GitHub Actions to enforce a deterministic 0-100 threshold, and connect <code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code> to Claude Code, Cursor, Windsurf, or Antigravity to call <code class="text-[#4be277]">audit_url</code> and <code class="text-[#4be277]">generate_fixes</code> in-session without API keys.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How much does GeoScore cost?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), the stdio MCP server (<code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code>), and the Chrome MV3 extension v1.9.0. Paid options include the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month (5 domains), Studio at $29/month (15 domains), and Agency at $59/month (50 domains).</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="text-xs text-[#869585] border-t border-[#222730] pt-4">
+      Compare more options: <a href="/vs/otterly/" class="text-[#4be277] hover:underline">GeoScore vs OtterlyAI</a>, <a href="/vs/profound/" class="text-[#4be277] hover:underline">GeoScore vs Profound</a>, <a href="/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 GEO audit tools</a>, <a href="/use-cases/" class="text-[#4be277] hover:underline">use cases</a>, and <a href="/integrations/" class="text-[#4be277] hover:underline">CLI and MCP guide</a>. See our <a href="/privacy/" class="text-[#a1a1aa] hover:text-[#4be277] underline">Privacy Policy</a> and <a href="/terms/" class="text-[#a1a1aa] hover:text-[#4be277] underline">Terms of Service</a>.
+    </p>
+  </div>
+</Layout>

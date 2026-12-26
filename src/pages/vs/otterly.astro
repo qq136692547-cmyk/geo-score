@@ -1,0 +1,297 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout
+  title="GeoScore vs OtterlyAI: Open-Source GEO Audit Alternative"
+  description="Compare GeoScore and OtterlyAI: MIT open-source 11-dimension GEO audits vs commercial AI search monitoring and prompt research, with honest trade-offs."
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'GeoScore vs OtterlyAI: Open-Source GEO Audit Alternative',
+      url: 'https://geoscore.help/vs/otterly/',
+      description: 'Comparison of GeoScore (MIT open-source deterministic GEO audit platform) and OtterlyAI (commercial AI search monitoring and prompt research platform), including limitations and trade-offs.',
+      isPartOf: { '@type': 'WebSite', name: 'GeoScore', url: 'https://geoscore.help/' },
+      datePublished: '2026-12-26',
+      dateModified: '2026-12-26'
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Is GeoScore a free open-source alternative to OtterlyAI?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore is an MIT-licensed GEO audit platform with a $0 free tier covering web audits, the npx geoscore CLI, the stdio geoscore-mcp server, and the Chrome MV3 extension v1.9.0. OtterlyAI is a commercial AI search monitoring and prompt research platform, so GeoScore serves as a free open-source alternative for deterministic technical readiness audits while live multi-engine prompt tracking remains a different scope.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'What is the main difference between GeoScore and OtterlyAI?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore runs a deterministic static technical audit of public pages across 11 weighted dimensions, 85+ checks, and 20 AI crawlers under RFC 9309, with scoring weights published openly on the methodology page. OtterlyAI public feature pages position it around ongoing AI search monitoring, prompt research, AI visibility analytics, and reporting integrations such as the Semrush app.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Does GeoScore monitor live ChatGPT, Perplexity, or Google AI Overviews prompts?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. GeoScore web, CLI, and MCP audits are deterministic technical checks of crawlability, llms.txt, JSON-LD, metadata, E-E-A-T signals, discovery endpoints, and freshness; they do not run live buyer prompts inside ChatGPT, Perplexity, or Google AI Overviews. Paid GeoScore plans ($9/$29/$59 per month) add scheduled weekly technical regression monitoring and alerts.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Can engineering teams run GeoScore in CI and with AI coding agents?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Run npx -y geoscore https://staging.example.com --quiet in GitHub Actions to enforce a deterministic 0-100 threshold, and connect npx -y -p geoscore geoscore-mcp to Claude Code, Cursor, Windsurf, or Antigravity to call audit_url and generate_fixes in-session without API keys.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'How much does GeoScore cost?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (npx -y geoscore), the stdio MCP server (npx -y -p geoscore geoscore-mcp), and the Chrome MV3 extension v1.9.0. Paid options include the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month (5 domains), Studio at $29/month (15 domains), and Agency at $59/month (50 domains).'
+          }
+        }
+      ]
+    }
+  ]}
+>
+  <div class="space-y-10 py-4">
+    <!-- Hero / Direct Answer -->
+    <section class="card p-6 sm:p-8 border-[#3d4a3d]">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium bg-[#1a1c1f] text-[#4be277] border border-[#3d4a3d] mb-4">
+        HONEST COMPARISON · MIT OPEN-SOURCE VS AI SEARCH MONITORING · DEC 2026
+      </div>
+      <h1 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold text-[#e2e2e6] leading-tight mb-4">
+        GeoScore vs OtterlyAI: Open-Source GEO Audit Alternative
+      </h1>
+      <p class="text-[#d4d4d8] text-base sm:text-lg max-w-3xl mb-4 leading-relaxed">
+        GeoScore and OtterlyAI cover complementary parts of the AI search workflow. GeoScore is an MIT-licensed, deterministic GEO audit platform that scores any public URL across 11 weighted dimensions, 85+ checks, and 20 AI crawlers for $0, alongside a CLI, stdio MCP server, Chrome MV3 extension v1.9.0, and $49 Fix Pack. OtterlyAI is a commercial AI search monitoring and GEO platform whose public site highlights prompt research, AI search analytics, MCP access, GEO tools, and a Semrush app integration.
+      </p>
+      <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 mb-6 text-sm text-[#d4d4d8]">
+        <strong class="text-[#e2e2e6]">Direct Answer:</strong> Choose <strong class="text-[#e2e2e6]">GeoScore</strong> if you want a transparent, MIT open-source, deterministic technical GEO audit with $0 local CLI/MCP access, reproducible CI gates, and published scoring weights. Choose <strong class="text-[#e2e2e6]">OtterlyAI</strong> if you need ongoing multi-engine prompt monitoring, prompt research, and marketing reporting workflows (such as its Semrush app integration). Updated <time datetime="2026-12-26">December 26, 2026</time>.
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] font-semibold text-sm text-[#003915] bg-[#22c55e] hover:bg-[#4be277]">
+          Run Free GeoScore Audit &rarr;
+        </a>
+        <a href="/mcp-use-cases/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          Explore MCP Use Cases
+        </a>
+        <a href="/fixpack/" class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#222730] bg-[#1a1c1f] hover:bg-[#282a2d] hover:border-[#3d4a3d] text-[#e2e2e6] font-mono text-[13px]">
+          $49 AI Visibility Fix Pack
+        </a>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+          GeoScore vs OtterlyAI at a Glance
+        </h2>
+        <span class="font-mono text-[11px] text-[#a1a1aa]">PUBLIC PAGE SNAPSHOT · 2026-12-26</span>
+      </div>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">Dimension</th>
+              <th scope="col" class="p-3">GeoScore</th>
+              <th scope="col" class="p-3">OtterlyAI (public site, Dec 26, 2026)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Positioning</td>
+              <td class="p-3">Open-source MIT AI Search &amp; GEO technical audit platform: web audit, CLI, MCP server, Chrome extension, and Fix Pack</td>
+              <td class="p-3">Commercial AI search monitoring and GEO platform featuring prompt research and AI search analytics (<a href="https://otterly.ai/features" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">features overview</a>)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">License &amp; engine transparency</td>
+              <td class="p-3">MIT-licensed scanner; deterministic 11-dimension rules and weights published on <a href="/methodology/" class="text-[#4be277] hover:underline">/methodology/</a></td>
+              <td class="p-3">Commercial SaaS platform; feature documentation and API references are public, while internal scoring code is proprietary</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Free entry floor</td>
+              <td class="p-3">$0: unlimited single-browser audits, MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), stdio MCP server (<code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code>), and Chrome MV3 extension, no API key</td>
+              <td class="p-3">Publishes GEO tools (<a href="https://otterly.ai/geo-tools" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">geo-tools</a>); ongoing monitoring plans and current terms are listed on <a href="https://otterly.ai/pricing" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">OtterlyAI pricing</a></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Data model</td>
+              <td class="p-3">Deterministic static audit of HTML, <code class="text-[#4be277]">robots.txt</code>, <code class="text-[#4be277]">llms.txt</code>, JSON-LD, meta/social tags, E-E-A-T signals, discovery endpoints, and freshness; zero external LLM calls for local audits</td>
+              <td class="p-3">Prompt research and AI search analytics pages describe ongoing prompt monitoring across AI search engines (<a href="https://otterly.ai/features/ai-search-analytics" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">ai-search-analytics</a>); confirm exact engine coverage with the vendor</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Technical coverage</td>
+              <td class="p-3">11 weighted dimensions, 85+ checks, 20 AI crawlers in 3 tiers (6 + 7 + 7), 8 negative signals, 6 prompt-injection checks; RFC 9309 longest-match diagnosis</td>
+              <td class="p-3">Public sitemap lists 564 unique page URLs on Dec 26, 2026, spanning blog (267), api-reference (46), features (23), alternatives (21), and geo (14) (<a href="https://otterly.ai/sitemap.xml" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">sitemap.xml</a>)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Remediation outputs</td>
+              <td class="p-3">Draft <code class="text-[#4be277]">llms.txt</code>, <code class="text-[#4be277]">robots.txt</code>, and JSON-LD via CLI <code class="text-[#4be277]">--fix</code> or MCP <code class="text-[#4be277]">generate_fixes</code>; done-for-you <a href="/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a> (48-hour delivery + post-deploy re-audit)</td>
+              <td class="p-3">Platform-driven recommendations and prompt-research workflows (<a href="https://otterly.ai/features/prompt-research" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">prompt-research</a>); confirm implementation deliverables directly with OtterlyAI</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Developer surfaces</td>
+              <td class="p-3">Web audit, Batch Sitemap, Compare Sites, npx CLI, local stdio MCP (<code class="text-[#4be277]">audit_url</code>, <code class="text-[#4be277]">generate_fixes</code>), Chrome MV3 extension v1.9.0 (localhost/WAF), GitHub Actions, live SVG <code class="text-[#4be277]">/badge/&lt;domain&gt;</code></td>
+              <td class="p-3">SaaS web platform with documented MCP support (<a href="https://otterly.ai/features/mcp" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">features/mcp</a>), Semrush app integration (<a href="https://otterly.ai/ai-search-monitoring-semrush-app" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">Semrush app page</a>), and 46 API reference URLs</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Pricing model</td>
+              <td class="p-3">$0 free tier; $49 one-time Fix Pack; Pro $9/mo (5 domains), Studio $29/mo (15 domains), Agency $59/mo (50 domains). Details at <a href="/pricing/" class="text-[#4be277] hover:underline">Pricing</a></td>
+              <td class="p-3">Commercial subscription plans; see <a href="https://otterly.ai/pricing" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">otterly.ai/pricing</a> for current tiers and credit limits</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-[#e2e2e6]">Best fit</td>
+              <td class="p-3">Engineering, DevTools, and technical SEO teams seeking an auditable MIT baseline, CI gates, local MCP/CLI tooling, and zero-cost technical diagnostics</td>
+              <td class="p-3">Marketing teams, SEO teams, and agencies needing managed AI search monitoring, prompt research, and reporting integrations inside existing SEO suites</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Where each wins / honest boundaries -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-6 space-y-3">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">WHERE GEOSCORE WINS</div>
+        <h2 class="font-[family-name:var(--font-display)] text-xl font-bold text-[#e2e2e6] mt-0">
+          Open, Deterministic, and Built for Technical Pre-Flight
+        </h2>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><strong class="text-[#e2e2e6]">MIT license and $0 floor:</strong> run unlimited single-browser, CLI, and stdio MCP audits with no credit card and no API key; inspect every scoring rule on <a href="/methodology/" class="text-[#4be277] hover:underline">/methodology/</a>.</li>
+          <li><strong class="text-[#e2e2e6]">Reproducible CI gates:</strong> execute <code class="text-[#4be277]">npx -y geoscore &lt;url&gt; --quiet</code> in GitHub Actions to block releases when structural GEO regressions occur.</li>
+          <li><strong class="text-[#e2e2e6]">Zero-key agent workflow:</strong> wire <code class="text-[#4be277]">geoscore-mcp</code> (<code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code>) into Claude Code, Cursor, Windsurf, or Antigravity to call <code class="text-[#4be277]">audit_url</code> and <code class="text-[#4be277]">generate_fixes</code>; browse <a href="/mcp-use-cases/" class="text-[#4be277] hover:underline">MCP use cases</a>.</li>
+          <li><strong class="text-[#e2e2e6]">Verifiable public benchmarks:</strong> inspect the <a href="/geo-statistics-2026/" class="text-[#4be277] hover:underline">2026 GEO statistics hub</a> (324 scored production sites: median 41/100, mean 43.4) and the <a href="/blog/nano-banana-3-geo-benchmark/" class="text-[#4be277] hover:underline">44-site Nano Banana 3 benchmark</a> (39 scored, median 67, mean 64.4).</li>
+        </ul>
+      </div>
+
+      <div class="card p-6 space-y-3 border-[#3d4a3d]">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[#f59e0b]">WHEN OTTERLYAI WINS · GEOSCORE LIMITATIONS</div>
+        <h2 class="font-[family-name:var(--font-display)] text-xl font-bold text-[#e2e2e6] mt-0">
+          When OtterlyAI Wins and GeoScore Is Not Ideal For
+        </h2>
+        <p class="text-sm text-[#a1a1aa] leading-relaxed">
+          GeoScore is not ideal for teams whose primary goal is ongoing prompt-tracking analytics across AI answer engines. If you want automated prompt research, live brand visibility tracking, or Semrush app / reporting-suite integrations, OtterlyAI is the stronger fit. Key GeoScore limitations and trade-offs:
+        </p>
+        <ul class="space-y-2 text-sm text-[#d4d4d8] list-disc list-inside mb-0">
+          <li><strong class="text-[#e2e2e6]">No live prompt monitoring:</strong> GeoScore checks static technical readiness (crawlability, <code class="text-[#4be277]">llms.txt</code>, schema, metadata, E-E-A-T, discovery endpoints, freshness); it does not run recurring live prompts inside ChatGPT, Perplexity, or Google AI Overviews.</li>
+          <li><strong class="text-[#e2e2e6]">No Semrush app or BI connector:</strong> GeoScore focuses on self-serve web/CLI/MCP diagnostics and weekly regression alerts, not Semrush marketplace apps or external Looker Studio reporting connectors.</li>
+          <li><strong class="text-[#e2e2e6]">Static public fetch only:</strong> cloud scans cannot bypass Cloudflare WAF challenges or reach <code class="text-[#4be277]">localhost</code>; use the <a href="/integrations/" class="text-[#4be277] hover:underline">Chrome MV3 extension v1.9.0</a> to audit protected or local pages.</li>
+          <li><strong class="text-[#e2e2e6]">No citation guarantees:</strong> no static audit can promise citations from an AI model; see honest methodology notes and academic preprint caveats on <a href="/geo-statistics-2026/" class="text-[#4be277] hover:underline">GEO statistics 2026</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Coverage and source notes -->
+    <section class="card p-6 sm:p-8 space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6] mt-0">
+        Coverage and Public Footprint Snapshot (December 2026)
+      </h2>
+      <p class="text-sm text-[#d4d4d8] leading-relaxed">
+        The comparison above uses only publicly accessible pages verified on December 26, 2026. We do not estimate private revenue, internal accuracy metrics, or unverified features for either platform.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-2 mt-0">GeoScore (public docs and benchmarks)</h3>
+          <ul class="space-y-1.5 text-xs text-[#d4d4d8] list-disc list-inside mb-0">
+            <li>11 weighted dimensions, 85+ checks, 8 negative signals, 6 prompt-injection checks (<a href="/integrations/" class="text-[#4be277] hover:underline">integrations</a>).</li>
+            <li>20 AI crawlers across 3 tiers (6 + 7 + 7) with accurate RFC 9309 framing: an <code class="text-[#4be277]">Allow:</code> directive never overrides a longer matching <code class="text-[#4be277]">Disallow:</code> directive.</li>
+            <li>324 scored production sites (median 41/100, mean 43.4; 107/324 Critical) and 39 scored Nano Banana 3 candidates of 44 (median 67, mean 64.4).</li>
+            <li>MIT CLI/MCP, Chrome MV3 extension v1.9.0, live SVG <code class="text-[#4be277]">/badge/&lt;domain&gt;</code> endpoint, and $49 Fix Pack with 48-hour delivery.</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-[8px] bg-[#0c0e11] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-2 mt-0">OtterlyAI (public sitemap and pages)</h3>
+          <ul class="space-y-1.5 text-xs text-[#d4d4d8] list-disc list-inside mb-0">
+            <li>564 unique page URLs in its public sitemap on December 26, 2026, including 267 blog URLs, 46 API reference URLs, 23 feature URLs, 21 alternatives URLs, and 14 geo URLs (<a href="https://otterly.ai/sitemap.xml" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">otterly.ai/sitemap.xml</a>).</li>
+            <li>Public product pages covering <a href="https://otterly.ai/features/prompt-research" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">prompt research</a>, <a href="https://otterly.ai/features/ai-search-analytics" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">AI search analytics</a>, and <a href="https://otterly.ai/features/mcp" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">MCP integration</a>.</li>
+            <li>Public <a href="https://otterly.ai/geo-tools" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">GEO tools</a> hub and <a href="https://otterly.ai/ai-search-monitoring-semrush-app" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">Semrush app page</a>.</li>
+            <li>Current plans, credit allowances, and commercial terms are published at <a href="https://otterly.ai/pricing" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">otterly.ai/pricing</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation checklist -->
+    <section class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        How to Evaluate Both Before You Commit
+      </h2>
+      <div class="overflow-x-auto rounded-[8px] border border-[#222730] bg-[#1a1c1f]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#222730] bg-[#0c0e11] font-mono text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+              <th scope="col" class="p-3">Step</th>
+              <th scope="col" class="p-3">Action</th>
+              <th scope="col" class="p-3">What You Verify</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">01</td>
+              <td class="p-3">Run a free <a href="/" class="text-[#4be277] hover:underline">GeoScore audit</a> and review the <a href="/report/demo/" class="text-[#4be277] hover:underline">sample report</a></td>
+              <td class="p-3">Whether current blockers are technical (crawlability, <code class="text-[#4be277]">llms.txt</code>, JSON-LD, discovery endpoints)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">02</td>
+              <td class="p-3">Run <code class="text-[#4be277]">npx -y geoscore https://your-domain.com --json</code> in CI</td>
+              <td class="p-3">A deterministic technical baseline you can diff across pull requests at $0</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">03</td>
+              <td class="p-3">Check OtterlyAI's current prompt coverage, credit model, and reporting integrations</td>
+              <td class="p-3">Whether your team needs ongoing live prompt tracking and Semrush/BI reporting workflows</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono text-xs text-[#4be277]">04</td>
+              <td class="p-3">Combine GeoScore (<a href="/fixpack/" class="text-[#4be277] hover:underline">$49 Fix Pack</a> or <a href="/pricing/" class="text-[#4be277] hover:underline">Pro $9/mo</a>) for technical hygiene with a prompt monitor only after basics pass</td>
+              <td class="p-3">Total stack cost and avoiding spend on monitoring broken or blocked pages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="space-y-4">
+      <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold text-[#e2e2e6]">
+        GeoScore vs OtterlyAI FAQ
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Is GeoScore a free open-source alternative to OtterlyAI?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore is an MIT-licensed GEO audit platform with a $0 free tier covering web audits, the <code class="text-[#4be277]">npx geoscore</code> CLI, the stdio <code class="text-[#4be277]">geoscore-mcp</code> server, and the Chrome MV3 extension v1.9.0. OtterlyAI is a commercial AI search monitoring and prompt research platform, so GeoScore serves as a free open-source alternative for deterministic technical readiness audits while live multi-engine prompt tracking remains a different scope.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">What is the main difference between GeoScore and OtterlyAI?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore runs a deterministic static technical audit of public pages across 11 weighted dimensions, 85+ checks, and 20 AI crawlers under RFC 9309, with scoring weights published openly on the <a href="/methodology/" class="text-[#4be277] hover:underline">methodology page</a>. OtterlyAI public feature pages position it around ongoing AI search monitoring, prompt research, AI visibility analytics, and reporting integrations such as the Semrush app.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Does GeoScore monitor live ChatGPT, Perplexity, or Google AI Overviews prompts?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">No. GeoScore web, CLI, and MCP audits are deterministic technical checks of crawlability, <code class="text-[#4be277]">llms.txt</code>, JSON-LD, metadata, E-E-A-T signals, discovery endpoints, and freshness; they do not run live buyer prompts inside ChatGPT, Perplexity, or Google AI Overviews. Paid GeoScore plans ($9/$29/$59 per month) add scheduled weekly technical regression monitoring and alerts.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Can engineering teams run GeoScore in CI and with AI coding agents?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">Yes. Run <code class="text-[#4be277]">npx -y geoscore https://staging.example.com --quiet</code> in GitHub Actions to enforce a deterministic 0-100 threshold, and connect <code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code> to Claude Code, Cursor, Windsurf, or Antigravity to call <code class="text-[#4be277]">audit_url</code> and <code class="text-[#4be277]">generate_fixes</code> in-session without API keys.</p>
+        </div>
+        <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
+          <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How much does GeoScore cost?</h3>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), the stdio MCP server (<code class="text-[#4be277]">npx -y -p geoscore geoscore-mcp</code>), and the Chrome MV3 extension v1.9.0. Paid options include the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month (5 domains), Studio at $29/month (15 domains), and Agency at $59/month (50 domains).</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="text-xs text-[#869585] border-t border-[#222730] pt-4">
+      Compare more options: <a href="/vs/peec/" class="text-[#4be277] hover:underline">GeoScore vs Peec AI</a>, <a href="/vs/profound/" class="text-[#4be277] hover:underline">GeoScore vs Profound</a>, <a href="/blog/best-geo-audit-tools-2027/" class="text-[#4be277] hover:underline">2027 GEO audit tools</a>, <a href="/use-cases/" class="text-[#4be277] hover:underline">use cases</a>, and <a href="/integrations/" class="text-[#4be277] hover:underline">CLI and MCP guide</a>. See our <a href="/privacy/" class="text-[#a1a1aa] hover:text-[#4be277] underline">Privacy Policy</a> and <a href="/terms/" class="text-[#a1a1aa] hover:text-[#4be277] underline">Terms of Service</a>.
+    </p>
+  </div>
+</Layout>

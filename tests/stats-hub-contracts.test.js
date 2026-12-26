@@ -82,7 +82,7 @@ describe('Dated Stats Hub (/geo-statistics-2026/ + /zh/geo-statistics-2026/)', (
     const sitemap = readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain('<loc>https://geoscore.help/geo-statistics-2026/</loc>');
     expect(sitemap).toContain('<loc>https://geoscore.help/zh/geo-statistics-2026/</loc>');
-    expect((sitemap.match(/<loc>/g) || []).length).toBe(62);
+    expect((sitemap.match(/<loc>/g) || []).length).toBe(64);
 
     const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
     expect(llms).toContain('https://geoscore.help/geo-statistics-2026/');

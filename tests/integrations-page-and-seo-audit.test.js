@@ -72,7 +72,7 @@ describe('Integrations BOFU pages & SEO audit hygiene contracts', () => {
     expect(sitemap).toContain('<loc>https://geoscore.help/integrations/</loc>');
     expect(sitemap).toContain('<loc>https://geoscore.help/zh/integrations/</loc>');
     const locCount = (sitemap.match(/<loc>/g) || []).length;
-    expect(locCount).toBe(62);
+    expect(locCount).toBe(64);
 
     const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
     expect(llms).toContain('https://geoscore.help/integrations/');
