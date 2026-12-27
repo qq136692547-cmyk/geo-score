@@ -23,7 +23,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "geoscore-mcp",
+      "identifier": "geoscore-mcp-server",
       "version": "1.8.0",
       "runtimeHint": "npx",
       "transport": {

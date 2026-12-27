@@ -1,5 +1,5 @@
 /**
- * Build standalone zero-dependency npm packages (`geoscore` and `geoscore-mcp`)
+ * Build standalone zero-dependency npm packages (`geoscore` and `geoscore-mcp-server`)
  * into `<repo>/.npm-dist/` (or a custom output directory) without mixing Astro
  * or frontend dependencies from the root website package.json.
  */
@@ -70,14 +70,14 @@ geoscore https://example.com
 
 ## Stdio MCP Server
 
-This package also exposes the \`geoscore-mcp\` binary over stdio JSON-RPC 2.0 (MCP \`2024-11-05\`):
+This package also exposes the \`geoscore-mcp\` binary over stdio JSON-RPC 2.0 (MCP \`2024-11-05\`). For the standalone MCP server package, use \`geoscore-mcp-server\`:
 
 \`\`\`json
 {
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["-y", "geoscore-mcp"]
+      "args": ["-y", "geoscore-mcp-server"]
     }
   }
 }
@@ -102,7 +102,7 @@ Tools provided:
 }
 
 function buildMcpReadme() {
-  return `# GeoScore MCP Server (\`geoscore-mcp\`)
+  return `# GeoScore MCP Server (\`geoscore-mcp-server\`)
 
 Zero-dependency **Model Context Protocol (MCP)** stdio server (\`2024-11-05\`, JSON-RPC 2.0) for **Generative Engine Optimization (GEO)** technical auditing and fix-file generation.
 
@@ -111,14 +111,14 @@ Zero-dependency **Model Context Protocol (MCP)** stdio server (\`2024-11-05\`, J
 
 ## Quick Setup (Cursor, Claude Desktop, Claude Code, Windsurf, LobeHub)
 
-Add \`geoscore-mcp\` to your MCP client configuration:
+Add \`geoscore-mcp-server\` to your MCP client configuration:
 
 \`\`\`json
 {
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["-y", "geoscore-mcp"]
+      "args": ["-y", "geoscore-mcp-server"]
     }
   }
 }
@@ -127,7 +127,7 @@ Add \`geoscore-mcp\` to your MCP client configuration:
 Or run directly from the command line:
 
 \`\`\`bash
-npx -y geoscore-mcp
+npx -y geoscore-mcp-server
 \`\`\`
 
 ## Exposed MCP Tools
@@ -166,7 +166,7 @@ function copyChecked(src, dest, makeExecutable = false) {
 }
 
 /**
- * Assemble standalone zero-dependency npm package directories (`geoscore` and `geoscore-mcp`).
+ * Assemble standalone zero-dependency npm package directories (`geoscore` and `geoscore-mcp-server`).
  *
  * @param {string} [outDir] Target staging directory (defaults to `<repo>/.npm-dist`)
  * @returns {{ outDir: string, packages: Record<string, { dir: string, files: string[] }> }}
@@ -205,11 +205,11 @@ export function buildNpmPackages(outDir = resolve(REPO_ROOT, '.npm-dist')) {
       readme: buildCliReadme(),
     },
     {
-      name: 'geoscore-mcp',
+      name: 'geoscore-mcp-server',
       description:
         'Zero-dependency stdio MCP server for Generative Engine Optimization (GEO) technical auditing and llms.txt/robots.txt/JSON-LD fix generation',
       bin: {
-        'geoscore-mcp': 'bin/geoscore-mcp.mjs',
+        'geoscore-mcp-server': 'bin/geoscore-mcp.mjs',
       },
       bins: ['geoscore-mcp.mjs'],
       includeCli: false,

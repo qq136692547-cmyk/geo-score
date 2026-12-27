@@ -47,7 +47,7 @@ describe('MCP Registry & Smithery Compatibility Configs', () => {
     expect(server.packages[0]).toMatchObject({
       registryType: 'npm',
       registryBaseUrl: 'https://registry.npmjs.org',
-      identifier: 'geoscore-mcp',
+      identifier: 'geoscore-mcp-server',
       version: rootPkg.version,
       runtimeHint: 'npx',
       transport: { type: 'stdio' },
@@ -65,7 +65,7 @@ describe('MCP Registry & Smithery Compatibility Configs', () => {
 
     expect(rootPkg.mcpName).toBe(server.name);
 
-    for (const pkgName of ['geoscore', 'geoscore-mcp']) {
+    for (const pkgName of ['geoscore', 'geoscore-mcp-server']) {
       const pkg = JSON.parse(readFileSync(join(built.packages[pkgName].dir, 'package.json'), 'utf8'));
       expect(pkg.mcpName).toBe(server.name);
       expect(pkg.version).toBe(server.version);
@@ -79,7 +79,7 @@ describe('MCP Registry & Smithery Compatibility Configs', () => {
     const raw = readFileSync(smitheryPath, 'utf8');
     expect(raw).toContain('type: "stdio"');
     expect(raw).toContain('commandFunction:');
-    expect(raw).toContain('geoscore-mcp');
+    expect(raw).toContain('geoscore-mcp-server');
     expect(raw).not.toMatch(/runtime:\s*["']?container["']?/i);
     expect(raw).not.toMatch(/\bdockerfile:/i);
 

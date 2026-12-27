@@ -9,6 +9,6 @@ startCommand:
   commandFunction: |-
     () => ({
       command: "npx",
-      args: ["-y", "geoscore-mcp"]
+      args: ["-y", "geoscore-mcp-server"]
     })
   exampleConfig: {}

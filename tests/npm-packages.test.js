@@ -72,7 +72,7 @@ function runMcpHandshake(binPath, cwd) {
   });
 }
 
-describe('Zero-Dependency npm Packages (`geoscore` & `geoscore-mcp`)', () => {
+describe('Zero-Dependency npm Packages (`geoscore` & `geoscore-mcp-server`)', () => {
   let built;
 
   beforeAll(() => {
@@ -86,7 +86,7 @@ describe('Zero-Dependency npm Packages (`geoscore` & `geoscore-mcp`)', () => {
   it('produces valid zero-dependency manifests, shebangs, and English-only READMEs', () => {
     const rootPkg = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8'));
 
-    for (const pkgName of ['geoscore', 'geoscore-mcp']) {
+    for (const pkgName of ['geoscore', 'geoscore-mcp-server']) {
       const pkgDir = built.packages[pkgName].dir;
       const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'));
       const readme = readFileSync(join(pkgDir, 'README.md'), 'utf8');
@@ -112,7 +112,7 @@ describe('Zero-Dependency npm Packages (`geoscore` & `geoscore-mcp`)', () => {
     }
 
     expect(existsSync(join(built.packages.geoscore.dir, 'src/lib/cli.js'))).toBe(true);
-    expect(existsSync(join(built.packages['geoscore-mcp'].dir, 'src/lib/cli.js'))).toBe(false);
+    expect(existsSync(join(built.packages['geoscore-mcp-server'].dir, 'src/lib/cli.js'))).toBe(false);
   });
 
   it('executes `geoscore --help` cleanly without node_modules', () => {
@@ -128,7 +128,7 @@ describe('Zero-Dependency npm Packages (`geoscore` & `geoscore-mcp`)', () => {
   it('completes MCP stdio JSON-RPC handshake (`initialize` & `tools/list`) cleanly from both packages', async () => {
     const rootPkg = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8'));
 
-    for (const pkgName of ['geoscore', 'geoscore-mcp']) {
+    for (const pkgName of ['geoscore', 'geoscore-mcp-server']) {
       const pkgDir = built.packages[pkgName].dir;
       const responses = await runMcpHandshake(join(pkgDir, 'bin/geoscore-mcp.mjs'), pkgDir);
 
