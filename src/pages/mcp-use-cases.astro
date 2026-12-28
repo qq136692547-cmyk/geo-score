@@ -32,7 +32,7 @@ import Layout from '../layouts/Layout.astro';
           name: 'Does geoscore-mcp require an API key or paid account?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No. Both npx -y geoscore and npx -y geoscore-mcp are MIT-licensed, zero-dependency Node.js packages that run deterministic audits against the target URL without API keys, logins, or external LLM calls.'
+            text: 'No. Both npx -y geoscore and npx -y geoscore-mcp-server are MIT-licensed, zero-dependency Node.js packages that run deterministic audits against the target URL without API keys, logins, or external LLM calls.'
           }
         },
         {
@@ -40,7 +40,7 @@ import Layout from '../layouts/Layout.astro';
           name: 'How do I add geoscore-mcp to Claude Code, Cursor, or Windsurf?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Add a local stdio MCP server entry with command npx and args -y geoscore-mcp to your MCP client configuration (Claude Desktop, Claude Code, Cursor, Windsurf, or Antigravity), then call audit_url or generate_fixes from the agent session.'
+            text: 'Add a local stdio MCP server entry with command npx and args -y geoscore-mcp-server to your MCP client configuration (Claude Desktop, Claude Code, Cursor, Windsurf, or Antigravity), then call audit_url or generate_fixes from the agent session.'
           }
         },
         {
@@ -77,7 +77,7 @@ import Layout from '../layouts/Layout.astro';
       </p>
 
       <div class="bg-[#0c0e11] border border-[#222730] rounded-[8px] p-4 mb-6 text-sm text-[#d4d4d8]">
-        <strong class="text-[#e2e2e6]">Direct Answer:</strong> Use <code class="font-mono text-[#4be277]">npx -y geoscore-mcp</code> when you want an AI coding agent to diagnose crawlability, <code class="font-mono text-[#4be277]">llms.txt</code>, JSON-LD, and 20 AI crawlers inside the editor; use <code class="font-mono text-[#4be277]">npx -y geoscore</code> for scripted CI gates; use the Chrome MV3 Extension v1.9.0 for localhost or WAF-protected pages. Updated <time datetime="2026-12-20">December 20, 2026</time>.
+        <strong class="text-[#e2e2e6]">Direct Answer:</strong> Use <code class="font-mono text-[#4be277]">npx -y geoscore-mcp-server</code> when you want an AI coding agent to diagnose crawlability, <code class="font-mono text-[#4be277]">llms.txt</code>, JSON-LD, and 20 AI crawlers inside the editor; use <code class="font-mono text-[#4be277]">npx -y geoscore</code> for scripted CI gates; use the Chrome MV3 Extension v1.9.0 for localhost or WAF-protected pages. Updated <time datetime="2026-12-20">December 20, 2026</time>.
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
@@ -142,7 +142,7 @@ import Layout from '../layouts/Layout.astro';
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["-y", "geoscore-mcp"]
+      "args": ["-y", "geoscore-mcp-server"]
     }
   }
 }`}</code></pre>
@@ -271,7 +271,7 @@ import Layout from '../layouts/Layout.astro';
           <tbody class="divide-y divide-[#222730] text-[#d4d4d8]">
             <tr>
               <td class="p-3 font-medium text-[#e2e2e6]">Stdio MCP Server</td>
-              <td class="p-3 font-mono text-xs text-[#4be277]">npx -y geoscore-mcp</td>
+              <td class="p-3 font-mono text-xs text-[#4be277]">npx -y geoscore-mcp-server</td>
               <td class="p-3 font-mono text-xs">None (MIT)</td>
               <td class="p-3">In-editor diagnosis and fix drafting with AI coding agents</td>
               <td class="p-3 font-mono text-xs text-[#4be277]">$0</td>
@@ -374,11 +374,11 @@ npx -y geoscore https://example.com --fix</code></pre>
         </div>
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Does geoscore-mcp require an API key or paid account?</h3>
-          <p class="text-sm text-[#a1a1aa] mb-0">No. Both <code class="text-[#4be277]">npx -y geoscore</code> and <code class="text-[#4be277]">npx -y geoscore-mcp</code> are MIT-licensed, zero-dependency Node.js packages that run deterministic audits against the target URL without API keys, logins, or external LLM calls.</p>
+          <p class="text-sm text-[#a1a1aa] mb-0">No. Both <code class="text-[#4be277]">npx -y geoscore</code> and <code class="text-[#4be277]">npx -y geoscore-mcp-server</code> are MIT-licensed, zero-dependency Node.js packages that run deterministic audits against the target URL without API keys, logins, or external LLM calls.</p>
         </div>
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How do I add geoscore-mcp to Claude Code, Cursor, or Windsurf?</h3>
-          <p class="text-sm text-[#a1a1aa] mb-0">Add a local stdio MCP server entry with command <code class="text-[#4be277]">npx</code> and args <code class="text-[#4be277]">-y geoscore-mcp</code> to your MCP client configuration (Claude Desktop, Claude Code, Cursor, Windsurf, or Antigravity), then call <code class="text-[#4be277]">audit_url</code> or <code class="text-[#4be277]">generate_fixes</code> from the agent session.</p>
+          <p class="text-sm text-[#a1a1aa] mb-0">Add a local stdio MCP server entry with command <code class="text-[#4be277]">npx</code> and args <code class="text-[#4be277]">-y geoscore-mcp-server</code> to your MCP client configuration (Claude Desktop, Claude Code, Cursor, Windsurf, or Antigravity), then call <code class="text-[#4be277]">audit_url</code> or <code class="text-[#4be277]">generate_fixes</code> from the agent session.</p>
         </div>
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Can geoscore-mcp audit localhost or WAF-protected pages?</h3>

@@ -24,7 +24,7 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
           name: '使用 GeoScore CLI 或 MCP Server 需要注册账号或配置 API Key 吗？',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '不需要。npx -y geoscore 与 npx -y geoscore-mcp 均为 MIT 开源的零依赖 Node.js 工具包，直接针对目标 URL 运行确定性扫描，无需 API Key、登录态或外部大模型调用。'
+            text: '不需要。npx -y geoscore 与 npx -y geoscore-mcp-server 均为 MIT 开源的零依赖 Node.js 工具包，直接针对目标 URL 运行确定性扫描，无需 API Key、登录态或外部大模型调用。'
           }
         },
         {
@@ -81,7 +81,7 @@ import LayoutZh from '../../layouts/LayoutZh.astro';
             <span class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">MCP Server (stdio)</span>
             <span class="font-mono text-[11px] text-[#a1a1aa]">MCP 2024-11-05</span>
           </div>
-          <pre class="font-mono text-xs text-[#e2e2e6] overflow-x-auto mb-0"><code>npx -y geoscore-mcp</code></pre>
+          <pre class="font-mono text-xs text-[#e2e2e6] overflow-x-auto mb-0"><code>npx -y geoscore-mcp-server</code></pre>
         </div>
       </div>
 
@@ -135,7 +135,7 @@ npx -y geoscore https://example.com --quiet</code></pre>
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["-y", "geoscore-mcp"]
+      "args": ["-y", "geoscore-mcp-server"]
     }
   }
 }`}</code></pre>
@@ -214,7 +214,7 @@ npx -y geoscore https://example.com --quiet</code></pre>
       <div class="space-y-4">
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">使用 GeoScore CLI 或 MCP Server 需要注册账号或配置 API Key 吗？</h3>
-          <p class="text-sm text-[#a1a1aa] mb-0">不需要。<code class="text-[#4be277]">npx -y geoscore</code> 与 <code class="text-[#4be277]">npx -y geoscore-mcp</code> 均为 MIT 开源的零依赖 Node.js 工具包，直接针对目标 URL 运行确定性扫描，无需 API Key、登录态或外部大模型调用。</p>
+          <p class="text-sm text-[#a1a1aa] mb-0">不需要。<code class="text-[#4be277]">npx -y geoscore</code> 与 <code class="text-[#4be277]">npx -y geoscore-mcp-server</code> 均为 MIT 开源的零依赖 Node.js 工具包，直接针对目标 URL 运行确定性扫描，无需 API Key、登录态或外部大模型调用。</p>
         </div>
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">geoscore-mcp 向 AI 编程助手暴露了哪些 MCP 工具？</h3>

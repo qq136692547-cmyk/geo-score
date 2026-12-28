@@ -61,7 +61,7 @@
     },
     {
       "name": "CLI & MCP Server",
-      "description": "Zero-dependency CLI (npx geoscore <url> with --json, --html, --fix, --quiet) and Model Context Protocol server (npx -y -p geoscore geoscore-mcp) for AI agent workflows",
+      "description": "Zero-dependency CLI (npx geoscore <url> with --json, --html, --fix, --quiet) and Model Context Protocol server (npx -y geoscore-mcp-server) for AI agent workflows",
       "url": "https://geoscore.help/integrations/"
     }
   ],
@@ -278,7 +278,7 @@
       "title": "GEO Maturity Model 2026"
     }
   ],
-  "last_updated": "2026-12-26",
+  "last_updated": "2026-12-28",
   "endpoints": {
     "llms_txt": "https://geoscore.help/llms.txt",
     "llms_full_txt": "https://geoscore.help/llms-full.txt",

@@ -48,7 +48,7 @@ import Layout from '../../layouts/Layout.astro';
           name: 'Can engineering teams run GeoScore in CI and with AI coding agents?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Run npx -y geoscore https://staging.example.com --quiet in GitHub Actions to gate a 0-100 threshold with deterministic exit codes, and connect npx -y geoscore-mcp to Claude Code, Cursor, Windsurf, or Antigravity to call audit_url and generate_fixes in-session.'
+            text: 'Yes. Run npx -y geoscore https://staging.example.com --quiet in GitHub Actions to gate a 0-100 threshold with deterministic exit codes, and connect npx -y geoscore-mcp-server to Claude Code, Cursor, Windsurf, or Antigravity to call audit_url and generate_fixes in-session.'
           }
         },
         {
@@ -56,7 +56,7 @@ import Layout from '../../layouts/Layout.astro';
           name: 'How much does GeoScore cost?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (npx -y geoscore), the stdio MCP server (npx -y geoscore-mcp), and the Chrome MV3 extension v1.9.0. Paid options are the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month, Studio at $29/month for 15 domains, and Agency at $59/month for 50 domains.'
+            text: 'GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (npx -y geoscore), the stdio MCP server (npx -y geoscore-mcp-server), and the Chrome MV3 extension v1.9.0. Paid options are the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month, Studio at $29/month for 15 domains, and Agency at $59/month for 50 domains.'
           }
         }
       ]
@@ -121,7 +121,7 @@ import Layout from '../../layouts/Layout.astro';
             </tr>
             <tr>
               <td class="p-3 font-medium text-[#e2e2e6]">Free entry floor</td>
-              <td class="p-3">$0: unlimited single-browser audits, MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), stdio MCP server (<code class="text-[#4be277]">npx -y geoscore-mcp</code>), and Chrome extension, no API key</td>
+              <td class="p-3">$0: unlimited single-browser audits, MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), stdio MCP server (<code class="text-[#4be277]">npx -y geoscore-mcp-server</code>), and Chrome extension, no API key</td>
               <td class="p-3">Publishes a free AEO report entry article (<a href="https://www.tryprofound.com/blog/free-aeo-report-check-ai-visibility" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">free AEO report</a>); paid plans and current terms are listed on <a href="https://www.tryprofound.com/pricing" target="_blank" rel="noopener noreferrer" class="text-[#4be277] hover:underline">Profound pricing</a></td>
             </tr>
             <tr>
@@ -281,11 +281,11 @@ import Layout from '../../layouts/Layout.astro';
         </div>
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Can engineering teams run GeoScore in CI and with AI coding agents?</h3>
-          <p class="text-sm text-[#a1a1aa] mb-0">Yes. Run <code class="text-[#4be277]">npx -y geoscore https://staging.example.com --quiet</code> in GitHub Actions to gate a 0-100 threshold with deterministic exit codes, and connect <code class="text-[#4be277]">npx -y geoscore-mcp</code> to Claude Code, Cursor, Windsurf, or Antigravity to call <code class="text-[#4be277]">audit_url</code> and <code class="text-[#4be277]">generate_fixes</code> in-session.</p>
+          <p class="text-sm text-[#a1a1aa] mb-0">Yes. Run <code class="text-[#4be277]">npx -y geoscore https://staging.example.com --quiet</code> in GitHub Actions to gate a 0-100 threshold with deterministic exit codes, and connect <code class="text-[#4be277]">npx -y geoscore-mcp-server</code> to Claude Code, Cursor, Windsurf, or Antigravity to call <code class="text-[#4be277]">audit_url</code> and <code class="text-[#4be277]">generate_fixes</code> in-session.</p>
         </div>
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">How much does GeoScore cost?</h3>
-          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), the stdio MCP server (<code class="text-[#4be277]">npx -y geoscore-mcp</code>), and the Chrome MV3 extension v1.9.0. Paid options are the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month, Studio at $29/month for 15 domains, and Agency at $59/month for 50 domains.</p>
+          <p class="text-sm text-[#a1a1aa] mb-0">GeoScore starts at $0 for unlimited single-browser audits, the MIT CLI (<code class="text-[#4be277]">npx -y geoscore</code>), the stdio MCP server (<code class="text-[#4be277]">npx -y geoscore-mcp-server</code>), and the Chrome MV3 extension v1.9.0. Paid options are the one-time $49 AI Visibility Fix Pack with 48-hour delivery and post-deploy re-audit, Pro at $9/month, Studio at $29/month for 15 domains, and Agency at $59/month for 50 domains.</p>
         </div>
       </div>
     </section>

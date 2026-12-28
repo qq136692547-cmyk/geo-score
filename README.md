@@ -24,7 +24,7 @@
 - **Web Audit & Remediation Hub**: [geoscore.help](https://geoscore.help) — Full instant audit, radar charts, a **$49 Done-For-You AI Visibility Fix Pack** (48h manual delivery), and optional weekly monitoring.
 - **Official Chrome Extension**: [Chrome Web Store](https://chromewebstore.google.com/detail/geoscore-free-geo-aeo-llm/cboppgehhkhaamcgfcikhekkdaelichn) — Audit open tabs, debug localhost, and inspect live DOM differences.
 - **Terminal CLI (Zero Install)**: `npx geoscore https://example.com` — Fast 11-dimension scan with JSON/CI gate support.
-- **MCP Server for AI Agents**: `npx -y -p geoscore geoscore-mcp` — Real-time GEO context and fix-file generation for Claude Desktop & Cursor (standalone `geoscore-mcp` npm package is queued for publication; this command runs directly from `geoscore`).
+- **MCP Server for AI Agents**: `npx -y geoscore-mcp-server` — Real-time GEO context and fix-file generation for Claude Desktop & Cursor (also available via `npx -y -p geoscore geoscore-mcp`; Official MCP Registry: `io.github.qq136692547-cmyk/geo-score`).
 
 > 💡 **Open-Core Model**:
 > - **Free & Open-Source (MIT)**: Core 11-dimension 85-signal audit engine, CLI scanner (`npx geoscore`), Chrome Side Panel extension, and MCP Server.
@@ -264,7 +264,7 @@ Integrate GeoScore directly into Claude Desktop, Cursor, or any MCP-compatible a
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["-y", "-p", "geoscore", "geoscore-mcp"]
+      "args": ["-y", "geoscore-mcp-server"]
     }
   }
 }

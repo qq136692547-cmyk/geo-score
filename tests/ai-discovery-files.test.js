@@ -14,7 +14,7 @@ describe('AI discovery endpoints & root docs hygiene (pure EN, accurate live com
     const json = JSON.parse(raw);
 
     expect(json.version).toBe('1.9.0');
-    expect(json.last_updated).toBe('2026-12-26');
+    expect(json.last_updated).toBe('2026-12-28');
     expect(raw).not.toMatch(CJK_RE);
     expect(raw).not.toMatch(RETRACTED_RE);
     expect(raw).not.toContain('[CHECK]');
@@ -39,7 +39,7 @@ describe('AI discovery endpoints & root docs hygiene (pure EN, accurate live com
 
     expect(json.endpoints.llms_full_txt).toBe('https://geoscore.help/llms-full.txt');
     expect(json.endpoints.integrations_json).toBe('https://geoscore.help/.well-known/integrations.json');
-    expect(raw).toContain('npx -y -p geoscore geoscore-mcp');
+    expect(raw).toContain('npx -y geoscore-mcp-server');
   });
 
   it('validates public/ai/faq.json preserves existing IDs and adds source-verified benchmark & comparison FAQs', () => {
@@ -47,7 +47,7 @@ describe('AI discovery endpoints & root docs hygiene (pure EN, accurate live com
     const json = JSON.parse(raw);
 
     expect(json.version).toBe('1.9.0');
-    expect(json.last_updated).toBe('2026-12-26');
+    expect(json.last_updated).toBe('2026-12-28');
     expect(raw).not.toMatch(CJK_RE);
     expect(raw).not.toMatch(RETRACTED_RE);
     expect(raw).not.toContain('[CHECK]');
@@ -72,7 +72,7 @@ describe('AI discovery endpoints & root docs hygiene (pure EN, accurate live com
       expect(ids).toContain(id);
     }
 
-    expect(raw).toContain('npx -y -p geoscore geoscore-mcp');
+    expect(raw).toContain('npx -y geoscore-mcp-server');
     expect(raw).toContain('324 scored');
     expect(raw).toContain('41/100');
     expect(raw).toContain('39 scored');
@@ -104,7 +104,9 @@ describe('AI discovery endpoints & root docs hygiene (pure EN, accurate live com
       expect(content).not.toMatch(/\breddit\b|reddit\.com/i);
       expect(content).not.toContain('`npx geoscore-mcp`');
       expect(content).not.toContain('"args": ["geoscore-mcp"]');
-      expect(content).toContain('geoscore-mcp');
+      expect(content).not.toMatch(/npx\s+-y\s+geoscore-mcp(?![\w-])/);
+      expect(content).not.toMatch(/"args"\s*:\s*\[\s*"-y"\s*,\s*"geoscore-mcp"\s*\]/);
+      expect(content).toContain('geoscore-mcp-server');
     }
 
     const readme = files[0];

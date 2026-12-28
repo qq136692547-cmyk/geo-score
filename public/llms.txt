@@ -21,7 +21,7 @@
 - [GeoScore vs OtterlyAI](https://geoscore.help/vs/otterly/): Honest comparison of GeoScore's MIT open-source 11-dimension technical GEO audit platform and OtterlyAI's commercial AI search monitoring and prompt research platform, with limitations and public footprint notes.
 - [GeoScore vs Peec AI](https://geoscore.help/vs/peec/): Honest comparison of GeoScore's MIT open-source 11-dimension technical GEO audit platform and Peec AI's commercial AI search analytics and brand tracking platform, with limitations and public footprint notes.
 - CLI: `npx geoscore <url>` — zero-dependency command-line tool (--json, --html, --fix, --quiet)
-- MCP Server: `geoscore-mcp` — Model Context Protocol server for AI agent integration (audit_url, generate_fixes tools)
+- MCP Server: `geoscore-mcp-server` (`npx -y geoscore-mcp-server`) — Model Context Protocol server for AI agent integration (audit_url, generate_fixes tools; also bundled as `geoscore-mcp` inside `geoscore`)
 
 ## Learn GEO
 

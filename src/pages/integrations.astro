@@ -24,7 +24,7 @@ import Layout from '../layouts/Layout.astro';
           name: 'Does the GeoScore CLI or MCP server require an API key or paid account?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No. Both npx -y geoscore and npx -y geoscore-mcp are MIT-licensed, zero-dependency Node.js packages that run deterministically against your target URL without API keys, logins, or external LLM calls.'
+            text: 'No. Both npx -y geoscore and npx -y geoscore-mcp-server are MIT-licensed, zero-dependency Node.js packages that run deterministically against your target URL without API keys, logins, or external LLM calls.'
           }
         },
         {
@@ -81,7 +81,7 @@ import Layout from '../layouts/Layout.astro';
             <span class="font-mono text-[11px] uppercase tracking-wider text-[#4be277]">MCP Server (stdio)</span>
             <span class="font-mono text-[11px] text-[#a1a1aa]">MCP 2024-11-05</span>
           </div>
-          <pre class="font-mono text-xs text-[#e2e2e6] overflow-x-auto mb-0"><code>npx -y geoscore-mcp</code></pre>
+          <pre class="font-mono text-xs text-[#e2e2e6] overflow-x-auto mb-0"><code>npx -y geoscore-mcp-server</code></pre>
         </div>
       </div>
 
@@ -121,7 +121,7 @@ import Layout from '../layouts/Layout.astro';
             </tr>
             <tr>
               <td class="p-3 font-medium text-[#e2e2e6]">MCP Server (stdio)</td>
-              <td class="p-3 font-mono text-xs text-[#4be277]">npx -y geoscore-mcp</td>
+              <td class="p-3 font-mono text-xs text-[#4be277]">npx -y geoscore-mcp-server</td>
               <td class="p-3 font-mono text-xs">None (MIT)</td>
               <td class="p-3">Claude Code, Cursor, Antigravity, Windsurf, and custom MCP agent workflows</td>
             </tr>
@@ -210,7 +210,7 @@ npx -y geoscore https://example.com --quiet</code></pre>
   "mcpServers": {
     "geoscore": {
       "command": "npx",
-      "args": ["-y", "geoscore-mcp"]
+      "args": ["-y", "geoscore-mcp-server"]
     }
   }
 }`}</code></pre>
@@ -320,7 +320,7 @@ npx -y geoscore https://example.com --quiet</code></pre>
       <div class="space-y-4">
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Does the GeoScore CLI or MCP server require an API key or paid account?</h3>
-          <p class="text-sm text-[#a1a1aa] mb-0">No. Both <code class="text-[#4be277]">npx -y geoscore</code> and <code class="text-[#4be277]">npx -y geoscore-mcp</code> are MIT-licensed, zero-dependency Node.js packages that run deterministically against your target URL without API keys, logins, or external LLM calls.</p>
+          <p class="text-sm text-[#a1a1aa] mb-0">No. Both <code class="text-[#4be277]">npx -y geoscore</code> and <code class="text-[#4be277]">npx -y geoscore-mcp-server</code> are MIT-licensed, zero-dependency Node.js packages that run deterministically against your target URL without API keys, logins, or external LLM calls.</p>
         </div>
         <div class="p-5 rounded-[8px] bg-[#1a1c1f] border border-[#222730]">
           <h3 class="text-base font-semibold text-[#e2e2e6] mb-1.5 mt-0">Which MCP tools does geoscore-mcp expose to AI coding agents?</h3>
